@@ -144,6 +144,7 @@ SE_EventScript_RequestJohto::
 	goto_if_ge VAR_SE_REQUEST_JOHTO, 3, SE_EventScript_RequestJohtoDone
 	goto_if_ge VAR_SE_REQUEST_JOHTO, 1, SE_EventScript_RequestJohtoNext
 	msgbox SE_Text_RequestJohtoIntro, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_REQ_JOHTO
 SE_EventScript_RequestJohtoNext::
 	switch VAR_SE_REQUEST_JOHTO
 	case 0, SE_EventScript_RequestJohto0
@@ -193,6 +194,7 @@ SE_EventScript_RequestKanto::
 	goto_if_ge VAR_SE_REQUEST_KANTO, 3, SE_EventScript_RequestKantoDone
 	goto_if_ge VAR_SE_REQUEST_KANTO, 1, SE_EventScript_RequestKantoNext
 	msgbox SE_Text_RequestKantoIntro, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_REQ_KANTO
 SE_EventScript_RequestKantoNext::
 	switch VAR_SE_REQUEST_KANTO
 	case 0, SE_EventScript_RequestKanto0
@@ -242,6 +244,7 @@ SE_EventScript_RequestSinnoh::
 	goto_if_ge VAR_SE_REQUEST_SINNOH, 3, SE_EventScript_RequestSinnohDone
 	goto_if_ge VAR_SE_REQUEST_SINNOH, 1, SE_EventScript_RequestSinnohNext
 	msgbox SE_Text_RequestSinnohIntro, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_REQ_SINNOH
 SE_EventScript_RequestSinnohNext::
 	switch VAR_SE_REQUEST_SINNOH
 	case 0, SE_EventScript_RequestSinnoh0

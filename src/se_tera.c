@@ -53,7 +53,7 @@ void SE_TERA_ShardItem(void)
 // In: VAR_0x8004 = party slot. Out: VAR_RESULT = its Tera Type; STR_VAR_1 = nickname, STR_VAR_2 = type name.
 void SE_TERA_BufferTeraType(void)
 {
-    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
     u32 type = GetMonData(mon, MON_DATA_TERA_TYPE);
     GetMonNickname(mon, gStringVar1);
     StringCopy(gStringVar2, gTypesInfo[type].name);
@@ -65,14 +65,14 @@ void SE_TERA_SetTeraType(void)
 {
     u32 type = gSpecialVar_0x8005;
     if (gSpecialVar_0x8004 < PARTY_SIZE && IsShardType(type))
-        SetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_TERA_TYPE, &type);
+        SetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_TERA_TYPE, &type);
 }
 
 // Out: VAR_RESULT = TRUE if the species of the party slot in VAR_0x8004 has a fixed Tera Type (Ogerpon, Terapagos)
 // or the slot holds an Egg
 void SE_TERA_CannotChange(void)
 {
-    struct Pokemon *mon = &gPlayerParty[gSpecialVar_0x8004];
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
     u32 species = GetMonData(mon, MON_DATA_SPECIES);
     gSpecialVar_Result = GetMonData(mon, MON_DATA_IS_EGG) || gSpeciesInfo[species].forceTeraType != TYPE_NONE;
 }

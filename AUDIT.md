@@ -4028,3 +4028,48 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
 - The message now reads "The Pokémon got away!" and then "Up close, hold A while you walk to sneak up on it, and don't run." The other DexNav messages use "Pokémon".
 - Played: The new message after walking up normally (Route 101, Zigzagoon).
 - Passes 49-50: `make check TESTS="SE"` 120/120, `make check-se` 0 problems. ROM 99.37% (210,704 bytes free), CRC32 17C3CE9C.
+
+## Pass 51: PokéNav Travel Journal (12 Dec 2026)
+
+- Access: a new JOURNAL button in the PokéNav menu, between the other options and SWITCH OFF. The button and left header were built from the existing PokéNav pixel font with `tools/sfr/se/make_journal_gfx.py`. With all six options, the menu uses a spacing of 18 px starting at 38. The world map's SELECT hint is unchanged.
+- Screens (`src/se_journal.c`):
+  - The journal opens on the NEXT OBJECTIVE card. When several main paths are open, Left and Right switch between them (`1/3`). Objectives in the player's region come first, then the others, then paths still missing a requirement.
+  - B shows TRAVEL JOURNAL, with NEXT OBJECTIVE and the four sections and their active counts. A opens a list, and A again opens an entry's card. B goes back one level, and back to the PokéNav menu from the top.
+  - A card shows the title, a counter or a DONE, LOCKED, DISCOVERED or AVAILABLE status, the region and place in capitals, and up to four lines of text.
+  - Completed entries stay at the end of their list, in gray.
+- Data (`src/se_journal_data.c`, `src/se_journal_side.c`): Everything is rebuilt from the save each time the journal opens, and reading it changes nothing.
+  - Main Quests: Hoenn, from Mr. Stone's Letter to Norman's Johto Ticket, one step at a time.
+    - Johto: the ship, the gyms in an order from Olivine, the Indigo League, then Prof. Elm.
+    - Team Rocket's Return: the Goldenrod officer, then the seven stages, Bill's pass and the Silph Co. president.
+    - Kanto: the ship or Magnet Train, Oak, the gyms from Vermilion, the rematch, Mt. Silver and Oak's lab.
+    - Sinnoh: Birch's ticket while it's missing (LOCKED), the ship, Rowan, the gyms and the League.
+    - Looker's Last Case.
+    - Norman's epilogue, then MAIN STORY COMPLETE.
+  - Side Quests: Mega Evolution (Steven at Petalburg), Kukui's Expedition (seven trials counted from their flags, the next one in Burnet's order, then the report and Kukui's battle), Magnolia's Research, Terastallization, Wally's Journey and Steven's Journey.
+  - Helping People: Mr. Stone's Letter, Wattson's Request, Rydel's Errands, the Sick Miltank, the three Pokémon Center researchers, the Stolen Moon Stone, Restless Spirits, the Eevee Fan and the Old Chateau's TV.
+  - Activities: Trick House, Battle Tents, Trainer Hill, Game Corners, Contests, Hoenn Safari Zone, Battle Frontier, World Tournament, Johto Safari Zone, Tera Types, Type Master, Fossil Revival, Kanto Safari Zone, Mansion Hotel, Super Contests, Great Marsh, Battle Tower, Battle Park and Wonder Trade.
+    - Wonder Trade lists the Pokéfans ready today, from the state the Pokéfans themselves use.
+    - A known place that isn't open yet is shown as DISCOVERED or LOCKED: the Battle Frontier without the S.S. Ticket, Trainer Hill before the League, the Battle Park before Magnolia.
+- Discovery: Each entry appears when the game introduces it. Examples: Elm's PASS (with his news about the Magnet Train, Birch's call and the officer), the Basement Key, Rydel's errands, the quest vars.
+  - Where nothing recorded the introduction, a flag is now set by that dialogue: `include/constants/flags_se_journal.h`, 0x2684-0x268D, in the extended block. Covered: the Goldenrod officer, Looker before the League, the three researchers, the Moomoo twins or Miltank, the Rotom collector, the Eevee fan, any Wonder Pokéfan and the Type Master.
+  - Old saves rebuild their entries from the quest vars and items they already have. Badges count as proof: a save with six Hoenn badges goes straight to Mt. Pyre even if it never set a side flag. Johto, Kanto and Sinnoh skip their arrival steps once a gym badge of that region exists.
+- Not included, on purpose:
+  - Surprise encounters: the Oro and Lucas rival ambushes, Geeta's later appearances, Lusamine, Gladion and the Tapus.
+  - The vanilla Hoenn trades and small favors.
+- Played (headless mGBA, test ROMs prepared through the new-game hook; the old-save cases set only the pre-journal flags and vars):
+  - The PokéNav menu with JOURNAL. Open and B back to the menu (fixed: the PokéNav frees `free2` before `free1`).
+  - Hoenn before and after the Letter: "Deliver the Letter to Steven…", then Brawly. Mr. Stone's card changes from the request to the report.
+  - Johto League cleared without Elm's PASS: only "Visit Prof. Elm". With the PASS: three objectives (Rocket, Kanto, Sinnoh LOCKED with Birch's ticket).
+  - The Goldenrod officer, played: The objective before talking to him, his dialogue, then "Look for the Rocket executive at Slowpoke Well".
+  - Kanto and Sinnoh both started, in Jubilife: Sinnoh first. In the Sevii Islands with the Rocket case at stage 5: Bill's pass first.
+  - Kukui with Mina and Mallow won: 2/7, Kiawe next.
+  - Mid-Hoenn: Wally's house, Mega Evolution, Wattson's report step, Rydel 1/2 with the Acro errand, Trainer Hill DISCOVERED, Battle Frontier LOCKED, Wonder Trade.
+  - Main story complete: NEXT OBJECTIVE shows MAIN STORY COMPLETE, and Main Quests lists everything DONE.
+- Finding (pre-existing, not fixed): A static 2.3 KB array in the test build moved EWRAM. After that, the two "SE forum" double-battle experience tests (`test/battle/exp.c:238`, `:268`) hit `malloc.c:97` (heap block magic) and hung. The journal tests now allocate on the heap, and all tests pass. Something writes past an EWRAM array in that battle path, and it only becomes visible with another layout. Worth tracking down separately.
+- Source: `test/se_journal.c`, 4 tests.
+  - Rocket's appearance and the officer.
+  - Kukui's count with trials out of order.
+  - Wattson's three states.
+  - An old save with six badges.
+- Text: Every line fits 208 px (checked with the font widths).
+- Size: ROM 33,343,728 → 33,370,488 bytes (+26,760). 184 KB stay free.

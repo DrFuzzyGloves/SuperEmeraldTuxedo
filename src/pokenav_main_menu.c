@@ -95,6 +95,7 @@ static const u8 *const sHelpBarTexts[HELPBAR_COUNT] =
     [HELPBAR_MAP_NO_ZOOM]           = COMPOUND_STRING("{B_BUTTON}CANCEL"),
     [HELPBAR_MAP_NO_ZOOM_CANFLY]    = COMPOUND_STRING("{B_BUTTON}CANCEL {R_BUTTON}FLY"),
     [HELPBAR_MAP_WORLD]             = COMPOUND_STRING("{A_BUTTON}MAP {B_BUTTON}BACK {SELECT_BUTTON}HINT"),
+    [HELPBAR_JOURNAL]               = COMPOUND_STRING("{A_BUTTON}OPEN {B_BUTTON}BACK {DPAD_UPDOWN}CHOOSE"),
     [HELPBAR_CONDITION_MON_LIST]    = COMPOUND_STRING("{A_BUTTON}CONDITION {B_BUTTON}CANCEL"),
     [HELPBAR_CONDITION_MON_STATUS]  = COMPOUND_STRING("{A_BUTTON}MARKINGS {B_BUTTON}CANCEL"),
     [HELPBAR_CONDITION_MARKINGS]    = COMPOUND_STRING("{A_BUTTON}SELECT MARK {B_BUTTON}CANCEL"),
@@ -166,6 +167,11 @@ static const struct CompressedSpriteSheet sMenuLeftHeaderSpriteSheets[] =
     [POKENAV_GFX_MAP_MENU_ZOOMED_IN] = {
         .data = gPokenavLeftHeaderHoennMap_Gfx,
         .size = 0x40,
+        .tag = 0
+    },
+    [POKENAV_GFX_JOURNAL_MENU] = { // Super Emerald
+        .data = gPokenavLeftHeaderJournal_Gfx,
+        .size = 0x20,
         .tag = 0
     }
 };

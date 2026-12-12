@@ -49,7 +49,7 @@ static void Task_RunLoopedTask(u8);
 static void Task_Pokenav(u8);
 static void CB2_InitPokenavForTutorial(void);
 
-const struct PokenavCallbacks PokenavMenuCallbacks[15] =
+const struct PokenavCallbacks PokenavMenuCallbacks[17] =
 {
     [POKENAV_MAIN_MENU - POKENAV_MENU_IDS_START] =
     {
@@ -200,6 +200,27 @@ const struct PokenavCallbacks PokenavMenuCallbacks[15] =
         .isLoopTaskActive = IsRibbonsMonListLoopedTaskActive,
         .free1 = FreeRibbonsMonList,
         .free2 = FreeRibbonsMonMenu,
+    },
+    // Super Emerald: travel journal
+    [POKENAV_JOURNAL - POKENAV_MENU_IDS_START] =
+    {
+        .init = PokenavCallback_Init_Journal,
+        .callback = GetJournalCallback,
+        .open = OpenJournal,
+        .createLoopTask = CreateJournalLoopedTask,
+        .isLoopTaskActive = IsJournalLoopedTaskActive,
+        .free1 = FreeJournalSubstruct1,
+        .free2 = FreeJournalSubstruct2,
+    },
+    [POKENAV_MAIN_MENU_CURSOR_ON_JOURNAL - POKENAV_MENU_IDS_START] =
+    {
+        .init = PokenavCallback_Init_MainMenuCursorOnJournal,
+        .callback = GetMenuHandlerCallback,
+        .open = OpenPokenavMenuNotInitial,
+        .createLoopTask = CreateMenuHandlerLoopedTask,
+        .isLoopTaskActive = IsMenuHandlerLoopedTaskActive,
+        .free1 = FreeMenuHandlerSubstruct1,
+        .free2 = FreeMenuHandlerSubstruct2,
     },
 };
 

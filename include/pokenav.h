@@ -90,6 +90,8 @@ enum
     POKENAV_SUBSTRUCT_REGION_MAP,
     POKENAV_SUBSTRUCT_LIST,
     POKENAV_SUBSTRUCT_MON_LIST,
+    POKENAV_SUBSTRUCT_JOURNAL,      // Super Emerald: travel journal
+    POKENAV_SUBSTRUCT_JOURNAL_GFX,
     POKENAV_SUBSTRUCT_COUNT,
 };
 
@@ -101,6 +103,7 @@ enum
     POKENAV_GFX_MATCH_CALL_MENU,
     POKENAV_GFX_MAP_MENU_ZOOMED_OUT,
     POKENAV_GFX_MAP_MENU_ZOOMED_IN,
+    POKENAV_GFX_JOURNAL_MENU,       // Super Emerald: travel journal
     POKENAV_GFX_PARTY_MENU,
     POKENAV_GFX_SEARCH_MENU,
     POKENAV_GFX_COOL_MENU,
@@ -131,6 +134,8 @@ enum
     POKENAV_RIBBONS_MON_LIST,                   // The list of Pokémon with ribbons
     POKENAV_RIBBONS_SUMMARY_SCREEN,             // The ribbon summary screen shown when a Pokémon has been selected
     POKENAV_RIBBONS_RETURN_TO_MON_LIST,         // Exited the summary screen back to the ribbon list
+    POKENAV_JOURNAL,                            // Super Emerald: travel journal
+    POKENAV_MAIN_MENU_CURSOR_ON_JOURNAL,
 };
 
 enum
@@ -162,6 +167,7 @@ enum
     POKENAV_MENUITEM_CONDITION_SEARCH_SMART,
     POKENAV_MENUITEM_CONDITION_SEARCH_TOUGH,
     POKENAV_MENUITEM_CONDITION_SEARCH_CANCEL,
+    POKENAV_MENUITEM_JOURNAL,       // Super Emerald: travel journal
 };
 
 // Max menu options (condition search uses 6)
@@ -186,6 +192,7 @@ enum
     HELPBAR_MAP_NO_ZOOM,            // Super Fire Red: Kanto map
     HELPBAR_MAP_NO_ZOOM_CANFLY,
     HELPBAR_MAP_WORLD,              // Super Emerald: world map
+    HELPBAR_JOURNAL,                // Super Emerald: travel journal
     HELPBAR_COUNT
 };
 
@@ -335,6 +342,15 @@ bool32 CanViewRibbonsMenu(void);
 void SetPokenavVBlankCallback(void);
 void SetVBlankCallback_(IntrCallback callback);
 
+// se_journal.c (Super Emerald: travel journal)
+bool32 PokenavCallback_Init_Journal(void);
+u32 GetJournalCallback(void);
+bool32 OpenJournal(void);
+void CreateJournalLoopedTask(s32 idx);
+bool32 IsJournalLoopedTaskActive(void);
+void FreeJournalSubstruct1(void);
+void FreeJournalSubstruct2(void);
+
 // pokenav_list.c
 bool32 CreatePokenavList(const struct BgTemplate *bgTemplate, struct PokenavListTemplate *listTemplate, u32 tileOffset);
 bool32 IsCreatePokenavListTaskActive(void);
@@ -405,6 +421,7 @@ void ShutdownPokenav(void);
 bool32 PokenavCallback_Init_MainMenuCursorOnMap(void);
 bool32 PokenavCallback_Init_MainMenuCursorOnMatchCall(void);
 bool32 PokenavCallback_Init_MainMenuCursorOnRibbons(void);
+bool32 PokenavCallback_Init_MainMenuCursorOnJournal(void);
 bool32 PokenavCallback_Init_ConditionMenu(void);
 bool32 PokenavCallback_Init_ConditionSearchMenu(void);
 u32 GetMenuHandlerCallback(void);

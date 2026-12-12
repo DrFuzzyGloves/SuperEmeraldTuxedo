@@ -16,6 +16,8 @@ Kanto, Johto and the Sevii Islands are set after the events of FireRed / LeafGre
 
 Each port serves specific destinations. The PokéNav port card shows which routes are open and what you need for the others.
 
+The PokéNav has a **Travel Journal** (JOURNAL in its menu). It opens on your NEXT OBJECTIVE: where to go, what to do and, if something is missing, where to get it. When more than one path is open, such as Kanto and Sinnoh after the Johto League, use Left and Right to switch between them. Press B for its four sections: Main Quests, Side Quests, Helping People and Activities. Entries appear once the game introduces them and update as you play. Completed entries move to the end of each list.
+
 ## The game
 
 **Hoenn (main story)**

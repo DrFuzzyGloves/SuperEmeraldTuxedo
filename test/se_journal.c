@@ -1,0 +1,117 @@
+#include "global.h"
+#include "test/test.h"
+#include "event_data.h"
+#include "item.h"
+#include "se_journal.h"
+#include "malloc.h"
+#include "string_util.h"
+#include "constants/items.h"
+
+// Super Emerald: the PokéNav travel journal shows only what the game has introduced, and
+// follows the events' own flags and vars.
+
+// Copied out so the result stays valid after the heap buffer is freed. The buffer is not a
+// static array: adding one to the test build moves EWRAM and exposed a heap corruption in
+// two double-battle experience tests (see AUDIT pass 51).
+static struct JournalEntry sFound;
+
+static const struct JournalEntry *FindEntry(const u8 *title)
+{
+    struct JournalEntry *entries = AllocZeroed(sizeof(struct JournalEntry) * JOURNAL_MAX_ENTRIES);
+    const struct JournalEntry *found = NULL;
+    u32 i, n = SE_Journal_Build(entries, JOURNAL_MAX_ENTRIES);
+    for (i = 0; i < n; i++)
+    {
+        if (StringCompare(entries[i].title, title) == 0)
+        {
+            sFound = entries[i];
+            found = &sFound;
+            break;
+        }
+    }
+    Free(entries);
+    return found;
+}
+
+static bool32 PlaceIs(const struct JournalEntry *e, const u8 *place)
+{
+    return e != NULL && e->place != NULL && StringCompare(e->place, place) == 0;
+}
+
+static void SetUpJohtoLeagueCleared(void)
+{
+    FlagSet(FLAG_SYS_GAME_CLEAR);
+    AddBagItem(ITEM_JOHTO_TICKET, 1);
+    FlagSet(FLAG_SE_RECEIVED_JOHTO_TICKET);
+    FlagSet(FLAG_SE_JOHTO_INITIALIZED);
+    VarSet(VAR_SE_JOHTO_ARRIVAL, 2);
+    FlagSet(FLAG_SE_JOHTO_LEAGUE_CLEARED);
+}
+
+TEST("SE journal: the Rocket case appears with Elm's news, and the officer stops being the objective once he has talked")
+{
+    SetUpJohtoLeagueCleared();
+    EXPECT(FindEntry(COMPOUND_STRING("Team Rocket's Return")) == NULL);
+    EXPECT(FindEntry(COMPOUND_STRING("Kanto")) == NULL);
+    EXPECT(FindEntry(COMPOUND_STRING("Sinnoh")) == NULL);
+
+    AddBagItem(ITEM_PASS, 1); // Prof. Elm after the League
+    EXPECT(PlaceIs(FindEntry(COMPOUND_STRING("Team Rocket's Return")), COMPOUND_STRING("JOHTO · GOLDENROD CITY")));
+    EXPECT(FindEntry(COMPOUND_STRING("Kanto")) != NULL);
+    EXPECT_EQ(FindEntry(COMPOUND_STRING("Sinnoh"))->status, JOURNAL_STATUS_DISCOVERED);
+
+    FlagSet(FLAG_SE_JOURNAL_ROCKET_OFFICER);
+    EXPECT(PlaceIs(FindEntry(COMPOUND_STRING("Team Rocket's Return")), COMPOUND_STRING("JOHTO · AZALEA TOWN")));
+
+    // An older save that already beat Proton skips the officer, flag or not
+    FlagClear(FLAG_SE_JOURNAL_ROCKET_OFFICER);
+    VarSet(VAR_SE_ROCKET_QUEST, 1);
+    EXPECT(PlaceIs(FindEntry(COMPOUND_STRING("Team Rocket's Return")), COMPOUND_STRING("JOHTO · LAKE OF RAGE")));
+}
+
+TEST("SE journal: Kukui's trials count the ones won, in any order")
+{
+    const struct JournalEntry *e;
+
+    EXPECT(FindEntry(COMPOUND_STRING("Kukui's Expedition")) == NULL);
+    VarSet(VAR_SE_ZQ_STATE, 2);
+    FlagSet(FLAG_SE_ZQ_TRIAL_MINA);
+    FlagSet(FLAG_SE_ZQ_TRIAL_KIAWE);
+    e = FindEntry(COMPOUND_STRING("Kukui's Expedition"));
+    EXPECT_EQ(e->progress, 2);
+    EXPECT(PlaceIs(e, COMPOUND_STRING("SEVII · TWO ISLAND"))); // Sophocles is next on Burnet's list
+
+    FlagSet(FLAG_SE_ZQ_TRIAL_SOPHOCLES);
+    FlagSet(FLAG_SE_ZQ_TRIAL_MALLOW);
+    FlagSet(FLAG_SE_ZQ_TRIAL_LANA);
+    FlagSet(FLAG_SE_ZQ_TRIAL_ILIMA);
+    FlagSet(FLAG_SE_ZQ_TRIAL_OLIVIA);
+    e = FindEntry(COMPOUND_STRING("Kukui's Expedition"));
+    EXPECT_EQ(e->progress, 7);
+    EXPECT(PlaceIs(e, COMPOUND_STRING("SEVII · ONE ISLAND")));
+    EXPECT_EQ(e->status, JOURNAL_STATUS_ACTIVE);
+}
+
+TEST("SE journal: Wattson's request goes from the generator to the report, then to done")
+{
+    const struct JournalEntry *e;
+
+    EXPECT(FindEntry(COMPOUND_STRING("Wattson's Request")) == NULL);
+    FlagSet(FLAG_GOT_BASEMENT_KEY_FROM_WATTSON);
+    EXPECT(PlaceIs(FindEntry(COMPOUND_STRING("Wattson's Request")), COMPOUND_STRING("HOENN · NEW MAUVILLE")));
+    VarSet(VAR_NEW_MAUVILLE_STATE, 2);
+    e = FindEntry(COMPOUND_STRING("Wattson's Request"));
+    EXPECT(PlaceIs(e, COMPOUND_STRING("HOENN · MAUVILLE CITY")));
+    EXPECT_EQ(e->status, JOURNAL_STATUS_ACTIVE);
+    FlagSet(FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON);
+    EXPECT_EQ(FindEntry(COMPOUND_STRING("Wattson's Request"))->status, JOURNAL_STATUS_DONE);
+}
+
+TEST("SE journal: an old save past a badge is never sent back for a side flag")
+{
+    u32 i;
+    for (i = 0; i < 6; i++)
+        FlagSet(FLAG_BADGE01_GET + i);
+    // No letter, no Devon Goods, no Surf: six badges still mean Mt. Pyre comes next
+    EXPECT(PlaceIs(FindEntry(COMPOUND_STRING("Hoenn")), COMPOUND_STRING("HOENN · MT. PYRE")));
+}

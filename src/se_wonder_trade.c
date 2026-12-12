@@ -348,3 +348,9 @@ s32 SE_WonderTradeGetPhase(u32 fan)
 {
     return GetPhase(fan);
 }
+
+// Super Emerald: the travel journal reads each Pokéfan's state (SE_WT_STATE_*) without changing it
+u32 SE_WonderTradeFanState(u32 fan)
+{
+    return GetState(fan);
+}

@@ -37,6 +37,7 @@ SE_EventScript_WonderPokefan_Jubilife::
 	end
 
 SE_EventScript_WonderPokefan::
+	setflag FLAG_SE_JOURNAL_WONDER_TRADE
 	specialvar VAR_RESULT, SE_WonderTradeState
 	goto_if_eq VAR_RESULT, SE_WT_STATE_LOCKED, SE_EventScript_WonderLocked
 	goto_if_eq VAR_RESULT, SE_WT_STATE_WAIT_DAY, SE_EventScript_WonderWaitDay

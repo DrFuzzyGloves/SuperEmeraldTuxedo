@@ -1,0 +1,444 @@
+// Super Emerald: what the PokéNav travel journal shows. Each entry appears once the game
+// has introduced it (a character asked for help, a route was announced, a place was found)
+// and is computed from the flags, vars and items the events themselves use. Nothing here
+// changes the save.
+#include "global.h"
+#include "event_data.h"
+#include "item.h"
+#include "battle_setup.h"
+#include "se_journal.h"
+#include "se_ships.h"
+#include "constants/items.h"
+#include "constants/opponents.h"
+#include "constants/se_ships.h"
+
+struct JournalEntry *SE_Journal_Add(struct JournalBuilder *b, u32 section, const u8 *title)
+{
+    struct JournalEntry *e;
+    if (b->count >= b->max)
+        return NULL;
+    e = &b->entries[b->count++];
+    e->title = title;
+    e->place = NULL;
+    e->text = NULL;
+    e->section = section;
+    e->status = JOURNAL_STATUS_ACTIVE;
+    e->isNext = FALSE;
+    e->progress = 0;
+    e->total = 0;
+    return e;
+}
+
+#define Add SE_Journal_Add
+#define SET JOURNAL_SET
+#define CountFlags SE_Journal_CountFlags
+
+u32 SE_Journal_CountFlags(u32 first, u32 n)
+{
+    u32 i, c = 0;
+    for (i = 0; i < n; i++)
+        if (FlagGet(first + i))
+            c++;
+    return c;
+}
+
+// ---------------------------------------------------------------------------
+// MAIN QUESTS
+// ---------------------------------------------------------------------------
+
+static bool32 IsRocketCaseClosed(void)
+{
+    return VarGet(VAR_SE_ROCKET_QUEST) >= 7;
+}
+
+static bool32 IsGalacticCaseClosed(void)
+{
+    return VarGet(VAR_SE_GALACTIC_QUEST) >= 9;
+}
+
+static bool32 KnowsPostJohtoRoutes(void)
+{
+    // Prof. Elm announces the Magnet Train, Prof. Birch's call and the Goldenrod officer
+    return FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED) && CheckBagHasItem(ITEM_PASS, 1);
+}
+
+static void Main_Hoenn(struct JournalBuilder *b)
+{
+    u32 m, i;
+    struct JournalEntry *e = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Hoenn"));
+    if (e == NULL)
+        return;
+    e->isNext = TRUE;
+    e->total = 8;
+    e->progress = CountFlags(FLAG_BADGE01_GET, 8);
+
+    // Evidence of progress first: an old save past a milestone is never sent back for a side flag
+    m = FlagGet(FLAG_SYS_GAME_CLEAR) ? 9 : 0;
+    for (i = 8; m == 0 && i >= 3; i--)
+        if (FlagGet(FLAG_BADGE01_GET + i - 1))
+            m = i;
+
+    if (m < 3 && !FlagGet(FLAG_DELIVERED_STEVEN_LETTER))
+        SET(e, "HOENN · GRANITE CAVE", "Deliver the Letter to Steven.\nEnter Granite Cave from Dewford Town.\nMr. Briney sails there from his\ncottage on Route 104.");
+    else if (m < 3 && !FlagGet(FLAG_BADGE02_GET))
+        SET(e, "HOENN · DEWFORD TOWN", "Challenge Brawly at the Dewford\nTown Gym.");
+    else if (m < 3 && !FlagGet(FLAG_DELIVERED_DEVON_GOODS))
+        SET(e, "HOENN · SLATEPORT CITY", "Take the Devon Goods to Capt. Stern.\nMr. Briney sails to Slateport from\nDewford. Look for Stern at the\nOceanic Museum.");
+    else if (m < 3 && !FlagGet(FLAG_BADGE03_GET))
+        SET(e, "HOENN · MAUVILLE CITY", "Challenge Wattson at the Mauville\nCity Gym. Go north from Slateport\nalong Route 110.");
+    else if (m < 4 && !FlagGet(FLAG_MET_ARCHIE_METEOR_FALLS))
+        SET(e, "HOENN · METEOR FALLS", "Follow Team Magma to Meteor Falls.\nFrom Route 112, cross Fiery Path,\nthen take Routes 113 and 114\npast Fallarbor Town.");
+    else if (m < 4 && !FlagGet(FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY))
+        SET(e, "HOENN · MT. CHIMNEY", "Stop Team Magma at the top of\nMt. Chimney. Ride the cable car\nfrom Route 112.");
+    else if (m < 4 && !FlagGet(FLAG_BADGE04_GET))
+        SET(e, "HOENN · LAVARIDGE TOWN", "Challenge Flannery at the Lavaridge\nTown Gym. Walk down Jagged Pass\nfrom Mt. Chimney.");
+    else if (m < 5 && !FlagGet(FLAG_BADGE05_GET))
+        SET(e, "HOENN · PETALBURG CITY", "Challenge your father, Norman, at\nthe Petalburg City Gym.");
+    else if (m < 6 && !FlagGet(FLAG_RECEIVED_HM_SURF))
+        SET(e, "HOENN · PETALBURG CITY", "Visit Wally's house in Petalburg\nCity. His father wants to see you.");
+    else if (m < 6 && VarGet(VAR_WEATHER_INSTITUTE_STATE) == 0)
+        SET(e, "HOENN · ROUTE 119", "Surf east of Mauville on Route 118,\nthen go north to Route 119. Check\non the Weather Institute.");
+    else if (m < 6 && !FlagGet(FLAG_KECLEON_FLED_FORTREE) && !FlagGet(FLAG_RECEIVED_DEVON_SCOPE))
+        SET(e, "HOENN · ROUTE 120", "Something invisible blocks Fortree\nCity's Gym. Look for Steven on the\nbridge of Route 120, east of Fortree.");
+    else if (m < 6 && !FlagGet(FLAG_KECLEON_FLED_FORTREE) && !FlagGet(FLAG_BADGE06_GET))
+        SET(e, "HOENN · FORTREE CITY", "Use the Devon Scope on what blocks\nthe Fortree City Gym.");
+    else if (m < 6 && !FlagGet(FLAG_BADGE06_GET))
+        SET(e, "HOENN · FORTREE CITY", "Challenge Winona at the Fortree\nCity Gym.");
+    else if (m < 7 && VarGet(VAR_MT_PYRE_STATE) == 0)
+        SET(e, "HOENN · MT. PYRE", "Team Aqua is heading for Mt. Pyre.\nGo east to Route 122 and climb to\nthe summit.");
+    else if (m < 7 && !CheckBagHasItem(ITEM_MAGMA_EMBLEM, 1) && VarGet(VAR_SLATEPORT_HARBOR_STATE) == 0)
+        SET(e, "HOENN · MT. PYRE", "Talk to the old woman at the summit\nof Mt. Pyre.");
+    else if (m < 7 && VarGet(VAR_SLATEPORT_HARBOR_STATE) == 0)
+        SET(e, "HOENN · JAGGED PASS", "Stop Team Magma in their hideout.\nUse the Magma Emblem on Jagged Pass,\nbetween Mt. Chimney and Lavaridge.");
+    else if (m < 7 && VarGet(VAR_SLATEPORT_HARBOR_STATE) == 1)
+        SET(e, "HOENN · SLATEPORT CITY", "Team Aqua is after Capt. Stern's\nsubmarine. Hurry to Slateport\nHarbor.");
+    else if (m < 7 && !FlagGet(FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE))
+        SET(e, "HOENN · LILYCOVE CITY", "Raid the Team Aqua Hideout. Surf\nfrom Lilycove City's east shore to\nthe cave in the cove.");
+    else if (m < 7 && !FlagGet(FLAG_BADGE07_GET))
+        SET(e, "HOENN · MOSSDEEP CITY", "Challenge Tate & Liza at the\nMossdeep City Gym. Surf east from\nLilycove along Route 124.");
+    else if (m < 8 && !FlagGet(FLAG_DEFEATED_MAGMA_SPACE_CENTER))
+        SET(e, "HOENN · MOSSDEEP CITY", "Team Magma is at the Mossdeep Space\nCenter. Stop them there.");
+    else if (m < 8 && !FlagGet(FLAG_RECEIVED_HM_DIVE))
+        SET(e, "HOENN · MOSSDEEP CITY", "Visit Steven at his house in\nMossdeep City.");
+    else if (m < 8 && !FlagGet(FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN))
+        SET(e, "HOENN · SEAFLOOR CAVERN", "Find Team Aqua's submarine. Dive in\nthe deep water of Route 128 and\nenter Seafloor Cavern.");
+    else if (m < 8 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) <= 1)
+        SET(e, "HOENN · SOOTOPOLIS CITY", "Go to Sootopolis City. Dive on\nRoute 126 and surface inside the\ncrater.");
+    else if (m < 8 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) == 2)
+        SET(e, "HOENN · SOOTOPOLIS CITY", "Find Wallace in the Cave of Origin,\nin Sootopolis City.");
+    else if (m < 8 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) == 3)
+        SET(e, "HOENN · SKY PILLAR", "Meet Wallace at Sky Pillar. Surf to\nRoute 131, west of Pacifidlog Town.");
+    else if (m < 8 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) == 4)
+        SET(e, "HOENN · SKY PILLAR", "Climb to the top of Sky Pillar.\nThe cracked floors need a Mach Bike.");
+    else if (m < 8 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) == 5)
+        SET(e, "HOENN · SOOTOPOLIS CITY", "Hurry back to Sootopolis City.");
+    else if (m < 8 && !FlagGet(FLAG_BADGE08_GET))
+        SET(e, "HOENN · SOOTOPOLIS CITY", "Challenge Juan at the Sootopolis\nCity Gym.");
+    else if (m < 9 && !FlagGet(FLAG_SYS_GAME_CLEAR))
+        SET(e, "HOENN · EVER GRANDE CITY", "Challenge the Pokémon League. Surf\nto Ever Grande City on Route 128\nand cross Victory Road.");
+    else if (!SeIsShipRouteOpen(SE_PORT_SLATEPORT, SE_PORT_OLIVINE))
+        SET(e, "HOENN · PETALBURG CITY", "Visit Norman at the Petalburg City\nGym. He wants to talk to the new\nchampion.");
+    else
+    {
+        SET(e, "HOENN", "You are the champion of Hoenn.");
+        e->status = JOURNAL_STATUS_DONE;
+        e->isNext = FALSE;
+    }
+}
+
+struct GymInfo
+{
+    u16 flag;
+    const u8 *place;
+    const u8 *text;
+};
+
+static const struct GymInfo sJohtoGyms[] =
+{
+    // Suggested order from Olivine, where the ship arrives
+    { FLAG_JOHTO_BADGE6_GET, COMPOUND_STRING("JOHTO · OLIVINE CITY"),   COMPOUND_STRING("Challenge Jasmine at the Olivine City\nGym.") },
+    { FLAG_JOHTO_BADGE5_GET, COMPOUND_STRING("JOHTO · CIANWOOD CITY"),  COMPOUND_STRING("Challenge Chuck at the Cianwood City\nGym. Surf west from Olivine.") },
+    { FLAG_JOHTO_BADGE4_GET, COMPOUND_STRING("JOHTO · ECRUTEAK CITY"),  COMPOUND_STRING("Challenge Morty at the Ecruteak City\nGym, north of Olivine.") },
+    { FLAG_JOHTO_BADGE3_GET, COMPOUND_STRING("JOHTO · GOLDENROD CITY"), COMPOUND_STRING("Challenge Whitney at the Goldenrod\nCity Gym.") },
+    { FLAG_JOHTO_BADGE2_GET, COMPOUND_STRING("JOHTO · AZALEA TOWN"),    COMPOUND_STRING("Challenge Bugsy at the Azalea Town\nGym, past Ilex Forest.") },
+    { FLAG_JOHTO_BADGE1_GET, COMPOUND_STRING("JOHTO · VIOLET CITY"),    COMPOUND_STRING("Challenge Falkner at the Violet City\nGym.") },
+    { FLAG_JOHTO_BADGE7_GET, COMPOUND_STRING("JOHTO · MAHOGANY TOWN"),  COMPOUND_STRING("Challenge Pryce at the Mahogany Town\nGym, east of Ecruteak.") },
+    { FLAG_JOHTO_BADGE8_GET, COMPOUND_STRING("JOHTO · BLACKTHORN CITY"), COMPOUND_STRING("Challenge Clair at the Blackthorn City\nGym. Cross the Ice Path from\nRoute 44.") },
+};
+
+static const struct GymInfo sKantoGyms[] =
+{
+    // Suggested order from Vermilion, where the ship arrives
+    { FLAG_BADGE11_GET, COMPOUND_STRING("KANTO · VERMILION CITY"), COMPOUND_STRING("Challenge Lt. Surge at the Vermilion\nCity Gym.") },
+    { FLAG_BADGE14_GET, COMPOUND_STRING("KANTO · SAFFRON CITY"),   COMPOUND_STRING("Challenge Sabrina at the Saffron City\nGym, north of Vermilion.") },
+    { FLAG_BADGE12_GET, COMPOUND_STRING("KANTO · CELADON CITY"),   COMPOUND_STRING("Challenge Erika at the Celadon City\nGym, west of Saffron.") },
+    { FLAG_BADGE10_GET, COMPOUND_STRING("KANTO · CERULEAN CITY"),  COMPOUND_STRING("Challenge Misty at the Cerulean City\nGym, north of Saffron.") },
+    { FLAG_BADGE09_GET, COMPOUND_STRING("KANTO · PEWTER CITY"),    COMPOUND_STRING("Challenge Brock at the Pewter City\nGym. Cross Mt. Moon from Route 4.") },
+    { FLAG_BADGE13_GET, COMPOUND_STRING("KANTO · FUCHSIA CITY"),   COMPOUND_STRING("Challenge Koga at the Fuchsia City\nGym, in the south of Kanto.") },
+    { FLAG_BADGE15_GET, COMPOUND_STRING("KANTO · CINNABAR ISLAND"), COMPOUND_STRING("Challenge Blaine at the Cinnabar\nIsland Gym. Surf south from Pallet\nTown or Fuchsia City.") },
+    { FLAG_BADGE16_GET, COMPOUND_STRING("KANTO · VIRIDIAN CITY"),  COMPOUND_STRING("Challenge the leader of the Viridian\nCity Gym.") },
+};
+
+static const struct GymInfo sSinnohGyms[] =
+{
+    { FLAG_SINNOH_BADGE1_GET, COMPOUND_STRING("SINNOH · OREBURGH CITY"), COMPOUND_STRING("Challenge Roark at the Oreburgh City\nGym. Go east from Jubilife through\nOreburgh Gate.") },
+    { FLAG_SINNOH_BADGE2_GET, COMPOUND_STRING("SINNOH · ETERNA CITY"),   COMPOUND_STRING("Challenge Gardenia at the Eterna City\nGym, past Eterna Forest.") },
+    { FLAG_SINNOH_BADGE3_GET, COMPOUND_STRING("SINNOH · VEILSTONE CITY"), COMPOUND_STRING("Challenge Maylene at the Veilstone\nCity Gym, east of Mt. Coronet.") },
+    { FLAG_SINNOH_BADGE4_GET, COMPOUND_STRING("SINNOH · PASTORIA CITY"), COMPOUND_STRING("Challenge Crasher Wake at the\nPastoria City Gym.") },
+    { FLAG_SINNOH_BADGE5_GET, COMPOUND_STRING("SINNOH · HEARTHOME CITY"), COMPOUND_STRING("Challenge Fantina at the Hearthome\nCity Gym.") },
+    { FLAG_SINNOH_BADGE6_GET, COMPOUND_STRING("SINNOH · CANALAVE CITY"), COMPOUND_STRING("Challenge Byron at the Canalave City\nGym.") },
+    { FLAG_SINNOH_BADGE7_GET, COMPOUND_STRING("SINNOH · SNOWPOINT CITY"), COMPOUND_STRING("Challenge Candice at the Snowpoint\nCity Gym, at the north end of\nSinnoh.") },
+    { FLAG_SINNOH_BADGE8_GET, COMPOUND_STRING("SINNOH · SUNYSHORE CITY"), COMPOUND_STRING("Challenge Volkner at the Sunyshore\nCity Gym, east of Route 222.") },
+};
+
+static bool32 SetNextGym(struct JournalEntry *e, const struct GymInfo *gyms)
+{
+    u32 i;
+    for (i = 0; i < 8; i++)
+    {
+        if (!FlagGet(gyms[i].flag))
+        {
+            e->place = gyms[i].place;
+            e->text = gyms[i].text;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static void Main_Johto(struct JournalBuilder *b)
+{
+    struct JournalEntry *e;
+
+    // Norman's ticket announces Johto
+    if (!SeIsShipRouteOpen(SE_PORT_SLATEPORT, SE_PORT_OLIVINE))
+        return;
+    e = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Johto"));
+    if (e == NULL)
+        return;
+    e->isNext = TRUE;
+    e->total = 8;
+    e->progress = CountFlags(FLAG_JOHTO_BADGE1_GET, 8);
+
+    if (!FlagGet(FLAG_SE_JOHTO_INITIALIZED) && e->progress == 0)
+        SET(e, "HOENN · SLATEPORT CITY", "Sail to Olivine City, in Johto.\nTalk to the sailor at Slateport\nHarbor.");
+    else if (SetNextGym(e, sJohtoGyms))
+        ;
+    else if (!FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED))
+        SET(e, "JOHTO · INDIGO PLATEAU", "Challenge the Indigo League. From\nNew Bark Town, go east on Route 27,\nthrough Tohjo Falls and north on\nRoute 26.");
+    else if (!CheckBagHasItem(ITEM_PASS, 1))
+        SET(e, "JOHTO · NEW BARK TOWN", "Visit Prof. Elm at his lab in New\nBark Town.");
+    else
+    {
+        SET(e, "JOHTO", "You are the champion of Johto.");
+        e->status = JOURNAL_STATUS_DONE;
+        e->isNext = FALSE;
+    }
+}
+
+static void Main_Kanto(struct JournalBuilder *b)
+{
+    struct JournalEntry *e;
+
+    if (!KnowsPostJohtoRoutes() && VarGet(VAR_SE_KANTO_ARRIVAL) == 0)
+        return;
+    e = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Kanto"));
+    if (e == NULL)
+        return;
+    e->isNext = TRUE;
+    e->total = 8;
+    e->progress = CountFlags(FLAG_BADGE09_GET, 8);
+
+    if (VarGet(VAR_SE_KANTO_ARRIVAL) == 0 && e->progress == 0)
+        SET(e, "JOHTO · OLIVINE CITY", "Sail to Vermilion City, in Kanto.\nTalk to the sailor at Olivine Port,\nor take the Magnet Train from\nGoldenrod City.");
+    else if (VarGet(VAR_SE_KANTO_ARRIVAL) != 2 && e->progress == 0)
+        SET(e, "KANTO · VERMILION CITY", "Meet Prof. Oak at Vermilion Harbor.");
+    else if (SetNextGym(e, sKantoGyms))
+        ;
+    else if (!FlagGet(FLAG_SE_KANTO_CHAMPION))
+        SET(e, "KANTO · INDIGO PLATEAU", "Return to the Indigo Plateau for the\nKanto League rematch.");
+    else if (!HasTrainerBeenFought(TRAINER_SE_RED))
+        SET(e, "JOHTO · MT. SILVER", "Climb Mt. Silver. Its path starts at\nthe League Reception Gate, west on\nRoute 28.");
+    else if (!FlagGet(FLAG_SFR_RECEIVED_SINNOH_STARTER) || !FlagGet(FLAG_SFR_RECEIVED_SHINY_CHARM))
+        SET(e, "KANTO · PALLET TOWN", "Visit Prof. Oak at his lab in Pallet\nTown.");
+    else
+    {
+        SET(e, "KANTO", "You are the champion of Kanto.");
+        e->status = JOURNAL_STATUS_DONE;
+        e->isNext = FALSE;
+    }
+}
+
+static void Main_Sinnoh(struct JournalBuilder *b)
+{
+    struct JournalEntry *e;
+    bool32 open = SeIsShipRouteOpen(SE_PORT_OLIVINE, SE_PORT_CANALAVE);
+
+    if (!KnowsPostJohtoRoutes() && !open && VarGet(VAR_SE_SINNOH_ARRIVAL) == 0)
+        return;
+    e = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Sinnoh"));
+    if (e == NULL)
+        return;
+    e->isNext = TRUE;
+    e->total = 8;
+    e->progress = CountFlags(FLAG_SINNOH_BADGE1_GET, 8);
+
+    if (!open && e->progress == 0)
+    {
+        SET(e, "HOENN · LITTLEROOT TOWN", "You need the Canalave Ticket. Get it\nfrom Prof. Birch at his lab in\nLittleroot Town.");
+        e->status = JOURNAL_STATUS_DISCOVERED;
+    }
+    else if (VarGet(VAR_SE_SINNOH_ARRIVAL) == 0 && e->progress == 0)
+        SET(e, "HOENN · SLATEPORT CITY", "Sail to Canalave City, in Sinnoh.\nShips leave from Slateport, Olivine\nand Vermilion.");
+    else if (!FlagGet(FLAG_SE_RECEIVED_SINNOH_STARTER) && e->progress == 0)
+        SET(e, "SINNOH · SANDGEM TOWN", "Visit Prof. Rowan in Sandgem Town.\nGo east from Canalave to Jubilife\nCity, then south.");
+    else if (SetNextGym(e, sSinnohGyms))
+        ;
+    else if (!FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED))
+        SET(e, "SINNOH · POKéMON LEAGUE", "Challenge the Pokémon League. Surf\nnorth from Sunyshore on Route 223\nto Victory Road.");
+    else
+    {
+        SET(e, "SINNOH", "You are the champion of Sinnoh.");
+        e->status = JOURNAL_STATUS_DONE;
+        e->isNext = FALSE;
+    }
+}
+
+static void Main_RocketCase(struct JournalBuilder *b)
+{
+    struct JournalEntry *e;
+    u32 stage = VarGet(VAR_SE_ROCKET_QUEST);
+
+    if (!FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED))
+        return;
+    if (stage == 0 && !KnowsPostJohtoRoutes() && !FlagGet(FLAG_SE_JOURNAL_ROCKET_OFFICER))
+        return;
+    e = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Team Rocket's Return"));
+    if (e == NULL)
+        return;
+    e->isNext = TRUE;
+    e->total = 7;
+    e->progress = stage > 7 ? 7 : stage;
+
+    switch (stage)
+    {
+    case 0:
+        if (!FlagGet(FLAG_SE_JOURNAL_ROCKET_OFFICER))
+            SET(e, "JOHTO · GOLDENROD CITY", "Ask the officer in Goldenrod City\nwhat he knows about Slowpoke Well.");
+        else
+            SET(e, "JOHTO · AZALEA TOWN", "Look for the Rocket executive at\nSlowpoke Well in Azalea Town.");
+        break;
+    case 1: SET(e, "JOHTO · LAKE OF RAGE", "Find Petrel at the Lake of Rage,\nnorth of Mahogany Town."); break;
+    case 2: SET(e, "JOHTO · GOLDENROD CITY", "Find Ariana in the storage room of\nGoldenrod's Underground."); break;
+    case 3: SET(e, "JOHTO · GOLDENROD CITY", "Stop Archer at the Goldenrod Radio\nTower."); break;
+    case 4: SET(e, "JOHTO · MAHOGANY TOWN", "Enter the Rocket hideout under\nMahogany Town's souvenir shop."); break;
+    case 5:
+        if (!SeIsShipRouteOpen(SE_PORT_VERMILION, SE_PORT_SEVII))
+            SET(e, "KANTO · CERULEAN CITY", "You need a ferry pass for Five\nIsland. Ask Bill at his cottage\nnorth of Cerulean City.");
+        else
+            SET(e, "SEVII · FIVE ISLAND", "Search the warehouse on Five Island.\nThe ferry leaves from Vermilion\nCity.");
+        break;
+    case 6: SET(e, "KANTO · CELADON CITY", "Find Giovanni in the hideout under\nthe Celadon Game Corner."); break;
+    default:
+        if (!FlagGet(FLAG_SE_SILPH_GIFT) || FlagGet(FLAG_SE_GIOVANNI_REWARD_PENDING))
+            SET(e, "KANTO · SAFFRON CITY", "The case is closed. Visit the Silph\nCo. president in Saffron City.");
+        else
+        {
+            SET(e, "JOHTO AND KANTO", "Team Rocket is gone for good.");
+            e->status = JOURNAL_STATUS_DONE;
+            e->isNext = FALSE;
+        }
+        break;
+    }
+}
+
+static void Main_GalacticCase(struct JournalBuilder *b)
+{
+    struct JournalEntry *e;
+    u32 stage = VarGet(VAR_SE_GALACTIC_QUEST);
+
+    if (stage == 0 && !FlagGet(FLAG_SE_JOURNAL_LOOKER_MET))
+        return;
+    e = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Looker's Last Case"));
+    if (e == NULL)
+        return;
+    e->isNext = TRUE;
+    e->total = 9;
+    e->progress = stage > 9 ? 9 : stage;
+
+    switch (stage)
+    {
+    case 0:
+        if (!FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED))
+            SET(e, "SINNOH · VEILSTONE CITY", "Looker asked you to come back after\nyou win the Sinnoh League. He waits\nin Veilstone City.");
+        else
+            SET(e, "SINNOH · VEILSTONE CITY", "Report to Looker in Veilstone City.");
+        break;
+    case 1: SET(e, "SINNOH · LAKE VERITY", "Find Mars at Lake Verity."); break;
+    case 2: SET(e, "SINNOH · LAKE ACUITY", "Find Jupiter at Lake Acuity."); break;
+    case 3: SET(e, "SINNOH · LAKE VALOR", "Find Saturn at Lake Valor."); break;
+    case 4: SET(e, "SINNOH · VEILSTONE CITY", "Find Charon in Veilstone's Galactic\nWarehouse."); break;
+    case 5: SET(e, "SINNOH · VEILSTONE CITY", "Report back to Looker in Veilstone\nCity."); break;
+    case 6: SET(e, "SINNOH · ETERNA CITY", "Visit the old Galactic Building in\nEterna City."); break;
+    case 7: SET(e, "SINNOH · VEILSTONE CITY", "Find Cyrus at Galactic HQ in\nVeilstone City."); break;
+    case 8: SET(e, "SINNOH · VEILSTONE CITY", "Tell Looker in Veilstone City that\nCyrus has given up."); break;
+    default:
+        if (FlagGet(FLAG_SE_CYRUS_REWARD_PENDING))
+            SET(e, "SINNOH · VEILSTONE CITY", "Looker is keeping something for you\nin Veilstone City.");
+        else
+        {
+            SET(e, "SINNOH", "Team Galactic's case is closed.");
+            e->status = JOURNAL_STATUS_DONE;
+            e->isNext = FALSE;
+        }
+        break;
+    }
+}
+
+static void Main_Epilogue(struct JournalBuilder *b)
+{
+    struct JournalEntry *e;
+
+    if (FlagGet(FLAG_SE_HEARD_NORMAN_EPILOGUE))
+    {
+        e = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Journey's End"));
+        SET(e, "MAIN STORY COMPLETE", "Norman is proud of you. There's\nstill plenty to see and do in every\nregion.");
+        if (e != NULL)
+            e->status = JOURNAL_STATUS_DONE;
+        return;
+    }
+    if (!FlagGet(FLAG_SE_KANTO_CHAMPION) || !IsRocketCaseClosed() || !IsGalacticCaseClosed()
+     || !HasTrainerBeenFought(TRAINER_SE_RED))
+        return;
+    e = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Journey's End"));
+    SET(e, "HOENN · PETALBURG CITY", "Visit Norman at the Petalburg City\nGym. He wants to hear about your\njourney.");
+    if (e != NULL)
+        e->isNext = TRUE;
+}
+
+// ---------------------------------------------------------------------------
+
+u32 SE_Journal_Build(struct JournalEntry *entries, u32 max)
+{
+    struct JournalBuilder b = { .entries = entries, .count = 0, .max = max };
+    u32 i;
+
+    Main_Epilogue(&b);
+    Main_Hoenn(&b);
+    Main_Johto(&b);
+    Main_RocketCase(&b);
+    Main_Kanto(&b);
+    Main_Sinnoh(&b);
+    Main_GalacticCase(&b);
+    SE_Journal_BuildSide(&b);
+    SE_Journal_BuildHelp(&b);
+    SE_Journal_BuildActivities(&b);
+
+    // With nothing left in the main story, the NEXT OBJECTIVE card says so
+    for (i = 0; i < b.count; i++)
+        if (entries[i].isNext)
+            break;
+    if (i == b.count && FlagGet(FLAG_SE_HEARD_NORMAN_EPILOGUE))
+        entries[0].isNext = TRUE;
+    return b.count;
+}

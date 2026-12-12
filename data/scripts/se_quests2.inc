@@ -23,6 +23,7 @@ SE_EventScript_RocketOfficer::
 	end
 SE_EventScript_RocketOfficer0::
 	msgbox SE_Text_RocketOfficer0, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_ROCKET_OFFICER
 	release
 	end
 SE_EventScript_RocketOfficer1::
@@ -117,6 +118,7 @@ SE_EventScript_MoomooMiltank::
 	goto_if_ge VAR_SE_MOOMOO, 7, SE_EventScript_MoomooHealthy
 	playmoncry SPECIES_MILTANK, CRY_MODE_WEAK
 	msgbox SE_Text_MoomooSick, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_MOOMOO
 	waitmoncry
 	checkitem ITEM_ORAN_BERRY
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_MoomooNoBerry
@@ -156,6 +158,7 @@ SE_EventScript_MoomooTwins::
 	faceplayer
 	goto_if_ge VAR_SE_MOOMOO, 7, SE_EventScript_MoomooTwinsHappy
 	msgbox SE_Text_MoomooTwinsSick, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_MOOMOO
 	release
 	end
 SE_EventScript_MoomooTwinsHappy::
@@ -369,6 +372,7 @@ SE_EventScript_LookerCase::
 	end
 SE_EventScript_LookerBeforeLeague::
 	msgbox SE_Text_LookerBeforeLeague, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_LOOKER_MET
 	release
 	end
 
@@ -508,6 +512,7 @@ SE_EventScript_RotomCollector::
 	faceplayer
 	goto_if_set FLAG_SE_RECEIVED_ROTOM_CATALOG, SE_EventScript_RotomCollectorDone
 	msgbox SE_Text_RotomCollector, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_ROTOM
 	checkspecies SPECIES_ROTOM
 	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_RotomCollectorShow
 	checkspecies SPECIES_ROTOM_HEAT

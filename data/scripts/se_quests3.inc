@@ -10,6 +10,7 @@ SE_EventScript_EeveeFan::
 	faceplayer
 	goto_if_set FLAG_SE_EEVEE_FAN_DONE, SE_EventScript_EeveeFanDone
 	msgbox SE_Text_EeveeFanIntro, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_EEVEE_FAN
 	setvar VAR_0x8008, 0
 	goto_if_set FLAG_SE_EEVEE_FAN_VAPOREON, SE_EventScript_EeveeFanSkipVAPOREON
 	checkspecies SPECIES_VAPOREON
@@ -161,6 +162,7 @@ SE_EventScript_TypeMaster::
 	special SE_GetDailyType
 	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_TypeMasterDone
 	msgbox SE_Text_TypeMasterAsk, MSGBOX_DEFAULT
+	setflag FLAG_SE_JOURNAL_TYPE_MASTER
 	special SE_CheckPartyHasType
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_TypeMasterNone
 	msgbox SE_Text_TypeMasterGood, MSGBOX_DEFAULT
