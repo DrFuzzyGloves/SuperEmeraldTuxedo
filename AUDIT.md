@@ -4086,3 +4086,23 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
 - The game: The ROM's `.iwram.bss` ends at 0x03006E60, which leaves 4,064 bytes of stack, about twice what this path needs. The bug didn't happen in play.
 - Guard: Both linker scripts (`ld_script_modern.ld`, `ld_script_test.ld`) now refuse to link if less than 3 KB is left for the stack ("IWRAM is too full: less than 3 KB left for the stack"). Checked: The 2,304-byte array now fails to link instead of corrupting memory. The ROM and the test build link normally.
 - Journal: New side quest "The GS Ball" (from the Ruins of Alph to the Ilex Forest shrine; done once the shrine's event is over).
+
+## Pass 54: Pre-release check of the Travel Journal and the new prizes (12 Dec 2026)
+
+- Walkthrough (temporary test, not committed): The story flags and vars were set one milestone at a time, in story order, and every entry the journal builds was printed. That covered 47 steps:
+  - Hoenn, from the PokéNav to Norman's ticket, every badge and team event included.
+  - Johto: the ship, three gyms, then all eight, the League and Elm.
+  - Kanto: Oak, the gyms, Blue's gym, the rematch and Mt. Silver.
+  - Sinnoh: Birch's ticket, the ship, Rowan, the gyms and the League. Then Looker and the closed cases.
+  - Every NEXT OBJECTIVE matched the next event that actually unlocks progress. No step sends the player back.
+- Facts checked against the scripts and fixed:
+  - Trick House: It's in the middle of Route 110 (y=67 of 100, closer to Slateport). It now reads "between Slateport and Mauville".
+  - Battle Frontier: The S.S. Ticket comes from Mom at home ("Your mom has it at home in Littleroot Town").
+  - Viridian Gym: It opens with the other seven Kanto badges (`ViridianCity_EventScript_TryUnlockGym`). The card says so.
+  - Steven's Kanto stop is outdoors in Pewter City, not inside the museum.
+  - Looker's reminder before the Sinnoh League no longer takes a NEXT OBJECTIVE slot. The Sinnoh entry already points to the League.
+- Checked and correct: Cinnabar Gym is open (`se_postgame.inc` sets the Secret Key flag). Wally's last stop is Verdanturf (his own words). Whirlpool needs badge 7, but no gym in the suggested order requires it. Kukui's house, the Volunteer House, the Old Chateau collector and the researchers' Pokémon Centers match their map objects.
+- Played (headless mGBA):
+  - A save with every section full: four objectives switched with Left and Right, and each list scrolled to its end with the arrows. The last entry of each section opened: Johto DONE, Terastallization DONE, Restless Spirits DONE, Battle Park LOCKED, Wonder Trade "Ready now: Slateport, Goldenrod".
+  - Celadon's TM59 Dragon Pulse bought (4,500 coins). All five Celadon prizes have now been seen in the menu, and one purchase per Game Corner was made in pass 49.
+- Text: Every journal line fits 208 px, and no card has more than four lines.

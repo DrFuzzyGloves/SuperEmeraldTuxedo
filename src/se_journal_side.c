@@ -136,7 +136,7 @@ static void Side_Steven(struct JournalBuilder *b)
         return;
     e = Add(b, JOURNAL_SECTION_SIDE, COMPOUND_STRING("Steven's Journey"));
     if (stage == 1)
-        SET(e, "KANTO · PEWTER CITY", "Steven went to study stones in\nKanto. Look for him at the Pewter\nMuseum.");
+        SET(e, "KANTO · PEWTER CITY", "Steven went to study stones in\nKanto. Look for him in Pewter City.");
     else if (stage == 2 && !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED))
         SET(e, "SINNOH · OREBURGH CITY", "Steven is in Oreburgh City. He wants\nto battle after you win the Sinnoh\nLeague.");
     else if (stage == 2)
@@ -539,7 +539,7 @@ void SE_Journal_BuildActivities(struct JournalBuilder *b)
              COMPOUND_STRING("Enter your Pokémon in Cool, Beauty,\nCute, Smart or Tough contests at the\nContest Hall."),
              FlagGet(FLAG_VISITED_LILYCOVE_CITY), TRUE);
     Activity(b, COMPOUND_STRING("Trick House"), COMPOUND_STRING("HOENN · ROUTE 110"),
-             COMPOUND_STRING("The Trick Master's puzzle house on\nRoute 110, south of Mauville. Its\npuzzles change as you earn badges."),
+             COMPOUND_STRING("The Trick Master's puzzle house, on\nRoute 110 between Slateport and\nMauville. New puzzles open with badges."),
              FlagGet(FLAG_VISITED_MAUVILLE_CITY), TRUE);
     Activity(b, COMPOUND_STRING("Battle Tents"), COMPOUND_STRING("HOENN"),
              COMPOUND_STRING("Three battle challenges in Slateport,\nVerdanturf and Fallarbor, with\nrental or your own Pokémon."),
@@ -560,7 +560,7 @@ void SE_Journal_BuildActivities(struct JournalBuilder *b)
              FlagGet(FLAG_VISITED_LILYCOVE_CITY), TRUE);
     Activity(b, COMPOUND_STRING("Battle Frontier"), COMPOUND_STRING("HOENN · BATTLE FRONTIER"),
              frontierOpen ? COMPOUND_STRING("Seven facilities with their Frontier\nBrains. Sail there from Slateport\nor Lilycove.")
-                          : COMPOUND_STRING("You need the S.S. Ticket to sail to\nthe Battle Frontier. Ask your\nfamily in Littleroot Town."),
+                          : COMPOUND_STRING("You need the S.S. Ticket to sail to\nthe Battle Frontier. Your mom has it\nat home in Littleroot Town."),
              frontierKnown, frontierOpen);
     Activity(b, COMPOUND_STRING("World Tournament"), COMPOUND_STRING("JOHTO · ROUTE 40"),
              COMPOUND_STRING("Six-on-six cups at level 50 under\nStandard, Tactical or Free rules.\nThe Alola cup needs Burnet's report."),

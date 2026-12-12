@@ -176,7 +176,7 @@ static const struct GymInfo sKantoGyms[] =
     { FLAG_BADGE09_GET, COMPOUND_STRING("KANTO · PEWTER CITY"),    COMPOUND_STRING("Challenge Brock at the Pewter City\nGym. Cross Mt. Moon from Route 4.") },
     { FLAG_BADGE13_GET, COMPOUND_STRING("KANTO · FUCHSIA CITY"),   COMPOUND_STRING("Challenge Koga at the Fuchsia City\nGym, in the south of Kanto.") },
     { FLAG_BADGE15_GET, COMPOUND_STRING("KANTO · CINNABAR ISLAND"), COMPOUND_STRING("Challenge Blaine at the Cinnabar\nIsland Gym. Surf south from Pallet\nTown or Fuchsia City.") },
-    { FLAG_BADGE16_GET, COMPOUND_STRING("KANTO · VIRIDIAN CITY"),  COMPOUND_STRING("Challenge the leader of the Viridian\nCity Gym.") },
+    { FLAG_BADGE16_GET, COMPOUND_STRING("KANTO · VIRIDIAN CITY"),  COMPOUND_STRING("Challenge the leader of the Viridian\nCity Gym. It opens once you have the\nother seven Kanto badges.") },
 };
 
 static const struct GymInfo sSinnohGyms[] =
@@ -370,7 +370,11 @@ static void Main_GalacticCase(struct JournalBuilder *b)
     {
     case 0:
         if (!FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED))
+        {
+            // A reminder, not something to do now: the Sinnoh entry already points to the League
             SET(e, "SINNOH · VEILSTONE CITY", "Looker asked you to come back after\nyou win the Sinnoh League. He waits\nin Veilstone City.");
+            e->isNext = FALSE;
+        }
         else
             SET(e, "SINNOH · VEILSTONE CITY", "Report to Looker in Veilstone City.");
         break;
