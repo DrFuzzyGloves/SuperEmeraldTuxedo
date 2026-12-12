@@ -560,7 +560,7 @@ void SE_Journal_BuildActivities(struct JournalBuilder *b)
              FlagGet(FLAG_VISITED_LILYCOVE_CITY), TRUE);
     Activity(b, COMPOUND_STRING("Battle Frontier"), COMPOUND_STRING("HOENN · BATTLE FRONTIER"),
              frontierOpen ? COMPOUND_STRING("Seven facilities with their Frontier\nBrains. Sail there from Slateport\nor Lilycove.")
-                          : COMPOUND_STRING("You need the S.S. Ticket to sail to\nthe Battle Frontier. Your mom has it\nat home in Littleroot Town."),
+                          : COMPOUND_STRING("You need the S.S. Ticket to sail to\nthe Battle Frontier. Your dad has it\nfor you at home in Littleroot Town."),
              frontierKnown, frontierOpen);
     Activity(b, COMPOUND_STRING("World Tournament"), COMPOUND_STRING("JOHTO · ROUTE 40"),
              COMPOUND_STRING("Six-on-six cups at level 50 under\nStandard, Tactical or Free rules.\nThe Alola cup needs Burnet's report."),

@@ -4097,7 +4097,7 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
   - Every NEXT OBJECTIVE matched the next event that actually unlocks progress. No step sends the player back.
 - Facts checked against the scripts and fixed:
   - Trick House: It's in the middle of Route 110 (y=67 of 100, closer to Slateport). It now reads "between Slateport and Mauville".
-  - Battle Frontier: The S.S. Ticket comes from Mom at home ("Your mom has it at home in Littleroot Town").
+  - Battle Frontier: Dad gives the S.S. Ticket at home after the League, sent by Mr. Briney. Mom only hands it over later if the Bag was full. The card reads "Your dad has it for you at home in Littleroot Town".
   - Viridian Gym: It opens with the other seven Kanto badges (`ViridianCity_EventScript_TryUnlockGym`). The card says so.
   - Steven's Kanto stop is outdoors in Pewter City, not inside the museum.
   - Looker's reminder before the Sinnoh League no longer takes a NEXT OBJECTIVE slot. The Sinnoh entry already points to the League.
