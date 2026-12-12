@@ -38,4 +38,4 @@ VioletCity_House2_EventScript_Pidgey::
 	end
 
 VioletCity_NicknameHouse_Text_Bird::
-	.string "Strawberry: Pijji!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Strawberry:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Pijji!$"

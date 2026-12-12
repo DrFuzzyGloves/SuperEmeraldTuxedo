@@ -7,7 +7,7 @@ JubilifeCity_Flat1_F2_EventScript_PtNpc1::
 	end
 
 JubilifeCity_Flat1_F2_Text_PtNpc1::
-	.string "Wi: We come from faraway land. I come\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Wi:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We come from faraway land. I come\n"
 	.string "see the Pokémon I trade.\p"
 	.string "I worry if it growing properly.$"
 
@@ -16,7 +16,7 @@ JubilifeCity_Flat1_F2_EventScript_PtNpc2::
 	end
 
 JubilifeCity_Flat1_F2_Text_PtNpc2::
-	.string "Fi: I like look at Pokémon I get from\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Fi:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I like look at Pokémon I get from\n"
 	.string "friend in trade.\p"
 	.string "It make me remember my friend!$"
 

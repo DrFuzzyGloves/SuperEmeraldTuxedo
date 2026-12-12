@@ -44,7 +44,7 @@ SE_J_AzaleaTown_Gym_hns_AzaleaTown_Gym_EventScript_Bugsy::
 	end
 
 AzaleaTown_Gym_EventScript_Amy::
-	trainerbattle_double TRAINER_AMY_AND_MAY_HNS, AzaleaTown_Gym_Text_TwinsAmyMay1Seen, AzaleaTown_Gym_Text_TwinsAmyMay1Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_AMY_AND_MAY_HNS, AzaleaTown_Gym_Text_TwinsAmyMay1Seen, AzaleaTown_Gym_Text_TwinsAmyMay1Beaten, SE_Text_NeedsTwoMons_Amy
 	special GetPlayerBigGuyGirlString
 	msgbox AzaleaTown_Gym_Text_TwinsAmyMay1After, MSGBOX_DEFAULT
 	release
@@ -64,7 +64,7 @@ AzaleaTown_Gym_Text_TwinsAmyMay1Seen::
 	.string "the leader? No way!$"
 
 AzaleaTown_Gym_EventScript_May::
-	trainerbattle_double TRAINER_AMY_AND_MAY_HNS, AzaleaTown_Gym_Text_TwinsAmyMay2Seen, AzaleaTown_Gym_Text_TwinsAmyMay2Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_AMY_AND_MAY_HNS, AzaleaTown_Gym_Text_TwinsAmyMay2Seen, AzaleaTown_Gym_Text_TwinsAmyMay2Beaten, SE_Text_NeedsTwoMons_May
 	special GetPlayerBigGuyGirlString
 	msgbox AzaleaTown_Gym_Text_TwinsAmyMay2After, MSGBOX_DEFAULT
 	release

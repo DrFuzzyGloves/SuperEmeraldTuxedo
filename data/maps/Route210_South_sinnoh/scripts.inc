@@ -44,7 +44,7 @@ Route210_South_EventScript_TeriTia::
 	end
 
 Route210_South_Text_TeriTiaPost::
-	.string "Teri: Our mommy is a twin, too.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Teri:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Our mommy is a twin, too.$"
 
 Route210_South_EventScript_TeriTia_Rematch::
 	trainerbattle_rematch_double TRAINER_RICHARD_SINNOH, Route210_South_Text_TeriTiaIntro, Route210_South_Text_TeriTiaDefeat, Route210_South_Text_TeriTiaNotEnough
@@ -52,7 +52,7 @@ Route210_South_EventScript_TeriTia_Rematch::
 	end
 
 Route210_South_Text_TeriTiaNotEnough::
-	.string "Teri: We want to battle with lots of\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Teri:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We want to battle with lots of\n"
 	.string "Pokémon.$"
 
 Route210_South_Text_TeriTiaDefeat::
@@ -60,7 +60,7 @@ Route210_South_Text_TeriTiaDefeat::
 	.string "but we lost anyway.$"
 
 Route210_South_Text_TeriTiaIntro::
-	.string "Teri: Yay! We're gonna battle with lots\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Teri:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Yay! We're gonna battle with lots\n"
 	.string "of Pokémon!$"
 
 Route210_South_EventScript_Bruce::

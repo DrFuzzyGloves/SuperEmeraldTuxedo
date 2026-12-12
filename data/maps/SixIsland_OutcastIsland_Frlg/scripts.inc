@@ -40,7 +40,7 @@ SixIsland_OutcastIsland_Text_NicolePostBattle::
 	.string "there.$"
 
 SixIsland_OutcastIsland_Text_AvaIntro::
-	.string "Ava: Let's have a two-on-two\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Ava:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Let's have a two-on-two\n"
 	.string "marine battle!$"
 
 SixIsland_OutcastIsland_Text_AvaDefeat::
@@ -48,17 +48,17 @@ SixIsland_OutcastIsland_Text_AvaDefeat::
 	.string "Even better, you're on your own!$"
 
 SixIsland_OutcastIsland_Text_AvaPostBattle::
-	.string "Ava: You know, I do prefer the\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Ava:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You know, I do prefer the\n"
 	.string "sea over any pool.$"
 
 SixIsland_OutcastIsland_Text_AvaNotEnoughMons::
-	.string "Ava: You're challenging us to\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Ava:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You're challenging us to\n"
 	.string "a battle?\p"
 	.string "You'll need at least two Pokémon\n"
 	.string "if you want to do that.$"
 
 SixIsland_OutcastIsland_Text_GebIntro::
-	.string "Geb: Big Sister, help!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Geb:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Big Sister, help!\n"
 	.string "Please battle with me!$"
 
 SixIsland_OutcastIsland_Text_GebDefeat::
@@ -66,10 +66,10 @@ SixIsland_OutcastIsland_Text_GebDefeat::
 	.string "really good!$"
 
 SixIsland_OutcastIsland_Text_GebPostBattle::
-	.string "Geb: I'm hanging onto my sister\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Geb:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm hanging onto my sister\n"
 	.string "because I can't touch the bottom.$"
 
 SixIsland_OutcastIsland_Text_GebNotEnoughMons::
-	.string "Geb: Please battle against me and\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Geb:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Please battle against me and\n"
 	.string "my sister!\p"
 	.string "…Oh, you don't have two Pokémon?$"

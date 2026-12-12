@@ -70,7 +70,7 @@ ThreeIsland_BondBridge_Text_TishaPostBattle::
 	.string "I can't get out of the water!$"
 
 ThreeIsland_BondBridge_Text_JoyIntro::
-	.string "Joy: We'll teach you what our\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Joy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We'll teach you what our\n"
 	.string "favorite Pokémon is!$"
 
 ThreeIsland_BondBridge_Text_JoyDefeat::
@@ -78,11 +78,11 @@ ThreeIsland_BondBridge_Text_JoyDefeat::
 	.string "Meg!$"
 
 ThreeIsland_BondBridge_Text_JoyPostBattle::
-	.string "Joy: Wasn't that fun?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Joy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Wasn't that fun?\n"
 	.string "I hope we can battle again!$"
 
 ThreeIsland_BondBridge_Text_JoyNotEnoughMons::
-	.string "Joy: I really want to battle with\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Joy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I really want to battle with\n"
 	.string "Meg.\p"
 	.string "One Pokémon isn't enough.$"
 

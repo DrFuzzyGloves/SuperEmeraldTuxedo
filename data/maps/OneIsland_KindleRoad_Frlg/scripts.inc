@@ -148,7 +148,7 @@ OneIsland_KindleRoad_Text_KiaNotEnoughMons::
 	.string "Pokémon with you.$"
 
 OneIsland_KindleRoad_Text_MikIntro::
-	.string "Mik: Together with Kia, I'm afraid\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mik:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Together with Kia, I'm afraid\n"
 	.string "of nothing!$"
 
 OneIsland_KindleRoad_Text_MikDefeat::
@@ -156,11 +156,11 @@ OneIsland_KindleRoad_Text_MikDefeat::
 	.string "That's too much!$"
 
 OneIsland_KindleRoad_Text_MikPostBattle::
-	.string "Mik: How could my combination\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mik:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} How could my combination\n"
 	.string "with Kia fail?$"
 
 OneIsland_KindleRoad_Text_MikNotEnoughMons::
-	.string "Mik: Hey, do you want to battle\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mik:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey, do you want to battle\n"
 	.string "with us two?\p"
 	.string "Bring two or more Pokémon with\n"
 	.string "you, then.$"

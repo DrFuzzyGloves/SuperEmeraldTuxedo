@@ -86,7 +86,7 @@ MtPyre_2F_Text_LukeNotEnoughMons:
 	.string "off to my girl how cool I am!$"
 
 MtPyre_2F_Text_DezIntro:
-	.string "Dez: I came here on a dare with my\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dez:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I came here on a dare with my\n"
 	.string "boyfriend.\p"
 	.string "It's really scary, but I'm with my\n"
 	.string "boyfriend. It's okay.\p"
@@ -97,11 +97,11 @@ MtPyre_2F_Text_DezDefeat:
 	.string "Dez: Waaaah! I'm scared!$"
 
 MtPyre_2F_Text_DezPostBattle:
-	.string "Dez: We're lovey-dovey, so we don't\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dez:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We're lovey-dovey, so we don't\n"
 	.string "care if we lose!$"
 
 MtPyre_2F_Text_DezNotEnoughMons:
-	.string "Dez: If you want to challenge us, you\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dez:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} If you want to challenge us, you\n"
 	.string "should bring at least two Pokémon.\p"
 	.string "My boyfriend's strong.\n"
 	.string "Just one Pokémon won't do at all.$"

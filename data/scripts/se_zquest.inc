@@ -460,7 +460,7 @@ SE_ZQ_EventScript_Burnet::
 	special SE_ZQ_CountTrials
 	goto_if_eq VAR_RESULT, 7, SE_ZQ_EventScript_BurnetReport
 	msgbox SE_ZQ_Text_BurnetTrialsLeft
-	call SE_ZQ_EventScript_ListTrials
+	call SE_ZQ_EventScript_ListBurnetTrials
 	release
 	end
 
@@ -480,7 +480,7 @@ SE_ZQ_EventScript_BurnetReported::
 	special SE_ZQ_CountTrials
 	goto_if_eq VAR_RESULT, 7, SE_ZQ_EventScript_BurnetSevenDone
 	msgbox SE_ZQ_Text_BurnetNewFriends
-	call SE_ZQ_EventScript_ListTrials
+	call SE_ZQ_EventScript_ListBurnetTrials
 SE_ZQ_EventScript_BurnetHints::
 	msgbox SE_ZQ_Text_BurnetHints
 	release
@@ -492,6 +492,16 @@ SE_ZQ_EventScript_BurnetSevenDone::
 	goto SE_ZQ_EventScript_BurnetHints
 
 SE_ZQ_EventScript_ListTrials::
+	setvar VAR_0x8005, FALSE
+	goto SE_ZQ_EventScript_ListTrialsCommon
+
+SE_ZQ_EventScript_ListBurnetTrials::
+	setvar VAR_0x8005, TRUE
+	call SE_ZQ_EventScript_ListTrialsCommon
+	setvar VAR_0x8005, FALSE
+	return
+
+SE_ZQ_EventScript_ListTrialsCommon::
 	call_if_unset FLAG_SE_ZQ_TRIAL_KIAWE, SE_ZQ_EventScript_ListKiawe
 	call_if_unset FLAG_SE_ZQ_TRIAL_SOPHOCLES, SE_ZQ_EventScript_ListSophocles
 	call_if_unset FLAG_SE_ZQ_TRIAL_MALLOW, SE_ZQ_EventScript_ListMallow
@@ -502,26 +512,38 @@ SE_ZQ_EventScript_ListTrials::
 	return
 
 SE_ZQ_EventScript_ListMallow::
-	msgbox SE_ZQ_Text_ListMallow
-	return
+	loadword 0, SE_ZQ_Text_ListMallow
+	goto SE_ZQ_EventScript_PrintTrialHint
 SE_ZQ_EventScript_ListLana::
-	msgbox SE_ZQ_Text_ListLana
-	return
+	loadword 0, SE_ZQ_Text_ListLana
+	goto SE_ZQ_EventScript_PrintTrialHint
 SE_ZQ_EventScript_ListOlivia::
-	msgbox SE_ZQ_Text_ListOlivia
-	return
+	loadword 0, SE_ZQ_Text_ListOlivia
+	goto SE_ZQ_EventScript_PrintTrialHint
 SE_ZQ_EventScript_ListMina::
-	msgbox SE_ZQ_Text_ListMina
-	return
+	loadword 0, SE_ZQ_Text_ListMina
+	goto SE_ZQ_EventScript_PrintTrialHint
 SE_ZQ_EventScript_ListSophocles::
-	msgbox SE_ZQ_Text_ListSophocles
-	return
+	loadword 0, SE_ZQ_Text_ListSophocles
+	goto SE_ZQ_EventScript_PrintTrialHint
 SE_ZQ_EventScript_ListIlima::
-	msgbox SE_ZQ_Text_ListIlima
-	return
+	loadword 0, SE_ZQ_Text_ListIlima
+	goto SE_ZQ_EventScript_PrintTrialHint
 SE_ZQ_EventScript_ListKiawe::
-	msgbox SE_ZQ_Text_ListKiawe
+	loadword 0, SE_ZQ_Text_ListKiawe
+	goto SE_ZQ_EventScript_PrintTrialHint
+
+SE_ZQ_EventScript_PrintTrialHint::
+	call_if_eq VAR_0x8005, TRUE, SE_ZQ_EventScript_SetBurnetSpeaker
+	callstd MSGBOX_DEFAULT
 	return
+
+SE_ZQ_EventScript_SetBurnetSpeaker::
+	setspeaker SE_ZQ_Text_SpeakerBurnet
+	return
+
+SE_ZQ_Text_SpeakerBurnet:
+	.string "Burnet$"
 
 SE_ZQ_EventScript_WallMap::
 	lockall
@@ -875,6 +897,7 @@ SE_ZQ_EventScript_MallowReward::
 	giveitem ITEM_GRASSIUM_Z
 	goto_if_eq VAR_RESULT, FALSE, SE_ZQ_EventScript_TrialNoRoom
 	setflag FLAG_SE_ZC_GOT_GRASSIUM
+	setspeaker SE_ZQ_Text_SpeakerMallow
 	msgbox SE_ZQ_Text_TrialReturnToBurnet
 	release
 	end
@@ -941,6 +964,7 @@ SE_ZQ_EventScript_LanaReward::
 	giveitem ITEM_WATERIUM_Z
 	goto_if_eq VAR_RESULT, FALSE, SE_ZQ_EventScript_TrialNoRoom
 	setflag FLAG_SE_ZC_GOT_WATERIUM
+	setspeaker SE_ZQ_Text_SpeakerLana
 	msgbox SE_ZQ_Text_TrialReturnToBurnet
 	release
 	end
@@ -1014,6 +1038,7 @@ SE_ZQ_EventScript_OliviaReward::
 	goto_if_eq VAR_RESULT, FALSE, SE_ZQ_EventScript_TrialNoRoom
 	special SE_ZQ_MarkPrimaCrystal
 	setflag FLAG_SE_ZC_OLIVIA_REWARD
+	setspeaker SE_ZQ_Text_SpeakerOlivia
 	msgbox SE_ZQ_Text_TrialReturnToBurnet
 	release
 	end
@@ -1142,6 +1167,7 @@ SE_ZQ_EventScript_MinaReward::
 	giveitem ITEM_FAIRIUM_Z
 	goto_if_eq VAR_RESULT, FALSE, SE_ZQ_EventScript_TrialNoRoom
 	setflag FLAG_SE_ZC_GOT_FAIRIUM
+	setspeaker SE_ZQ_Text_SpeakerMina
 	msgbox SE_ZQ_Text_TrialReturnToBurnet
 	release
 	end
@@ -1212,6 +1238,27 @@ SE_ZQ_Text_TrialWrong::
 SE_ZQ_Text_TrialNoRoom::
 	.string "Your Bag is full! Make some room and\n"
 	.string "come back for your crystal.$"
+
+SE_ZQ_Text_SpeakerMallow:
+	.string "Mallow$"
+
+SE_ZQ_Text_SpeakerLana:
+	.string "Lana$"
+
+SE_ZQ_Text_SpeakerOlivia:
+	.string "Olivia$"
+
+SE_ZQ_Text_SpeakerMina:
+	.string "Mina$"
+
+SE_ZQ_Text_SpeakerSophocles:
+	.string "Sophocles$"
+
+SE_ZQ_Text_SpeakerIlima:
+	.string "Ilima$"
+
+SE_ZQ_Text_SpeakerKiawe:
+	.string "Kiawe$"
 
 SE_ZQ_Text_TrialReturnToBurnet::
 	.string "Tell Burnet you cleared this trial!$"
@@ -1534,6 +1581,7 @@ SE_ZQ_EventScript_SophoclesReward::
 	goto_if_eq VAR_RESULT, FALSE, SE_ZQ_EventScript_TrialNoRoom
 	setflag FLAG_SE_ZC_ELECTRIUM
 	setflag FLAG_SE_ZC_GOT_SOPHOCLES
+	setspeaker SE_ZQ_Text_SpeakerSophocles
 	msgbox SE_ZQ_Text_TrialReturnToBurnet
 	release
 	end
@@ -1543,6 +1591,7 @@ SE_ZQ_EventScript_SophoclesBottleCap::
 	giveitem ITEM_BOTTLE_CAP
 	goto_if_eq VAR_RESULT, FALSE, SE_ZQ_EventScript_PrizeNoRoom
 	setflag FLAG_SE_ZC_GOT_SOPHOCLES
+	setspeaker SE_ZQ_Text_SpeakerSophocles
 	msgbox SE_ZQ_Text_TrialReturnToBurnet
 	release
 	end
@@ -1670,6 +1719,7 @@ SE_ZQ_EventScript_IlimaReward::
 	goto_if_eq VAR_RESULT, FALSE, SE_ZQ_EventScript_TrialNoRoom
 	setflag FLAG_SE_ZC_GHOSTIUM
 	setflag FLAG_SE_ZC_GOT_ILIMA
+	setspeaker SE_ZQ_Text_SpeakerIlima
 	msgbox SE_ZQ_Text_TrialReturnToBurnet
 	release
 	end
@@ -1679,6 +1729,7 @@ SE_ZQ_EventScript_IlimaBottleCap::
 	giveitem ITEM_BOTTLE_CAP
 	goto_if_eq VAR_RESULT, FALSE, SE_ZQ_EventScript_PrizeNoRoom
 	setflag FLAG_SE_ZC_GOT_ILIMA
+	setspeaker SE_ZQ_Text_SpeakerIlima
 	msgbox SE_ZQ_Text_TrialReturnToBurnet
 	release
 	end
@@ -1787,6 +1838,7 @@ SE_ZQ_EventScript_KiaweReward::
 	special SE_ZQ_MarkPrimaCrystal
 	setflag FLAG_SE_ZC_MT_EMBER_BALL
 	setflag FLAG_SE_ZC_GOT_KIAWE
+	setspeaker SE_ZQ_Text_SpeakerKiawe
 	msgbox SE_ZQ_Text_TrialReturnToBurnet
 	release
 	end
@@ -1797,6 +1849,7 @@ SE_ZQ_EventScript_KiaweBottleCap::
 	goto_if_eq VAR_RESULT, FALSE, SE_ZQ_EventScript_PrizeNoRoom
 	setflag FLAG_SE_ZC_MT_EMBER_BALL
 	setflag FLAG_SE_ZC_GOT_KIAWE
+	setspeaker SE_ZQ_Text_SpeakerKiawe
 	msgbox SE_ZQ_Text_TrialReturnToBurnet
 	release
 	end

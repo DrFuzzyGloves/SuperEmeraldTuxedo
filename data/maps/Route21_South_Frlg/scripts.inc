@@ -56,7 +56,7 @@ Route21_South_Text_NolanPostBattle::
 	.string "I got a bite! Yeah!$"
 
 Route21_North_Text_LilIntro::
-	.string "Lil: Huh? A battle?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lil:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Huh? A battle?\n"
 	.string "Ian, can't you do it alone?$"
 
 Route21_North_Text_LilDefeat::
@@ -64,11 +64,11 @@ Route21_North_Text_LilDefeat::
 	.string "We lost. Happy now?$"
 
 Route21_North_Text_LilPostBattle::
-	.string "Lil: I'm tired.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lil:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm tired.\n"
 	.string "Can't we go home already?$"
 
 Route21_North_Text_LilNotEnoughMons::
-	.string "Lil: Huh? A battle?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lil:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Huh? A battle?\n"
 	.string "I can't be bothered to do it alone.\l"
 	.string "Bring two Pokémon, won't you?$"
 

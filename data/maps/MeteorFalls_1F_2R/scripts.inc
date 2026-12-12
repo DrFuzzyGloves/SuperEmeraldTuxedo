@@ -120,7 +120,7 @@ MeteorFalls_1F_2R_Text_JohnRegister:
 	.string "arises, will you battle with us again?$"
 
 MeteorFalls_1F_2R_Text_JayIntro:
-	.string "Jay: We've been married for\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jay:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We've been married for\n"
 	.string "fifty years.\p"
 	.string "The bond we share as a couple could\n"
 	.string "never be broken.$"
@@ -130,12 +130,12 @@ MeteorFalls_1F_2R_Text_JayDefeat:
 	.string "We've lost, my dear husband.$"
 
 MeteorFalls_1F_2R_Text_JayPostBattle:
-	.string "Jay: Fifty years of marriage…\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jay:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Fifty years of marriage…\p"
 	.string "If we ever argued, we always settled\n"
 	.string "it with a Pokémon battle…$"
 
 MeteorFalls_1F_2R_Text_JayNotEnoughMons:
-	.string "Jay: Well, well, aren't you a young\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jay:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Well, well, aren't you a young\n"
 	.string "trainer?\p"
 	.string "If you'd care to battle with us, you'll\n"
 	.string "have to come back with more Pokémon.$"
@@ -160,7 +160,7 @@ MeteorFalls_1F_2R_Text_JohnRematchNotEnoughMons:
 	.string "have to return with more Pokémon.$"
 
 MeteorFalls_1F_2R_Text_JayRematchIntro:
-	.string "Jay: We've been married for\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jay:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We've been married for\n"
 	.string "fifty years.\p"
 	.string "We've supported each other all that\n"
 	.string "time. We've made ourselves strong.$"
@@ -170,13 +170,13 @@ MeteorFalls_1F_2R_Text_JayRematchDefeat:
 	.string "We've lost, my dear husband.$"
 
 MeteorFalls_1F_2R_Text_JayPostRematch:
-	.string "Jay: Fifty years of marriage…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jay:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Fifty years of marriage…\n"
 	.string "Many things have happened.\p"
 	.string "I hope that we will continue to make\n"
 	.string "happy memories together.$"
 
 MeteorFalls_1F_2R_Text_JayRematchNotEnoughMons:
-	.string "Jay: Well, well, aren't you a young\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jay:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Well, well, aren't you a young\n"
 	.string "trainer?\p"
 	.string "If you'd care to battle with us, you'll\n"
 	.string "have to come back with more Pokémon.$"

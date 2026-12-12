@@ -15,6 +15,7 @@ VerdanturfTown_FriendshipRatersHouse_EventScript_RateLeadMon:: @ Super Emerald: 
 	case FRIENDSHIP_150_TO_199, VerdanturfTown_FriendshipRatersHouse_EventScript_LikesYouQuiteALot
 	case FRIENDSHIP_200_TO_254, VerdanturfTown_FriendshipRatersHouse_EventScript_VeryHappy
 	case FRIENDSHIP_MAX, VerdanturfTown_FriendshipRatersHouse_EventScript_AdoresYou
+	setspeaker SP_NAME_NONE
 	release
 	end
 

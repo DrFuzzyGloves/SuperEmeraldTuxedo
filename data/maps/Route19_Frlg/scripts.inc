@@ -125,7 +125,7 @@ Route19_Text_RouteSign::
 	.string "Fuchsia City - Seafoam Islands$"
 
 Route19_Text_LiaIntro::
-	.string "Lia: I'm looking after my brother.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm looking after my brother.\n"
 	.string "He just became a trainer.$"
 
 Route19_Text_LiaDefeat::
@@ -133,13 +133,13 @@ Route19_Text_LiaDefeat::
 	.string "little brother!$"
 
 Route19_Text_LiaPostBattle::
-	.string "Lia: Do you have a younger\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Do you have a younger\n"
 	.string "brother?\p"
 	.string "I hope you're teaching him all\n"
 	.string "sorts of things.$"
 
 Route19_Text_LiaNotEnoughMons::
-	.string "Lia: I want to battle together\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I want to battle together\n"
 	.string "with my little brother.\p"
 	.string "Don't you have two Pokémon?$"
 

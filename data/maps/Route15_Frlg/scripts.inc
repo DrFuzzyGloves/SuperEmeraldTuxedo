@@ -128,7 +128,7 @@ Route15_Text_RouteSign::
 	.string "West to Fuchsia City$"
 
 Route15_Text_MyaIntro::
-	.string "Mya: You're perfect.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mya:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You're perfect.\n"
 	.string "Help me train my little brother?$"
 
 Route15_Text_MyaDefeat::
@@ -136,11 +136,11 @@ Route15_Text_MyaDefeat::
 	.string "Concentrate on what you're doing!$"
 
 Route15_Text_MyaPostBattle::
-	.string "Mya: Okay, we'll turn it up.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mya:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Okay, we'll turn it up.\n"
 	.string "I'll add to our training menu!$"
 
 Route15_Text_MyaNotEnoughMons::
-	.string "Mya: Do you want to challenge us?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mya:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Do you want to challenge us?\n"
 	.string "You'll need two Pokémon, though.$"
 
 Route15_Text_RonIntro::

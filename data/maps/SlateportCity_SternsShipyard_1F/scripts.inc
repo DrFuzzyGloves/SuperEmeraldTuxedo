@@ -63,7 +63,7 @@ SlateportCity_SternsShipyard_1F_EventScript_Briney::
 	end
 
 SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails:
-	.string "Umm… If this goes here, and that\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dock:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Umm… If this goes here, and that\n"
 	.string "goes over there…\p"
 	.string "Then where does this thing go?\n"
 	.string "And what about that doohickey?\p"
@@ -71,7 +71,7 @@ SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails:
 	.string "of this!$"
 
 SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern:
-	.string "Hm?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dock:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hm?\n"
 	.string "Hi, I'm DOCK.\p"
 	.string "Capt. Stern commissioned me to\n"
 	.string "design a ferry.\p"
@@ -85,26 +85,26 @@ SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern:
 	.string "Stern and deliver that to him?$"
 
 SlateportCity_SternsShipyard_1F_Text_CouldYouFindStern:
-	.string "Dock: Where could Capt. Stern have\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dock:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Where could Capt. Stern have\n"
 	.string "gone off to?\p"
 	.string "Could you go find Capt. Stern and\n"
 	.string "deliver that parcel to him?$"
 
 SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran:
-	.string "Dock: Shipbuilding is an art.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dock:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Shipbuilding is an art.\p"
 	.string "A lot of things can't be figured out\n"
 	.string "just by calculating.\p"
 	.string "I really could use advice from a veteran\n"
 	.string "who knows the seas…$"
 
 SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs:
-	.string "Dock: Hi! Mr. Briney's joined us to\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dock:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hi! Mr. Briney's joined us to\n"
 	.string "lend us his help.\p"
 	.string "Thanks to the veteran sailor, the\n"
 	.string "ferry is steadily coming together.$"
 
 SlateportCity_SternsShipyard_1F_Text_FerryIsReady:
-	.string "Dock: The ferry is finally ready!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dock:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The ferry is finally ready!\p"
 	.string "The new S.S. Tidal is truly a marvel\n"
 	.string "of technology!\p"
 	.string "But, I get the feeling that we can\n"

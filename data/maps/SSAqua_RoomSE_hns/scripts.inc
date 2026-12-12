@@ -3,7 +3,7 @@ SSAqua_RoomSE_hns_MapScripts::
 
 
 SSAqua_RoomSE_EventScript_Peg::
-	trainerbattle_double TRAINER_MEG_AND_PEG_HNS, SSAqua_RoomSE_Text_TwinsMegandpeg2Seen, SSAqua_RoomSE_Text_TwinsMegandpeg2Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_MEG_AND_PEG_HNS, SSAqua_RoomSE_Text_TwinsMegandpeg2Seen, SSAqua_RoomSE_Text_TwinsMegandpeg2Beaten, SE_Text_NeedsTwoMons_Peg
 	special GetPlayerBigGuyGirlString
 	msgbox SSAqua_RoomSE_Text_TwinsMegandpeg2After, MSGBOX_AUTOCLOSE
 	end
@@ -20,7 +20,7 @@ SSAqua_RoomSE_Text_TwinsMegandpeg2Seen::
     .string "That's not nice to say to a lady!$"
 
 SSAqua_RoomSE_EventScript_Meg::
-	trainerbattle_double TRAINER_MEG_AND_PEG_HNS, SSAqua_RoomSE_Text_TwinsMegandpeg1Seen, SSAqua_RoomSE_Text_TwinsMegandpeg1Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_MEG_AND_PEG_HNS, SSAqua_RoomSE_Text_TwinsMegandpeg1Seen, SSAqua_RoomSE_Text_TwinsMegandpeg1Beaten, SE_Text_NeedsTwoMons_Meg
 	special GetPlayerBigGuyGirlString
 	msgbox SSAqua_RoomSE_Text_TwinsMegandpeg1After, MSGBOX_AUTOCLOSE
 	end

@@ -256,6 +256,78 @@ Route104_Text_GinaPostBattle:
 	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Gina:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You are strong!\n"
 	.string "We have to train lots more!$"
 
+SE_Text_NeedsTwoMons_Pia::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Pia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_Lea::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Lea:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_Kae::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Kae:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_Thom::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Thom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_Duff::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Duff:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_Eda::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Eda:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_Amy::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Amy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_May::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}May:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_Ann::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Ann:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_Anne::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Anne:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_Peg::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Peg:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
+SE_Text_NeedsTwoMons_Meg::
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Meg:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
+	.string "Then, we don't battle with you.\p"
+	.string "If there's only one Pokémon, it will\n"
+	.string "be lonesome. That's not nice.$"
+
 Route104_Text_GinaNotEnoughMons:
 	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Gina:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Only one Pokémon?\n"
 	.string "Then, we don't battle with you.\p"
@@ -951,7 +1023,7 @@ Route109_Text_PaulNotEnoughPokemon:
 	.string "together.$"
 
 Route109_Text_MelIntro:
-	.string "Mel: We're, like, totally in love.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mel:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We're, like, totally in love.\n"
 	.string "Our romance is heating up all of Hoenn!$"
 
 Route109_Text_MelDefeated:
@@ -959,11 +1031,11 @@ Route109_Text_MelDefeated:
 	.string "Paul will hate me!$"
 
 Route109_Text_MelPostBattle:
-	.string "Mel: Um, Paul, are you angry with me?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mel:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Um, Paul, are you angry with me?\n"
 	.string "Please don't be angry.$"
 
 Route109_Text_MelNotEnoughPokemon:
-	.string "Mel: We're, like, deeply and truly in love.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mel:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We're, like, deeply and truly in love.\n"
 	.string "That's why we make our Pokémon\l"
 	.string "battle together.$"
 
@@ -1722,7 +1794,7 @@ Route113_Text_ToriNotEnoughMons:
 	.string "If we didn't, we would lose!$"
 
 Route113_Text_TiaIntro:
-	.string "Tia: Both of us, we collect ashes.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Both of us, we collect ashes.\n"
 	.string "We battle Pokémon, too.$"
 
 Route113_Text_TiaDefeat:
@@ -1730,11 +1802,11 @@ Route113_Text_TiaDefeat:
 	.string "so I'm getting some more ashes.$"
 
 Route113_Text_TiaPostBattle:
-	.string "Tia: We have a lot of ashes!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We have a lot of ashes!\n"
 	.string "I think enough for a WHITE FLUTE!$"
 
 Route113_Text_TiaNotEnoughMons:
-	.string "Tia: We want to battle 2-on-2.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We want to battle 2-on-2.\n"
 	.string "If we don't, we won't win!$"
 
 Route113_Text_CobyIntro:
@@ -3212,18 +3284,18 @@ Route121_Text_KateNotEnoughMons:
 	.string "That would be bullying.$"
 
 Route121_Text_JoyIntro:
-	.string "Joy: Together, we're fearless!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Joy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Together, we're fearless!\n"
 	.string "We'll demonstrate how tough we are!$"
 
 Route121_Text_JoyDefeat:
 	.string "Joy: Please forgive me, Kate!$"
 
 Route121_Text_JoyPostBattle:
-	.string "Joy: Ehehe, I'll have to train with Kate,\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Joy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Ehehe, I'll have to train with Kate,\n"
 	.string "my senior student partner, again.$"
 
 Route121_Text_JoyNotEnoughMons:
-	.string "Joy: You need at least two Pokémon\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Joy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You need at least two Pokémon\n"
 	.string "if you're going to challenge us!$"
 
 Route121_Text_JessicaIntro:
@@ -3431,33 +3503,33 @@ Route123_Text_JackiPostRematch:
 	.string "That could be a psychic power, too.$"
 
 Route123_Text_MiuIntro:
-	.string "Miu: Hello, trainer. I hope your\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Miu:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello, trainer. I hope your\n"
 	.string "Pokémon won't cry when they lose.$"
 
 Route123_Text_MiuDefeat:
 	.string "Miu: Uh-oh, we lost.$"
 
 Route123_Text_MiuPostBattle:
-	.string "Miu: Trainer, your Pokémon are\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Miu:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Trainer, your Pokémon are\n"
 	.string "strong because you are friends.$"
 
 Route123_Text_MiuNotEnoughMons:
-	.string "Miu: It's no fun to battle if you\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Miu:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It's no fun to battle if you\n"
 	.string "don't have two Pokémon.$"
 
 Route123_Text_YukiIntro:
-	.string "Yuki: Okay!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Yuki:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Okay!\n"
 	.string "We're beating the TRAINER's Pokémon!$"
 
 Route123_Text_YukiDefeat:
 	.string "Yuki: Uh-oh, we lost.$"
 
 Route123_Text_YukiPostBattle:
-	.string "Yuki: Why are you so strong?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Yuki:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Why are you so strong?\n"
 	.string "We've never lost before.$"
 
 Route123_Text_YukiNotEnoughMons:
-	.string "Yuki: It's no fun to battle if you\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Yuki:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It's no fun to battle if you\n"
 	.string "don't have two Pokémon.$"
 
 Route123_Text_KindraIntro:
@@ -3675,7 +3747,7 @@ Route124_Text_ChadPostBattle:
 	.string "again…$"
 
 Route124_Text_LilaIntro:
-	.string "Lila: Sigh…\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lila:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Sigh…\p"
 	.string "Here I am in the sea, but who's with me?\n"
 	.string "My little brother!\p"
 	.string "Let's battle so I won't have to dwell\n"
@@ -3686,12 +3758,12 @@ Route124_Text_LilaDefeat:
 	.string "You're in for it later!$"
 
 Route124_Text_LilaPostBattle:
-	.string "Lila: Sigh…\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lila:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Sigh…\p"
 	.string "If only it wasn't my little brother\n"
 	.string "next to me, but a nice boyfriend…$"
 
 Route124_Text_LilaNotEnoughMons:
-	.string "Lila: You're planning to battle us?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lila:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You're planning to battle us?\n"
 	.string "Not unless you have two Pokémon.$"
 
 Route124_Text_RoyIntro:
@@ -3717,7 +3789,7 @@ Route124_Text_RoyNotEnoughMons:
 	.string "Bring two Pokémon, then.$"
 
 Route124_Text_LilaRematchIntro:
-	.string "Lila: Sigh…\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lila:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Sigh…\p"
 	.string "Here I am in the sea, but who's with me?\n"
 	.string "My little brother!\p"
 	.string "Oh, hi, it's been a while. Let's battle\n"
@@ -3729,12 +3801,12 @@ Route124_Text_LilaRematchDefeat:
 	.string "We're having a training session later!$"
 
 Route124_Text_LilaPostRematch:
-	.string "Lila: Sigh…\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lila:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Sigh…\p"
 	.string "If I had a nice boyfriend, we'd beat\n"
 	.string "anyone with lovely combinations…$"
 
 Route124_Text_LilaRematchNotEnoughMons:
-	.string "Lila: You're planning to battle us?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lila:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You're planning to battle us?\n"
 	.string "Not unless you have two Pokémon.$"
 
 Route124_Text_RoyRematchIntro:

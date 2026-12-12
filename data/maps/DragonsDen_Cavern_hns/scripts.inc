@@ -19,7 +19,7 @@ DragonsDen_Cavern_Text_CooltrainermDarinSeen::
     .string "uninvited!$"
 
 DragonsDen_Cavern_EventScript_TwinPia::
-	trainerbattle_double TRAINER_LEA_AND_PIA_HNS, DragonsDen_Cavern_Text_TwinsLeaandPia2Seen, DragonsDen_Cavern_Text_TwinsLeaandPia2Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_LEA_AND_PIA_HNS, DragonsDen_Cavern_Text_TwinsLeaandPia2Seen, DragonsDen_Cavern_Text_TwinsLeaandPia2Beaten, SE_Text_NeedsTwoMons_Pia
 	special GetPlayerBigGuyGirlString
 	msgbox DragonsDen_Cavern_Text_TwinsLeaandPia2After, MSGBOX_DEFAULT
 	release
@@ -36,7 +36,7 @@ DragonsDen_Cavern_Text_TwinsLeaandPia2Seen::
     .string "Who are you?$"
 
 DragonsDen_Cavern_EventScript_TwinLea::
-	trainerbattle_double TRAINER_LEA_AND_PIA_HNS, DragonsDen_Cavern_Text_TwinsLeaandPia1Seen, DragonsDen_Cavern_Text_TwinsLeaandPia1Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_LEA_AND_PIA_HNS, DragonsDen_Cavern_Text_TwinsLeaandPia1Seen, DragonsDen_Cavern_Text_TwinsLeaandPia1Beaten, SE_Text_NeedsTwoMons_Lea
 	special GetPlayerBigGuyGirlString
 	msgbox DragonsDen_Cavern_Text_TwinsLeaandPia1After, MSGBOX_DEFAULT
 	release

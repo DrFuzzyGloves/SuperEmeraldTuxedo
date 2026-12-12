@@ -59,4 +59,4 @@ OreburghCity_Flat1_F2_EventScript_PtNpc4::
 	end
 
 OreburghCity_Flat1_F2_Text_PtNpc4::
-	.string "Yellow: Duuuck?$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Yellow:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Duuuck?$"

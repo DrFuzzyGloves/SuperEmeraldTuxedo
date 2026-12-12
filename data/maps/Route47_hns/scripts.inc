@@ -42,7 +42,7 @@ Route47_EventScript_Item_Revive::
     end
 
 Route47_EventScript_Kae::
-	trainerbattle_double TRAINER_THOM_AND_KAE_HNS, Route47_Text_Couple1Seen, Route47_Text_Couple1Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_THOM_AND_KAE_HNS, Route47_Text_Couple1Seen, Route47_Text_Couple1Beaten, SE_Text_NeedsTwoMons_Kae
 	special GetPlayerBigGuyGirlString
 	msgbox Route47_Text_Couple1After2, MSGBOX_AUTOCLOSE
 	end
@@ -63,7 +63,7 @@ Route47_Text_Couple1Seen::
 	.string "boring pair!$"
 
 Route47_EventScript_Thom::
-	trainerbattle_double TRAINER_THOM_AND_KAE_HNS, Route47_Text_Couple1Seen, Route47_Text_Couple1Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_THOM_AND_KAE_HNS, Route47_Text_Couple1Seen, Route47_Text_Couple1Beaten, SE_Text_NeedsTwoMons_Thom
 	special GetPlayerBigGuyGirlString
 	msgbox Route47_Text_Couple1After1, MSGBOX_AUTOCLOSE
 	end
@@ -109,7 +109,7 @@ EmbeddedTower_Text_OldManIntro::
 	.string "it leads?$"
 
 Route47_EventScript_Duff::
-	trainerbattle_double TRAINER_DUFF_AND_EDA_HNS, Route47_Text_Couple2Seen, Route47_Text_Couple2Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_DUFF_AND_EDA_HNS, Route47_Text_Couple2Seen, Route47_Text_Couple2Beaten, SE_Text_NeedsTwoMons_Duff
 	special GetPlayerBigGuyGirlString
 	msgbox Route47_Text_Couple2After1, MSGBOX_AUTOCLOSE
 	end
@@ -130,7 +130,7 @@ Route47_Text_Couple2Seen::
 	.string "the ocean!$"
 
 Route47_EventScript_Eda::
-	trainerbattle_double TRAINER_DUFF_AND_EDA_HNS, Route47_Text_Couple2Seen, Route47_Text_Couple2Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_DUFF_AND_EDA_HNS, Route47_Text_Couple2Seen, Route47_Text_Couple2Beaten, SE_Text_NeedsTwoMons_Eda
 	msgbox Route47_Text_Couple2After2, MSGBOX_AUTOCLOSE
 	end
 

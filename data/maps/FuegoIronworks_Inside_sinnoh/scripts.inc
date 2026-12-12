@@ -96,7 +96,7 @@ FuegoIronworks_Inside_EventScript_SNFuego_Full::
 	end
 
 FuegoIronworks_Inside_EventScript_SNFuego_FullT::
-	.string "Your Bag is full!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mr. Fuego:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your Bag is full!$"
 
 FuegoIronworks_Inside_EventScript_SNFuego_G2::
 	setvar VAR_0x8006, ITEM_YELLOW_SHARD
@@ -126,7 +126,7 @@ FuegoIronworks_Inside_EventScript_SNFuego_Red::
 	.string "RED SHARD$"
 
 FuegoIronworks_Inside_EventScript_SNFuego_Which::
-	.string "Which Shard would you like for your\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mr. Fuego:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Which Shard would you like for your\n"
 	.string "Star Piece?$"
 
 FuegoIronworks_Inside_EventScript_SNFuego_None::
@@ -135,10 +135,10 @@ FuegoIronworks_Inside_EventScript_SNFuego_None::
 	end
 
 FuegoIronworks_Inside_EventScript_SNFuego_NoneT::
-	.string "Come back when you find a STAR PIECE.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mr. Fuego:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Come back when you find a STAR PIECE.\n"
 	.string "They're buried on Iron Island, you\l"
 	.string "know.$"
 
 FuegoIronworks_Inside_EventScript_SNFuego_Hello::
-	.string "Mr. Fuego: Do you have any Star Pieces?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mr. Fuego:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Do you have any Star Pieces?\n"
 	.string "You can trade them for various Shards.$"

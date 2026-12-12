@@ -3,7 +3,7 @@ Route37_hns_MapScripts::
 
 
 Route37_EventScript_TwinAnn::
-	trainerbattle_double TRAINER_ANN_AND_ANNE_HNS, Route37_Text_TwinsAnnAndAnne1_Seen, Route37_Text_TwinsAnnAndAnne1_Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_ANN_AND_ANNE_HNS, Route37_Text_TwinsAnnAndAnne1_Seen, Route37_Text_TwinsAnnAndAnne1_Beaten, SE_Text_NeedsTwoMons_Ann
 	special GetPlayerBigGuyGirlString
 	msgbox Route37_Text_TwinsAnnAndAnne1_After, MSGBOX_DEFAULT
 	release
@@ -22,7 +22,7 @@ Route37_Text_TwinsAnnAndAnne1_Seen::
 	.string "together!$"
 
 Route37_EventScript_TwinAnne::
-	trainerbattle_double TRAINER_ANN_AND_ANNE_HNS, Route37_Text_TwinsAnnAndAnne2_Seen, Route37_Text_TwinsAnnAndAnne2_Beaten, Route104_Text_GinaNotEnoughMons
+	trainerbattle_double TRAINER_ANN_AND_ANNE_HNS, Route37_Text_TwinsAnnAndAnne2_Seen, Route37_Text_TwinsAnnAndAnne2_Beaten, SE_Text_NeedsTwoMons_Anne
 	special GetPlayerBigGuyGirlString
 	msgbox Route37_Text_TwinsAnnAndAnne2_After, MSGBOX_DEFAULT
 	release
@@ -58,7 +58,7 @@ Route37_Text_PsychicGreg_Seen::
 	.string "I'll show you how scary that is!$"
 
 Route37_Text_Sunny_Meet::
-    .string "Sunny: Sunday is my favorite day!\p"
+    .string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sunny:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Sunday is my favorite day!\p"
     .string "From here it's just a short walk\n"
     .string "to Ecruteak City.$"
 

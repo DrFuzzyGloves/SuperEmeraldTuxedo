@@ -397,7 +397,7 @@ Route15_Text_YazminRematchIntro::
 	.string "again?$"
 
 Route15_Text_MyaRematchIntro::
-	.string "Mya: Hi, we keep meeting,\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mya:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hi, we keep meeting,\n"
 	.string "don't we?\p"
 	.string "Help me train my little brother\n"
 	.string "again?$"
@@ -534,7 +534,7 @@ Route19_Text_ConnieRematchIntro::
 	.string "Must we really battle again?$"
 
 Route19_Text_LiaRematchIntro::
-	.string "Lia: You know my brother just\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You know my brother just\n"
 	.string "became a trainer, right?\p"
 	.string "I want to make him better, so I\n"
 	.string "need your help again.$"
@@ -620,7 +620,7 @@ Route21_South_Text_NolanRematchIntro::
 	.string "Keep me company till I get a hit.$"
 
 Route21_North_Text_LilRematchIntro::
-	.string "Lil: Huh? A battle again?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lil:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Huh? A battle again?\n"
 	.string "Ian, can't you do it alone?$"
 
 Route21_North_Text_IanRematchIntro::
@@ -747,7 +747,7 @@ OneIsland_KindleRoad_Text_KiaRematchIntro::
 	.string "We won't lose this time!$"
 
 OneIsland_KindleRoad_Text_MikRematchIntro::
-	.string "Mik: Together with Kia, we're\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mik:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Together with Kia, we're\n"
 	.string "afraid of nothing!\p"
 	.string "We'll prove it to you this time!$"
 
@@ -771,7 +771,7 @@ ThreeIsland_BondBridge_Text_TishaRematchIntro::
 	.string "Please, stay away from me!$"
 
 ThreeIsland_BondBridge_Text_JoyRematchIntro::
-	.string "Joy: We've gotten stronger!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Joy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} We've gotten stronger!\n"
 	.string "Lots and lots!$"
 
 ThreeIsland_BondBridge_Text_MegRematchIntro::
@@ -844,11 +844,11 @@ SixIsland_OutcastIsland_Text_NicoleRematchIntro::
 	.string "swimming.$"
 
 SixIsland_OutcastIsland_Text_AvaRematchIntro::
-	.string "Ava: Let's have another\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Ava:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Let's have another\n"
 	.string "two-on-two marine battle today!$"
 
 SixIsland_OutcastIsland_Text_GebRematchIntro::
-	.string "Geb: My big sister and I are way\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Geb:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} My big sister and I are way\n"
 	.string "tougher than before!$"
 
 SixIsland_GreenPath_Text_JaclynRematchIntro::
@@ -879,7 +879,7 @@ SixIsland_WaterPath_Text_EarlRematchIntro::
 	.string "mountains around these parts?$"
 
 SixIsland_WaterPath_Text_MiuRematchIntro::
-	.string "Miu: Hello, Pokémon!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Miu:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello, Pokémon!\n"
 	.string "It's time to play again!$"
 
 SixIsland_WaterPath_Text_MiaRematchIntro::

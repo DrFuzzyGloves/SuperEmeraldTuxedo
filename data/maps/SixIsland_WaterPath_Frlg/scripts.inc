@@ -71,7 +71,7 @@ SixIsland_WaterPath_Text_EarlPostBattle::
 	.string "these parts?$"
 
 SixIsland_WaterPath_Text_MiuIntro::
-	.string "Miu: Hello, Pokémon!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Miu:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello, Pokémon!\n"
 	.string "It's time to play!$"
 
 SixIsland_WaterPath_Text_MiuDefeat::
@@ -79,11 +79,11 @@ SixIsland_WaterPath_Text_MiuDefeat::
 	.string "Mommy!$"
 
 SixIsland_WaterPath_Text_MiuPostBattle::
-	.string "Miu: It makes me all sad inside\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Miu:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It makes me all sad inside\n"
 	.string "when we lose…$"
 
 SixIsland_WaterPath_Text_MiuNotEnoughMons::
-	.string "Miu: Mia and I are TWINS.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Miu:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Mia and I are TWINS.\n"
 	.string "We want to battle together.$"
 
 SixIsland_WaterPath_Text_MiaIntro::
