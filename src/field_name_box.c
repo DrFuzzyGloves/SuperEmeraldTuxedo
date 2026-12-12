@@ -77,6 +77,11 @@ void PrepareNamebox(u32 tileNum)
     };
 
     sNameboxWindowId = AddWindow(&template);
+    if (sNameboxWindowId == WINDOW_NONE)
+    {
+        Free(strbuf);
+        return;
+    }
     FillNamebox();
 
     u8 colors[3] = {TEXT_COLOR_TRANSPARENT, OW_NAME_BOX_FOREGROUND_COLOR, OW_NAME_BOX_SHADOW_COLOR};
@@ -215,14 +220,15 @@ void TrySpawnAndShowNamebox(const u8 *speaker, u32 tileNum)
     }
 
     PrepareNamebox(tileNum);
-    DrawNamebox(sNameboxWindowId, tileNum - NAME_BOX_BASE_TILES_TOTAL, TRUE);
+    if (sNameboxWindowId != WINDOW_NONE)
+        DrawNamebox(sNameboxWindowId, tileNum - NAME_BOX_BASE_TILES_TOTAL, TRUE);
 }
 
 bool32 IsSpeakerBuffered(const u8 *str)
 {
     if (str[0] == EXT_CTRL_CODE_BEGIN
      && str[1] == EXT_CTRL_CODE_SPEAKER
-     && str[2] >= SP_NAME_NONE)
+     && str[2] < SP_NAME_COUNT)
     {
         gSpeakerName = gSpeakerNamesTable[str[2]];
     }
@@ -236,18 +242,17 @@ bool32 IsSpeakerBuffered(const u8 *str)
 
 // Super Emerald: the dialogue used to name the speaker inline, as
 // "{TEXT_COLORS x y z}Name:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} text".
-// When such a prefix opens the message or a new page (after \p), cut it from the text and
-// show the name in the namebox instead. Prefixes after \n or \l stay inline: there two
-// people speak on the same page (Tate and Liza, for example).
+// Move the prefix into the namebox. When a speaker changes mid-page, start a
+// new page so the box always names the speaker of the visible dialogue.
 static bool32 SE_IsDefaultTextColors(const u8 *s)
 {
     return s[0] == EXT_CTRL_CODE_BEGIN && s[1] == EXT_CTRL_CODE_TEXT_COLORS
         && s[2] == TEXT_COLOR_DARK_GRAY && s[3] == TEXT_COLOR_LIGHT_GRAY && s[4] == TEXT_COLOR_WHITE;
 }
 
-static u32 SE_TryCutSpeakerPrefix(u8 *str, u32 pos, u32 slot)
+static bool32 SE_TryCutSpeakerPrefix(u8 *str, u32 pos, u32 *nameCount)
 {
-    u32 q = pos, nameStart, nameEnd, end, len, i;
+    u32 q = pos, nameStart, nameEnd, end, len, i, slot;
 
     // skip font and similar codes in front of the name
     while (str[q] == EXT_CTRL_CODE_BEGIN && str[q + 1] != EXT_CTRL_CODE_TEXT_COLORS && str[q + 1] != EXT_CTRL_CODE_SPEAKER)
@@ -269,9 +274,24 @@ static u32 SE_TryCutSpeakerPrefix(u8 *str, u32 pos, u32 slot)
         end++;
 
     len = nameEnd - nameStart;
-    for (i = 0; i < len; i++)
-        gSeSpeakerNameBuffers[slot][i] = str[nameStart + i];
-    gSeSpeakerNameBuffers[slot][len] = EOS;
+    for (slot = 0; slot < *nameCount; slot++)
+    {
+        const u8 *name = gSeSpeakerNameBuffers[slot];
+        for (i = 0; i < len && name[i] == str[nameStart + i]; i++)
+            ;
+        if (i == len && name[i] == EOS)
+            break;
+    }
+
+    if (slot == *nameCount)
+    {
+        if (slot == SE_SPEAKER_INLINE_COUNT)
+            return FALSE;
+        for (i = 0; i < len; i++)
+            gSeSpeakerNameBuffers[slot][i] = str[nameStart + i];
+        gSeSpeakerNameBuffers[slot][len] = EOS;
+        ++*nameCount;
+    }
 
     // [q, end) becomes {SPEAKER slot}
     str[q] = EXT_CTRL_CODE_BEGIN;
@@ -281,21 +301,24 @@ static u32 SE_TryCutSpeakerPrefix(u8 *str, u32 pos, u32 slot)
     while (str[end] != EOS)
         str[i++] = str[end++];
     str[i] = EOS;
-    return 1;
+    return TRUE;
 }
 
 void SE_MoveSpeakerNamesToNamebox(u8 *str)
 {
-    u32 i, slot = 0;
+    u32 i, nameCount = 0;
 
     if (!gSeSpeakerFromScript)
         gSpeakerName = NULL;
     gSeSpeakerFromScript = FALSE;
 
-    for (i = 0; str[i] != EOS && slot < SE_SPEAKER_INLINE_COUNT; i++)
+    bool32 atLineStart = TRUE;
+    for (i = 0; str[i] != EOS; i++)
     {
-        if (i == 0 || str[i - 1] == CHAR_PROMPT_CLEAR)
-            slot += SE_TryCutSpeakerPrefix(str, i, slot);
+        if (atLineStart && SE_TryCutSpeakerPrefix(str, i, &nameCount) && i != 0)
+            str[i - 1] = CHAR_PROMPT_CLEAR;
+
+        atLineStart = str[i] == CHAR_NEWLINE || str[i] == CHAR_PROMPT_SCROLL || str[i] == CHAR_PROMPT_CLEAR;
         if (str[i] == EXT_CTRL_CODE_BEGIN)
             i += max(1, GetExtCtrlCodeLength(str[i + 1]));
     }

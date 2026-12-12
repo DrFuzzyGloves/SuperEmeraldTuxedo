@@ -151,7 +151,7 @@ SE_EventScript_GiovanniRewardAtSilph::
 	return
 
 SE_Text_GiovanniRewardAtSilph:
-	.string "Your Bag is full. I'll leave the\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Giovanni:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your Bag is full. I'll leave the\n"
 	.string "Master Ball with the Silph president.$"
 
 @ Called by the Silph Co. president: once Giovanni is beaten, he gives a Porygon2 (once)
@@ -228,7 +228,7 @@ SE_EventScript_CyrusRewardWithLooker::
 	return
 
 SE_Text_CyrusRewardWithLooker:
-	.string "Your Bag is full. I'll leave this for\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Cyrus:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your Bag is full. I'll leave this for\n"
 	.string "you with Looker.$"
 
 @ ===========================================================================

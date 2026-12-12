@@ -73,8 +73,8 @@ GalacticHQ_4F_EventScript_SNCyrus_Defeat::
 	.string "Cyrus: …$"
 
 GalacticHQ_4F_Text_SNIKnowWhy::
-	.string "I know why you're here. I can sense it\n"
-	.string "in you.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Cyrus:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I know why you're here.\n"
+	.string "I can sense it in you.\p"
 	.string "It's about Uxie, Mesprit, and Azelf,\n"
 	.string "correct? You want to save them…\p"
 	.string "I no longer have any need for them. I\n"

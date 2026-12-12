@@ -894,7 +894,7 @@ SE_EventScript_OroVictoryRoadWon::
 	end
 
 SE_Text_OroNewBarkIntro:
-	.string "Hey! You're {PLAYER}, right?\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey! You're {PLAYER}, right?\p"
 	.string "I'm Gold. I live here in\n"
 	.string "New Bark Town.\p"
 	.string "My mom says your family lived in\n"
@@ -911,13 +911,13 @@ SE_Text_OroNewBarkDefeat:
 	.string "Whoa… You're the real deal.$"
 
 SE_Text_OroNewBarkAfter:
-	.string "Okay, I lost this time.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Okay, I lost this time.\p"
 	.string "But Johto is my turf! I'll train\n"
 	.string "harder than anyone and catch up.\p"
 	.string "See you around, {PLAYER}!$"
 
 SE_Text_OroGoldenrodIntro:
-	.string "{PLAYER}! Fancy meeting you in\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}! Fancy meeting you in\n"
 	.string "Goldenrod!\p"
 	.string "After New Bark I figured it out:\n"
 	.string "I was copying your style.\p"
@@ -929,7 +929,7 @@ SE_Text_OroGoldenrodDefeat:
 	.string "Again?! Come on…$"
 
 SE_Text_OroGoldenrodAfter:
-	.string "You're tough, {PLAYER}.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You're tough, {PLAYER}.\p"
 	.string "But I can feel it, I'm getting\n"
 	.string "closer every time.\p"
 	.string "I'll see you at the Pokémon\n"
@@ -937,7 +937,7 @@ SE_Text_OroGoldenrodAfter:
 	.string "before then!$"
 
 SE_Text_OroVictoryRoadIntro:
-	.string "There you are, {PLAYER}!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} There you are, {PLAYER}!\p"
 	.string "Past Victory Road is the Pokémon\n"
 	.string "LEAGUE.\p"
 	.string "I'm not going to let you through\n"
@@ -951,7 +951,7 @@ SE_Text_OroVictoryRoadDefeat:
 	.string "I mean it this time.$"
 
 SE_Text_OroVictoryRoadAfter:
-	.string "You and your Pokémon trust each\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You and your Pokémon trust each\n"
 	.string "other completely. I get it now.\p"
 	.string "Go beat the Elite Four and Lance.\n"
 	.string "Show them what Hoenn's champion\l"
