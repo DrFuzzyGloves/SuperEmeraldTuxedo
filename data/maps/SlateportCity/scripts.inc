@@ -541,6 +541,63 @@ SlateportCity_Pokemart_PowerTMs:
 	.2byte ITEM_TM_SECRET_POWER
 	pokemartlistend
 
+SlateportCity_EventScript_EvolutionClerk::
+	lock
+	faceplayer
+	goto_if_unset FLAG_BADGE05_GET, SlateportCity_EventScript_EvolutionClerkClosed
+	message gText_HowMayIServeYou
+	waitmessage
+	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_EventScript_EvolutionClerkFull
+	pokemart SlateportCity_Pokemart_EvolutionAfterNorman
+	goto SlateportCity_EventScript_EvolutionClerkDone
+
+SlateportCity_EventScript_EvolutionClerkFull:
+	pokemart SlateportCity_Pokemart_EvolutionFull
+SlateportCity_EventScript_EvolutionClerkDone:
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+SlateportCity_EventScript_EvolutionClerkClosed:
+	msgbox SlateportCity_Text_EvolutionClerkClosed, MSGBOX_DEFAULT
+	release
+	end
+
+SlateportCity_Text_EvolutionClerkClosed:
+	.string "I sell items that help Pokémon\n"
+	.string "evolve.\p"
+	.string "Come back with the Balance Badge,\n"
+	.string "and I'll show you my stock.$"
+
+	.align 2
+@ The full stock includes all the evolution items sold on Celadon Dept. Store 4F.
+SlateportCity_Pokemart_EvolutionFull:
+	.2byte ITEM_MOON_STONE
+	.2byte ITEM_SUN_STONE
+	.2byte ITEM_METAL_COAT
+	.2byte ITEM_DRAGON_SCALE
+	.2byte ITEM_RAZOR_CLAW
+	.2byte ITEM_RAZOR_FANG
+	.2byte ITEM_BLACK_AUGURITE
+	.2byte ITEM_PEAT_BLOCK
+SlateportCity_Pokemart_EvolutionAfterNorman:
+	.2byte ITEM_LINKING_CORD
+	.2byte ITEM_FIRE_STONE
+	.2byte ITEM_THUNDER_STONE
+	.2byte ITEM_WATER_STONE
+	.2byte ITEM_LEAF_STONE
+	.2byte ITEM_SHINY_STONE
+	.2byte ITEM_DUSK_STONE
+	.2byte ITEM_DAWN_STONE
+	.2byte ITEM_ICE_STONE
+	.2byte ITEM_UPGRADE
+	.2byte ITEM_DUBIOUS_DISC
+	.2byte ITEM_ELECTIRIZER
+	.2byte ITEM_MAGMARIZER
+	.2byte ITEM_PROTECTOR
+	.2byte ITEM_REAPER_CLOTH
+	pokemartlistend
+
 @ Scene with Capt Sterns interview and Team Aqua announcing plans to steal Submarine
 SlateportCity_EventScript_CaptStern::
 	lockall
