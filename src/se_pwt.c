@@ -111,8 +111,8 @@ u16 SE_PwtFacilityClassGfx(u8 facilityClass)
 // LEADERS cups: 7 gym leaders of the region (Alola: trial captains, kahuna Olivia, Molayne and Kahili).
 // CHAMPIONS CUP: 7 of its 11 champions (Alder and Geeta since pass 43).
 // WORLD CUP: 15 among every gym leader, Elite Four member and champion, and the protagonists and
-// rivals (Leaf, Gold, Kris, Silver, May or Brendan, Lucas, Dawn, Barry, Serena, Calem), plus
-// game characters such as Emma, Sina, Zuki and Palmer, each one once.
+// rivals (Leaf, Gold, Kris, Silver, May or Brendan, Lucas, Dawn, Barry), plus Palmer,
+// each one once.
 
 static bool32 IsInRegionCup(u32 id, u32 cup)
 {

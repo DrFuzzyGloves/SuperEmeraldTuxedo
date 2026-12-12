@@ -79,9 +79,12 @@ TEST("SE PWT: the new cups gather their own stars")
     EXPECT(Picked(ids, n, SE_PWT_TRAINER_LEON));
     EXPECT(Picked(ids, n, SE_PWT_TRAINER_HAU));
 
-    // Pass 43: the X/Y rivals and characters and Palmer join the World Cup; the generic trainers are gone
-    EXPECT(Picked(ids, n, SE_PWT_TRAINER_XT_SERENA));
-    EXPECT(Picked(ids, n, SE_PWT_TRAINER_XT_CALEM));
+    // Pass 52: Serena, Calem, Emma, Sina and Zuki (generic sprites) are retired like the generic trainers; Palmer stays
+    EXPECT(!Picked(ids, n, SE_PWT_TRAINER_XT_SERENA));
+    EXPECT(!Picked(ids, n, SE_PWT_TRAINER_XT_CALEM));
+    EXPECT(!Picked(ids, n, SE_PWT_TRAINER_XT_EMMA));
+    EXPECT(!Picked(ids, n, SE_PWT_TRAINER_XT_SINA));
+    EXPECT(!Picked(ids, n, SE_PWT_TRAINER_JT_ZUKI));
     EXPECT(Picked(ids, n, SE_PWT_TRAINER_PALMER));
     EXPECT(!Picked(ids, n, SE_PWT_TRAINER_KT_GRANT));
     EXPECT(!Picked(ids, n, SE_PWT_TRAINER_XT_MIETTE));

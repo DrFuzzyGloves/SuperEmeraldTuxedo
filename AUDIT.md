@@ -4073,3 +4073,8 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
   - An old save with six badges.
 - Text: Every line fits 208 px (checked with the font widths).
 - Size: ROM 33,343,728 → 33,370,488 bytes (+26,760). 184 KB stay free.
+
+## Pass 52: Serena, Calem, Emma, Sina and Zuki leave the PWT (12 Dec 2026)
+
+- They used generic trainer sprites, so they leave the PWT. They are retired like the generic trainers of pass 43: rank X, no team, never picked. Their entries stay so saved brackets still resolve. Palmer stays in the World Cup.
+- `test/se_pwt_cups.c`: The World Cup picks none of the five.
