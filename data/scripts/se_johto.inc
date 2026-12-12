@@ -1328,7 +1328,7 @@ SE_EventScript_KurtCancel::
 	end
 
 SE_Text_KurtWhichBall:
-	.string "Which BALL do you want?$"
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Kurt:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Which BALL do you want?$"
 
 SE_Text_KurtNoBerries:
 	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Kurt:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You don't have any\n"

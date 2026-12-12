@@ -100,7 +100,7 @@ Route104_MrBrineysHouse_Text_WaitUpPeeko:
 	.string "Wait up, Peeko!$"
 
 Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford:
-	.string "Hm? You're {PLAYER}{KUN}!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mr. Briney:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hm? You're {PLAYER}{KUN}!\n"
 	.string "You saved my darling Peeko!\l"
 	.string "We owe so much to you!\p"
 	.string "What's that?\n"
