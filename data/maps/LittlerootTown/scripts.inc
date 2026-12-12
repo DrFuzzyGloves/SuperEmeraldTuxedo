@@ -943,7 +943,7 @@ LittlerootTown_Text_ExplainRunningShoes:
 	.string "in the great outdoors!”$"
 
 LittlerootTown_Text_ComeHomeIfAnythingHappens:
-	.string "… … … … … … … …\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} … … … … … … … …\n"
 	.string "… … … … … … … …\p"
 	.string "To think that you have your very own\n"
 	.string "Pokémon now…\l"
