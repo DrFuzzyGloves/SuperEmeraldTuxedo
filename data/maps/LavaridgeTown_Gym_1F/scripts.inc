@@ -298,7 +298,7 @@ LavaridgeTown_Gym_B1F_Text_EliPostBattle:
 	.string "Hehehehe.$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryIntro:
-	.string "Welcome… No, wait.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Flannery:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Welcome… No, wait.\p"
 	.string "Puny trainer, how good to see you've\n"
 	.string "made it here!\p"
 	.string "I have been entrusted with the…\n"
@@ -329,7 +329,7 @@ LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge:
 	.string "from Flannery.$"
 
 LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
-	.string "If you have a Heat Badge, all Pokémon\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Flannery:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} If you have a Heat Badge, all Pokémon\n"
 	.string "up to Level 50, even those you get in\l"
 	.string "trades from other people, will obey\l"
 	.string "you completely.\p"
@@ -351,7 +351,7 @@ LavaridgeTown_Gym_1F_Text_RegisteredFlannery:
 	.string "in the PokéNav.$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
-	.string "Your power reminds me of someone…\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Flannery:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your power reminds me of someone…\p"
 	.string "Oh! I know! You battle like Norman,\n"
 	.string "the gym leader of Petalburg.$"
 

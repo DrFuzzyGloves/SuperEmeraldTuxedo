@@ -55,7 +55,7 @@ BlackthornGym_Text_CooltrainerfLolaSeenText::
     .string "be able to beat them.$"
 
 BlackthornGym_Text_ClairIntroText::
-    .string "I am Clair.\p"
+    .string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Clair:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I am Clair.\p"
     .string "The world's best dragon master.\p"
     .string "I can hold my own against even the\n"
     .string "Pokémon League's Elite Four.\p"

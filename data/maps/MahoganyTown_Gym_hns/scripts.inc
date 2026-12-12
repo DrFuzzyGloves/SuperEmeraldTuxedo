@@ -87,7 +87,7 @@ MahoganyTown_Gym_Text_SkierRoxanneSeen::
     .string "you need to think before you skate.$"
 
 MahoganyTown_Gym_Text_PryceIntro::
-    .string "Pokémon have many experiences\n"
+    .string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Pryce:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Pokémon have many experiences\n"
     .string "in their lives, just like we do.\p"
     .string "I, too, have seen and suffered\n"
     .string "much in my life.\p"

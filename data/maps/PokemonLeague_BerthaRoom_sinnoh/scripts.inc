@@ -38,7 +38,7 @@ PokemonLeague_BerthaRoom_EventScript_Defeated::
 	end
 
 PokemonLeague_BerthaRoom_Text_PostBattleSpeech::
-	.string "The trainer in the next room is a much\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bertha:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The trainer in the next room is a much\n"
 	.string "more formidable opponent.\p"
 	.string "You really must have your wits about\n"
 	.string "you.\p"
@@ -46,7 +46,7 @@ PokemonLeague_BerthaRoom_Text_PostBattleSpeech::
 	.string "you desire. Ahahaha!$"
 
 PokemonLeague_BerthaRoom_Text_IntroSpeech::
-	.string "Well, well.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bertha:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Well, well.\p"
 	.string "You're quite the adorable trainer, but\n"
 	.string "you've also got a spine.\p"
 	.string "Ahaha! I'm Bertha.\p"

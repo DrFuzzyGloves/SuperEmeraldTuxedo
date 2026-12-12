@@ -3,7 +3,7 @@ OreburghCity_Gym_sinnoh_MapScripts::
 
 
 OreburghCity_Gym_Text_RoarkPost::
-	.string "In this region of Sinnoh, there are\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Roark:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} In this region of Sinnoh, there are\n"
 	.string "seven other gym leaders.\p"
 	.string "I should warn you--they're a lot\n"
 	.string "tougher than I am!$"

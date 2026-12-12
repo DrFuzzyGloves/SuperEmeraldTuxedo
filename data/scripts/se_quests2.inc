@@ -426,7 +426,7 @@ SE_EventScript_LookerKeepsOvalCharm::
 	return
 
 SE_Text_LookerKeepsOvalCharm:
-	.string "I'll hold on to the Oval Charm until\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Looker:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'll hold on to the Oval Charm until\n"
 	.string "you have space for it.$"
 
 SE_EventScript_LookerCase6::
@@ -461,7 +461,7 @@ SE_EventScript_LookerCyrusReward::
 	return
 
 SE_Text_LookerCyrusReward:
-	.string "Cyrus left something for you. I've\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Looker:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Cyrus left something for you. I've\n"
 	.string "been keeping it safe.$"
 
 SE_EventScript_Mars::
@@ -879,7 +879,7 @@ SE_Text_Looker5:
 	.string "Please, accept this.$"
 
 SE_Text_LookerOvalCharmEffect:
-	.string "With that charm, Pokémon eggs will\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Looker:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} With that charm, Pokémon eggs will\n"
 	.string "be found more often at the Day Care.$"
 
 SE_Text_LookerNext:

@@ -333,7 +333,7 @@ MauvilleCity_Gym_Text_AngeloPostBattle:
 	.string "forehead. It makes me happy!$"
 
 MauvilleCity_Gym_Text_WattsonIntro:
-	.string "I've given up on my plans to convert\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Wattson:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I've given up on my plans to convert\n"
 	.string "the city, I have.\p"
 	.string "And so, I put my time into making\n"
 	.string "door traps in my gym.\p"
@@ -356,7 +356,7 @@ MauvilleCity_Gym_Text_ReceivedDynamoBadge:
 	.string "from Wattson.$"
 
 MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
-	.string "With the Dynamo Badge, Pokémon can\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Wattson:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} With the Dynamo Badge, Pokémon can\n"
 	.string "use ROCK SMASH out of battle.\p"
 	.string "And, it will make your Pokémon a little\n"
 	.string "bit faster, too.\p"
@@ -374,11 +374,11 @@ MauvilleCity_Gym_Text_RegisteredWattson:
 	.string "in the PokéNav.$"
 
 MauvilleCity_Gym_Text_WattsonPostBattle:
-	.string "I swell with optimism, seeing a promising\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Wattson:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I swell with optimism, seeing a promising\n"
 	.string "young trainer like you!$"
 
 MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor:
-	.string "Wahahahah!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Wattson:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Wahahahah!\n"
 	.string "Go forth and endeavor, youngster!$"
 
 MauvilleCity_Gym_Text_GymStatue:

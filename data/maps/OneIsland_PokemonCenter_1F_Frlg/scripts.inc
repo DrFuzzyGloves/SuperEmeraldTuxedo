@@ -654,11 +654,11 @@ OneIsland_PokemonCenter_1F_Text_BillCatchYouLater::
 	.string "Say hi to the guy for me!$"
 
 OneIsland_PokemonCenter_1F_Text_HmmHowAboutLikeThis::
-	.string "Hmm…\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hmm…\p"
 	.string "How about we try this like this…$"
 
 OneIsland_PokemonCenter_1F_Text_GotPCWorkingStrollAWhileMore::
-	.string "Oh, hey, {PLAYER}!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, hey, {PLAYER}!\p"
 	.string "Did you see?\n"
 	.string "We got the PC working!\p"
 	.string "I've got a few things to show\n"
@@ -667,7 +667,7 @@ OneIsland_PokemonCenter_1F_Text_GotPCWorkingStrollAWhileMore::
 	.string "something for a while more?$"
 
 OneIsland_PokemonCenter_1F_Text_SorryForBeingPoorHost::
-	.string "I'm sorry for taking up so much of\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm sorry for taking up so much of\n"
 	.string "Bill's time.\p"
 	.string "I'm also sorry for being such a \n"
 	.string "poor host on your visit here.$"
@@ -732,7 +732,7 @@ OneIsland_PokemonCenter_1F_Text_CelioCaughtMoreMonMaybeICanBeUseful::
 	.string "Maybe I can be useful to you.$"
 
 OneIsland_PokemonCenter_1F_Text_YoullBeTradingFromTrainersFarAway::
-	.string "I'm modifying the Network Machine\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm modifying the Network Machine\n"
 	.string "right now.\p"
 	.string "I'm changing it so it can handle\n"
 	.string "trades over long distances.\p"
@@ -741,7 +741,7 @@ OneIsland_PokemonCenter_1F_Text_YoullBeTradingFromTrainersFarAway::
 	.string "trainers far away.$"
 
 OneIsland_PokemonCenter_1F_Text_NeedsSpecialGemstone::
-	.string "But, there is a slight catch.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} But, there is a slight catch.\p"
 	.string "For the link to work, the Machine\n"
 	.string "needs a special gemstone.\p"
 	.string "It's supposed to be on One Island,\n"
@@ -749,7 +749,7 @@ OneIsland_PokemonCenter_1F_Text_NeedsSpecialGemstone::
 	.string "Who knows where it could be.$"
 
 OneIsland_PokemonCenter_1F_Text_TryingToFindGem::
-	.string "I was trying to find the gem\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I was trying to find the gem\n"
 	.string "even while I was studying.\p"
 	.string "As a result, I've made no headway\n"
 	.string "in both my search and studies…\p"
@@ -759,7 +759,7 @@ OneIsland_PokemonCenter_1F_Text_TryingToFindGem::
 	.string "things by myself.$"
 
 OneIsland_PokemonCenter_1F_Text_OhThats::
-	.string "Oh!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh!\n"
 	.string "Th-that's…$"
 
 OneIsland_PokemonCenter_1F_Text_HandedRubyToCelio::
@@ -767,14 +767,14 @@ OneIsland_PokemonCenter_1F_Text_HandedRubyToCelio::
 	.string "to Celio.$"
 
 OneIsland_PokemonCenter_1F_Text_MayIAskOneMoreFavor::
-	.string "Thank you!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Thank you!\n"
 	.string "{PLAYER}, you're simply amazing.\p"
 	.string "… … …  … … …\p"
 	.string "Um… May I ask one more giant favor\n"
 	.string "of you?$"
 
 OneIsland_PokemonCenter_1F_Text_PleaseINeedYourHelp::
-	.string "It… It's not anything weird.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It… It's not anything weird.\n"
 	.string "Please, I need your help.$"
 
 OneIsland_PokemonCenter_1F_Text_AnotherGemstoneInSeviiIslands::
@@ -820,14 +820,14 @@ OneIsland_PokemonCenter_1F_Text_ThankYouGiveMeTime::
 	.string "Please give me a little time.$"
 
 OneIsland_PokemonCenter_1F_Text_OkayThisIsGood::
-	.string "Okay, this is good…$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Okay, this is good…$"
 
 OneIsland_PokemonCenter_1F_Text_LinkedUpWithLanette::
-	.string "I did it!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I did it!\n"
 	.string "I linked up with Lanette!$"
 
 OneIsland_PokemonCenter_1F_Text_ManagedToLinkWithHoennThankYou::
-	.string "{PLAYER}…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}…\n"
 	.string "{PLAYER}, I did it!\p"
 	.string "I've managed to link up with\n"
 	.string "trainers in the Hoenn region!\p"
@@ -838,7 +838,7 @@ OneIsland_PokemonCenter_1F_Text_ManagedToLinkWithHoennThankYou::
 	.string "true…$"
 
 OneIsland_PokemonCenter_1F_Text_WishYouBestOfLuck::
-	.string "I…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I…\n"
 	.string "I'm not crying.\p"
 	.string "That's enough about me!\p"
 	.string "{PLAYER}, you're going to keep\n"
@@ -851,7 +851,7 @@ OneIsland_PokemonCenter_1F_Text_CelioHearingRumorsAboutYou::
 	.string "about you.$"
 
 OneIsland_PokemonCenter_1F_Text_BillsFirstMonWasAbra::
-	.string "{PLAYER}, what's your favorite kind\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}, what's your favorite kind\n"
 	.string "of Pokémon?\p"
 	.string "Bill is a POKéMANIAC, so he loves\n"
 	.string "every kind.\p"
@@ -859,7 +859,7 @@ OneIsland_PokemonCenter_1F_Text_BillsFirstMonWasAbra::
 	.string "was an Abra.$"
 
 OneIsland_PokemonCenter_1F_Text_BillsHometownInGoldenrod::
-	.string "By the way, {PLAYER}, you're from\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} By the way, {PLAYER}, you're from\n"
 	.string "Hoenn, aren't you?\p"
 	.string "I've heard that it's a warm and\n"
 	.string "pleasant place.\p"
@@ -870,7 +870,7 @@ OneIsland_PokemonCenter_1F_Text_BillsHometownInGoldenrod::
 	.string "I'd like to go there one day.$"
 
 OneIsland_PokemonCenter_1F_Text_BillCantStomachMilk::
-	.string "{PLAYER}, is there anything that\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}, is there anything that\n"
 	.string "you can't stand?\p"
 	.string "Apparently, Bill simply can't\n"
 	.string "stomach milk at all.$"

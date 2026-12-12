@@ -64,7 +64,7 @@ EverGrandeCity_DrakesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_DrakesRoom_Text_IntroSpeech:
-	.string "I am the last of the Pokémon League\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Drake:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I am the last of the Pokémon League\n"
 	.string "Elite Four, Drake the DRAGON master!\p"
 	.string "In their natural state, Pokémon are\n"
 	.string "wild living things. They are free.\p"
@@ -80,7 +80,7 @@ EverGrandeCity_DrakesRoom_Text_Defeat:
 	.string "Superb, it should be said.$"
 
 EverGrandeCity_DrakesRoom_Text_PostBattleSpeech:
-	.string "You deserve every credit for coming\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Drake:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You deserve every credit for coming\n"
 	.string "this far as a trainer of Pokémon.\p"
 	.string "You do seem to know what is needed.\p"
 	.string "Yes, what a trainer needs is a\n"

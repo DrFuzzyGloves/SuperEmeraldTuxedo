@@ -87,7 +87,7 @@ AquaHideout_B2F_EventScript_Grunt8::
 	end
 
 AquaHideout_B2F_Text_MattIntro:
-	.string "Hehehe…\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Matt:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hehehe…\p"
 	.string "Got here already, did you?\n"
 	.string "We underestimated you!\p"
 	.string "But this is it!\p"
@@ -106,7 +106,7 @@ AquaHideout_B2F_Text_OurBossGotThroughHisPreparations:
 	.string "got through his preparations!$"
 
 AquaHideout_B2F_Text_MattPostBattle:
-	.string "Hehehe!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Matt:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hehehe!\p"
 	.string "Our BOSS has already gone on his way to\n"
 	.string "some cave under the sea!\p"
 	.string "If you're going to give chase, you'd\n"

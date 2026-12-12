@@ -744,19 +744,19 @@ PetalburgCity_Text_WallyHouseSign:
 	.string "Wally's HOUSE$"
 
 PetalburgCity_Text_AreYouATrainer:
-	.string "Excuse me!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Scott:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Excuse me!\p"
 	.string "Let me guess, from the way you're\n"
 	.string "dressed, are you a Pokémon trainer?$"
 
 PetalburgCity_Text_WellMaybeNot:
-	.string "… … … … … …\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Scott:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} … … … … … …\p"
 	.string "Well, maybe not.\n"
 	.string "Your clothes aren't all that dirty.\p"
 	.string "You're either a rookie trainer,\n"
 	.string "or maybe you're just an ordinary kid.$"
 
 PetalburgCity_Text_ImLookingForTalentedTrainers:
-	.string "I'm roaming the land in search of\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Scott:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm roaming the land in search of\n"
 	.string "talented trainers.\p"
 	.string "I'm sorry to have taken your time.$"
 

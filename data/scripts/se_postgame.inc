@@ -367,7 +367,7 @@ SFR_Text_OakSinnohStarterIntroFour:
 	.string "EVERSTONE.$"
 
 SFR_Text_OakWhichSinnohStarter:
-	.string "Which one will you choose?$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Which one will you choose?$"
 
 SFR_Text_OakSoYouWant:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} So, you want {STR_VAR_1}?$"
@@ -989,7 +989,7 @@ SE_Text_VermilionOakWelcome:
 	.string "one holds an EVERSTONE.$"
 
 SE_Text_OakWhichKantoStarter:
-	.string "Which one will you choose?$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Which one will you choose?$"
 
 SE_Text_ReceivedKantoStarter:
 	.string "{PLAYER} received the {STR_VAR_1}\n"

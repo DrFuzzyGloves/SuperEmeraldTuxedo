@@ -380,7 +380,7 @@ DewfordTown_Gym_Text_CristianPostBattle:
 	.string "Go after that badge!$"
 
 DewfordTown_Gym_Text_BrawlyIntro:
-	.string "I'm Brawly!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brawly:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Brawly!\n"
 	.string "Dewford's gym leader!\p"
 	.string "I've been churned in the rough waves\n"
 	.string "of these parts, and I've grown tough\l"
@@ -400,7 +400,7 @@ DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "from Brawly.$"
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
-	.string "The Knuckle Badge makes all Pokémon\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brawly:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Knuckle Badge makes all Pokémon\n"
 	.string "up to Level 30, even those you get in\l"
 	.string "trades, obey without question.\p"
 	.string "And, you'll be able to use the HM move\n"
@@ -419,7 +419,7 @@ DewfordTown_Gym_Text_RegisteredBrawly:
 	.string "in the PokéNav.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
-	.string "I can see your talent becoming a giant\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brawly:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I can see your talent becoming a giant\n"
 	.string "wave to cause a storm of astonishment\l"
 	.string "among trainers one day!$"
 

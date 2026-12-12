@@ -1206,7 +1206,7 @@ PalletTown_ProfessorOaksLab_Text_DeliveredOaksParcel::
 	.string "{PLAYER} delivered Oak's PARCEL.$"
 
 PalletTown_ProfessorOaksLab_Text_OakCustomBallIOrdered::
-	.string "Ah! \n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Ah! \n"
 	.string "It's the custom Poké Ball!\p"
 	.string "I had it on order.\n"
 	.string "Thank you!$"
@@ -1216,7 +1216,7 @@ PalletTown_ProfessorOaksLab_Text_OakHaveRequestForYouTwo::
 	.string "I have a request for you two.$"
 
 PalletTown_ProfessorOaksLab_Text_OakPokedexOnDesk::
-	.string "On the desk there is my invention,\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} On the desk there is my invention,\n"
 	.string "the Pokédex!\p"
 	.string "It automatically records data on\n"
 	.string "Pokémon you've seen or caught.\p"
@@ -1242,7 +1242,7 @@ PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls::
 	.string "{PLAYER} received five Poké Balls.$"
 
 PalletTown_ProfessorOaksLab_Text_OakExplainCatching::
-	.string "When a wild Pokémon appears,\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} When a wild Pokémon appears,\n"
 	.string "it's fair game.\p"
 	.string "Just throw a Poké Ball at it and\n"
 	.string "try to catch it!\p"
@@ -1251,7 +1251,7 @@ PalletTown_ProfessorOaksLab_Text_OakExplainCatching::
 	.string "You have to be lucky!$"
 
 PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream::
-	.string "To make a complete guide on all\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} To make a complete guide on all\n"
 	.string "the Pokémon in the world…\p"
 	.string "That was my dream!\p"
 	.string "But, I'm too old.\n"
@@ -1263,11 +1263,11 @@ PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream::
 	.string "Pokémon history!$"
 
 PalletTown_ProfessorOaksLab_Text_OakMonsAroundWorldWait::
-	.string "Pokémon around the world wait for\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Pokémon around the world wait for\n"
 	.string "you, {PLAYER}!$"
 
 PalletTown_ProfessorOaksLab_Text_OakAddedNothingToPokedex::
-	.string "Ah, {PLAYER}!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Ah, {PLAYER}!\n"
 	.string "How is your Pokédex shaping up?\p"
 	.string "{RIVAL} has already caught some\n"
 	.string "Pokémon and added to the data.\p"
@@ -1341,13 +1341,13 @@ PalletTown_ProfessorOaksLab_Text_OakIsAuthorityOnMons::
 	.string "high regard.$"
 
 PalletTown_ProfessorOaksLab_Text_OakFavorToAskYouPlayer::
-	.string "Ah, now this is excellent!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Ah, now this is excellent!\p"
 	.string "{PLAYER}, I have another important\n"
 	.string "favor to ask of you.\p"
 	.string "I need you to listen closely.$"
 
 PalletTown_ProfessorOaksLab_Text_OakSightingsOfRareMons::
-	.string "Recently, there have been sightings\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Recently, there have been sightings\n"
 	.string "of many rare Pokémon species.\p"
 	.string "I'm talking about Pokémon that\n"
 	.string "have never been seen in Kanto.\p"
@@ -1376,7 +1376,7 @@ PalletTown_ProfessorOaksLab_Text_OakTookBothPokedexUnits::
 	.string "units.$"
 
 PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData::
-	.string "… … …  … … …\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} … … …  … … …\p"
 	.string "… … …  … … …\p"
 	.string "…And that's done!\p"
 	.string "Now these units can record data on\n"
@@ -1386,7 +1386,7 @@ PalletTown_ProfessorOaksLab_Text_PlayersPokedexWasUpgraded::
 	.string "{PLAYER}'s Pokédex was upgraded!$"
 
 PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex::
-	.string "Now, {PLAYER} and {RIVAL}!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Oak:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Now, {PLAYER} and {RIVAL}!\p"
 	.string "This time, you really must work\n"
 	.string "towards filling your POKéDEXES.\p"
 	.string "I urge you to make them the best\n"

@@ -81,7 +81,7 @@ PewterCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 PewterCity_Gym_Text_BrockIntro::
-	.string "So, you're here. I'm Brock.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brock:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} So, you're here. I'm Brock.\n"
 	.string "I'm Pewter's gym leader.\p"
 	.string "My rock-hard willpower is evident\n"
 	.string "even in my Pokémon.\p"
@@ -133,7 +133,7 @@ PewterCity_Gym_Text_ExplainTM39::
 	.string "lowers its SPEED.$"
 
 PewterCity_Gym_Text_BrockPostBattle::
-	.string "There are all kinds of trainers in\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brock:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} There are all kinds of trainers in\n"
 	.string "this huge world of ours.\p"
 	.string "You appear to be very gifted as a\n"
 	.string "Pokémon trainer.\p"

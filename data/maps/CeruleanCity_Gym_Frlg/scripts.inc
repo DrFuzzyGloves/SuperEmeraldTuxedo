@@ -70,7 +70,7 @@ CeruleanCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 CeruleanCity_Gym_Text_MistyIntro::
-	.string "Hi, you're a new face!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Misty:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hi, you're a new face!\p"
 	.string "Only those trainers who have a\n"
 	.string "policy about Pokémon can turn pro.\p"
 	.string "What is your approach when you\n"

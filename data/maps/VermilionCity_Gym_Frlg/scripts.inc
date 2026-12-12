@@ -286,7 +286,7 @@ VermilionCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 VermilionCity_Gym_Text_LtSurgeIntro::
-	.string "Hey, kid! What do you think you're\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lt. Surge:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey, kid! What do you think you're\n"
 	.string "doing here?\p"
 	.string "You won't live long in combat!\n"
 	.string "Not with your puny power!\p"
@@ -297,7 +297,7 @@ VermilionCity_Gym_Text_LtSurgeIntro::
 	.string "The same as I'll do to you!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
 
 VermilionCity_Gym_Text_LtSurgePostBattle::
-	.string "A little word of advice, kid!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lt. Surge:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} A little word of advice, kid!\p"
 	.string "Electricity is sure powerful!\p"
 	.string "But, it's useless against GROUND-\n"
 	.string "type Pokémon!$"

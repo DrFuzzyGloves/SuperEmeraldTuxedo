@@ -115,7 +115,7 @@ FuchsiaCity_Gym_Text_KogaPostBattle::
 	.string "You'll see!$"
 
 FuchsiaCity_Gym_Text_KogaExplainSoulBadge::
-	.string "Now that you have the SOULBADGE,\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Janine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Now that you have the SOULBADGE,\n"
 	.string "the DEFENSE of your Pokémon rises.\p"
 	.string "It also lets you SURF outside of\n"
 	.string "battle.\p"
@@ -127,13 +127,13 @@ FuchsiaCity_Gym_Text_ReceivedTM06FromKoga::
 	.string "from Janine.$"
 
 FuchsiaCity_Gym_Text_KogaExplainTM06::
-	.string "Sealed within that TM06 lies\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Janine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Sealed within that TM06 lies\n"
 	.string "TOXIC!\p"
 	.string "It is a secret technique dating\n"
 	.string "back some four hundred years.$"
 
 FuchsiaCity_Gym_Text_MakeSpaceForThis::
-	.string "Make space for this, child!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Janine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Make space for this, child!$"
 
 FuchsiaCity_Gym_Text_KaydenIntro::
 	.string "Strength isn't the key for Pokémon.\n"

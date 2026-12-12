@@ -356,7 +356,7 @@ RivalsHouse_1F_Text_ShouldGoHomeEverySoOften:
 	.string "worries about you, {PLAYER}{KUN}.$"
 
 RivalsHouse_1F_Text_MayWhoAreYou:
-	.string "Huh?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}May:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Huh?\n"
 	.string "Who… Who are you?\p"
 	.string "… … … … … … … …\n"
 	.string "… … … … … … … …\p"
@@ -380,7 +380,7 @@ RivalsHouse_1F_Text_MayWhoAreYou:
 	.string "{PLAYER}{KUN}, I'll catch you later!$"
 
 RivalsHouse_1F_Text_BrendanWhoAreYou:
-	.string "Hey!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brendan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey!\n"
 	.string "You…\p"
 	.string "Who are you?\p"
 	.string "Oh, you're {PLAYER}, aren't you?\n"

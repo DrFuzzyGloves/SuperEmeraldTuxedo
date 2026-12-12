@@ -31,7 +31,7 @@ AzaleaTown_Gym_Text_GymGuideWin::
 	.string "future of Pokémon is bright!$"
 
 AzaleaTown_Gym_Text_BugsyIntro::
-	.string "I'm Bugsy!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bugsy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Bugsy!\p"
 	.string "I never lose when it comes\n"
 	.string "to bug Pokémon.\p"
 	.string "My research is going to make me the\n"

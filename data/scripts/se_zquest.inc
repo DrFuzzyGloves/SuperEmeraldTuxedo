@@ -1368,7 +1368,7 @@ SE_ZQ_Text_LusamineNihilegoCaught::
 	.string "the other anomalies.$"
 
 SE_ZQ_Text_LusamineAnomalyHints::
-	.string "Other Ultra Beasts may be resting\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lusamine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Other Ultra Beasts may be resting\n"
 	.string "where the land feels strange:\l"
 	.string "A summit, a canyon, the open water…$"
 

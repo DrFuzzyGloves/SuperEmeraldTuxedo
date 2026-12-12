@@ -96,7 +96,7 @@ MediumGraceSeenText::
 	.string "Defeat me if you want a hint!$"
 
 MortyIntroText::
-	.string "Good of you to have come.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Morty:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Good of you to have come.\p"
 	.string "Here in Ecruteak, Pokémon have\n"
 	.string "always been revered.\p"
 	.string "It's said that a rainbow-colored\n"

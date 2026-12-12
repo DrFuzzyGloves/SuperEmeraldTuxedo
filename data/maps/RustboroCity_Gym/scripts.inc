@@ -176,7 +176,7 @@ RustboroCity_Gym_Text_MarcPostBattle:
 	.string "pick the ROCK type at her young age.$"
 
 RustboroCity_Gym_Text_RoxanneIntro:
-	.string "Hello, I am Roxanne, the Rustboro\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Roxanne:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello, I am Roxanne, the Rustboro\n"
 	.string "Pokémon gym leader.\p"
 	.string "I became a gym leader so that I might\n"
 	.string "apply what I learned at the Pokémon\l"
@@ -201,7 +201,7 @@ RustboroCity_Gym_Text_ReceivedStoneBadge:
 	.string "from Roxanne.$"
 
 RustboroCity_Gym_Text_StoneBadgeInfoTakeThis:
-	.string "The Stone Badge heightens the ATTACK\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Roxanne:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Stone Badge heightens the ATTACK\n"
 	.string "power of your Pokémon.\p"
 	.string "It also enables them to use the HM move\n"
 	.string "CUT outside of battle.\p"
@@ -218,7 +218,7 @@ RustboroCity_Gym_Text_ExplainRockTomb:
 	.string "so think before you use it.$"
 
 RustboroCity_Gym_Text_RoxannePostBattle:
-	.string "Since you are so strong, you should\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Roxanne:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Since you are so strong, you should\n"
 	.string "challenge other gym leaders.\p"
 	.string "By battling many trainers, you should\n"
 	.string "learn many things.$"

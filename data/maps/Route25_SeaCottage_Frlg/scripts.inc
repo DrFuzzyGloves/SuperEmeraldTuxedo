@@ -296,7 +296,7 @@ Route25_SeaCottage_Movement_BillExitTeleporter::
 	step_end
 
 Route25_SeaCottage_Text_ImBillHelpMeOutPal::
-	.string "Hiya! I'm a Pokémon…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hiya! I'm a Pokémon…\n"
 	.string "…No I'm not!\p"
 	.string "Call me Bill!\n"
 	.string "I'm a true-blue POKéMANIAC!\p"
@@ -309,7 +309,7 @@ Route25_SeaCottage_Text_ImBillHelpMeOutPal::
 	.string "Help me out here!$"
 
 Route25_SeaCottage_Text_ImBillHelpMeOutLady::
-	.string "Hiya! I'm a Pokémon…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hiya! I'm a Pokémon…\n"
 	.string "…No I'm not!\p"
 	.string "Call me Bill!\n"
 	.string "I'm a true-blue POKéMANIAC!\p"
@@ -322,13 +322,13 @@ Route25_SeaCottage_Text_ImBillHelpMeOutLady::
 	.string "Help me out here!$"
 
 Route25_SeaCottage_Text_RunCellSeparationOnPC::
-	.string "Wait till I get inside the\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Wait till I get inside the\n"
 	.string "TELEPORTER.\p"
 	.string "When I do, go to my PC and run\n"
 	.string "the Cell Separation System.$"
 
 Route25_SeaCottage_Text_NoPleaseChief::
-	.string "No!?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} No!?\n"
 	.string "Now don't be so cold!\p"
 	.string "Come on, you gotta help a guy in\n"
 	.string "deep, deep trouble!\p"
@@ -338,7 +338,7 @@ Route25_SeaCottage_Text_NoPleaseChief::
 	.string "All right!$"
 
 Route25_SeaCottage_Text_NoPleaseBeautiful::
-	.string "No!?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} No!?\n"
 	.string "Now don't be so cold!\p"
 	.string "Come on, you gotta help a guy in\n"
 	.string "deep, deep trouble!\p"
@@ -375,7 +375,7 @@ Route25_SeaCottage_Text_YouveGotTooMuchStuff::
 	.string "You've got too much stuff!$"
 
 Route25_SeaCottage_Text_SSAnnePartyYouGoInstead::
-	.string "That cruise ship S.S. Anne is in\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That cruise ship S.S. Anne is in\n"
 	.string "Vermilion City.\p"
 	.string "I hear there are lots of trainers\n"
 	.string "on board, too.\p"

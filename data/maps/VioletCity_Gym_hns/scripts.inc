@@ -3,7 +3,7 @@ VioletCity_Gym_hns_MapScripts::
 
 
 VioletGym_Text_Falkner_Intro::
-	.string "I'm Falkner, the Violet Pokémon\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Falkner:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Falkner, the Violet Pokémon\n"
 	.string "gym leader!\p"
 	.string "People say you can clip\n"
 	.string "FLYING-type Pokémon's wings\p"

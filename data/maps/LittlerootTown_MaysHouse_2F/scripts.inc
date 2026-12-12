@@ -308,7 +308,7 @@ LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC::
 	end
 
 RivalsHouse_2F_Text_MayWhoAreYou:
-	.string "Huh?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}May:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Huh?\n"
 	.string "Who… Who are you?\p"
 	.string "… … … … … … … …\n"
 	.string "… … … … … … … …\p"
@@ -332,11 +332,11 @@ RivalsHouse_2F_Text_MayWhoAreYou:
 	.string "{PLAYER}{KUN}, I'll catch you later!$"
 
 RivalsHouse_2F_Text_MayGettingReady:
-	.string "Pokémon fully restored!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}May:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Pokémon fully restored!\n"
 	.string "Items ready, and…$"
 
 RivalsHouse_2F_Text_BrendanWhoAreYou:
-	.string "Hey!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brendan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey!\n"
 	.string "You…\p"
 	.string "Who are you?\p"
 	.string "Oh, you're {PLAYER}, aren't you?\n"
@@ -356,7 +356,7 @@ RivalsHouse_2F_Text_BrendanWhoAreYou:
 	.string "Some other time, okay?$"
 
 RivalsHouse_2F_Text_BrendanGettingReady:
-	.string "Pokémon fully restored…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brendan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Pokémon fully restored…\n"
 	.string "Items all packed, and…$"
 
 RivalsHouse_2F_Text_ItsRivalsPokeBall:

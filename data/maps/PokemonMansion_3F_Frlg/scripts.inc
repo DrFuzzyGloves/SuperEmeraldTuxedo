@@ -118,28 +118,28 @@ PokemonMansion_3F_Text_AgathaStory::
 	.string "of life. Funny, isn't it?$"
 
 PokemonMansion_3F_Text_AgathaAsk::
-	.string "My ghosts still need some exercise.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Agatha:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} My ghosts still need some exercise.\n"
 	.string "Will you battle this old lady?$"
 
 PokemonMansion_3F_Text_AgathaIntro::
-	.string "Hah! I may be retired, but I'm no\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Agatha:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hah! I may be retired, but I'm no\n"
 	.string "soft old grandma!\p"
 	.string "Let me show you what my ghosts do\n"
 	.string "when the guests are asleep!$"
 
 PokemonMansion_3F_Text_AgathaDecline::
-	.string "Scared of ghosts? Come back when\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Agatha:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Scared of ghosts? Come back when\n"
 	.string "you've grown a spine.$"
 
 PokemonMansion_3F_Text_AgathaDefeat::
 	.string "Hohoho! You're a special one!$"
 
 PokemonMansion_3F_Text_AgathaPostBattle::
-	.string "That was the most fun I've had\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Agatha:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That was the most fun I've had\n"
 	.string "since we laid the last brick.$"
 
 PokemonMansion_3F_Text_AgathaVictiniHint::
-	.string "By the way, a little guest lives in\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Agatha:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} By the way, a little guest lives in\n"
 	.string "our cellar, and nobody checked it in.\p"
 	.string "It appeared while we rebuilt. Since\n"
 	.string "then, everything has gone well.\p"
@@ -151,7 +151,7 @@ PokemonMansion_3F_Text_AgathaAfter::
 	.string "know. Stay as long as you like.$"
 
 PokemonMansion_3F_Text_AgathaVictiniCaught::
-	.string "Take good care of our little guest.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Agatha:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Take good care of our little guest.\n"
 	.string "You're both welcome here anytime.$"
 
 PokemonMansion_3F_Text_AgathaMaid::

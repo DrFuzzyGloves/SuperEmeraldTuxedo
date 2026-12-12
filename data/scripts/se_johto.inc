@@ -220,7 +220,7 @@ SE_Movement_JasmineLeave:
 	step_end
 
 SE_Text_JasmineWelcome:
-	.string "…Um… Excuse me…\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jasmine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} …Um… Excuse me…\p"
 	.string "Is that… {PLAYER}? It really is you!\p"
 	.string "It's me, Jasmine! We used to play\n"
 	.string "by the LIGHTHOUSE when we were\l"
@@ -293,13 +293,13 @@ SE_EventScript_FalknerGiveTM::
 	end
 
 SE_Text_FalknerIntro:
-	.string "I'm Falkner, the Violet City gym\nleader!\pPeople say you can clip a FLYING-\ntype's wings with a jolt of\lelectricity…\pI won't let anyone say that about\nmy magnificent bird Pokémon!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Falkner:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Falkner, the Violet City gym\nleader!\pPeople say you can clip a FLYING-\ntype's wings with a jolt of\lelectricity…\pI won't let anyone say that about\nmy magnificent bird Pokémon!$"
 
 SE_Text_FalknerDefeat:
 	.string "…Darn! My dad's cherished bird\nPOKéMON… All right. Take this.$"
 
 SE_Text_FalknerPost:
-	.string "There are Pokémon gyms in cities\nall over Johto.\pI'm going to train harder and become\nthe greatest bird master!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Falkner:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} There are Pokémon gyms in cities\nall over Johto.\pI'm going to train harder and become\nthe greatest bird master!$"
 
 SE_Text_ReceivedFalknerBadge:
 	.string "{PLAYER} received the ZEPHYRBADGE\nfrom Falkner.$"
@@ -328,13 +328,13 @@ SE_EventScript_BugsyGiveTM::
 	end
 
 SE_Text_BugsyIntro:
-	.string "I'm Bugsy! I never lose when it\ncomes to bug Pokémon.\pMy research is going to make me the\nauthority on bug Pokémon!\pLet me demonstrate what I've learned\nfrom my studies.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bugsy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Bugsy! I never lose when it\ncomes to bug Pokémon.\pMy research is going to make me the\nauthority on bug Pokémon!\pLet me demonstrate what I've learned\nfrom my studies.$"
 
 SE_Text_BugsyDefeat:
 	.string "Whoa, amazing! You're an expert on\nPOKéMON! My research isn't complete\lyet. OK, you win. Take this badge.$"
 
 SE_Text_BugsyPost:
-	.string "Bug Pokémon are deep. There are\nmany mysteries to be explored.\pStudy your favorites thoroughly.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bugsy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Bug Pokémon are deep. There are\nmany mysteries to be explored.\pStudy your favorites thoroughly.$"
 
 SE_Text_ReceivedBugsyBadge:
 	.string "{PLAYER} received the HIVEBADGE\nfrom Bugsy.$"
@@ -363,13 +363,13 @@ SE_EventScript_WhitneyGiveTM::
 	end
 
 SE_Text_WhitneyIntro:
-	.string "Hi! I'm Whitney!\pEveryone was into Pokémon, so I got\ninto it too! Pokémon are super cute!\pI only use FAIRY-type Pokémon now.\nAren't they the cutest?\pYou want to battle? I'm warning you\n--I'm good!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Whitney:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hi! I'm Whitney!\pEveryone was into Pokémon, so I got\ninto it too! Pokémon are super cute!\pI only use FAIRY-type Pokémon now.\nAren't they the cutest?\pYou want to battle? I'm warning you\n--I'm good!$"
 
 SE_Text_WhitneyDefeat:
 	.string "Waaah! My precious FAIRIES…\n…Sniff… OK, OK. Here's your badge.$"
 
 SE_Text_WhitneyPost:
-	.string "Ah, that was a blast! I can't wait\nto show you how much stronger my\lfairies get next time!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Whitney:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Ah, that was a blast! I can't wait\nto show you how much stronger my\lfairies get next time!$"
 
 SE_Text_ReceivedWhitneyBadge:
 	.string "{PLAYER} received the PLAINBADGE\nfrom Whitney.$"
@@ -414,13 +414,13 @@ SE_EventScript_MortyPost::
 	end
 
 SE_Text_MortyIntro:
-	.string "Good of you to have come.\pHere in Ecruteak, Pokémon have\nbeen revered.\pI've trained here since I was a\nchild, to see what cannot be seen.\pLet me show you what I've learned.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Morty:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Good of you to have come.\pHere in Ecruteak, Pokémon have\nbeen revered.\pI've trained here since I was a\nchild, to see what cannot be seen.\pLet me show you what I've learned.$"
 
 SE_Text_MortyDefeat:
 	.string "I'm not good enough yet…\nAll right. This badge is yours.$"
 
 SE_Text_MortyPost:
-	.string "I see… Your journey has taken you\nto far-away places.\pAnd you have witnessed much more\nthan I have.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Morty:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I see… Your journey has taken you\nto far-away places.\pAnd you have witnessed much more\nthan I have.$"
 
 SE_Text_ReceivedMortyBadge:
 	.string "{PLAYER} received the FOGBADGE\nfrom Morty.$"
@@ -449,13 +449,13 @@ SE_EventScript_ChuckGiveTM::
 	end
 
 SE_Text_ChuckIntro:
-	.string "WAHAHAH!\pSo you've come this far!\pLet me tell you, I'm tough!\pMy Pokémon will crush stones and\nshatter bones! Watch this!\pHah! … … … Let's go!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Chuck:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} WAHAHAH!\pSo you've come this far!\pLet me tell you, I'm tough!\pMy Pokémon will crush stones and\nshatter bones! Watch this!\pHah! … … … Let's go!$"
 
 SE_Text_ChuckDefeat:
 	.string "Wha? Huh? I lost?\nHow about that! You're worthy of\lthe STORMBADGE!$"
 
 SE_Text_ChuckPost:
-	.string "WAHAHAH! I enjoyed battling you!\pBut a loss is a loss!\pFrom now on, I'm going to train\n24 hours a day!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Chuck:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} WAHAHAH! I enjoyed battling you!\pBut a loss is a loss!\pFrom now on, I'm going to train\n24 hours a day!$"
 
 SE_Text_ReceivedChuckBadge:
 	.string "{PLAYER} received the STORMBADGE\nfrom Chuck.$"
@@ -515,13 +515,13 @@ SE_Text_JasmineAfterLeague:
 	.string "I hope you'll visit Olivine again.$"
 
 SE_Text_JasmineIntro:
-	.string "{PLAYER}… You came.\pI've been waiting for this ever\nsince we were little.\pI use the… the clang! STEEL type!\pPlease, show me how strong you've\nbecome. I won't hold back.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jasmine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}… You came.\pI've been waiting for this ever\nsince we were little.\pI use the… the clang! STEEL type!\pPlease, show me how strong you've\nbecome. I won't hold back.$"
 
 SE_Text_JasmineDefeat:
 	.string "…You really are amazing, {PLAYER}.\nPlease take this badge.$"
 
 SE_Text_JasminePost:
-	.string "Fighting you felt like the old days,\nwhen we raced to the LIGHTHOUSE.\pI go up there with Amphy whenever\nthe gym is quiet. Come and find me\lat the top sometime, OK?$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jasmine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Fighting you felt like the old days,\nwhen we raced to the LIGHTHOUSE.\pI go up there with Amphy whenever\nthe gym is quiet. Come and find me\lat the top sometime, OK?$"
 
 SE_Text_ReceivedJasmineBadge:
 	.string "{PLAYER} received the MINERALBADGE\nfrom Jasmine.$"
@@ -550,13 +550,13 @@ SE_EventScript_PryceGiveTM::
 	end
 
 SE_Text_PryceIntro:
-	.string "Pokémon have many experiences in\ntheir lives, just like we do.\pI, too, have seen and suffered\nmuch in my life.\pSince I am your elder, let me show\nyou what I mean.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Pryce:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Pokémon have many experiences in\ntheir lives, just like we do.\pI, too, have seen and suffered\nmuch in my life.\pSince I am your elder, let me show\nyou what I mean.$"
 
 SE_Text_PryceDefeat:
 	.string "Ah, I am impressed by your prowess.\nYou have earned the GLACIERBADGE.$"
 
 SE_Text_PrycePost:
-	.string "When the ice and snow melt, spring\narrives.\pYou and your Pokémon will be\ntogether for many years to come.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Pryce:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} When the ice and snow melt, spring\narrives.\pYou and your Pokémon will be\ntogether for many years to come.$"
 
 SE_Text_ReceivedPryceBadge:
 	.string "{PLAYER} received the GLACIERBADGE\nfrom Pryce.$"
@@ -585,13 +585,13 @@ SE_EventScript_ClairGiveTM::
 	end
 
 SE_Text_ClairIntro:
-	.string "I am Clair.\pThe world's best dragon master.\pI can hold my own against even the\nPOKéMON LEAGUE's Elite Four.\pDo you still want to take me on?\n…Fine. Let's do it!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Clair:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I am Clair.\pThe world's best dragon master.\pI can hold my own against even the\nPOKéMON LEAGUE's Elite Four.\pDo you still want to take me on?\n…Fine. Let's do it!$"
 
 SE_Text_ClairDefeat:
 	.string "I lost?\pI don't believe it. There must be\nsome mistake… Fine. Take the\lRISINGBADGE.$"
 
 SE_Text_ClairPost:
-	.string "With all eight Johto badges, the\nPOKéMON LEAGUE awaits you.\pHead east of New Bark Town, through\nROUTE 27 and the Tohjo Falls.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Clair:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} With all eight Johto badges, the\nPOKéMON LEAGUE awaits you.\pHead east of New Bark Town, through\nROUTE 27 and the Tohjo Falls.$"
 
 SE_Text_ReceivedClairBadge:
 	.string "{PLAYER} received the RISINGBADGE\nfrom Clair.$"
@@ -764,7 +764,7 @@ SE_EventScript_MtSilverRedDefeated::
 	end
 
 SE_Text_MtSilverRedIntro:
-	.string "…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Red:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} …\n"
 	.string "…$"
 
 SE_Text_MtSilverRedDefeat:
@@ -1034,7 +1034,7 @@ SE_Text_MagnetTrainNo:
 	.string "We hope to see you again.$"
 
 SE_Text_MortyRainbowWing:
-	.string "Eight Johto badges…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Morty:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Eight Johto badges…\n"
 	.string "So the legend was true.\p"
 	.string "It is said that Ho-Oh appears\n"
 	.string "before a trainer of true skill.\p"
@@ -1043,12 +1043,12 @@ SE_Text_MortyRainbowWing:
 	.string "I believe it was meant for you.$"
 
 SE_Text_MortyRainbowWingAfter:
-	.string "Take the RAINBOW WING to the top\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Morty:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Take the RAINBOW WING to the top\n"
 	.string "of the Tin Tower.\p"
 	.string "Ho-Oh will be waiting for you.$"
 
 SE_Text_JasmineSilverWing:
-	.string "{PLAYER}… You collected all eight\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jasmine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}… You collected all eight\n"
 	.string "Johto badges. I'm so proud of you.\p"
 	.string "Do you remember the stories we\n"
 	.string "heard as kids, about the guardian\l"
@@ -1058,7 +1058,7 @@ SE_Text_JasmineSilverWing:
 	.string "I want you to have it.$"
 
 SE_Text_JasmineSilverWingAfter:
-	.string "That's the SILVER WING.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jasmine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That's the SILVER WING.\p"
 	.string "They say Lugia sleeps deep inside\n"
 	.string "the Whirl Islands…\p"
 	.string "Maybe it will answer the feather's\n"

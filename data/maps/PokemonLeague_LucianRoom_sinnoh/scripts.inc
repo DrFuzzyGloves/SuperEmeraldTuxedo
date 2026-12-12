@@ -43,14 +43,14 @@ PokemonLeague_LucianRoom_EventScript_Defeated::
 	end
 
 PokemonLeague_LucianRoom_Text_PostBattleSpeech::
-	.string "I'll be reading books until the next\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lucian:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'll be reading books until the next\n"
 	.string "challenger arrives.\p"
 	.string "That will calm my nerves, so that I may\n"
 	.string "deal with all situations without\p"
 	.string "panicking.$"
 
 PokemonLeague_LucianRoom_Text_IntroSpeech::
-	.string "Ah, you timed your arrival well.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lucian:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Ah, you timed your arrival well.\p"
 	.string "I've just finished reading a book, you\n"
 	.string "see.\p"
 	.string "Allow me to introduce myself.\p"

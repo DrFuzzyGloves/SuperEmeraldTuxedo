@@ -113,7 +113,7 @@ SE_BattleTowerSinnoh_BrainReadyMessage_Palmer:
 	return
 
 SE_Text_PalmerOnHisWay:
-	.string "Excuse me, but…\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Palmer:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Excuse me, but…\p"
 	.string "Our TOWER TYCOON, Palmer, is on his\n"
 	.string "way here in hopes of battling you.\p"
 	.string "He should be arriving very shortly.$"
@@ -123,7 +123,7 @@ SE_Text_PalmerReady:
 	.string "Are you prepared?$"
 
 SE_Text_PalmerGreeting:
-	.string "Hey! I'm Palmer, the TOWER TYCOON!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Palmer:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey! I'm Palmer, the TOWER TYCOON!\p"
 	.string "I keep hearing about a trainer who\n"
 	.string "came all the way from Hoenn.\p"
 	.string "Is that really you? Ha! Then I can't\n"
@@ -132,7 +132,7 @@ SE_Text_PalmerGreeting:
 	.string "make my heart pound!$"
 
 SE_Text_PalmerLetsGo:
-	.string "Show me everything you've got!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Palmer:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Show me everything you've got!$"
 
 SE_Text_PalmerSilverWon:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Palmer:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Ha! That was a fantastic\n"
@@ -140,7 +140,7 @@ SE_Text_PalmerSilverWon:
 	.string "Let me see your FRONTIER PASS!$"
 
 SE_Text_PalmerUntilNextTime:
-	.string "Keep on winning, and I'll be back\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Palmer:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Keep on winning, and I'll be back\n"
 	.string "with my true team.\p"
 	.string "See you at the top of the TOWER!$"
 
@@ -151,7 +151,7 @@ SE_Text_PalmerGoldIntro:
 	.string "Pokémon. No holding back!$"
 
 SE_Text_PalmerLetsGoGold:
-	.string "Here I come!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Palmer:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Here I come!$"
 
 SE_Text_PalmerGoldWon:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Palmer:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Bravo! You're the strongest\n"
@@ -159,7 +159,7 @@ SE_Text_PalmerGoldWon:
 	.string "Your FRONTIER PASS, please!$"
 
 SE_Text_PalmerWishBattleAgain:
-	.string "Ha ha! My son Barry is going to be\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Palmer:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Ha ha! My son Barry is going to be\n"
 	.string "so jealous when I tell him about this!\p"
 	.string "Come back anytime. I'd love to battle\n"
 	.string "you again!$"

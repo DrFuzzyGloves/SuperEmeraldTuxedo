@@ -41,13 +41,13 @@ PokemonLeague_AaronRoom_EventScript_Defeated::
 	end
 
 PokemonLeague_AaronRoom_Text_PostBattleSpeech::
-	.string "Go on, go to the next room.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Aaron:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Go on, go to the next room.\p"
 	.string "I'm going to become a top-level trainer\n"
 	.string "who can't be outclassed with\p"
 	.string "my beautiful and tough bug Pokémon!$"
 
 PokemonLeague_AaronRoom_Text_IntroSpeech::
-	.string "Hello! Welcome to the Pokémon League!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Aaron:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello! Welcome to the Pokémon League!\p"
 	.string "I'm Aaron of the Elite Four. It's good\n"
 	.string "to meet you.\p"
 	.string "Oh, I should explain, I'm a huge fan of\n"

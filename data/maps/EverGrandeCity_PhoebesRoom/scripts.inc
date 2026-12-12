@@ -61,7 +61,7 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
-	.string "Ahahaha!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Phoebe:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Ahahaha!\p"
 	.string "I'm Phoebe of the Elite Four.\n"
 	.string "I did my training on Mt. Pyre.\p"
 	.string "While I trained, I gained the ability\n"
@@ -76,7 +76,7 @@ EverGrandeCity_PhoebesRoom_Text_Defeat:
 	.string "I've gone and lost.$"
 
 EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
-	.string "There's a definite bond between you\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Phoebe:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} There's a definite bond between you\n"
 	.string "and your Pokémon, too.\p"
 	.string "I didn't recognize it, so it's only\n"
 	.string "natural that I lost.\p"

@@ -67,7 +67,7 @@ EverGrandeCity_SidneysRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_SidneysRoom_Text_IntroSpeech:
-	.string "Welcome, challenger!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sidney:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Welcome, challenger!\n"
 	.string "I'm Sidney of the Elite Four.\p"
 	.string "I like that look you're giving me.\n"
 	.string "I guess you'll give me a good match.\l"
@@ -81,7 +81,7 @@ EverGrandeCity_SidneysRoom_Text_Defeat:
 	.string "Eh, it was fun, so it doesn't matter.$"
 
 EverGrandeCity_SidneysRoom_Text_PostBattleSpeech:
-	.string "Well, listen to what this loser has\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sidney:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Well, listen to what this loser has\n"
 	.string "to say.\p"
 	.string "You've got what it takes to go far.\n"
 	.string "Now, go on to the next room and enjoy\l"

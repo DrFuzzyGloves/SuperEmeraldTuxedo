@@ -96,7 +96,7 @@ SaffronCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 SaffronCity_Gym_Text_SabrinaIntro::
-	.string "I had a vision of your arrival.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sabrina:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I had a vision of your arrival.\p"
 	.string "I have had psychic powers since\n"
 	.string "I was a child.\p"
 	.string "It started when a spoon I\n"
@@ -113,7 +113,7 @@ SaffronCity_Gym_Text_SabrinaDefeat::
 	.string "MARSHBADGE.$"
 
 SaffronCity_Gym_Text_SabrinaPostBattle::
-	.string "Psychic power isn't something that\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sabrina:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Psychic power isn't something that\n"
 	.string "only a few people have.\p"
 	.string "Everyone has psychic power.\n"
 	.string "People just don't realize it.$"
@@ -132,7 +132,7 @@ SaffronCity_Gym_Text_ReceivedTM04FromSabrina::
 	.string "Sabrina.$"
 
 SaffronCity_Gym_Text_ExplainTM04::
-	.string "TM04 is CALM MIND.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sabrina:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} TM04 is CALM MIND.\p"
 	.string "It makes the Pokémon concentrate\n"
 	.string "to raise both SP. ATK and SP. DEF.$"
 

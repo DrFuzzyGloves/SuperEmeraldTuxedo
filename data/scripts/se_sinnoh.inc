@@ -96,7 +96,7 @@ SE_EventScript_CanalaveDawnScene::
 	end
 
 SE_Text_DawnWelcome:
-	.string "Hi! You must be {PLAYER}!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dawn:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hi! You must be {PLAYER}!\p"
 	.string "I'm DAWN. I help Prof. Rowan with\n"
 	.string "his research.\p"
 	.string "Welcome to Sinnoh! The professor\n"
@@ -222,7 +222,7 @@ SE_Text_RowanIntro:
 	.string "strong, and each holds an EVERSTONE.$"
 
 SE_Text_RowanWhich:
-	.string "Which Pokémon will you take?$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Rowan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Which Pokémon will you take?$"
 
 SE_Text_ChoiceTurtwig:
 	.string "Turtwig$"
@@ -364,7 +364,7 @@ SE_EventScript_LucasVictoryRoadWon::
 	end
 
 SE_Text_LucasSandgemIntro:
-	.string "Hey, you're {PLAYER}, right?\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lucas:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey, you're {PLAYER}, right?\p"
 	.string "I'm Lucas. I help Prof. Rowan\n"
 	.string "with his Pokédex.\p"
 	.string "The professor gave you a Pokémon?\n"
@@ -375,7 +375,7 @@ SE_Text_LucasSandgemDefeat:
 	.string "Wow… That's a champion for you.$"
 
 SE_Text_LucasSandgemAfter:
-	.string "Prof. Rowan gave me a field study:\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lucas:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Prof. Rowan gave me a field study:\n"
 	.string "How Pokémon change between the\l"
 	.string "coast, the cities and the mountains.\p"
 	.string "It's just lab homework for now, but\n"
@@ -383,7 +383,7 @@ SE_Text_LucasSandgemAfter:
 	.string "Next time, I'll be stronger!$"
 
 SE_Text_LucasHearthomeIntro:
-	.string "{PLAYER}! Here in Hearthome?\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lucas:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}! Here in Hearthome?\p"
 	.string "My field study is going great. The\n"
 	.string "same species act differently in the\l"
 	.string "snow, by the sea, in the city…\p"
@@ -394,13 +394,13 @@ SE_Text_LucasHearthomeDefeat:
 	.string "Still not enough…$"
 
 SE_Text_LucasHearthomeAfter:
-	.string "You and your Pokémon really are\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lucas:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You and your Pokémon really are\n"
 	.string "something else.\p"
 	.string "I'll see you near the Pokémon\n"
 	.string "LEAGUE. Don't lose before then!$"
 
 SE_Text_LucasVictoryRoadIntro:
-	.string "There you are, {PLAYER}.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lucas:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} There you are, {PLAYER}.\p"
 	.string "I finished my study. My conclusion:\n"
 	.string "Pokémon grow to fit where they live,\l"
 	.string "and trainers do too.\p"
@@ -413,7 +413,7 @@ SE_Text_LucasVictoryRoadDefeat:
 	.string "…Okay. You win, fair and square.$"
 
 SE_Text_LucasVictoryRoadAfter:
-	.string "Looks like my conclusion holds. I'll\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Lucas:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Looks like my conclusion holds. I'll\n"
 	.string "send it to Prof. Rowan today.\p"
 	.string "Go show the Elite Four and Cynthia\n"
 	.string "what you can do.\p"
@@ -443,13 +443,13 @@ SE_EventScript_RoarkGiveTM::
 	end
 
 SE_Text_RoarkIntro:
-	.string "Welcome! I'm Roark, the\nOREBURGH gym leader.\pI heard a champion was coming.\nMy rock Pokémon are ready!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Roark:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Welcome! I'm Roark, the\nOREBURGH gym leader.\pI heard a champion was coming.\nMy rock Pokémon are ready!$"
 
 SE_Text_RoarkDefeat:
 	.string "Whoa… You're the real deal.\nHere's the Coal Badge!$"
 
 SE_Text_RoarkPost:
-	.string "Rock Pokémon are as tough as the\nOREBURGH MINE. Visit anytime!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Roark:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Rock Pokémon are as tough as the\nOREBURGH MINE. Visit anytime!$"
 
 SE_Text_ReceivedRoarkBadge:
 	.string "{PLAYER} received the Coal Badge\nfrom Roark.$"
@@ -478,13 +478,13 @@ SE_EventScript_GardeniaGiveTM::
 	end
 
 SE_Text_GardeniaIntro:
-	.string "I'm Gardenia, the Eterna Gym leader!\pMy grass Pokémon have grown strong\njust like the Eterna Forest!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gardenia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Gardenia, the Eterna Gym leader!\pMy grass Pokémon have grown strong\njust like the Eterna Forest!$"
 
 SE_Text_GardeniaDefeat:
 	.string "Amazing! You deserve the Forest\nBadge!$"
 
 SE_Text_GardeniaPost:
-	.string "The Eterna Forest is my favorite\nplace. You should visit it!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gardenia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Eterna Forest is my favorite\nplace. You should visit it!$"
 
 SE_Text_ReceivedGardeniaBadge:
 	.string "{PLAYER} received the Forest Badge\nfrom Gardenia.$"
@@ -513,13 +513,13 @@ SE_EventScript_MayleneGiveTM::
 	end
 
 SE_Text_MayleneIntro:
-	.string "I'm Maylene, Veilstone's gym leader.\pI train my body and spirit with my\nfighting Pokémon. Let's go!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Maylene:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Maylene, Veilstone's gym leader.\pI train my body and spirit with my\nfighting Pokémon. Let's go!$"
 
 SE_Text_MayleneDefeat:
 	.string "I lost… Please take the Cobble\nBadge.$"
 
 SE_Text_MaylenePost:
-	.string "I still have a lot to learn.\nThank you for the battle.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Maylene:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I still have a lot to learn.\nThank you for the battle.$"
 
 SE_Text_ReceivedMayleneBadge:
 	.string "{PLAYER} received the Cobble Badge\nfrom Maylene.$"
@@ -548,13 +548,13 @@ SE_EventScript_WakeGiveTM::
 	end
 
 SE_Text_WakeIntro:
-	.string "WAHAHAHA! I'm Crasher Wake!\pMy water Pokémon will wash you\naway! Here comes the wave!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Crasher Wake:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} WAHAHAHA! I'm Crasher Wake!\pMy water Pokémon will wash you\naway! Here comes the wave!$"
 
 SE_Text_WakeDefeat:
 	.string "You crashed right through me!\nThe Fen Badge is yours!$"
 
 SE_Text_WakePost:
-	.string "WAHAHA! What a splash of a battle!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Crasher Wake:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} WAHAHA! What a splash of a battle!$"
 
 SE_Text_ReceivedWakeBadge:
 	.string "{PLAYER} received the Fen Badge\nfrom Wake.$"
@@ -583,13 +583,13 @@ SE_EventScript_FantinaGiveTM::
 	end
 
 SE_Text_FantinaIntro:
-	.string "I am Fantina, Hearthome's gym\nleader.\pMy ghost Pokémon will dance you\ninto defeat!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Fantina:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I am Fantina, Hearthome's gym\nleader.\pMy ghost Pokémon will dance you\ninto defeat!$"
 
 SE_Text_FantinaDefeat:
 	.string "Magnifique! Take the Relic Badge.$"
 
 SE_Text_FantinaPost:
-	.string "Your Pokémon dance beautifully!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Fantina:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your Pokémon dance beautifully!$"
 
 SE_Text_ReceivedFantinaBadge:
 	.string "{PLAYER} received the Relic Badge\nfrom Fantina.$"
@@ -618,13 +618,13 @@ SE_EventScript_ByronGiveTM::
 	end
 
 SE_Text_ByronIntro:
-	.string "I'm Byron, Canalave's gym leader\nand Roark's father!\pMy steel Pokémon are unbreakable!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Byron:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Byron, Canalave's gym leader\nand Roark's father!\pMy steel Pokémon are unbreakable!$"
 
 SE_Text_ByronDefeat:
 	.string "Gwahaha! Splendid! The Mine\nBadge is yours!$"
 
 SE_Text_ByronPost:
-	.string "Tell Roark his father lost to\na great trainer!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Byron:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Tell Roark his father lost to\na great trainer!$"
 
 SE_Text_ReceivedByronBadge:
 	.string "{PLAYER} received the Mine Badge\nfrom Byron.$"
@@ -653,13 +653,13 @@ SE_EventScript_CandiceGiveTM::
 	end
 
 SE_Text_CandiceIntro:
-	.string "I'm Candice, Snowpoint's gym leader!\pFocus! My ice Pokémon are all\nfired up!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Candice:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Candice, Snowpoint's gym leader!\pFocus! My ice Pokémon are all\nfired up!$"
 
 SE_Text_CandiceDefeat:
 	.string "Wow, you're great! Here's the\nICICLE badge!$"
 
 SE_Text_CandicePost:
-	.string "I'll keep focusing hard!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Candice:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'll keep focusing hard!$"
 
 SE_Text_ReceivedCandiceBadge:
 	.string "{PLAYER} received the Icicle Badge\nfrom Candice.$"
@@ -688,13 +688,13 @@ SE_EventScript_VolknerGiveTM::
 	end
 
 SE_Text_VolknerIntro:
-	.string "I'm Volkner, Sunyshore's gym leader.\pI was bored of battles… Show me\nsomething that sparks!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Volkner:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Volkner, Sunyshore's gym leader.\pI was bored of battles… Show me\nsomething that sparks!$"
 
 SE_Text_VolknerDefeat:
 	.string "…That was fun. You earned the\nBEACON badge.$"
 
 SE_Text_VolknerPost:
-	.string "Go on to the Pokémon League.\nCynthia is waiting.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Volkner:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Go on to the Pokémon League.\nCynthia is waiting.$"
 
 SE_Text_ReceivedVolknerBadge:
 	.string "{PLAYER} received the Beacon Badge\nfrom Volkner.$"
@@ -817,7 +817,7 @@ SE_SinnohChampion_Movement_CynthiaExit:
 	step_end
 
 SE_Text_CynthiaIntro:
-	.string "I'm Cynthia, the champion of the\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Cynthia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Cynthia, the champion of the\n"
 	.string "Sinnoh Pokémon League.\p"
 	.string "I heard about you, {PLAYER}. The\n"
 	.string "champion of Hoenn and Johto…\p"

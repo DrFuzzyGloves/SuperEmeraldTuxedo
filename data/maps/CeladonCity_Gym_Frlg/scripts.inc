@@ -84,7 +84,7 @@ CeladonCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 CeladonCity_Gym_Text_ErikaIntro::
-	.string "Hello…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Erika:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello…\n"
 	.string "Lovely weather, isn't it?\l"
 	.string "It's so pleasant…\p"
 	.string "…Oh, dear…\n"
@@ -107,7 +107,7 @@ CeladonCity_Gym_Text_ErikaDefeat::
 	.string "RAINBOWBADGE.$"
 
 CeladonCity_Gym_Text_ErikaPostBattle::
-	.string "You are cataloging Pokémon?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Erika:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You are cataloging Pokémon?\n"
 	.string "I must say I'm impressed.\p"
 	.string "I would never collect Pokémon if\n"
 	.string "they were unattractive.$"

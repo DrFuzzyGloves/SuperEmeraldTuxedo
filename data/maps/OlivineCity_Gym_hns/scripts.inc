@@ -3,7 +3,7 @@ OlivineCity_Gym_hns_MapScripts::
 
 
 OlivineCity_Gym_Text_JasmineSteelTypeIntro::
-	.string "…Thank you for your help at the\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Jasmine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} …Thank you for your help at the\n"
 	.string "LIGHTHOUSE…\p"
 	.string "But this is different.\n"
 	.string "Please allow me to introduce myself.\p"

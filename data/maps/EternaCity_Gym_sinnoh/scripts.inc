@@ -108,7 +108,7 @@ EternaCity_Gym_EventScript_Gardenia::
 	end
 
 EternaCity_Gym_Text_GardeniaPost::
-	.string "Yup! If there's one thing I can tell\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gardenia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Yup! If there's one thing I can tell\n"
 	.string "about you, it's this!\p"
 	.string "You and your Pokémon are gonna get\n"
 	.string "even tougher, and I mean seriously!$"
@@ -160,7 +160,7 @@ EternaCity_Gym_Text_GardeniaDefeat::
 	.string "you this!$"
 
 EternaCity_Gym_Text_GardeniaIntro::
-	.string "You kept me waiting!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gardenia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You kept me waiting!\p"
 	.string "I'm Eterna's gym leader, Gardenia, the\n"
 	.string "Grass-type master!\p"
 	.string "When I first saw you, I was convinced\n"

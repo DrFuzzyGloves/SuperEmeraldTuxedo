@@ -61,7 +61,7 @@ GoldenrodCity_Gym_Text_BeautyVictoriaSeen::
     .string "I like you, but I won't hold back!$"
 
 GoldenrodCity_Gym_Text_WhitneyBefore::
-    .string "Hi! I'm Whitney!\p"
+    .string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Whitney:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hi! I'm Whitney!\p"
     .string "Everyone was into Pokémon, so I got\n"
     .string "into it too!\p"
     .string "Pokémon are super-cute!\p"
