@@ -236,11 +236,11 @@ FuchsiaCity_Gym_Text_GymStatue::
 	.string "Fuchsia POKéMON GYM\n"
 	.string "Leader: Janine\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Red, {RIVAL}$"
 
 FuchsiaCity_Gym_Text_GymStatuePlayerWon::
 	.string "Fuchsia POKéMON GYM\n"
 	.string "Leader: Janine\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}, {PLAYER}$"
+	.string "Red, {RIVAL}, {PLAYER}$"
 

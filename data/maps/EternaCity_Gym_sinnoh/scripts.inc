@@ -263,7 +263,9 @@ EternaCity_Gym_EventScript_GymStatue::
 
 EternaCity_Gym_Text_GymStatue::
 	.string "Eterna City POKéMON GYM\n"
-	.string "Leader: Gardenia$"
+	.string "Leader: Gardenia\p"
+	.string "Certified TRAINERS:\n"
+	.string "Barry, Lucas$"
 
 EternaCity_Gym_EventScript_GymStatuePostVictory::
 	msgbox EternaCity_Gym_Text_GymStatuePlayerWon, MSGBOX_DEFAULT
@@ -274,4 +276,4 @@ EternaCity_Gym_Text_GymStatuePlayerWon::
 	.string "Eterna City POKéMON GYM\n"
 	.string "Leader: Gardenia\p"
 	.string "Certified TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "Barry, Lucas, {PLAYER}$"

@@ -314,7 +314,9 @@ CanalaveCity_Gym_EventScript_PtGymStatue::
 
 CanalaveCity_Gym_Text_PtGymStatue::
 	.string "Canalave City POKéMON GYM\n"
-	.string "Leader: Byron$"
+	.string "Leader: Byron\p"
+	.string "Certified TRAINERS:\n"
+	.string "Barry, Lucas$"
 
 CanalaveCity_Gym_EventScript_PtGymStatueWon::
 	msgbox CanalaveCity_Gym_Text_PtGymStatueWon, MSGBOX_DEFAULT
@@ -325,4 +327,4 @@ CanalaveCity_Gym_Text_PtGymStatueWon::
 	.string "Canalave City POKéMON GYM\n"
 	.string "Leader: Byron\p"
 	.string "Certified TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "Barry, Lucas, {PLAYER}$"

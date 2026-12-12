@@ -851,13 +851,13 @@ CinnabarIsland_Gym_Text_GymStatue::
 	.string "Cinnabar POKéMON GYM\n"
 	.string "Leader: Blaine\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Red, {RIVAL}$"
 
 CinnabarIsland_Gym_Text_GymStatuePlayerWon::
 	.string "Cinnabar POKéMON GYM\n"
 	.string "Leader: Blaine\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}, {PLAYER}$"
+	.string "Red, {RIVAL}, {PLAYER}$"
 
 CinnabarIsland_Gym_Text_PokemonQuizRules::
 	.string "Pokémon Quiz!\p"

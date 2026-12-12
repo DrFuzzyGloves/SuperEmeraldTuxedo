@@ -85,7 +85,9 @@ VioletCity_Gym_EventScript_Statue::
 	end
 
 VioletCity_Gym_Text_GymStatue::
-	.string "Violet City POKéMON GYM$"
+	.string "Violet City POKéMON GYM\p"
+	.string "Falkner's Certified Trainers:\n"
+	.string "Gold$"
 
 VioletCity_Gym_EventScript_Statue2::
 	msgbox VioletCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
@@ -96,4 +98,4 @@ VioletCity_Gym_EventScript_Statue2::
 VioletCity_Gym_Text_GymStatueCertified::
 	.string "Violet City POKéMON GYM\p"
 	.string "Falkner's Certified Trainers:\n"
-	.string "{PLAYER}$"
+	.string "Gold, {PLAYER}$"

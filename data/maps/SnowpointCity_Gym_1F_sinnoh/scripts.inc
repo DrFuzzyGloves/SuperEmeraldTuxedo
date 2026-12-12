@@ -205,7 +205,9 @@ SnowpointCity_Gym_1F_EventScript_PtGymStatue::
 
 SnowpointCity_Gym_1F_Text_PtGymStatue::
 	.string "Snowpoint City POKéMON GYM\n"
-	.string "Leader: Candice$"
+	.string "Leader: Candice\p"
+	.string "Certified TRAINERS:\n"
+	.string "Barry, Lucas$"
 
 SnowpointCity_Gym_1F_EventScript_PtGymStatueWon::
 	msgbox SnowpointCity_Gym_1F_Text_PtGymStatueWon, MSGBOX_DEFAULT
@@ -216,4 +218,4 @@ SnowpointCity_Gym_1F_Text_PtGymStatueWon::
 	.string "Snowpoint City POKéMON GYM\n"
 	.string "Leader: Candice\p"
 	.string "Certified TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "Barry, Lucas, {PLAYER}$"

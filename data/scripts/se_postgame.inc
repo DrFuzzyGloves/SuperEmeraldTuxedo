@@ -1381,7 +1381,7 @@ SE_EventScript_LucasRematchNo::
 	end
 
 SE_Text_OroRematch:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Oro:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey, {PLAYER}! I knew you'd\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey, {PLAYER}! I knew you'd\n"
 	.string "show up here sooner or later.\p"
 	.string "I've been training on Mt. Silver.\n"
 	.string "My team's never been stronger!\p"
@@ -1391,11 +1391,11 @@ SE_Text_OroRematchDefeat:
 	.string "Argh! You're still ahead of me!$"
 
 SE_Text_OroRematchDone:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Oro:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That was awesome! I'll be here\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That was awesome! I'll be here\n"
 	.string "again tomorrow. Don't keep me waiting!$"
 
 SE_Text_OroRematchNo:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Oro:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Huh? Not today? Fine, I'll be\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gold:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Huh? Not today? Fine, I'll be\n"
 	.string "right here!$"
 
 SE_Text_LucasRematch:

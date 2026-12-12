@@ -21,5 +21,5 @@ SE_NewBarkMom_OroOutside_Script::
 SE_NewBarkMom_OroOutside_Text::
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Woman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, hello! You must be the\n"
 	.string "trainer from Hoenn!\p"
-	.string "My son Oro is right outside.\n"
+	.string "My son Gold is right outside.\n"
 	.string "He's been dying to battle you!$"

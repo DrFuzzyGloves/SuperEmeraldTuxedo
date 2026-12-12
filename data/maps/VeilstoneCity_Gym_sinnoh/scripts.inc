@@ -424,7 +424,9 @@ VeilstoneCity_Gym_EventScript_PtGymStatue::
 
 VeilstoneCity_Gym_Text_PtGymStatue::
 	.string "Veilstone City POKéMON GYM\n"
-	.string "Leader: Maylene$"
+	.string "Leader: Maylene\p"
+	.string "Certified TRAINERS:\n"
+	.string "Barry, Lucas$"
 
 VeilstoneCity_Gym_EventScript_PtGymStatueWon::
 	msgbox VeilstoneCity_Gym_Text_PtGymStatueWon, MSGBOX_DEFAULT
@@ -435,4 +437,4 @@ VeilstoneCity_Gym_Text_PtGymStatueWon::
 	.string "Veilstone City POKéMON GYM\n"
 	.string "Leader: Maylene\p"
 	.string "Certified TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "Barry, Lucas, {PLAYER}$"

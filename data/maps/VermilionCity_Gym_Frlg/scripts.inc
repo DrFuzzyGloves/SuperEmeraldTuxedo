@@ -392,13 +392,13 @@ VermilionCity_Gym_Text_GymStatue::
 	.string "Vermilion POKéMON GYM\n"
 	.string "Leader: Lt. Surge\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Red, {RIVAL}$"
 
 VermilionCity_Gym_Text_GymStatuePlayerWon::
 	.string "Vermilion POKéMON GYM\n"
 	.string "Leader: Lt. Surge\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}, {PLAYER}$"
+	.string "Red, {RIVAL}, {PLAYER}$"
 
 VermilionCity_Gym_Text_NopeOnlyTrashHere::
 	.string "Nope!\n"

@@ -247,11 +247,11 @@ SaffronCity_Gym_Text_GymStatue::
 	.string "Saffron POKéMON GYM\n"
 	.string "Leader: Sabrina\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Red, {RIVAL}$"
 
 SaffronCity_Gym_Text_GymStatuePlayerWon::
 	.string "Saffron POKéMON GYM\n"
 	.string "Leader: Sabrina\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}, {PLAYER}$"
+	.string "Red, {RIVAL}, {PLAYER}$"
 

@@ -285,7 +285,9 @@ HearthomeCity_Gym_EventScript_PtGymStatue::
 
 HearthomeCity_Gym_Text_PtGymStatue::
 	.string "Hearthome City POKéMON GYM\n"
-	.string "Leader: Fantina$"
+	.string "Leader: Fantina\p"
+	.string "Certified TRAINERS:\n"
+	.string "Barry, Lucas$"
 
 HearthomeCity_Gym_EventScript_PtGymStatueWon::
 	msgbox HearthomeCity_Gym_Text_PtGymStatueWon, MSGBOX_DEFAULT
@@ -296,7 +298,7 @@ HearthomeCity_Gym_Text_PtGymStatueWon::
 	.string "Hearthome City POKéMON GYM\n"
 	.string "Leader: Fantina\p"
 	.string "Certified TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "Barry, Lucas, {PLAYER}$"
 
 HearthomeCity_Gym_EventScript_HintRoom1::
 	msgbox HearthomeCity_Gym_Text_HintRoom1, MSGBOX_SIGN

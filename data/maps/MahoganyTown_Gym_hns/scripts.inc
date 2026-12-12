@@ -141,7 +141,9 @@ MahoganyTown_Gym_EventScript_Statue::
 	end
 
 MahoganyTown_Gym_Text_GymStatue::
-	.string "Mahogany Town POKéMON GYM$"
+	.string "Mahogany Town POKéMON GYM\p"
+	.string "Pryce's Certified Trainers:\n"
+	.string "Gold$"
 
 MahoganyTown_Gym_EventScript_Statue2::
 	msgbox MahoganyTown_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
@@ -152,4 +154,4 @@ MahoganyTown_Gym_EventScript_Statue2::
 MahoganyTown_Gym_Text_GymStatueCertified::
 	.string "Mahogany Town POKéMON GYM\p"
 	.string "Pryce's Certified Trainers:\n"
-	.string "{PLAYER}$"
+	.string "Gold, {PLAYER}$"

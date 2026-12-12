@@ -136,7 +136,9 @@ BlackthornGym_EventScript_Statue::
 	end
 
 BlackthornGym_Text_GymStatue::
-	.string "Blackthorn City POKéMON GYM$"
+	.string "Blackthorn City POKéMON GYM\p"
+	.string "Clair's Certified Trainers:\n"
+	.string "Gold$"
 
 BlackthornGym_EventScript_Statue2::
 	msgbox BlackthornGym_Text_GymStatueCertified, MSGBOX_DEFAULT
@@ -147,7 +149,7 @@ BlackthornGym_EventScript_Statue2::
 BlackthornGym_Text_GymStatueCertified::
 	.string "Blackthorn City POKéMON GYM\p"
 	.string "Clair's Certified Trainers:\n"
-	.string "{PLAYER}$"
+	.string "Gold, {PLAYER}$"
 
 @ Super Emerald: gym puzzle from Heart & Soul
 BlackthornGym_OnLoad::

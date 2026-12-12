@@ -191,11 +191,11 @@ PewterCity_Gym_Text_GymStatue::
 	.string "Pewter POKéMON GYM\n"
 	.string "Leader: Brock\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Red, {RIVAL}$"
 
 PewterCity_Gym_Text_GymStatuePlayerWon::
 	.string "Pewter POKéMON GYM\n"
 	.string "Leader: Brock\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}, {PLAYER}$"
+	.string "Red, {RIVAL}, {PLAYER}$"
 

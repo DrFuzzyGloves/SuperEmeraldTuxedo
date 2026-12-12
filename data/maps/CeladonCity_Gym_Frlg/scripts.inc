@@ -227,11 +227,11 @@ CeladonCity_Gym_Text_GymStatue::
 	.string "Celadon POKéMON GYM\n"
 	.string "Leader: Erika\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Red, {RIVAL}$"
 
 CeladonCity_Gym_Text_GymStatuePlayerWon::
 	.string "Celadon POKéMON GYM\n"
 	.string "Leader: Erika\p"
 	.string "Winning Trainers:\n"
-	.string "{RIVAL}, {PLAYER}$"
+	.string "Red, {RIVAL}, {PLAYER}$"
 

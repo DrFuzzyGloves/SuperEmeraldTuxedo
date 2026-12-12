@@ -116,7 +116,9 @@ GoldenrodCity_Gym_EventScript_Statue::
 	end
 
 GoldenrodCity_Gym_Text_GymStatue::
-	.string "Goldenrod POKéMON GYM$"
+	.string "Goldenrod POKéMON GYM\p"
+	.string "Whitney's Certified Trainers:\n"
+	.string "Gold$"
 
 GoldenrodCity_Gym_EventScript_Statue2::
 	msgbox GoldenrodCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
@@ -127,4 +129,4 @@ GoldenrodCity_Gym_EventScript_Statue2::
 GoldenrodCity_Gym_Text_GymStatueCertified::
 	.string "Goldenrod City POKéMON GYM\p"
 	.string "Whitney's Certified Trainers:\n"
-	.string "{PLAYER}$"
+	.string "Gold, {PLAYER}$"

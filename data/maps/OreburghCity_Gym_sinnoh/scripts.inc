@@ -112,7 +112,9 @@ OreburghCity_Gym_EventScript_GymStatue::
 
 OreburghCity_Gym_Text_GymStatue::
 	.string "Oreburgh City POKéMON GYM\n"
-	.string "Leader: Roark$"
+	.string "Leader: Roark\p"
+	.string "Certified TRAINERS:\n"
+	.string "Barry, Lucas$"
 
 OreburghCity_Gym_EventScript_GymStatuePostVictory::
 	msgbox OreburghCity_Gym_Text_GymStatuePlayerWon, MSGBOX_DEFAULT
@@ -123,4 +125,4 @@ OreburghCity_Gym_Text_GymStatuePlayerWon::
 	.string "Oreburgh City POKéMON GYM\n"
 	.string "Leader: Roark\p"
 	.string "Certified TRAINERS:\n"
-	.string "{PLAYER}$"
+	.string "Barry, Lucas, {PLAYER}$"

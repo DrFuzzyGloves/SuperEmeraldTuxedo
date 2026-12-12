@@ -4106,3 +4106,12 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
   - A save with every section full: four objectives switched with Left and Right, and each list scrolled to its end with the arrows. The last entry of each section opened: Johto DONE, Terastallization DONE, Restless Spirits DONE, Battle Park LOCKED, Wonder Trade "Ready now: Slateport, Goldenrod".
   - Celadon's TM59 Dragon Pulse bought (4,500 coins). All five Celadon prizes have now been seen in the menu, and one purchase per Game Corner was made in pass 49.
 - Text: Every journal line fits 208 px, and no card has more than four lines.
+
+## Pass 55: Gym statues and Gold's name (12 Dec 2026)
+
+- Forum request (Atis1990): The gym statues should list the other trainers who beat the leaders.
+  - Kanto, seven gyms: "Red, Blue" before your win, "Red, Blue, {PLAYER}" after (Blue through `{RIVAL}`, as before). Viridian, Blue's own gym, keeps "Red".
+  - Johto, eight gyms: "Gold" before the badge, "Gold, {PLAYER}" after. The statue first read only the gym's name.
+  - Sinnoh, eight gyms: "Barry, Lucas" before the badge, "Barry, Lucas, {PLAYER}" after.
+- The Johto rival's in-game name is Gold everywhere: his trainer entries (`trainers_se_johto.party`), his lines in New Bark and in the postgame, his mother's line and the house sign. "Oro" was the Spanish name.
+- `make check-se`: 0 problems. The new lines fit 208 px.

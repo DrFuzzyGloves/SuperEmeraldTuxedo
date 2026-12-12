@@ -895,7 +895,7 @@ SE_EventScript_OroVictoryRoadWon::
 
 SE_Text_OroNewBarkIntro:
 	.string "Hey! You're {PLAYER}, right?\p"
-	.string "I'm Oro. I live here in\n"
+	.string "I'm Gold. I live here in\n"
 	.string "New Bark Town.\p"
 	.string "My mom says your family lived in\n"
 	.string "Olivine before moving to Hoenn.\p"

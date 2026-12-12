@@ -126,7 +126,9 @@ EcruteakCity_Gym_EventScript_Statue::
 	end
 
 EcruteakCity_Gym_Text_GymStatue::
-	.string "Ecruteak City POKéMON GYM$"
+	.string "Ecruteak City POKéMON GYM\p"
+	.string "Morty's Certified Trainers:\n"
+	.string "Gold$"
 
 EcruteakCity_Gym_EventScript_Statue2::
 	msgbox EcruteakCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
@@ -137,4 +139,4 @@ EcruteakCity_Gym_EventScript_Statue2::
 EcruteakCity_Gym_Text_GymStatueCertified::
 	.string "Ecruteak City POKéMON GYM\p"
 	.string "Morty's Certified Trainers:\n"
-	.string "{PLAYER}$"
+	.string "Gold, {PLAYER}$"

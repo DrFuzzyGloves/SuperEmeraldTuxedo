@@ -54,7 +54,7 @@ NewBarkTown_EventScript_PlayersHouseMailbox::
 	end
 
 NewBarkTown_Text_PlayersHouse::
-	.string "Oro's HOUSE$"
+	.string "Gold's HOUSE$"
 
 NewBarkTown_EventScript_ElmsHouseMailbox::
 	msgbox NewBarkTown_Text_ElmsHouse, MSGBOX_SIGN

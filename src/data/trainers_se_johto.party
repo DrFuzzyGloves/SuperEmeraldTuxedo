@@ -465,7 +465,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flash Cannon
 
 === TRAINER_SE_ORO_1_FERALIGATR ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -491,7 +491,7 @@ Level: 52
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_1_MEGANIUM ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -517,7 +517,7 @@ Level: 52
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_1_TYPHLOSION ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -543,7 +543,7 @@ Level: 52
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_2_FERALIGATR ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -573,7 +573,7 @@ Level: 60
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_2_MEGANIUM ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -603,7 +603,7 @@ Level: 60
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_2_TYPHLOSION ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -633,7 +633,7 @@ Level: 60
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_3_FERALIGATR ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -667,7 +667,7 @@ Level: 68
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_3_MEGANIUM ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -701,7 +701,7 @@ Level: 68
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
 === TRAINER_SE_ORO_3_TYPHLOSION ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -1199,7 +1199,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 === TRAINER_SE_ORO_REMATCH_FERALIGATR ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -1266,7 +1266,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Punch
 
 === TRAINER_SE_ORO_REMATCH_MEGANIUM ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male
@@ -1333,7 +1333,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Synthesis
 
 === TRAINER_SE_ORO_REMATCH_TYPHLOSION ===
-Name: Oro
+Name: Gold
 Class: Rival
 Pic: Gold
 Gender: Male

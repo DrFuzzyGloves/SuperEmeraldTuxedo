@@ -144,7 +144,9 @@ AzaleaTown_Gym_EventScript_Statue::
 	end
 
 AzaleaTown_Gym_Text_GymStatue::
-	.string "Azalea POKéMON GYM$"
+	.string "Azalea POKéMON GYM\p"
+	.string "Bugsy's Certified Trainers:\n"
+	.string "Gold$"
 
 AzaleaTown_Gym_EventScript_Statue2::
 	msgbox AzaleaTown_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
@@ -155,7 +157,7 @@ AzaleaTown_Gym_EventScript_Statue2::
 AzaleaTown_Gym_Text_GymStatueCertified::
 	.string "Azalea Town POKéMON GYM\p"
 	.string "Bugsy's Certified Trainers:\n"
-	.string "{PLAYER}$"
+	.string "Gold, {PLAYER}$"
 
 @ Super Emerald: gym puzzle from Heart & Soul
 AzaleaTown_Gym_OnTransition::
