@@ -4065,7 +4065,7 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
   - Kukui with Mina and Mallow won: 2/7, Kiawe next.
   - Mid-Hoenn: Wally's house, Mega Evolution, Wattson's report step, Rydel 1/2 with the Acro errand, Trainer Hill DISCOVERED, Battle Frontier LOCKED, Wonder Trade.
   - Main story complete: NEXT OBJECTIVE shows MAIN STORY COMPLETE, and Main Quests lists everything DONE.
-- Finding (pre-existing, not fixed): A static 2.3 KB array in the test build moved EWRAM. After that, the two "SE forum" double-battle experience tests (`test/battle/exp.c:238`, `:268`) hit `malloc.c:97` (heap block magic) and hung. The journal tests now allocate on the heap, and all tests pass. Something writes past an EWRAM array in that battle path, and it only becomes visible with another layout. Worth tracking down separately.
+- Finding: a static 2.3 KB array in the journal tests made two double-battle experience tests hang. Explained and guarded in pass 53.
 - Source: `test/se_journal.c`, 4 tests.
   - Rocket's appearance and the officer.
   - Kukui's count with trials out of order.
@@ -4078,3 +4078,11 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
 
 - They used generic trainer sprites, so they leave the PWT. They are retired like the generic trainers of pass 43: rank X, no team, never picked. Their entries stay so saved brackets still resolve. Palmer stays in the World Cup.
 - `test/se_pwt_cups.c`: The World Cup picks none of the five.
+
+## Pass 53: IWRAM stack room (12 Dec 2026)
+
+- Cause of the hang seen in pass 51: Test globals go to IWRAM, not EWRAM. The 2.3 KB array pushed the end of `.iwram.bss` up to 0x03007774, so only 1.7 KB was left for the system stack, which starts at 0x03007E40 (`crt0.s`, IWRAM_END - 0x1C0). The AI double-battle path of the two experience tests then ran the stack into the variables. The malloc state was overwritten and the heap check failed. No battle code writes out of bounds.
+- Measured with arrays of 1,152, 1,728 and 2,304 bytes: The tests pass with 2,316 bytes of stack and fail with 1,740. So this path needs about 2 KB, test runner frames included. The largest frames: `BattleAI_DoAIProcessing_PredictedSwitchin` (464 B), `GetMostSuitableMonToSwitchInto` (292), `BtlController_HandleGetMonData` (288), and in tests only `TestRunner_Battle_RecordMessage` (560).
+- The game: The ROM's `.iwram.bss` ends at 0x03006E60, which leaves 4,064 bytes of stack, about twice what this path needs. The bug didn't happen in play.
+- Guard: Both linker scripts (`ld_script_modern.ld`, `ld_script_test.ld`) now refuse to link if less than 3 KB is left for the stack ("IWRAM is too full: less than 3 KB left for the stack"). Checked: The 2,304-byte array now fails to link instead of corrupting memory. The ROM and the test build link normally.
+- Journal: New side quest "The GS Ball" (from the Ruins of Alph to the Ilex Forest shrine; done once the shrine's event is over).

@@ -11,8 +11,7 @@
 // follows the events' own flags and vars.
 
 // Copied out so the result stays valid after the heap buffer is freed. The buffer is not a
-// static array: adding one to the test build moves EWRAM and exposed a heap corruption in
-// two double-battle experience tests (see AUDIT pass 51).
+// static array: test globals live in IWRAM, where the stack needs its room (AUDIT pass 53).
 static struct JournalEntry sFound;
 
 static const struct JournalEntry *FindEntry(const u8 *title)

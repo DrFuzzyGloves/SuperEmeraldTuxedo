@@ -59,6 +59,12 @@ SECTIONS {
         *libc.a:sbrkr.o(COMMON);
     } > IWRAM
 
+    /* Super Emerald: the system stack starts at 0x3007E40 (crt0.s, IWRAM_END - 0x1C0) and grows down
+     * into the end of IWRAM. Keep at least 3 KB free for it: the deepest double-battle path measured
+     * needs about 2 KB (AUDIT pass 53); past this point a build would corrupt memory silently. */
+    __iwram_bss_end = ADDR(.iwram.bss) + SIZEOF(.iwram.bss);
+    ASSERT(__iwram_bss_end <= 0x3007E40 - 0xC00, "IWRAM is too full: less than 3 KB left for the stack")
+
     /* .persistent starts at 0x3007F00 */
     /* WARNING: This is the end of the IRQ stack, if there's too
      * much data it WILL be overwritten. */

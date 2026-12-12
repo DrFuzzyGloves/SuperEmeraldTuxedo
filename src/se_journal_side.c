@@ -181,9 +181,29 @@ static void Side_MegaRing(struct JournalBuilder *b)
     }
 }
 
+static void Side_GSBall(struct JournalBuilder *b)
+{
+    struct JournalEntry *e;
+    bool32 placed = FlagGet(FLAG_SE_GS_BALL_PLACED);
+
+    if (!placed && !CheckBagHasItem(ITEM_GS_BALL, 1))
+        return;
+    e = Add(b, JOURNAL_SECTION_SIDE, COMPOUND_STRING("The GS Ball"));
+    if (FlagGet(FLAG_SE_DONE_CELEBI))
+    {
+        SET(e, "JOHTO · ILEX FOREST", "The shrine of Ilex Forest is quiet\nagain.");
+        Done(e);
+    }
+    else if (placed)
+        SET(e, "JOHTO · ILEX FOREST", "The GS Ball rests in the shrine of\nIlex Forest. Visit the shrine again.");
+    else
+        SET(e, "JOHTO · ILEX FOREST", "You found a strange GS Ball in the\nRuins of Alph. Take it to the old\nshrine in Ilex Forest.");
+}
+
 void SE_Journal_BuildSide(struct JournalBuilder *b)
 {
     Side_MegaRing(b);
+    Side_GSBall(b);
     Side_Kukui(b);
     Side_Magnolia(b);
     Side_Geeta(b);
