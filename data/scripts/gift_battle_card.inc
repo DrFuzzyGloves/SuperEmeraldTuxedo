@@ -10,8 +10,10 @@ MysteryGiftScript_BattleCard::
 	waitmessage
 	waitbuttonpress
 	giveitem ITEM_POTION
-	release
+	vgoto_if_eq VAR_RESULT, FALSE, MysteryGiftScript_BattleCardDone
 	setflag FLAG_MYSTERY_GIFT_DONE
+MysteryGiftScript_BattleCardDone:
+	release
 	end
 
 MysteryGiftScript_BattleCardInfo:
