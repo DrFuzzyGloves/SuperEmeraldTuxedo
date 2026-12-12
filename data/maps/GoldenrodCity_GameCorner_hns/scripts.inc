@@ -51,7 +51,7 @@ GoldenrodCity_GameCorner_EventScript_Gentleman::
 	end
 
 GoldenrodCity_GameCorner_Text_Gentleman::
-    .string "I taught ICE BEAM to my Pokémon.\p"
+    .string "I taught Psychic to my Pokémon.\p"
     .string "It was hard to get enough coins for\n"
     .string "it, but it was worth it.$"
 

@@ -3982,3 +3982,49 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
   - Researcher: Intro, the gift (10 Normal shards), Mewtwo's Tera Type changed from Psychic to Normal (probe), the same type again ("That's already its Tera Type"), cancel in the type menu ("Come back anytime", the gift kept for later).
   - Battle Park: Leon's battle and Hop's battle on the Frontier background.
 - `make check TESTS="SE"`: 120/120. `make check-se`: 0 problems. ROM 99.37% (211,484 bytes free), CRC32 FE7E9678.
+
+## Pass 49: each Game Corner has its own TM prizes (12 Dec 2026)
+
+- Forum report (ModernSilver1): Celadon, Goldenrod and Veilstone shared the same prize clerk, and their TMs repeated Mauville's (Ice Beam, Thunderbolt, Flamethrower). Mauville's Thunderbolt also repeated Wattson's reward in the same city.
+- Rule followed: No TM is offered by two Game Corners, and none is given out in the Game Corner's own region. TMs are reusable, so a second source added nothing.
+
+| Game Corner | Prizes (coins) |
+|---|---|
+| Mauville (Hoenn) | TM84 Poison Jab 3,000, TM81 X-Scissor 3,500, TM35 Flamethrower 4,000, TM53 Energy Ball 4,000, TM79 Dark Pulse 4,000 |
+| Celadon (Kanto) | TM13 Ice Beam 4,000, TM23 Iron Tail 3,500, TM24 Thunderbolt 4,000, TM30 Shadow Ball 4,500, TM59 Dragon Pulse 4,500 |
+| Goldenrod (Johto) | TM29 Psychic 3,500, TM36 Sludge Bomb 3,500, TM80 Rock Slide 3,500, TM89 U-turn 4,000, TM71 Stone Edge 4,500 |
+| Veilstone (Sinnoh) | TM61 Will-O-Wisp 3,000, TM75 Swords Dance 3,500, TM04 Calm Mind 3,500, TM90 Substitute 4,000, TM52 Focus Blast 4,500 |
+
+- Goldenrod and Veilstone have their own clerk scripts (`data/scripts/se_gamecorner.inc`) and menus (MULTI_GAME_CORNER_TMPRIZES_JOHTO and _SINNOH); they reuse Celadon's confirmation and payment.
+- The Goldenrod gentleman who "taught Ice Beam" now taught Psychic.
+- TMs already bought stay in the Bag.
+- Played (headless mGBA): Each clerk's menu with the new list. Mauville: Dark Pulse bought (coins 9,999 → 5,999) and a second prize. Goldenrod: Psychic (9,999 → 6,499). Veilstone: Will-O-Wisp (9,999 → 6,999). Celadon: The list with Dragon Pulse, Ice Beam bought.
+
+## Pass 50: DexNav tells how to sneak up (12 Dec 2026)
+
+- Forum report (Vodde): Every DexNav search ended in "moved too fast", even walking with the frame boost off.
+- Played (headless mGBA, a probe reading the search position): The DexNav works as designed. Within 2 tiles of the Pokémon the player has to sneak (hold A while walking; with Auto Run too, pass 21). Within 4 tiles running or biking fails. Walking normally up to the Pokémon ended the search at 2 tiles; holding A from the start reached it and the battle started.
+- Nothing in the game explained this. The message now says: "The Pokémon got away! / Up close, hold A while you walk to sneak up on it, and don't run." (checked on screen). The DexNav texts say "Pokémon" instead of "POKéMON".
+
+## Pass 49: Game Corner TM prizes without duplicates (12 Dec 2026)
+
+- Forum report (ModernSilver1): the Game Corners sold TMs found elsewhere, for example Thunderbolt at Mauville's Game Corner and from Wattson in New Mauville. Goldenrod and Veilstone also reused Celadon's list.
+- Rule: no TM is offered by two Game Corners, and no Game Corner offers a TM given out in its own region. TMs already bought stay in the Bag.
+
+| Game Corner | Before | Now |
+|---|---|---|
+| Mauville | Double Team, Psychic, Flamethrower, Thunderbolt, Ice Beam | TM84 Poison Jab 3,000, TM81 X-Scissor 3,500, TM35 Flamethrower 4,000, TM53 Energy Ball 4,000, TM79 Dark Pulse 4,000 |
+| Celadon | Ice Beam, Iron Tail, Thunderbolt, Shadow Ball, Flamethrower | Same, with TM59 Dragon Pulse (4,500) in place of Flamethrower |
+| Goldenrod | Celadon's list | TM29 Psychic, TM36 Sludge Bomb, TM80 Rock Slide (3,500 each), TM89 U-turn 4,000, TM71 Stone Edge 4,500 |
+| Veilstone | Celadon's list | TM61 Will-O-Wisp 3,000, TM75 Swords Dance 3,500, TM04 Calm Mind 3,500, TM90 Substitute 4,000, TM52 Focus Blast 4,500 |
+
+- Goldenrod and Veilstone use their own clerk scripts (`data/scripts/se_gamecorner.inc`) and menus (MULTI_GAME_CORNER_TMPRIZES_JOHTO and _SINNOH), with Celadon's confirm and payment steps. The Goldenrod gentleman now taught Psychic, not Ice Beam.
+- Played (headless mGBA, test ROMs with 9,999 coins): The four menus. A purchase in each: Psychic in Goldenrod (6,499 coins left), Will-O-Wisp in Veilstone, Ice Beam in Celadon, Dark Pulse in Mauville (4,000 coins). NO at the confirmation also tried.
+
+## Pass 50: DexNav message on getting too close (12 Dec 2026)
+
+- Forum report (Vodde): tracking always ended with "moved too fast", even after switching to walking.
+- Played with a probe in the search: Walking up normally ends the search 2 tiles from the Pokémon ("moved too fast"). Holding A while walking (creeping) reached the Pokémon and started the battle. Running within 4 tiles also ends it. So DexNav works, but nothing explained the A button.
+- The message now reads "The Pokémon got away!" and then "Up close, hold A while you walk to sneak up on it, and don't run." The other DexNav messages use "Pokémon".
+- Played: The new message after walking up normally (Route 101, Zigzagoon).
+- Passes 49-50: `make check TESTS="SE"` 120/120, `make check-se` 0 problems. ROM 99.37% (210,704 bytes free), CRC32 17C3CE9C.

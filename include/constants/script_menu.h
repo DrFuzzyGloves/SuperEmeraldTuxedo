@@ -169,6 +169,8 @@ enum
     MULTI_HOF_VICTORIES_QUIT,
     MULTI_EGGS_VICTORIES_QUIT,
     MULTI_HOF_EGGS_VICTORIES_QUIT,
+    MULTI_GAME_CORNER_TMPRIZES_JOHTO,  // Super Emerald: Goldenrod's own TM prizes
+    MULTI_GAME_CORNER_TMPRIZES_SINNOH, // Super Emerald: Veilstone's own TM prizes
 };
 
 #define MULTI_NONE 255

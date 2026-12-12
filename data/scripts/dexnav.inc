@@ -33,11 +33,12 @@ sText_NotFoundNearby:
 	.string "Try looking in a different area!$"
 
 sText_TryMovingSlower:
-	.string "The POKéMON got away!\n"
-	.string "Try moving more slowly.$"
+	.string "The Pokémon got away!\p"
+	.string "Up close, hold {A_BUTTON} while you walk\n"
+	.string "to sneak up on it, and don't run.$"
 
 sText_PokemonGotAway:
-	.string "The POKéMON got away!$"
+	.string "The Pokémon got away!$"
 
 sText_LostSignal:
 	.string "There is no reaction.\n"
@@ -45,4 +46,4 @@ sText_LostSignal:
 
 sText_TooDark:
 	.string "It's too dark to search\n"
-	.string "for a POKéMON!$"
+	.string "for a Pokémon!$"

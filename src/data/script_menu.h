@@ -273,11 +273,12 @@ static const struct MenuAction MultichoiceList_GameCornerDolls[] =
 
 static const struct MenuAction MultichoiceList_GameCornerTMs[] =
 {
-    {COMPOUND_STRING("TM32{CLEAR_TO 72}1,500 COINS")},
-    {COMPOUND_STRING("TM29{CLEAR_TO 72}3,500 COINS")},
+    // Super Emerald: TMs no other Game Corner offers and Hoenn doesn't give out
+    {COMPOUND_STRING("TM84{CLEAR_TO 72}3,000 COINS")},
+    {COMPOUND_STRING("TM81{CLEAR_TO 72}3,500 COINS")},
     {COMPOUND_STRING("TM35{CLEAR_TO 72}4,000 COINS")},
-    {COMPOUND_STRING("TM24{CLEAR_TO 72}4,000 COINS")},
-    {COMPOUND_STRING("TM13{CLEAR_TO 72}4,000 COINS")},
+    {COMPOUND_STRING("TM53{CLEAR_TO 72}4,000 COINS")},
+    {COMPOUND_STRING("TM79{CLEAR_TO 72}4,000 COINS")},
     {gText_Exit},
 };
 
@@ -932,7 +933,26 @@ static const struct MenuAction sMultichoiceList_GameCornerTMPrizes[] = {
     {COMPOUND_STRING("TM23{CLEAR_TO 72}{FONT_SMALL}3,500 COINS")},
     {COMPOUND_STRING("TM24{CLEAR_TO 72}{FONT_SMALL}4,000 COINS")},
     {COMPOUND_STRING("TM30{CLEAR_TO 72}{FONT_SMALL}4,500 COINS")},
-    {COMPOUND_STRING("TM35{CLEAR_TO 72}{FONT_SMALL}4,000 COINS")},
+    {COMPOUND_STRING("TM59{CLEAR_TO 72}{FONT_SMALL}4,500 COINS")}, // Super Emerald: Dragon Pulse (Flamethrower is Mauville's)
+    {sText_NoThanks}
+};
+
+// Super Emerald: Goldenrod and Veilstone have their own TM prizes
+static const struct MenuAction sMultichoiceList_GameCornerTMPrizesJohto[] = {
+    {COMPOUND_STRING("TM29{CLEAR_TO 72}{FONT_SMALL}3,500 COINS")},
+    {COMPOUND_STRING("TM36{CLEAR_TO 72}{FONT_SMALL}3,500 COINS")},
+    {COMPOUND_STRING("TM80{CLEAR_TO 72}{FONT_SMALL}3,500 COINS")},
+    {COMPOUND_STRING("TM89{CLEAR_TO 72}{FONT_SMALL}4,000 COINS")},
+    {COMPOUND_STRING("TM71{CLEAR_TO 72}{FONT_SMALL}4,500 COINS")},
+    {sText_NoThanks}
+};
+
+static const struct MenuAction sMultichoiceList_GameCornerTMPrizesSinnoh[] = {
+    {COMPOUND_STRING("TM61{CLEAR_TO 72}{FONT_SMALL}3,000 COINS")},
+    {COMPOUND_STRING("TM75{CLEAR_TO 72}{FONT_SMALL}3,500 COINS")},
+    {COMPOUND_STRING("TM04{CLEAR_TO 72}{FONT_SMALL}3,500 COINS")},
+    {COMPOUND_STRING("TM90{CLEAR_TO 72}{FONT_SMALL}4,000 COINS")},
+    {COMPOUND_STRING("TM52{CLEAR_TO 72}{FONT_SMALL}4,500 COINS")},
     {sText_NoThanks}
 };
 
@@ -1268,6 +1288,8 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_SEAGALLOP_VERMILION]        = MULTICHOICE(sMultichoiceList_SeagallopVermilion),
     [MULTI_GAME_CORNER_POKEMON_PRIZES] = MULTICHOICE(sMultichoiceList_GameCornerPokemonPrizes),
     [MULTI_GAME_CORNER_TMPRIZES]           = MULTICHOICE(sMultichoiceList_GameCornerTMPrizes),
+    [MULTI_GAME_CORNER_TMPRIZES_JOHTO]     = MULTICHOICE(sMultichoiceList_GameCornerTMPrizesJohto),
+    [MULTI_GAME_CORNER_TMPRIZES_SINNOH]    = MULTICHOICE(sMultichoiceList_GameCornerTMPrizesSinnoh),
     [MULTI_GAME_CORNER_BATTLE_ITEM_PRIZES] = MULTICHOICE(sMultichoiceList_GameCornerBattleItemPrizes),
     [MULTI_DEPT_STORE_ELEVATOR]            = MULTICHOICE(sMultichoiceList_DeptStoreElevator),
     [MULTI_GAME_CORNER_COIN_PURCHASE_COUNTER] = MULTICHOICE(sMultichoiceList_GameCornerCoinPurchaseCounter),

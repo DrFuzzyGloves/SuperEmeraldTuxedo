@@ -290,9 +290,9 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_TM30::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_TM35::
-	setvar VAR_TEMP_1, ITEM_TM35
-	setvar VAR_TEMP_2, 4000
-	buffermovename STR_VAR_2, MOVE_FLAMETHROWER
+	setvar VAR_TEMP_1, ITEM_TM_DRAGON_PULSE @ Super Emerald: Flamethrower is Mauville's prize
+	setvar VAR_TEMP_2, 4500
+	buffermovename STR_VAR_2, MOVE_DRAGON_PULSE
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
 	end
 
