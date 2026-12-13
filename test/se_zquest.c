@@ -1,6 +1,7 @@
 #include "global.h"
 #include "test/test.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "battle.h"
 #include "fieldmap.h"
 #include "item.h"
@@ -21,7 +22,6 @@ void SE_ZQ_SensorsChecked(void);
 void SE_ZQ_CheckPractice(void);
 void SE_ZQ_UpdateKiaweVents(void);
 bool32 SE_ZQ_IsObjectHidden(u16 flagId);
-bool32 SE_ShouldHideLegend(u16 flagId);
 
 static void ClearPrima(void)
 {
@@ -60,7 +60,7 @@ TEST("SE Z-quest: continuing an old Cape Brink save replaces the old item ball w
     EXPECT(!SE_RefreshSavedMapObjects());
 }
 
-TEST("SE map saves: Reshiram moves to the coast when continuing a Cinnabar save")
+TEST("SE map saves: Reshiram's old Cinnabar slot is removed safely")
 {
     const u8 group = MAP_GROUP(MAP_CINNABAR_ISLAND);
     const u8 num = MAP_NUM(MAP_CINNABAR_ISLAND);
@@ -69,41 +69,116 @@ TEST("SE map saves: Reshiram moves to the coast when continuing a Cinnabar save"
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(group, num);
     LoadObjEventTemplatesFromHeader();
     struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
-    struct ObjectEventTemplate *reshiram = NULL;
-    struct ObjectEventTemplate *bill = NULL;
-    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+    const u8 oldSlot = 4;
+    for (u32 i = gMapHeader.events->objectEventCount; i > oldSlot; i--)
     {
-        if (templates[i].flagId == FLAG_SE_LEG_RESHIRAM)
-            reshiram = &templates[i];
-        if (templates[i].flagId == FLAG_HIDE_CINNABAR_BILL)
-            bill = &templates[i];
+        templates[i] = templates[i - 1];
+        templates[i].localId++;
     }
-    ASSUME(reshiram != NULL);
-    ASSUME(bill != NULL);
-    const s16 coastX = reshiram->x;
-    const s16 coastY = reshiram->y;
-    reshiram->x = 26;
-    reshiram->y = 21;
-    bill->x = 21;
-    bill->y = 8;
+    const u8 oldLocalId = oldSlot + 1;
+    templates[oldSlot] = (struct ObjectEventTemplate){
+        .localId = oldLocalId,
+        .graphicsId = OBJ_EVENT_GFX_SPECIES(RESHIRAM),
+        .flagId = FLAG_SE_LEG_RESHIRAM,
+        .x = 12,
+        .y = -4,
+    };
+    templates[2].x = 21; // Bill's scripted position
+    for (u32 i = 0; i < 2; i++)
+    {
+        gObjectEvents[i].active = TRUE;
+        gObjectEvents[i].mapGroup = group;
+        gObjectEvents[i].mapNum = num;
+        gObjectEvents[i].localId = oldLocalId + i;
+    }
+    VarSet(VAR_SE_MAPVIEW_VERSION, SE_MAPVIEW_VERSION);
+    FlagSet(FLAG_SE_LEG_RESHIRAM);
+    EXPECT(SE_RefreshSavedMapObjects());
+    EXPECT(!gObjectEvents[0].active);
+    EXPECT(gObjectEvents[1].active);
+    EXPECT_EQ(gObjectEvents[1].localId, oldLocalId);
+    EXPECT_EQ(templates[oldSlot].graphicsId, gMapHeader.events->objectEvents[oldSlot].graphicsId);
+    EXPECT_EQ(templates[2].x, 21);
+    EXPECT(FlagGet(FLAG_SE_LEG_RESHIRAM));
+    EXPECT(!SE_RefreshSavedMapObjects());
+}
+
+TEST("SE map saves: continuing in Kanto Victory Road loads the new Reshiram event")
+{
+    const u8 group = MAP_GROUP(MAP_VICTORY_ROAD_KANTO_B2F_HNS);
+    const u8 num = MAP_NUM(MAP_VICTORY_ROAD_KANTO_B2F_HNS);
+    gSaveBlock1Ptr->location.mapGroup = group;
+    gSaveBlock1Ptr->location.mapNum = num;
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(group, num);
+    LoadObjEventTemplatesFromHeader();
+    struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+    const u8 slot = LOCALID_SE_LEG_RESHIRAM - 1;
+    EXPECT_EQ(templates[slot].flagId, FLAG_SE_LEG_RESHIRAM);
+    memset(&templates[slot], 0, sizeof(templates[slot]));
+    templates[0].x = 123;
+    EXPECT(SE_RefreshSavedMapObjects());
+    EXPECT_EQ(templates[slot].flagId, FLAG_SE_LEG_RESHIRAM);
+    EXPECT_EQ(templates[slot].x, 16);
+    EXPECT_EQ(templates[slot].y, 17);
+    EXPECT_EQ(templates[0].x, 123);
+    EXPECT(!SE_RefreshSavedMapObjects());
+
     gObjectEvents[0].active = TRUE;
     gObjectEvents[0].mapGroup = group;
     gObjectEvents[0].mapNum = num;
-    gObjectEvents[0].localId = reshiram->localId;
-    VarSet(VAR_SE_MAPVIEW_VERSION, 7);
-    EXPECT(SE_RefreshSavedMapObjects());
+    gObjectEvents[0].localId = LOCALID_SE_LEG_RESHIRAM;
+    FlagClear(FLAG_SE_KANTO_CHAMPION);
+    FlagSet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
+    SE_RemoveHiddenSavedLegends();
     EXPECT(!gObjectEvents[0].active);
-    EXPECT_EQ(reshiram->x, coastX);
-    EXPECT_EQ(reshiram->y, coastY);
-    EXPECT_EQ(bill->x, 21);
-    EXPECT_EQ(bill->y, 8);
+}
 
+TEST("SE postgame: visiting legendaries unlock after their host region's League")
+{
+    static const struct {
+        u16 encounter;
+        mapsec_u16_t mapSection;
+        u16 league;
+    } cases[] = {
+        {FLAG_SE_LEG_XERNEAS, MAPSEC_ROUTE_120, FLAG_SYS_GAME_CLEAR},
+        {FLAG_SFR_HIDE_REGIELEKI, MAPSEC_ANCIENT_TOMB, FLAG_SYS_GAME_CLEAR},
+        {FLAG_SE_LEG_KORAIDON, MAPSEC_MT_MORTAR, FLAG_SE_JOHTO_LEAGUE_CLEARED},
+        {FLAG_SE_LEG_TING_LU, MAPSEC_UNION_CAVE, FLAG_SE_JOHTO_LEAGUE_CLEARED},
+        {FLAG_SE_LEG_RESHIRAM, MAPSEC_KANTO_VICTORY_ROAD, FLAG_SE_KANTO_CHAMPION},
+        {FLAG_SE_LEG_COBALION, MAPSEC_ROCK_TUNNEL, FLAG_SE_KANTO_CHAMPION},
+        {FLAG_SE_LEG_ZACIAN, MAPSEC_ETERNA_FOREST, FLAG_SE_SINNOH_LEAGUE_CLEARED},
+        {FLAG_SE_LEG_ARTICUNO_GALAR, MAPSEC_PAL_PARK, FLAG_SE_SINNOH_LEAGUE_CLEARED},
+        {FLAG_SN_HIDE_REGISTEEL, MAPSEC_IRON_RUINS, FLAG_SE_SINNOH_LEAGUE_CLEARED},
+        {FLAG_SN_HIDE_REGIROCK, MAPSEC_ROCK_PEAK_RUINS, FLAG_SE_SINNOH_LEAGUE_CLEARED},
+        {FLAG_SE_LEG_COSMOG, MAPSEC_RUIN_VALLEY, FLAG_SE_SINNOH_LEAGUE_CLEARED},
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(cases); i++)
+    {
+        FlagClear(cases[i].encounter);
+        FlagClear(cases[i].league);
+        EXPECT(SE_ShouldHideLegend(cases[i].encounter, cases[i].mapSection));
+        FlagSet(cases[i].league);
+        EXPECT(!SE_ShouldHideLegend(cases[i].encounter, cases[i].mapSection));
+    }
+
+    FlagClear(FLAG_SE_KANTO_CHAMPION);
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_RESHIRAM, MAPSEC_KANTO_VICTORY_ROAD));
+    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_COSMOG, MAPSEC_RUIN_VALLEY));
+    FlagSet(FLAG_SE_KANTO_CHAMPION);
     FlagSet(FLAG_SE_LEG_RESHIRAM);
-    reshiram->x = 26;
-    reshiram->y = 21;
-    EXPECT(SE_RefreshSavedMapObjects());
-    EXPECT(FlagGet(FLAG_SE_LEG_RESHIRAM));
-    EXPECT(!SE_RefreshSavedMapObjects());
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_RESHIRAM, MAPSEC_KANTO_VICTORY_ROAD));
+    EXPECT(!SE_ShouldHideLegend(FLAG_HIDE_ARTICUNO, MAPSEC_SEAFOAM_ISLANDS));
+    EXPECT(!SE_ShouldHideLegend(FLAG_HIDE_REGICE, MAPSEC_ISLAND_CAVE));
+
+    FlagClear(FLAG_SE_LEG_VICTINI);
+    FlagClear(FLAG_SE_LEG_GOUGING_FIRE);
+    FlagClear(FLAG_SE_SINNOH_LEAGUE_CLEARED);
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_VICTINI, MAPSEC_POKEMON_MANSION));
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_GOUGING_FIRE, MAPSEC_ROUTE_28));
+    FlagSet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
+    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_VICTINI, MAPSEC_POKEMON_MANSION));
+    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_GOUGING_FIRE, MAPSEC_ROUTE_28));
 }
 
 TEST("SE map saves: a cloned object keeps the script of its source on continue")
@@ -197,25 +272,25 @@ TEST("SE Z-quest: trials counted, Tapus and Ultra Beasts wait for Burnet's repor
     FlagClear(FLAG_SE_LEG_NIHILEGO);
     FlagClear(FLAG_SE_LEG_NAGANADEL);
     FlagClear(FLAG_SE_LEG_COSMOG);
-    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_TAPU_KOKO));
-    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_NIHILEGO));
-    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_NAGANADEL));
-    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_COSMOG));
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_TAPU_KOKO, MAPSEC_KINDLE_ROAD));
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_NIHILEGO, MAPSEC_CAPE_BRINK));
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_NAGANADEL, MAPSEC_CANYON_ENTRANCE));
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_COSMOG, MAPSEC_RUIN_VALLEY));
     FlagSet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
-    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_TAPU_KOKO));
-    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_NIHILEGO));
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_TAPU_KOKO, MAPSEC_KINDLE_ROAD));
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_NIHILEGO, MAPSEC_CAPE_BRINK));
     FlagClear(FLAG_SE_SINNOH_LEAGUE_CLEARED);
     EXPECT(!SE_ZQ_IsObjectHidden(FLAG_SE_ZOBJ_LUSAMINE_TOWN));
     EXPECT(SE_ZQ_IsObjectHidden(FLAG_SE_ZOBJ_LUSAMINE_CAPE));
     FlagSet(FLAG_SE_ZQ_REPORTED);
-    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_TAPU_KOKO));
-    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_NIHILEGO));
-    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_NAGANADEL));
-    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_COSMOG));
+    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_TAPU_KOKO, MAPSEC_KINDLE_ROAD));
+    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_NIHILEGO, MAPSEC_CAPE_BRINK));
+    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_NAGANADEL, MAPSEC_CANYON_ENTRANCE));
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_COSMOG, MAPSEC_RUIN_VALLEY));
     FlagSet(FLAG_SE_LEG_TAPU_KOKO);
-    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_TAPU_KOKO));
+    EXPECT(SE_ShouldHideLegend(FLAG_SE_LEG_TAPU_KOKO, MAPSEC_KINDLE_ROAD));
     FlagSet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
-    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_COSMOG));
+    EXPECT(!SE_ShouldHideLegend(FLAG_SE_LEG_COSMOG, MAPSEC_RUIN_VALLEY));
     FlagClear(FLAG_SE_LEG_TAPU_KOKO);
     FlagClear(FLAG_SE_SINNOH_LEAGUE_CLEARED);
     EXPECT(SE_ZQ_IsObjectHidden(FLAG_SE_ZOBJ_LUSAMINE_TOWN));

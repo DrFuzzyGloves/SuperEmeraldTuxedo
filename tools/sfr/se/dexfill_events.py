@@ -18,7 +18,7 @@ fp='include/constants/flags_se_sinnoh.h'; f=open(fp).read()
 if 'FLAG_SE_GIFT_STARTERS_UNOVA' not in f:
     add='\n// National Dex completion (tools/sfr/se/dexfill_events.py)\n'
     for i,s in enumerate(STARTERS): add+='#define FLAG_SE_GIFT_STARTERS_%-10s 0x%X\n'%(s[0],0x3262+i)
-    add+='// Static legendaries: hidden until the Sinnoh League is cleared (see event_object_movement.c)\n'
+    add+='// Static legendary encounter flags. The unlock depends on the encounter map (see SE_ShouldHideLegend).\n'
     add+='#define FLAG_SE_LEGENDS_START                    0x3280\n'
     n=0
     for m,L in PLAN.items():

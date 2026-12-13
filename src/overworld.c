@@ -2321,36 +2321,32 @@ static void ShiftSavedWarp(struct WarpData *warp, u16 savedVersion)
     }
 }
 
-// Version 5: VERMILION CITY lost its second sailor (local id 9; the SEAGALLOP sailor took over his
-// trips), so the objects after him moved down one id. A save made there is renumbered to match.
-#define OLD_VERMILION_SAILOR_ID 9
-static void RemoveOldVermilionSailor(void)
+// Removing a map object shifts every subsequent local ID.
+static void RemoveSavedMapObject(u8 localId)
 {
     u32 i, j;
+    const struct WarpData *location = &gSaveBlock1Ptr->location;
     struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
 
-    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_VERMILION_CITY)
-     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_VERMILION_CITY))
-        return;
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         struct ObjectEvent *obj = &gObjectEvents[i];
         if (!obj->active || obj->isPlayer
-         || obj->mapGroup != MAP_GROUP(MAP_VERMILION_CITY) || obj->mapNum != MAP_NUM(MAP_VERMILION_CITY))
+         || obj->mapGroup != location->mapGroup || obj->mapNum != location->mapNum)
             continue;
-        if (obj->localId == OLD_VERMILION_SAILOR_ID)
+        if (obj->localId == localId)
             obj->active = FALSE;
-        else if (obj->localId > OLD_VERMILION_SAILOR_ID && obj->localId <= OBJECT_EVENT_TEMPLATES_COUNT)
+        else if (obj->localId > localId && obj->localId <= OBJECT_EVENT_TEMPLATES_COUNT)
             obj->localId--;
     }
     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
     {
-        if (templates[i].localId != OLD_VERMILION_SAILOR_ID)
+        if (templates[i].localId != localId)
             continue;
         for (j = i; j + 1 < OBJECT_EVENT_TEMPLATES_COUNT; j++)
         {
             templates[j] = templates[j + 1];
-            if (templates[j].localId > OLD_VERMILION_SAILOR_ID)
+            if (templates[j].localId > localId)
                 templates[j].localId--;
         }
         memset(&templates[OBJECT_EVENT_TEMPLATES_COUNT - 1], 0, sizeof(templates[0]));
@@ -2366,8 +2362,11 @@ static void FixSavedPositionsForMapVersion(void)
 
     if (savedVersion >= SE_MAPVIEW_VERSION)
         return;
-    if (savedVersion < 5)
-        RemoveOldVermilionSailor();
+    // Version 5 removed Vermilion's second sailor, previously local ID 9.
+    if (savedVersion < 5
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_VERMILION_CITY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_VERMILION_CITY))
+        RemoveSavedMapObject(9);
     ShiftSavedWarp(&gSaveBlock1Ptr->continueGameWarp, savedVersion);
     ShiftSavedWarp(&gSaveBlock1Ptr->dynamicWarp, savedVersion);
     ShiftSavedWarp(&gSaveBlock1Ptr->lastHealLocation, savedVersion);
@@ -2412,12 +2411,33 @@ bool32 SE_RefreshSavedMapObjects(void)
     u16 map = ((u8)location->mapGroup << 8) | (u8)location->mapNum;
     bool32 changed = FALSE;
 
-    if (map != MAP_CINNABAR_ISLAND && VarGet(VAR_SE_MAPVIEW_VERSION) >= 6)
+    if (map == MAP_CINNABAR_ISLAND)
+    {
+        for (u32 i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+        {
+            if (templates[i].flagId == FLAG_SE_LEG_RESHIRAM)
+            {
+                RemoveSavedMapObject(templates[i].localId);
+                return TRUE;
+            }
+        }
+        return FALSE;
+    }
+
+    if (map == MAP_VICTORY_ROAD_KANTO_B2F_HNS)
+    {
+        u32 slot = LOCALID_SE_LEG_RESHIRAM - 1;
+        if (templates[slot].localId == LOCALID_SE_LEG_RESHIRAM)
+            return FALSE;
+        CopyMapObjectTemplate(&templates[slot], &events->objectEvents[slot]);
+        return TRUE;
+    }
+
+    if (VarGet(VAR_SE_MAPVIEW_VERSION) >= 6)
         return FALSE;
 
     switch (map)
     {
-    case MAP_CINNABAR_ISLAND:
     case MAP_MT_EMBER_EXTERIOR:
     case MAP_MT_EMBER_SUMMIT:
     case MAP_SIX_ISLAND_RUIN_VALLEY:
@@ -2440,21 +2460,11 @@ bool32 SE_RefreshSavedMapObjects(void)
         struct ObjectEventTemplate *saved = &templates[i];
         u8 objectEventId;
 
-        if (map == MAP_CINNABAR_ISLAND)
-        {
-            // Reshiram keeps its local ID and caught flag when moved. Preserve Bill's scripted position.
-            if (rom == NULL || rom->kind == OBJ_KIND_CLONE || rom->flagId != FLAG_SE_LEG_RESHIRAM
-             || (saved->x == rom->x && saved->y == rom->y))
-                continue;
-        }
-        else
-        {
-            if (rom == NULL && !saved->localId)
-                continue;
-            if (rom != NULL && saved->localId == rom->localId && saved->kind == rom->kind
-             && (rom->kind == OBJ_KIND_CLONE || (saved->graphicsId == rom->graphicsId && saved->flagId == rom->flagId)))
-                continue;
-        }
+        if (rom == NULL && !saved->localId)
+            continue;
+        if (rom != NULL && saved->localId == rom->localId && saved->kind == rom->kind
+         && (rom->kind == OBJ_KIND_CLONE || (saved->graphicsId == rom->graphicsId && saved->flagId == rom->flagId)))
+            continue;
         if (saved->localId && !TryGetObjectEventIdByLocalIdAndMap(saved->localId, location->mapNum, location->mapGroup, &objectEventId))
             gObjectEvents[objectEventId].active = FALSE;
         if (rom != NULL)
@@ -2497,6 +2507,7 @@ void CB2_ContinueSavedGame(void)
     {
         sSpawnRefreshedSavedObjects = SE_RefreshSavedMapObjects();
         LoadSaveblockObjEventScripts();
+        SE_RemoveHiddenSavedLegends();
         RefreshSavedItemBalls(); // Super Emerald: saves from versions with duplicate item balls
         if (FlagGet(FLAG_SFR_DEXNAV_GET)) // Super Emerald: saves from versions without the DexNav detector
             FlagSet(FLAG_SFR_DEXNAV_DETECTOR);

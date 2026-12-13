@@ -168,6 +168,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SE_KH_VictoryRoadKanto_B2F_hns_Potion",
       "flag": "FLAG_SE_KH_ITEM_VICTORYROADKANTO_B2F_HNS_POTION"
+    },
+    {
+      "local_id": "LOCALID_SE_LEG_RESHIRAM",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RESHIRAM)",
+      "x": 16,
+      "y": 17,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SE_EventScript_Leg_RESHIRAM",
+      "flag": "FLAG_SE_LEG_RESHIRAM"
     }
   ],
   "warp_events": [

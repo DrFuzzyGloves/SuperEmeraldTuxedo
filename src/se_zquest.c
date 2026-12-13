@@ -1,6 +1,8 @@
 #include "global.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "fieldmap.h"
+#include "regions.h"
 #include "item.h"
 #include "pokemon.h"
 #include "battle.h"
@@ -234,12 +236,69 @@ static bool32 IsExpeditionLegend(u16 flagId)
     return FALSE;
 }
 
-// Sete's expedition and Sinnoh's other legendary encounters have separate unlocks.
-bool32 SE_ShouldHideLegend(u16 flagId)
+bool32 SE_ShouldHideLegend(u16 flagId, mapsec_u16_t mapSection)
 {
     if (IsExpeditionLegend(flagId))
         return FlagGet(flagId) || !FlagGet(FLAG_SE_ZQ_REPORTED);
-    if (flagId >= FLAG_SE_LEGENDS_START && flagId <= FLAG_SE_LEGENDS_END)
+
+    switch (flagId)
+    {
+    case FLAG_SFR_HIDE_REGIELEKI:
+    case FLAG_SFR_HIDE_REGIDRAGO:
+    case FLAG_SFR_HIDE_REGIGIGAS:
+        return !FlagGet(FLAG_SYS_GAME_CLEAR);
+    case FLAG_HIDE_MOLTRES:
+        return mapSection == MAPSEC_MT_SILVER && !FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED);
+    case FLAG_SN_HIDE_REGISTEEL:
+        return mapSection == MAPSEC_IRON_RUINS && !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
+    case FLAG_SN_HIDE_REGIROCK:
+        return mapSection == MAPSEC_ROCK_PEAK_RUINS && !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
+    case FLAG_SE_LEG_ARTICUNO_GALAR:
+    case FLAG_SE_LEG_ZAPDOS_GALAR:
+    case FLAG_SE_LEG_MOLTRES_GALAR:
         return FlagGet(flagId) || !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
-    return FALSE;
+    // Mythical and non-legendary Paradox encounters keep their original unlock.
+    case FLAG_SE_LEG_VICTINI:
+    case FLAG_SE_LEG_KELDEO:
+    case FLAG_SE_LEG_MELOETTA:
+    case FLAG_SE_LEG_JIRACHI:
+    case FLAG_SE_LEG_DIANCIE:
+    case FLAG_SE_LEG_HOOPA:
+    case FLAG_SE_LEG_VOLCANION:
+    case FLAG_SE_LEG_PECHARUNT:
+    case FLAG_SE_LEG_ZARUDE:
+    case FLAG_SE_LEG_MANAPHY:
+    case FLAG_SE_LEG_MARSHADOW:
+    case FLAG_SE_LEG_ZERAORA:
+    case FLAG_SE_LEG_MAGEARNA:
+    case FLAG_SE_LEG_MELTAN:
+    case FLAG_SE_LEG_MELMETAL:
+    case FLAG_SE_LEG_WALKING_WAKE:
+    case FLAG_SE_LEG_IRON_LEAVES:
+    case FLAG_SE_LEG_IRON_BOULDER:
+    case FLAG_SE_LEG_IRON_CROWN:
+    case FLAG_SE_LEG_RAGING_BOLT:
+    case FLAG_SE_LEG_GOUGING_FIRE:
+        return FlagGet(flagId) || !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
+    }
+
+    if (flagId < FLAG_SE_LEGENDS_START || flagId > FLAG_SE_LEGENDS_END)
+        return FALSE;
+    if (FlagGet(flagId))
+        return TRUE;
+
+    switch (GetRegionForSectionId(mapSection))
+    {
+    case REGION_HOENN:
+        return !FlagGet(FLAG_SYS_GAME_CLEAR);
+    case REGION_JOHTO:
+        return !FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED);
+    case REGION_KANTO:
+        if (GetKantoSubregion(mapSection) == KANTO_SUBREGION_KANTO)
+            return !FlagGet(FLAG_SE_KANTO_CHAMPION);
+        break;
+    default:
+        break;
+    }
+    return !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
 }

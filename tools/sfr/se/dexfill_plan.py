@@ -1,4 +1,4 @@
-# Super Emerald: where each legendary/mythical of the National Dex waits (after the Sinnoh League)
+# Super Emerald: fixed National Dex encounters (see SE_ShouldHideLegend for their unlocks).
 PLAN={
 'PokemonMansion_B1F_Frlg':['VICTINI'],
 'Route25_Frlg':['KELDEO'],
@@ -9,7 +9,7 @@ PLAN={
 'Route9_Frlg':['TORNADUS'],
 'PowerPlant_Frlg':['THUNDURUS'],
 'DiglettsCave_B1F_Frlg':['LANDORUS'],
-'CinnabarIsland_Frlg':['RESHIRAM'],
+'VictoryRoadKanto_B2F_hns':['RESHIRAM'],
 'Route10_Frlg':['ZEKROM'],
 'SeafoamIslands_B4F_Frlg':['KYUREM'],
 'MeteorFalls_1F_1R':['JIRACHI'],

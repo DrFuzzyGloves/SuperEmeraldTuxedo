@@ -104,7 +104,7 @@
 #define FLAG_SE_ITEM_PAL_PARK_GALARICA_WREATH 0x326C
 #define FLAG_SE_ITEM_PAL_PARK_ICE_STONE       0x326D
 #define FLAG_SE_ITEM_PAL_PARK_RAZOR_CLAW      0x326E
-// Static legendaries: hidden until the Sinnoh League is cleared (see event_object_movement.c)
+// Static legendary encounter flags. The unlock depends on the encounter map (see SE_ShouldHideLegend).
 #define FLAG_SE_LEGENDS_START                    0x3280
 #define FLAG_SE_LEG_VICTINI              0x3280
 #define FLAG_SE_LEG_KELDEO               0x3281

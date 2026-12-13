@@ -3162,9 +3162,26 @@ static const struct { u16 flag; u16 var; u8 minStage; u8 maxStage; u16 reqFlag; 
 };
 
 bool32 SE_ZQ_IsObjectHidden(u16 flagId);
-bool32 SE_ShouldHideLegend(u16 flagId);
 bool32 SE_DMAX_IsObjectHidden(u16 flagId);
 bool32 SE_TERA_IsObjectHidden(u16 flagId);
+
+// Continuing a save rebuilds active sprites from the save before normal map spawning.
+void SE_RemoveHiddenSavedLegends(void)
+{
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *obj = &gObjectEvents[i];
+        if (!obj->active || obj->localId == 0 || obj->localId > OBJECT_EVENT_TEMPLATES_COUNT)
+            continue;
+
+        const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(obj->mapGroup, obj->mapNum);
+        const struct ObjectEventTemplate *template = GetObjectEventTemplateByLocalIdAndMap(obj->localId, obj->mapNum, obj->mapGroup);
+        // An older save in adjacent Route 21 can retain the Cinnabar object.
+        if ((header->regionMapSectionId == MAPSEC_CINNABAR_ISLAND && obj->graphicsId == OBJ_EVENT_GFX_SPECIES(RESHIRAM))
+         || (template != NULL && SE_ShouldHideLegend(template->flagId, header->regionMapSectionId)))
+            obj->active = FALSE;
+    }
+}
 
 static bool32 IsObjectTemplateHidden(u16 flagId)
 {
@@ -3193,7 +3210,7 @@ static bool32 IsObjectTemplateHidden(u16 flagId)
         return SE_TERA_IsObjectHidden(flagId);
     if (flagId == FLAG_SE_QUEST_JASMINE_LIGHTHOUSE)
         return !FlagGet(FLAG_JOHTO_BADGE6_GET);
-    if (FlagGet(flagId) || SE_ShouldHideLegend(flagId))
+    if (FlagGet(flagId) || SE_ShouldHideLegend(flagId, gMapHeader.regionMapSectionId))
         return TRUE;
     // Super Emerald: the Mega Stones fall over Hoenn when Steven gives the Mega Ring
     if (flagId >= FLAG_SFR_ITEM_ABOMASITE && flagId <= FLAG_SFR_ITEM_VENUSAURITE && VarGet(VAR_SE_MEGA_RING_STATE) < 2)
