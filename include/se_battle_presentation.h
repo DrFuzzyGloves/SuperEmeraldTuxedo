@@ -15,6 +15,7 @@ void SE_LoadBattleMovePanelPalette(void);
 void SE_DrawBattleCommandButtons(u8 selected);
 bool32 SE_DrawBattleActionPrompt(void);
 void SE_SetBattleMoveCard(u8 slot, enum Type type);
+void SE_SetBattleMoveTypeBadge(enum Type type);
 bool32 SE_HighlightBattleMoveCard(u8 selected);
 bool32 SE_DrawBattleMovePanel(u8 windowId);
 

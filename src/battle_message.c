@@ -36,6 +36,7 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/opponents.h"
+#include "constants/rgb.h"
 #include "constants/species.h"
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
@@ -3902,22 +3903,35 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     }
     if (hasActionPrompt)
     {
-        printerTemplate.x = printerTemplate.currentX = 7;
-        printerTemplate.y = printerTemplate.currentY = 7;
+        printerTemplate.x = printerTemplate.currentX = 9;
+        printerTemplate.y = printerTemplate.currentY = 8;
         printerTemplate.color.foreground = 1;
         printerTemplate.color.background = TEXT_COLOR_TRANSPARENT;
         printerTemplate.color.accent = TEXT_COLOR_TRANSPARENT;
-        printerTemplate.color.shadow = TEXT_COLOR_TRANSPARENT;
+        printerTemplate.color.shadow = 3;
     }
     if (hasMovePanel)
     {
         printerTemplate.y = printerTemplate.currentY = 4;
-        if (windowId == B_WIN_PP || windowId == B_WIN_MOVE_TYPE)
-            printerTemplate.x = printerTemplate.currentX = 4;
+        if (windowId == B_WIN_MOVE_TYPE)
+        {
+            printerTemplate.y = printerTemplate.currentY = 6;
+            printerTemplate.color.foreground = 14;
+            printerTemplate.color.shadow = TEXT_COLOR_TRANSPARENT;
+            printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, 42);
+            printerTemplate.x = printerTemplate.currentX =
+                11 + GetStringCenterAlignXOffsetWithLetterSpacing(printerTemplate.fontId, text, 42, printerTemplate.letterSpacing);
+        }
+        else if (windowId == B_WIN_PP)
+        {
+            printerTemplate.x = printerTemplate.currentX = 6;
+            printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, WindowWidthPx(windowId) - 6);
+        }
         else if (windowId == B_WIN_PP_REMAINING)
         {
-            printerTemplate.fontId = GetFontIdToFit(text, FONT_NARROW, printerTemplate.letterSpacing, 28);
-            printerTemplate.x = printerTemplate.currentX = GetStringRightAlignXOffset(printerTemplate.fontId, text, 28);
+            u32 textWidth = WindowWidthPx(windowId) - 6;
+            printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, textWidth);
+            printerTemplate.x = printerTemplate.currentX = textWidth - GetStringWidth(printerTemplate.fontId, text, printerTemplate.letterSpacing);
         }
     }
 
@@ -3988,10 +4002,26 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     }
 }
 
+void BattlePutMovePpOnWindow(enum BattlerId battler, u8 currentPP, u8 maxPP)
+{
+    enum StringConvertMode mode = SE_UseBattleCommandButtons() ? STR_CONV_MODE_LEFT_ALIGN : STR_CONV_MODE_RIGHT_ALIGN;
+    SetPPNumbersPaletteInMoveSelection(battler);
+    u8 *text = ConvertIntToDecimalStringN(gDisplayedStringBattle, currentPP, mode, 2);
+    *text++ = CHAR_SLASH;
+    ConvertIntToDecimalStringN(text, maxPP, mode, 2);
+    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
+}
+
 void SetPPNumbersPaletteInMoveSelection(enum BattlerId battler)
 {
+    static const u16 sModernPpPalette[] = {
+        RGB(19, 13, 3), RGB(29, 24, 15),
+        RGB(19, 8, 2),  RGB(30, 21, 14),
+        RGB(20, 3, 5),  RGB(30, 20, 23),
+        RGB(7, 7, 10),  RGB(25, 24, 26),
+    };
     struct ChooseMoveStruct *chooseMoveStruct = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
-    const u16 *palPtr = gPPTextPalette;
+    const u16 *palPtr = SE_UseBattleCommandButtons() ? sModernPpPalette : gPPTextPalette;
     u8 var;
 
     if (!gBattleStruct->zmove.viewing)

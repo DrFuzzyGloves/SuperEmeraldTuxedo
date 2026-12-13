@@ -92,6 +92,11 @@ const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment)
 #define COMMAND_SHEET_HEIGHT (8 * COMMAND_HEIGHT)
 #define MOVE_CARD_WIDTH 88
 #define MOVE_CARD_HEIGHT 24
+#define MOVE_DETAILS_WIDTH 64
+#define MOVE_DETAILS_ROW_HEIGHT 24
+#define PP_LABEL_WIDTH 24
+#define MOVE_DETAILS_PALETTE 5
+#define TYPE_BADGE_FILL 9
 
 static const u8 sCommandButtons[] = INCGFX_U8("graphics/battle_interface/modern/commands.png", ".4bpp");
 static const u16 sCommandPalette[] = INCGFX_U16("graphics/battle_interface/modern/commands.pal", ".gbapal");
@@ -109,11 +114,11 @@ bool32 SE_UseBattleCommandButtons(void)
 void SE_LoadBattleMovePanelPalette(void)
 {
     static const u16 sMoveFrameColors[] = {
-        RGB(8, 7, 10), RGB(15, 14, 18), RGB(22, 21, 24),
-        RGB(28, 27, 29), RGB(31, 31, 31), RGB(12, 11, 15),
+        RGB(14, 13, 16), RGB(6, 5, 8), RGB(29, 24, 13),
+        RGB(12, 11, 15), RGB(24, 23, 27), RGB(18, 17, 22),
     };
     if (SE_UseBattleCommandButtons())
-        LoadPalette(sMoveFrameColors, BG_PLTT_ID(5) + 5, sizeof(sMoveFrameColors));
+        LoadPalette(sMoveFrameColors, BG_PLTT_ID(MOVE_DETAILS_PALETTE) + 5, sizeof(sMoveFrameColors));
 }
 
 void SE_DrawBattleCommandButtons(u8 selected)
@@ -172,30 +177,43 @@ static bool32 UseTypeMoveCards(void)
     return SE_UseBattleCommandButtons() && gBattleStruct != NULL && !gBattleStruct->zmove.viewing;
 }
 
+static const u16 sTypeColors[NUMBER_OF_MON_TYPES] = {
+    [TYPE_NORMAL] = RGB(20, 17, 25), [TYPE_FIGHTING] = RGB(28, 12, 6),
+    [TYPE_FLYING] = RGB(19, 20, 30), [TYPE_POISON] = RGB(24, 8, 24),
+    [TYPE_GROUND] = RGB(25, 16, 7), [TYPE_ROCK] = RGB(22, 18, 8),
+    [TYPE_BUG] = RGB(20, 24, 5), [TYPE_GHOST] = RGB(17, 9, 23),
+    [TYPE_STEEL] = RGB(16, 19, 24), [TYPE_FIRE] = RGB(31, 7, 5),
+    [TYPE_WATER] = RGB(6, 18, 30), [TYPE_GRASS] = RGB(9, 25, 8),
+    [TYPE_ELECTRIC] = RGB(30, 25, 5), [TYPE_PSYCHIC] = RGB(31, 10, 19),
+    [TYPE_ICE] = RGB(12, 24, 30), [TYPE_DRAGON] = RGB(15, 11, 29),
+    [TYPE_DARK] = RGB(13, 9, 12), [TYPE_FAIRY] = RGB(30, 16, 24),
+    [TYPE_STELLAR] = RGB(12, 23, 24), [TYPE_MYSTERY] = RGB(13, 12, 17),
+};
+
+void SE_SetBattleMoveTypeBadge(enum Type type)
+{
+    u16 color = sTypeColors[type < NUMBER_OF_MON_TYPES ? type : TYPE_MYSTERY];
+    u16 r = color & 31, g = (color >> 5) & 31, b = color >> 10;
+    // Keep the fill dark enough for white lettering, including Ice and Electric.
+    u16 badgeColors[] = {
+        RGB(r * 3 / 5 + 2, g * 3 / 5 + 2, b * 3 / 5 + 2),
+        RGB(r / 3 + 2, g / 3 + 2, b / 3 + 2),
+    };
+    LoadPalette(badgeColors, BG_PLTT_ID(MOVE_DETAILS_PALETTE) + TYPE_BADGE_FILL, sizeof(badgeColors));
+}
+
 static void LoadMoveCardColors(u8 slot, bool32 selected)
 {
-    static const u16 sTypeColors[NUMBER_OF_MON_TYPES] = {
-        [TYPE_NORMAL] = RGB(20, 17, 25), [TYPE_FIGHTING] = RGB(28, 12, 6),
-        [TYPE_FLYING] = RGB(19, 20, 30), [TYPE_POISON] = RGB(24, 8, 24),
-        [TYPE_GROUND] = RGB(25, 16, 7), [TYPE_ROCK] = RGB(22, 18, 8),
-        [TYPE_BUG] = RGB(20, 24, 5), [TYPE_GHOST] = RGB(17, 9, 23),
-        [TYPE_STEEL] = RGB(16, 19, 24), [TYPE_FIRE] = RGB(31, 7, 5),
-        [TYPE_WATER] = RGB(6, 18, 30), [TYPE_GRASS] = RGB(9, 25, 8),
-        [TYPE_ELECTRIC] = RGB(30, 25, 5), [TYPE_PSYCHIC] = RGB(31, 10, 19),
-        [TYPE_ICE] = RGB(12, 24, 30), [TYPE_DRAGON] = RGB(15, 11, 29),
-        [TYPE_DARK] = RGB(13, 9, 12), [TYPE_FAIRY] = RGB(30, 16, 24),
-        [TYPE_STELLAR] = RGB(12, 23, 24), [TYPE_MYSTERY] = RGB(13, 12, 17),
-    };
     u16 palette[16] = {0};
     u16 color = sTypeColors[sMoveCardTypes[slot]];
     u16 r = color & 31, g = (color >> 5) & 31, b = color >> 10;
 
-    palette[5] = RGB(6, 5, 8);
-    palette[6] = selected ? RGB((r + 31) / 2, (g + 31) / 2, (b + 31) / 2) : color;
-    palette[7] = selected ? RGB(31, 31, 31) : RGB((r + 18) / 2, (g + 18) / 2, (b + 18) / 2);
-    palette[8] = RGB(9, 8, 11);
-    palette[9] = RGB(24, 22, 27);
-    palette[10] = selected ? palette[6] : RGB(r / 2, g / 2, b / 2);
+    palette[5] = RGB(14, 13, 16);
+    palette[6] = selected ? color : RGB((r + 19) / 2, (g + 19) / 2, (b + 21) / 2);
+    palette[7] = selected ? RGB(31, 31, 31) : RGB((r + 28) / 2, (g + 28) / 2, (b + 29) / 2);
+    palette[8] = RGB(11, 10, 14);
+    palette[9] = selected ? RGB(28, 27, 29) : RGB(22, 21, 25);
+    palette[10] = RGB((r + 12) / 2, (g + 11) / 2, (b + 15) / 2);
     palette[13] = RGB(7, 6, 9);
     palette[14] = RGB(31, 31, 31);
     palette[15] = RGB(25, 24, 26);
@@ -233,25 +251,26 @@ bool32 SE_DrawBattleMovePanel(u8 windowId)
     {
         if (!UseTypeMoveCards())
             return FALSE;
+        BlitBitmapToWindow(windowId, sMoveCard, 0, 0, MOVE_CARD_WIDTH, MOVE_CARD_HEIGHT);
         if (sMoveCardTypes[windowId - B_WIN_MOVE_NAME_1] == TYPE_MYSTERY)
-            FillWindowPixelBuffer(windowId, PIXEL_FILL(6));
-        else
-            BlitBitmapToWindow(windowId, sMoveCard, 0, 0, MOVE_CARD_WIDTH, MOVE_CARD_HEIGHT);
+            FillWindowPixelRect(windowId, 6, 7, 4, MOVE_CARD_WIDTH - 14, 15);
         return TRUE;
     }
 
     u32 x = 0;
-    u32 y = 24;
-    u32 width = 32;
+    u32 y = MOVE_DETAILS_ROW_HEIGHT;
+    u32 width = PP_LABEL_WIDTH;
     if (windowId == B_WIN_MOVE_TYPE)
     {
         y = 0;
-        width = 64;
+        width = MOVE_DETAILS_WIDTH;
     }
     else if (windowId == B_WIN_PP_REMAINING)
     {
-        x = 32;
+        x = PP_LABEL_WIDTH;
+        width = MOVE_DETAILS_WIDTH - PP_LABEL_WIDTH;
     }
-    BlitBitmapRectToWindow(windowId, sMoveDetails, x, y, 64, 48, 0, 0, width, 24);
+    BlitBitmapRectToWindow(windowId, sMoveDetails, x, y, MOVE_DETAILS_WIDTH, 2 * MOVE_DETAILS_ROW_HEIGHT,
+                          0, 0, width, MOVE_DETAILS_ROW_HEIGHT);
     return TRUE;
 }

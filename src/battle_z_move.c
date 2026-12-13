@@ -7,6 +7,7 @@
 #include "battle_interface.h"
 #include "battle_message.h"
 #include "battle_z_move.h"
+#include "se_battle_presentation.h"
 #include "battle_scripts.h"
 #include "battle_stat_change.h"
 #include "graphics.h"
@@ -404,22 +405,23 @@ static void ZMoveSelectionDisplayPower(enum Move move, enum Move zMove)
 
 static void ZMoveSelectionDisplayPpNumber(enum BattlerId battler)
 {
-    u8 *txtPtr;
-
     if (gBattleResources->bufferA[battler][2] == TRUE) // Check if we didn't want to display pp number
         return;
 
-    SetPPNumbersPaletteInMoveSelection(battler);
-    txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, 1, STR_CONV_MODE_RIGHT_ALIGN, 2);
-    *(txtPtr)++ = CHAR_SLASH;
-    ConvertIntToDecimalStringN(txtPtr, 1, STR_CONV_MODE_RIGHT_ALIGN, 2);
-    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
+    BattlePutMovePpOnWindow(battler, 1, 1);
 }
 
 static void ZMoveSelectionDisplayMoveType(enum Move zMove, enum BattlerId battler)
 {
     u8 *txtPtr, *end;
     enum Type zMoveType = GetBattleMoveType(zMove);
+
+    if (SE_UseBattleCommandButtons())
+    {
+        SE_SetBattleMoveTypeBadge(zMoveType);
+        BattlePutTextOnWindow(gTypesInfo[zMoveType].name, B_WIN_MOVE_TYPE);
+        return;
+    }
 
     txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
     *(txtPtr)++ = EXT_CTRL_CODE_BEGIN;

@@ -1731,19 +1731,12 @@ static void MoveSelectionDisplayPPString(enum BattlerId battler)
 
 static void MoveSelectionDisplayPPNumber(enum BattlerId battler)
 {
-    u8 *txtPtr;
-    struct ChooseMoveStruct *moveInfo;
-
     if (gBattleResources->bufferA[battler][2] == TRUE) // check if we didn't want to display PP number
         return;
 
-    SetPPNumbersPaletteInMoveSelection(battler);
-    moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
-    txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, moveInfo->currentPP[gMoveSelectionCursor[battler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
-    *(txtPtr)++ = CHAR_SLASH;
-    ConvertIntToDecimalStringN(txtPtr, moveInfo->maxPP[gMoveSelectionCursor[battler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
-
-    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
+    const struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+    u8 slot = gMoveSelectionCursor[battler];
+    BattlePutMovePpOnWindow(battler, moveInfo->currentPP[slot], moveInfo->maxPP[slot]);
 }
 
 static enum Type GetDisplayedMoveType(enum BattlerId battler, enum Move move)
@@ -1787,6 +1780,13 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
 {
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
     enum Type type = GetDisplayedMoveType(battler, moveInfo->moves[gMoveSelectionCursor[battler]]);
+    if (SE_UseBattleCommandButtons())
+    {
+        SE_SetBattleMoveTypeBadge(type);
+        BattlePutTextOnWindow(gTypesInfo[type].name, B_WIN_MOVE_TYPE);
+        return;
+    }
+
     u8 *txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
     u8 *end = StringCopy(txtPtr, gTypesInfo[type].name);
 

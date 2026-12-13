@@ -1040,12 +1040,14 @@ void BattleInitBgsAndWindows(void)
         }
         windows[B_WIN_PP].tilemapLeft = 22;
         windows[B_WIN_PP].tilemapTop = 57;
+        windows[B_WIN_PP].width = 3;
         windows[B_WIN_PP].height = 3;
         windows[B_WIN_PP].baseBlock = 0x2d0;
-        windows[B_WIN_PP_REMAINING].tilemapLeft = 26;
+        windows[B_WIN_PP_REMAINING].tilemapLeft = 25;
         windows[B_WIN_PP_REMAINING].tilemapTop = 57;
+        windows[B_WIN_PP_REMAINING].width = 5;
         windows[B_WIN_PP_REMAINING].height = 3;
-        windows[B_WIN_PP_REMAINING].baseBlock = 0x2dc;
+        windows[B_WIN_PP_REMAINING].baseBlock = 0x2d9;
         windows[B_WIN_MOVE_TYPE].tilemapLeft = 22;
         windows[B_WIN_MOVE_TYPE].tilemapTop = 54;
         windows[B_WIN_MOVE_TYPE].height = 3;
