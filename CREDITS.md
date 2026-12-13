@@ -157,6 +157,7 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - Vol: original menu icons used by Miriam’s branch.
 - Brendan: debug and Safari icons, testing, and fixes for the Safari Zone and Battle Pyramid in Miriam’s branch.
 - Hedara: sprite utilities credited by the upstream menu.
+- Quick menu icons reuse the Town Map, Teachy TV, Repel, and return arrow already in Super Emerald. The Running Shoes sprite comes from the field interface graphics in [pret/pokeheartgold](https://github.com/pret/pokeheartgold/blob/1d3ed07c1eb41af5943ac525e734a7217600e243/files/a/0/1/4).
 
 ### Super Emerald: HGSS-style Kanto trainer sprites
 - "64x64 Trainer Sprites" pack, shrunk by Greenphx from the HeartGold / SoulSilver and Black / White sprites (The Spriters Resource): Karen, Brock, Misty, Lt. Surge, Erika, Sabrina, Blaine, Koga, Bruno

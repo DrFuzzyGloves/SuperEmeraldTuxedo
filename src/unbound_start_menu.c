@@ -73,6 +73,7 @@ static const u32 sIconQuickExit[] = INCBIN_U32("graphics/unbound_start_menu/spri
 static const u32 sIconQuickFly[] = INCBIN_U32("graphics/unbound_start_menu/sprites/quick_fly.4bpp.smol");
 
 static const u16 sIconPalette[] = INCBIN_U16("graphics/unbound_start_menu/sprites/icons.gbapal");
+static const u16 sQuickIconPalette[] = INCBIN_U16("graphics/unbound_start_menu/sprites/quick_icons.gbapal");
 static const u32 sBgTiles[] = INCBIN_U32("graphics/unbound_start_menu/bg/tiles.4bpp.smol");
 static const u16 sBgMap[] = INCBIN_U16("graphics/unbound_start_menu/bg/map.bin");
 static const u16 sBgPalette[] = INCBIN_U16("graphics/unbound_start_menu/bg/14.gbapal");
@@ -432,7 +433,7 @@ static bool32 OpenMenu(const u8 *actions, u8 count, bool32 quick)
         }
     }
 
-    const struct SpritePalette palette = {.data = sIconPalette, .tag = USM_PAL_TAG};
+    const struct SpritePalette palette = {.data = quick ? sQuickIconPalette : sIconPalette, .tag = USM_PAL_TAG};
     sMenu->paletteSlot = LoadSpritePalette(&palette);
     if (!sMenu->count || sMenu->paletteSlot == USM_NO_PALETTE)
         goto fail;

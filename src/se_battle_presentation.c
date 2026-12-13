@@ -500,7 +500,7 @@ const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment, u16 map, en
 #define COMMAND_WIDTH 64
 #define COMMAND_HEIGHT 24
 #define COMMAND_SHEET_WIDTH (2 * COMMAND_WIDTH)
-#define COMMAND_SHEET_HEIGHT (8 * COMMAND_HEIGHT)
+#define COMMAND_SHEET_HEIGHT (4 * COMMAND_HEIGHT)
 #define MOVE_CARD_WIDTH 88
 #define MOVE_CARD_HEIGHT 24
 #define MOVE_DETAILS_WIDTH 64
@@ -553,20 +553,15 @@ void SE_DrawBattleCommandButtons(u8 selected)
         u32 x = (slot & 1) * COMMAND_WIDTH;
         u32 y = (slot >> 1) * COMMAND_HEIGHT;
         u32 srcY = y + (slot == selected ? 2 * COMMAND_HEIGHT : 0);
-        if (labels != 0)
-            srcY += 4 * COMMAND_HEIGHT;
         u32 palette = FIRST_BUTTON_PALETTE + slot;
         LoadPalette(&sCommandPalette[PLTT_ID(slot)], BG_PLTT_ID(palette), PLTT_SIZE_4BPP);
         BlitBitmapRectToWindow(B_WIN_ACTION_MENU, sCommandButtons,
                               x, srcY, COMMAND_SHEET_WIDTH, COMMAND_SHEET_HEIGHT,
                               x, y, COMMAND_WIDTH, COMMAND_HEIGHT);
-        if (labels != 0)
-        {
-            s32 textX = x + GetStringCenterAlignXOffset(FONT_NARROW, sLabels[labels][slot], COMMAND_WIDTH);
-            AddTextPrinterParameterized4(B_WIN_ACTION_MENU, FONT_NARROW, textX, y + 4,
-                                        0, 0, slot == selected ? sSelectedColor : sIdleColor,
-                                        TEXT_SKIP_DRAW, sLabels[labels][slot]);
-        }
+        s32 textX = x + GetStringCenterAlignXOffset(FONT_NARROW, sLabels[labels][slot], COMMAND_WIDTH);
+        AddTextPrinterParameterized4(B_WIN_ACTION_MENU, FONT_NARROW, textX, y + 4,
+                                    0, 0, slot == selected ? sSelectedColor : sIdleColor,
+                                    TEXT_SKIP_DRAW, sLabels[labels][slot]);
         PutWindowRectTilemapOverridePalette(B_WIN_ACTION_MENU, x / 8, y / 8,
                                             COMMAND_WIDTH / 8, COMMAND_HEIGHT / 8, palette);
     }
