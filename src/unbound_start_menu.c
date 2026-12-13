@@ -3,7 +3,6 @@
 #include "global.h"
 #include "battle_pyramid.h"
 #include "bg.h"
-#include "datetime.h"
 #include "decompress.h"
 #include "event_data.h"
 #include "field_weather.h"
@@ -253,17 +252,19 @@ static void DrawClock(void)
         [WEEKDAY_THU] = COMPOUND_STRING("Thu"), [WEEKDAY_FRI] = COMPOUND_STRING("Fri"),
         [WEEKDAY_SAT] = COMPOUND_STRING("Sat"),
     };
-    struct DateTime time;
+    u8 day;
+    enum Weekday weekday;
     u8 buffer[24];
+    u8 *end = buffer;
     RtcCalcLocalTime();
-    ConvertTimeToDateTime(&time, &gLocalTime);
-    u8 *end = StringCopy(buffer, sDays[time.dayOfWeek % WEEKDAY_COUNT]);
-    end = StringCopy(end, COMPOUND_STRING(" "));
-    end = ConvertIntToDecimalStringN(end, time.day, STR_CONV_MODE_LEADING_ZEROS, 2);
-    end = StringCopy(end, COMPOUND_STRING(", "));
-    end = ConvertIntToDecimalStringN(end, time.hour, STR_CONV_MODE_LEADING_ZEROS, 2);
-    end = StringCopy(end, COMPOUND_STRING(":"));
-    ConvertIntToDecimalStringN(end, time.minute, STR_CONV_MODE_LEADING_ZEROS, 2);
+    if (RtcGetCalendarDate(&day, &weekday))
+    {
+        end = StringCopy(end, sDays[weekday]);
+        end = StringCopy(end, COMPOUND_STRING(" "));
+        end = ConvertIntToDecimalStringN(end, day, STR_CONV_MODE_LEADING_ZEROS, 2);
+        end = StringCopy(end, COMPOUND_STRING(", "));
+    }
+    FormatDecimalTimeWithoutSeconds(end, gLocalTime.hours, gLocalTime.minutes, TRUE);
     PrintWindow(USM_CLOCK, buffer, -1);
 }
 

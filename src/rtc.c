@@ -320,6 +320,23 @@ void RtcCalcLocalTime(void)
     RtcCalcTimeDifference(&sRtc, &gLocalTime, &gSaveBlock2Ptr->localTimeOffset);
 }
 
+bool32 RtcGetCalendarDate(u8 *day, enum Weekday *weekday)
+{
+    // Use the last RTC sample. The saved offset makes localTime.days a gameplay counter.
+    u32 year = ConvertBcdToBinary(sRtc.year);
+    u32 month = ConvertBcdToBinary(sRtc.month);
+    u32 dayOfMonth = ConvertBcdToBinary(sRtc.day);
+    if ((RtcGetErrorStatus() & (RTC_INIT_ERROR | RTC_ERR_FLAG_MASK))
+     || year > 99 || month < MONTH_JAN || month > MONTH_DEC
+     || dayOfMonth == 0 || dayOfMonth > sNumDaysInMonths[month - 1] + (month == MONTH_FEB && IsLeapYear(year)))
+        return FALSE;
+
+    // ConvertDateToDayCount counts 1 January 2000 as day 1.
+    *day = dayOfMonth;
+    *weekday = (gGen3Epoch.dayOfWeek + ConvertDateToDayCount(year, month, dayOfMonth) - 1) % WEEKDAY_COUNT;
+    return TRUE;
+}
+
 bool8 IsBetweenHours(s32 hours, s32 begin, s32 end)
 {
     if (end < begin)
