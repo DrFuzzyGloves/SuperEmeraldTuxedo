@@ -5,6 +5,7 @@
 #include "bg.h"
 #include "datetime.h"
 #include "decompress.h"
+#include "event_data.h"
 #include "field_weather.h"
 #include "gba/io_reg.h"
 #include "gpu_regs.h"
@@ -26,7 +27,10 @@
 #include "window.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_pyramid.h"
+#include "constants/flags.h"
+#include "constants/script_menu.h"
 #include "constants/songs.h"
+#include "constants/vars.h"
 
 #define USM_ICON_COUNT 6
 #define USM_ICON_Y 128
@@ -38,6 +42,8 @@
 #define USM_BG_PALETTE 14
 #define USM_NO_PALETTE 0xff
 #define USM_PAL_TAG (0x1000 | BLEND_IMMUNE_FLAG)
+#define USM_QUICK_ACTION(action) (MENU_ACTION_COUNT + (action))
+#define USM_ACTION_COUNT USM_QUICK_ACTION(SE_QUICK_MENU_COUNT)
 
 enum
 {
@@ -60,6 +66,11 @@ static const u32 sIconRetire[] = INCBIN_U32("graphics/unbound_start_menu/sprites
 static const u32 sIconDebug[] = INCBIN_U32("graphics/unbound_start_menu/sprites/debug.4bpp.smol");
 static const u32 sIconArrow[] = INCBIN_U32("graphics/unbound_start_menu/sprites/arrow.4bpp.smol");
 static const u32 sIconHand[] = INCBIN_U32("graphics/unbound_start_menu/sprites/hand.4bpp.smol");
+static const u32 sIconQuickPC[] = INCBIN_U32("graphics/unbound_start_menu/sprites/quick_pc.4bpp.smol");
+static const u32 sIconQuickRun[] = INCBIN_U32("graphics/unbound_start_menu/sprites/quick_run.4bpp.smol");
+static const u32 sIconQuickRepel[] = INCBIN_U32("graphics/unbound_start_menu/sprites/quick_repel.4bpp.smol");
+static const u32 sIconQuickExit[] = INCBIN_U32("graphics/unbound_start_menu/sprites/quick_exit.4bpp.smol");
+static const u32 sIconQuickFly[] = INCBIN_U32("graphics/unbound_start_menu/sprites/quick_fly.4bpp.smol");
 
 static const u16 sIconPalette[] = INCBIN_U16("graphics/unbound_start_menu/sprites/icons.gbapal");
 static const u32 sBgTiles[] = INCBIN_U32("graphics/unbound_start_menu/bg/tiles.4bpp.smol");
@@ -73,7 +84,7 @@ static const struct
 {
     const u32 *gfx;
     const u8 *label;
-} sIcons[MENU_ACTION_COUNT] = {
+} sIcons[USM_ACTION_COUNT] = {
     [MENU_ACTION_POKEDEX] = {sIconPokedex, COMPOUND_STRING("Pokédex")},
     [MENU_ACTION_POKEMON] = {sIconParty, COMPOUND_STRING("Pokémon")},
     [MENU_ACTION_BAG] = {sIconBag, COMPOUND_STRING("Bag")},
@@ -88,10 +99,15 @@ static const struct
     [MENU_ACTION_PYRAMID_BAG] = {sIconBag, COMPOUND_STRING("Bag")},
     [MENU_ACTION_DEBUG] = {sIconDebug, COMPOUND_STRING("Debug")},
     [MENU_ACTION_DEXNAV] = {sIconDexNav, COMPOUND_STRING("DexNav")},
+    [USM_QUICK_ACTION(SE_QUICK_MENU_PC)] = {sIconQuickPC, COMPOUND_STRING("PC Boxes")},
+    [USM_QUICK_ACTION(SE_QUICK_MENU_RUN)] = {sIconQuickRun, COMPOUND_STRING("Run: Off")},
+    [USM_QUICK_ACTION(SE_QUICK_MENU_REPEL)] = {sIconQuickRepel, COMPOUND_STRING("Repel: Off")},
+    [USM_QUICK_ACTION(SE_QUICK_MENU_EXIT)] = {sIconQuickExit, COMPOUND_STRING("Exit")},
+    [USM_QUICK_ACTION(SE_QUICK_MENU_FLY)] = {sIconQuickFly, COMPOUND_STRING("Fly")},
 };
 
-#define USM_ARROW MENU_ACTION_COUNT
-#define USM_HAND (MENU_ACTION_COUNT + 1)
+#define USM_ARROW USM_ACTION_COUNT
+#define USM_HAND (USM_ACTION_COUNT + 1)
 #define USM_TILE_TAG(id) (0x1000 + (id))
 
 static const struct OamData sIconOam = {
@@ -114,7 +130,7 @@ struct UsmState
 {
     u16 oldMap[USM_BANNER_HEIGHT][USM_BANNER_WIDTH];
     u16 oldPalette[16];
-    struct SpriteTemplate templates[MENU_ACTION_COUNT + 2];
+    struct SpriteTemplate templates[USM_ACTION_COUNT + 2];
     u8 actions[MENU_ACTION_COUNT];
     u8 windows[USM_WINDOW_COUNT];
     u8 sprites[USM_ICON_COUNT];
@@ -126,6 +142,7 @@ struct UsmState
     u8 offset;
     u8 phase;
     bool8 moving;
+    bool8 quick;
     bool8 bannerLoaded;
     bool8 flash;
     u16 oldDispCnt;
@@ -134,6 +151,7 @@ struct UsmState
 
 static EWRAM_DATA struct UsmState *sMenu;
 static EWRAM_DATA u8 sLastActionPlusOne;
+static EWRAM_DATA u8 sLastQuickActionPlusOne;
 
 STATIC_ASSERT(sizeof(gSaveBlock3Ptr->seStartMenuOrder) == MENU_ACTION_COUNT, StartMenuOrderSize);
 
@@ -161,6 +179,29 @@ static u8 *GetSavedOrder(void)
         seen |= 1u << order[i];
     }
     return order;
+}
+
+static void GetQuickOrder(u8 *order)
+{
+    static const u8 sDefaultQuickOrder[] = {
+        USM_QUICK_ACTION(SE_QUICK_MENU_PC), USM_QUICK_ACTION(SE_QUICK_MENU_RUN),
+        USM_QUICK_ACTION(SE_QUICK_MENU_REPEL), USM_QUICK_ACTION(SE_QUICK_MENU_FLY),
+        USM_QUICK_ACTION(SE_QUICK_MENU_EXIT),
+    };
+    u16 packed = VarGet(VAR_SE_QUICK_MENU_ORDER);
+    u32 seen = 0;
+    for (u32 i = 0; i < SE_QUICK_MENU_COUNT; i++)
+    {
+        u8 action = packed & 7;
+        if (action >= SE_QUICK_MENU_COUNT || (seen & (1u << action)))
+        {
+            memcpy(order, sDefaultQuickOrder, sizeof(sDefaultQuickOrder));
+            return;
+        }
+        order[i] = USM_QUICK_ACTION(action);
+        seen |= 1u << action;
+        packed >>= 3;
+    }
 }
 
 static void PrintWindow(u8 index, const u8 *text, int x)
@@ -294,7 +335,13 @@ static bool32 DrawIcons(void)
         gSprites[sMenu->arrows[1]].invisible = sMenu->offset + count >= sMenu->count;
 
     FillWindowPixelBuffer(sMenu->windows[USM_LABEL], PIXEL_FILL(11));
-    PrintWindow(USM_LABEL, sIcons[sMenu->actions[sMenu->selected]].label, -1);
+    u8 action = sMenu->actions[sMenu->selected];
+    const u8 *label = sIcons[action].label;
+    if (action == USM_QUICK_ACTION(SE_QUICK_MENU_RUN) && FlagGet(FLAG_SE_AUTO_RUN))
+        label = COMPOUND_STRING("Run: On");
+    else if (action == USM_QUICK_ACTION(SE_QUICK_MENU_REPEL) && FlagGet(FLAG_SE_INFINITE_REPEL))
+        label = COMPOUND_STRING("Repel: On");
+    PrintWindow(USM_LABEL, label, -1);
     return TRUE;
 }
 
@@ -343,8 +390,11 @@ static bool32 DrawBanner(void)
     return TRUE;
 }
 
-bool32 Usm_Open(const u8 *actions, u8 count)
+static bool32 OpenMenu(const u8 *actions, u8 count, bool32 quick)
 {
+    if (sMenu != NULL)
+        return FALSE;
+
     sMenu = AllocZeroed(sizeof(*sMenu));
     if (sMenu == NULL)
         return FALSE;
@@ -352,16 +402,30 @@ bool32 Usm_Open(const u8 *actions, u8 count)
     memset(sMenu->sprites, MAX_SPRITES, sizeof(sMenu->sprites));
     memset(sMenu->arrows, MAX_SPRITES, sizeof(sMenu->arrows));
     sMenu->hand = MAX_SPRITES;
+    sMenu->quick = quick;
 
-    const u8 *order = GetSavedOrder();
-    for (u32 i = 0; i < MENU_ACTION_COUNT; i++)
+    u8 quickOrder[SE_QUICK_MENU_COUNT];
+    const u8 *order;
+    if (quick)
+    {
+        GetQuickOrder(quickOrder);
+        order = quickOrder;
+    }
+    else
+    {
+        order = GetSavedOrder();
+    }
+
+    u32 orderCount = quick ? SE_QUICK_MENU_COUNT : MENU_ACTION_COUNT;
+    u8 lastAction = quick ? sLastQuickActionPlusOne : sLastActionPlusOne;
+    for (u32 i = 0; i < orderCount; i++)
     {
         u8 action = order[i];
         for (u32 j = 0; j < count; j++)
         {
             if (actions[j] != action || sIcons[action].gfx == NULL)
                 continue;
-            if (action + 1 == sLastActionPlusOne)
+            if (action + 1 == lastAction)
                 sMenu->selected = sMenu->count;
             sMenu->actions[sMenu->count++] = action;
             break;
@@ -404,6 +468,21 @@ fail:
     return FALSE;
 }
 
+bool32 Usm_Open(const u8 *actions, u8 count)
+{
+    return OpenMenu(actions, count, FALSE);
+}
+
+bool32 Usm_OpenQuick(bool32 canFly)
+{
+    static const u8 sQuickActions[] = {
+        USM_QUICK_ACTION(SE_QUICK_MENU_PC), USM_QUICK_ACTION(SE_QUICK_MENU_RUN),
+        USM_QUICK_ACTION(SE_QUICK_MENU_REPEL), USM_QUICK_ACTION(SE_QUICK_MENU_EXIT),
+        USM_QUICK_ACTION(SE_QUICK_MENU_FLY),
+    };
+    return OpenMenu(sQuickActions, ARRAY_COUNT(sQuickActions) - !canFly, TRUE);
+}
+
 bool32 Usm_IsOpen(void)
 {
     return sMenu != NULL;
@@ -411,10 +490,22 @@ bool32 Usm_IsOpen(void)
 
 static void SwapOrder(u8 old, u8 next)
 {
-    u8 *saved = GetSavedOrder();
+    u8 quickOrder[SE_QUICK_MENU_COUNT];
+    u8 *saved;
+    if (sMenu->quick)
+    {
+        GetQuickOrder(quickOrder);
+        saved = quickOrder;
+    }
+    else
+    {
+        saved = GetSavedOrder();
+    }
+
+    u32 count = sMenu->quick ? SE_QUICK_MENU_COUNT : MENU_ACTION_COUNT;
     u8 a = 0;
     u8 b = 0;
-    for (u32 i = 0; i < MENU_ACTION_COUNT; i++)
+    for (u32 i = 0; i < count; i++)
     {
         if (saved[i] == sMenu->actions[old])
             a = i;
@@ -426,16 +517,25 @@ static void SwapOrder(u8 old, u8 next)
     saved[b] = first;
     sMenu->actions[next] = sMenu->actions[old];
     sMenu->actions[old] = saved[a];
+
+    if (sMenu->quick)
+    {
+        u16 packed = 0;
+        for (u32 i = 0; i < count; i++)
+            packed |= (saved[i] - MENU_ACTION_COUNT) << (3 * i);
+        VarSet(VAR_SE_QUICK_MENU_ORDER, packed);
+    }
 }
 
-enum StartMenuAction Usm_HandleInput(void)
+static u8 HandleInput(void)
 {
     u8 selected = sMenu->selected;
     struct Sprite *sprite = &gSprites[sMenu->sprites[selected - sMenu->offset]];
     sMenu->phase += 5;
     sprite->y2 = sMenu->moving ? 0 : Sin(sMenu->phase, 2);
 
-    if (JOY_NEW(START_BUTTON) || (!sMenu->moving && JOY_NEW(B_BUTTON)))
+    if (JOY_NEW(START_BUTTON) || (sMenu->quick && JOY_NEW(L_BUTTON))
+     || (!sMenu->moving && JOY_NEW(B_BUTTON)))
         return MENU_ACTION_EXIT;
     if ((!sMenu->moving && JOY_NEW(SELECT_BUTTON)) || (sMenu->moving && JOY_NEW(A_BUTTON | B_BUTTON | SELECT_BUTTON)))
     {
@@ -451,8 +551,11 @@ enum StartMenuAction Usm_HandleInput(void)
     }
     if (!sMenu->moving && JOY_NEW(A_BUTTON))
     {
-        enum StartMenuAction action = sMenu->actions[selected];
-        sLastActionPlusOne = action + 1;
+        u8 action = sMenu->actions[selected];
+        if (sMenu->quick)
+            sLastQuickActionPlusOne = action + 1;
+        else
+            sLastActionPlusOne = action + 1;
         return action;
     }
 
@@ -485,6 +588,21 @@ enum StartMenuAction Usm_HandleInput(void)
         }
     }
     return MENU_ACTION_NONE;
+}
+
+enum StartMenuAction Usm_HandleInput(void)
+{
+    return HandleInput();
+}
+
+u8 Usm_HandleQuickInput(void)
+{
+    u8 action = HandleInput();
+    if (action == MENU_ACTION_NONE)
+        return MENU_ACTION_NONE;
+    if (action == MENU_ACTION_EXIT)
+        return MULTI_B_PRESSED;
+    return action - MENU_ACTION_COUNT;
 }
 
 void Usm_Close(void)

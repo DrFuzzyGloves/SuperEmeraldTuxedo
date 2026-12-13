@@ -1,30 +1,30 @@
 @ Super Emerald: L-button quick menu (Portable PC, Auto Run, Infinite Repel).
 SE_EventScript_QuickMenu::
 	lockall
-	dynmultipush SE_Text_QuickMenuPC, 0
+	dynmultipush SE_Text_QuickMenuPC, SE_QUICK_MENU_PC
 	goto_if_set FLAG_SE_AUTO_RUN, SE_EventScript_QuickMenuRunOn
-	dynmultipush SE_Text_QuickMenuRunOff, 1
+	dynmultipush SE_Text_QuickMenuRunOff, SE_QUICK_MENU_RUN
 	goto SE_EventScript_QuickMenuRepel
 SE_EventScript_QuickMenuRunOn::
-	dynmultipush SE_Text_QuickMenuRunOn, 1
+	dynmultipush SE_Text_QuickMenuRunOn, SE_QUICK_MENU_RUN
 SE_EventScript_QuickMenuRepel::
 	goto_if_set FLAG_SE_INFINITE_REPEL, SE_EventScript_QuickMenuRepelOn
-	dynmultipush SE_Text_QuickMenuRepelOff, 2
+	dynmultipush SE_Text_QuickMenuRepelOff, SE_QUICK_MENU_REPEL
 	goto SE_EventScript_QuickMenuShow
 SE_EventScript_QuickMenuRepelOn::
-	dynmultipush SE_Text_QuickMenuRepelOn, 2
+	dynmultipush SE_Text_QuickMenuRepelOn, SE_QUICK_MENU_REPEL
 SE_EventScript_QuickMenuShow::
 	special SE_CanQuickFly
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_QuickMenuShowList
-	dynmultipush SE_Text_QuickMenuFly, 4
+	dynmultipush SE_Text_QuickMenuFly, SE_QUICK_MENU_FLY
 SE_EventScript_QuickMenuShowList::
-	dynmultipush SE_Text_QuickMenuExit, 3
+	dynmultipush SE_Text_QuickMenuExit, SE_QUICK_MENU_EXIT
 	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_SE_QUICK_MENU
 	switch VAR_RESULT
-	case 0, SE_EventScript_QuickMenuPC
-	case 1, SE_EventScript_QuickMenuToggleRun
-	case 2, SE_EventScript_QuickMenuToggleRepel
-	case 4, SE_EventScript_QuickMenuFly
+	case SE_QUICK_MENU_PC, SE_EventScript_QuickMenuPC
+	case SE_QUICK_MENU_RUN, SE_EventScript_QuickMenuToggleRun
+	case SE_QUICK_MENU_REPEL, SE_EventScript_QuickMenuToggleRepel
+	case SE_QUICK_MENU_FLY, SE_EventScript_QuickMenuFly
 	releaseall
 	end
 

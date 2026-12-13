@@ -23,8 +23,10 @@ enum StartMenuAction
 };
 
 bool32 Usm_Open(const u8 *actions, u8 count);
+bool32 Usm_OpenQuick(bool32 canFly);
 bool32 Usm_IsOpen(void);
 enum StartMenuAction Usm_HandleInput(void);
+u8 Usm_HandleQuickInput(void);
 void Usm_Close(void);
 
 #endif
