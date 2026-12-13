@@ -243,10 +243,6 @@ bool32 SE_ShouldHideLegend(u16 flagId, mapsec_u16_t mapSection)
 
     switch (flagId)
     {
-    case FLAG_SFR_HIDE_REGIELEKI:
-    case FLAG_SFR_HIDE_REGIDRAGO:
-    case FLAG_SFR_HIDE_REGIGIGAS:
-        return !FlagGet(FLAG_SYS_GAME_CLEAR);
     case FLAG_HIDE_MOLTRES:
         return mapSection == MAPSEC_MT_SILVER && !FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED);
     case FLAG_SN_HIDE_REGISTEEL:
