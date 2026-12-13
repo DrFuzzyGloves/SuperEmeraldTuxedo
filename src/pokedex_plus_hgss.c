@@ -1251,7 +1251,8 @@ static void CreateStatBarsBg(void) //stat bars background text
 // Hack to destroy sprites when a Pokémon data is being loaded in
 static bool32 IsMonInfoBeingLoaded(void)
 {
-    return (gSprites[sPokedexView->selectedMonSpriteId].callback == SpriteCB_MoveMonForInfoScreen);
+    u16 spriteId = sPokedexView->selectedMonSpriteId;
+    return spriteId < MAX_SPRITES && gSprites[spriteId].callback == SpriteCB_MoveMonForInfoScreen;
 }
 static void SpriteCB_StatBars(struct Sprite *sprite)
 {

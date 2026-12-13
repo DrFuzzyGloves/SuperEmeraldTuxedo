@@ -1500,6 +1500,9 @@ void CB2_OpenPokedex(void)
 static void CB2_Pokedex(void)
 {
     RunTasks();
+    // The close task can free the Pokédex view while its sprite callbacks still exist.
+    if (gMain.callback2 != CB2_Pokedex)
+        return;
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
@@ -1712,6 +1715,7 @@ static void Task_ClosePokedex(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
+        SetVBlankCallback(NULL);
         gSaveBlock2Ptr->pokedex.mode = sPokedexView->dexMode;
         if (!IsNationalPokedexEnabled())
             gSaveBlock2Ptr->pokedex.mode = DEX_MODE_HOENN;
