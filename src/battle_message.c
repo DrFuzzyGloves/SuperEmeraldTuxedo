@@ -3872,6 +3872,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
 
     bool32 hasMovePanel = FALSE;
     bool32 hasActionPrompt = FALSE;
+    bool32 hasMessageFrame = (windowId & ~B_WIN_COPYTOVRAM) == B_WIN_MSG && SE_UseBattleCommandButtons();
     if (windowId & B_WIN_COPYTOVRAM)
     {
         windowId &= ~B_WIN_COPYTOVRAM;
@@ -3879,7 +3880,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     }
     else
     {
-        FillWindowPixelBuffer(windowId, textInfo[windowId].fillValue);
+        FillWindowPixelBuffer(windowId, hasMessageFrame ? PIXEL_FILL(SE_BATTLE_MESSAGE_FILL_COLOR) : textInfo[windowId].fillValue);
         hasMovePanel = SE_DrawBattleMovePanel(windowId);
         hasActionPrompt = windowId == B_WIN_ACTION_PROMPT && SE_DrawBattleActionPrompt();
         copyToVram = TRUE;
@@ -3896,6 +3897,13 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     printerTemplate.letterSpacing = textInfo[windowId].letterSpacing;
     printerTemplate.lineSpacing = textInfo[windowId].lineSpacing;
     printerTemplate.color = textInfo[windowId].color;
+    if (hasMessageFrame)
+    {
+        printerTemplate.x = printerTemplate.currentX = 1;
+        printerTemplate.color.background = SE_BATTLE_MESSAGE_FILL_COLOR;
+        printerTemplate.color.accent = SE_BATTLE_MESSAGE_FILL_COLOR;
+        printerTemplate.color.shadow = 3;
+    }
     if (hasMovePanel)
     {
         printerTemplate.color.background = TEXT_COLOR_TRANSPARENT;

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_message.h"
+#include "bg.h"
 #include "constants/battle.h"
 #include "constants/maps.h"
 #include "constants/rgb.h"
@@ -496,7 +497,7 @@ const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment, u16 map, en
 }
 
 #define FIRST_BUTTON_PALETTE 10
-#define PROMPT_PALETTE 14
+#define MESSAGE_FRAME_TILE 0x1d0
 #define COMMAND_WIDTH 64
 #define COMMAND_HEIGHT 24
 #define COMMAND_SHEET_WIDTH (2 * COMMAND_WIDTH)
@@ -513,8 +514,12 @@ static const u8 sCommandButtons[] = INCGFX_U8("graphics/battle_interface/modern/
 static const u16 sCommandPalette[] = INCGFX_U16("graphics/battle_interface/modern/commands.pal", ".gbapal");
 static const u8 sActionPrompt[] = INCGFX_U8("graphics/battle_interface/modern/prompt.png", ".4bpp");
 static const u16 sActionPromptPalette[] = INCGFX_U16("graphics/battle_interface/modern/prompt.pal", ".gbapal");
+static const u8 sMessageFrame[] = INCGFX_U8("graphics/battle_interface/modern/message_frame.png", ".4bpp");
 static const u8 sMoveCard[] = INCGFX_U8("graphics/battle_interface/modern/move.png", ".4bpp");
 static const u8 sMoveDetails[] = INCGFX_U8("graphics/battle_interface/modern/details.png", ".4bpp");
+
+static EWRAM_DATA u16 sPendingButtonPalettePage = 0;
+static EWRAM_DATA u8 sPendingMoveCursor = 0;
 
 bool32 SE_UseBattleCommandButtons(void)
 {
@@ -522,16 +527,32 @@ bool32 SE_UseBattleCommandButtons(void)
         && !HasAnyBattleFlags(BATTLE_TYPE_CATCH_TUTORIAL | BATTLE_TYPE_POKEDUDE);
 }
 
-void SE_LoadBattleMovePanelPalette(void)
+void SE_LoadBattleMenuGfx(void)
 {
     static const u16 sMoveFrameColors[] = {
         RGB(2, 2, 4), // White type-label lettering uses a dark pixel shadow.
         RGB(14, 13, 16), RGB(6, 5, 8), RGB(29, 24, 13),
         RGB(12, 11, 15), RGB(24, 23, 27), RGB(18, 17, 22),
     };
+    sPendingButtonPalettePage = 0;
     if (SE_UseBattleCommandButtons())
+    {
         LoadPalette(sMoveFrameColors, BG_PLTT_ID(MOVE_DETAILS_PALETTE) + SE_BATTLE_TYPE_BADGE_SHADOW_COLOR,
                     sizeof(sMoveFrameColors));
+        LoadPalette(sActionPromptPalette, BG_PLTT_ID(SE_BATTLE_FRAME_PALETTE), PLTT_SIZE_4BPP);
+        LoadBgTiles(0, sMessageFrame, sizeof(sMessageFrame), MESSAGE_FRAME_TILE);
+        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 0, 0, 14, 1, 1, SE_BATTLE_FRAME_PALETTE);
+        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 1, 1, 14, 28, 1, SE_BATTLE_FRAME_PALETTE);
+        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 2, 29, 14, 1, 1, SE_BATTLE_FRAME_PALETTE);
+        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 3, 0, 15, 1, 4, SE_BATTLE_FRAME_PALETTE);
+        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 4, 29, 15, 1, 4, SE_BATTLE_FRAME_PALETTE);
+        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 5, 0, 19, 1, 1, SE_BATTLE_FRAME_PALETTE);
+        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 6, 1, 19, 28, 1, SE_BATTLE_FRAME_PALETTE);
+        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 7, 29, 19, 1, 1, SE_BATTLE_FRAME_PALETTE);
+        FillWindowPixelBuffer(B_WIN_MSG, PIXEL_FILL(SE_BATTLE_MESSAGE_FILL_COLOR));
+        PutWindowTilemap(B_WIN_MSG);
+        CopyWindowToVram(B_WIN_MSG, COPYWIN_FULL);
+    }
 }
 
 void SE_DrawBattleCommandButtons(u8 selected)
@@ -554,7 +575,6 @@ void SE_DrawBattleCommandButtons(u8 selected)
         u32 y = (slot >> 1) * COMMAND_HEIGHT;
         u32 srcY = y + (slot == selected ? 2 * COMMAND_HEIGHT : 0);
         u32 palette = FIRST_BUTTON_PALETTE + slot;
-        LoadPalette(&sCommandPalette[PLTT_ID(slot)], BG_PLTT_ID(palette), PLTT_SIZE_4BPP);
         BlitBitmapRectToWindow(B_WIN_ACTION_MENU, sCommandButtons,
                               x, srcY, COMMAND_SHEET_WIDTH, COMMAND_SHEET_HEIGHT,
                               x, y, COMMAND_WIDTH, COMMAND_HEIGHT);
@@ -566,14 +586,14 @@ void SE_DrawBattleCommandButtons(u8 selected)
                                             COMMAND_WIDTH / 8, COMMAND_HEIGHT / 8, palette);
     }
     CopyWindowToVram(B_WIN_ACTION_MENU, COPYWIN_FULL);
+    sPendingButtonPalettePage = DISPLAY_HEIGHT;
 }
 
 bool32 SE_DrawBattleActionPrompt(void)
 {
     if (!SE_UseBattleCommandButtons())
         return FALSE;
-    SetWindowAttribute(B_WIN_ACTION_PROMPT, WINDOW_PALETTE_NUM, PROMPT_PALETTE);
-    LoadPalette(sActionPromptPalette, BG_PLTT_ID(PROMPT_PALETTE), PLTT_SIZE_4BPP);
+    SetWindowAttribute(B_WIN_ACTION_PROMPT, WINDOW_PALETTE_NUM, SE_BATTLE_FRAME_PALETTE);
     BlitBitmapToWindow(B_WIN_ACTION_PROMPT, sActionPrompt, 0, 0, 112, 48);
     return TRUE;
 }
@@ -632,16 +652,30 @@ void SE_SetBattleMoveCard(u8 slot, enum Type type)
     if (!UseTypeMoveCards())
         return;
     sMoveCardTypes[slot] = type < NUMBER_OF_MON_TYPES ? type : TYPE_MYSTERY;
-    LoadMoveCardColors(slot, FALSE);
 }
 
 bool32 SE_HighlightBattleMoveCard(u8 selected)
 {
     if (!UseTypeMoveCards() || gMultiUsePlayerCursor != 0xff)
         return FALSE;
-    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
-        LoadMoveCardColors(slot, slot == selected);
+    sPendingMoveCursor = selected;
+    sPendingButtonPalettePage = 2 * DISPLAY_HEIGHT;
     return TRUE;
+}
+
+void SE_CommitBattleButtonPalettes(void)
+{
+    // Both pages share palette banks. Switch the palettes with the visible tilemap page.
+    if (sPendingButtonPalettePage == 0 || sPendingButtonPalettePage != gBattle_BG0_Y)
+        return;
+
+    if (sPendingButtonPalettePage == DISPLAY_HEIGHT)
+        LoadPalette(sCommandPalette, BG_PLTT_ID(FIRST_BUTTON_PALETTE), sizeof(sCommandPalette));
+    else
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+            LoadMoveCardColors(slot, slot == sPendingMoveCursor);
+
+    sPendingButtonPalettePage = 0;
 }
 
 bool32 SE_DrawBattleMovePanel(u8 windowId)

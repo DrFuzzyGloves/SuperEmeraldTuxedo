@@ -1032,6 +1032,9 @@ void BattleInitBgsAndWindows(void)
     {
         struct WindowTemplate windows[ARRAY_COUNT(sStandardBattleWindowTemplates)];
         memcpy(windows, sStandardBattleWindowTemplates, sizeof(windows));
+        windows[B_WIN_MSG].tilemapLeft = 1;
+        windows[B_WIN_MSG].width = 28;
+        windows[B_WIN_MSG].paletteNum = SE_BATTLE_FRAME_PALETTE;
         windows[B_WIN_ACTION_MENU].tilemapLeft = 14;
         windows[B_WIN_ACTION_MENU].tilemapTop = 34;
         windows[B_WIN_ACTION_MENU].width = 16;
@@ -1093,7 +1096,7 @@ void LoadBattleMenuWindowGfx(void)
     LoadUserWindowBorderGfx(2, 0x12, BG_PLTT_ID(1));
     LoadUserWindowBorderGfx(2, 0x22, BG_PLTT_ID(1));
     LoadPalette(gBattleWindowTextPalette, BG_PLTT_ID(5), PLTT_SIZE_4BPP);
-    SE_LoadBattleMovePanelPalette();
+    SE_LoadBattleMenuGfx();
 
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA | BATTLE_TYPE_POKEDUDE)
     || (FALSE /* Super Emerald: was IS_FRLG */ && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE)))

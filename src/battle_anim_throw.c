@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "battle_bg.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "decompress.h"
@@ -826,7 +827,7 @@ static void SpriteCB_Ball_Arc(struct Sprite *sprite)
 
             enum PokeBall ballId = ItemIdToBallId(gLastUsedItem);
             AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
-            LaunchBallFadeMonTask(FALSE, gBattleAnimTarget, 14, ballId);
+            LaunchBallFadeMonTask(FALSE, gBattleAnimTarget, BATTLE_SCENERY_PALETTES, ballId);
         }
     }
 }
@@ -1406,7 +1407,7 @@ static void SpriteCB_Ball_Release_Step(struct Sprite *sprite)
 
     enum PokeBall ballId = ItemIdToBallId(gLastUsedItem);
     AnimateBallOpenParticles(sprite->x, sprite->y - 5, 1, 28, ballId);
-    LaunchBallFadeMonTask(TRUE, gBattleAnimTarget, 14, ballId);
+    LaunchBallFadeMonTask(TRUE, gBattleAnimTarget, BATTLE_SCENERY_PALETTES, ballId);
 
     // Animate Pokémon emerging from Poké Ball
     gSprites[gBattlerSpriteIds[gBattleAnimTarget]].invisible = FALSE;
@@ -1954,6 +1955,7 @@ static void DestroyBallOpenAnimationParticle(struct Sprite *sprite)
 #define tPalOffset data[3]
 #define tPaletteLo data[10]
 #define tPaletteHi data[11]
+#define tFlashCoeff data[12]
 #define tBallId    data[15]
 
 u8 LaunchBallFadeMonTask(bool8 unfadeLater, u8 spritePalNum, u32 selectedPalettes, enum PokeBall ballId)
@@ -1965,6 +1967,7 @@ u8 LaunchBallFadeMonTask(bool8 unfadeLater, u8 spritePalNum, u32 selectedPalette
     gTasks[taskId].tPalOffset = spritePalNum;
     gTasks[taskId].tPaletteLo = selectedPalettes;
     gTasks[taskId].tPaletteHi = selectedPalettes >> 16;
+    gTasks[taskId].tFlashCoeff = unfadeLater && gMain.inBattle && selectedPalettes == BATTLE_SCENERY_PALETTES ? 7 : 16;
 
     if (!unfadeLater)
     {
@@ -1979,7 +1982,7 @@ u8 LaunchBallFadeMonTask(bool8 unfadeLater, u8 spritePalNum, u32 selectedPalette
         gTasks[taskId].func = Task_FadeMon_ToNormal;
     }
 
-    BeginNormalPaletteFade(selectedPalettes, 0, 0, 16, RGB_WHITE);
+    BeginNormalPaletteFade(selectedPalettes, 0, 0, gTasks[taskId].tFlashCoeff, RGB_WHITE);
     return taskId;
 }
 
@@ -2006,7 +2009,7 @@ static void Task_FadeMon_ToNormal(u8 taskId)
     if (!gPaletteFade.active)
     {
         u32 selectedPalettes = (u16)gTasks[taskId].tPaletteLo | ((u16)gTasks[taskId].tPaletteHi << 16);
-        BeginNormalPaletteFade(selectedPalettes, 0, 16, 0, RGB_WHITE);
+        BeginNormalPaletteFade(selectedPalettes, 0, gTasks[taskId].tFlashCoeff, 0, RGB_WHITE);
         gTasks[taskId].func = Task_FadeMon_ToNormal_Step;
     }
 }
@@ -2033,6 +2036,7 @@ static void Task_FadeMon_ToNormal_Step(u8 taskId)
 #undef tPalOffset
 #undef tPaletteLo
 #undef tPaletteHi
+#undef tFlashCoeff
 #undef tBallId
 
 // arg0: TRUE to swap to mon, FALSE to swap to substitute

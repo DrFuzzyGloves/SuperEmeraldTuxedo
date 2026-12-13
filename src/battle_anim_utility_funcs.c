@@ -34,7 +34,6 @@ static void StatsChangeAnimation_Step1(u8);
 static void StatsChangeAnimation_Step2(u8);
 static void StatsChangeAnimation_Step3(u8);
 static void AnimTask_Flash_Step(u8);
-static void SetPalettesToColor(u32, u16);
 static void AnimTask_UpdateSlidingBg(u8);
 static void UpdateMonScrollingBgMask(u8);
 static void AnimTask_WaitAndRestoreVisibility(u8);
@@ -605,13 +604,14 @@ static void StatsChangeAnimation_Step3(u8 taskId)
 
 void AnimTask_Flash(u8 taskId)
 {
-    u32 selectedPalettes = GetBattleMonSpritePalettesMask(1, 1, 1, 1);
-    SetPalettesToColor(selectedPalettes, RGB_BLACK);
-    gTasks[taskId].data[14] = selectedPalettes >> 16;
-
-    selectedPalettes = GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE) & 0xFFFF;
-    SetPalettesToColor(selectedPalettes, RGB_WHITEALPHA);
-    gTasks[taskId].data[15] = selectedPalettes;
+    u32 battlers = GetBattleMonSpritePalettesMask(1, 1, 1, 1);
+    u32 scenery = GetBattlePalettesMask(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE);
+    u8 peak = IsContest() ? 16 : 8;
+    BlendPalettes(battlers, peak, RGB_BLACK);
+    BlendPalettes(scenery, peak, RGB_WHITE);
+    gTasks[taskId].data[13] = peak;
+    gTasks[taskId].data[14] = battlers >> 16;
+    gTasks[taskId].data[15] = scenery;
 
     gTasks[taskId].data[0] = 0;
     gTasks[taskId].data[1] = 0;
@@ -620,7 +620,6 @@ void AnimTask_Flash(u8 taskId)
 
 static void AnimTask_Flash_Step(u8 taskId)
 {
-    u16 i;
     struct Task *task = &gTasks[taskId];
 
     switch (task->data[0])
@@ -639,14 +638,9 @@ static void AnimTask_Flash_Step(u8 taskId)
             task->data[1] = 0;
             task->data[2]--;
 
-            for (i = 0; i < 16; i++)
-            {
-                if ((task->data[15] >> i) & 1)
-                    BlendPalette(BG_PLTT_ID(i), 16, task->data[2], 0xFFFF);
-
-                if ((task->data[14] >> i) & 1)
-                    BlendPalette(OBJ_PLTT_ID(i), 16, task->data[2], 0);
-            }
+            u8 coeff = task->data[2] * task->data[13] / 16;
+            BlendPalettes((u16)task->data[15], coeff, RGB_WHITE);
+            BlendPalettes((u32)(u16)task->data[14] << 16, coeff, RGB_BLACK);
 
             if (task->data[2] == 0)
                 task->data[0]++;
@@ -655,27 +649,6 @@ static void AnimTask_Flash_Step(u8 taskId)
     case 2:
         DestroyAnimVisualTask(taskId);
         break;
-    }
-}
-
-static void SetPalettesToColor(u32 selectedPalettes, u16 color)
-{
-    u16 i;
-
-    for (i = 0; i < 32; i++)
-    {
-        if (selectedPalettes & 1)
-        {
-            u16 curOffset = PLTT_ID(i);
-            u16 paletteOffset = curOffset;
-            while (curOffset < paletteOffset + 16)
-            {
-                gPlttBufferFaded[curOffset] = color;
-                curOffset++;
-            }
-        }
-
-        selectedPalettes >>= 1;
     }
 }
 

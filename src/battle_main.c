@@ -18,6 +18,7 @@
 #include "battle_info.h"
 #include "battle_tower.h"
 #include "battle_z_move.h"
+#include "se_battle_presentation.h"
 #include "battle_gimmick.h"
 #include "se_pwt.h"
 #include "berry.h"
@@ -1849,6 +1850,7 @@ void VBlankCB_Battle(void)
     SetGpuReg(REG_OFFSET_WIN1V, gBattle_WIN1V);
     LoadOam();
     ProcessSpriteCopyRequests();
+    SE_CommitBattleButtonPalettes();
     TransferPlttBuffer();
     ScanlineEffect_InitHBlankDmaTransfer();
 }
