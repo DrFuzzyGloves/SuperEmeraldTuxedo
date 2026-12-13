@@ -194,12 +194,15 @@ void SE_SetBattleMoveTypeBadge(enum Type type)
 {
     u16 color = sTypeColors[type < NUMBER_OF_MON_TYPES ? type : TYPE_MYSTERY];
     u16 r = color & 31, g = (color >> 5) & 31, b = color >> 10;
-    // Keep the fill dark enough for white lettering, including Ice and Electric.
-    u16 badgeColors[] = {
-        RGB(r * 3 / 5 + 2, g * 3 / 5 + 2, b * 3 / 5 + 2),
-        RGB(r / 3 + 2, g / 3 + 2, b / 3 + 2),
+    const u16 badgeColors[] = {
+        color,
+        RGB(r * 2 / 3, g * 2 / 3, b * 2 / 3),
     };
+    // Approximate linear luminance from the 5-bit sRGB channels to pick the higher-contrast ink.
+    u32 luminance = 21 * r * r + 72 * g * g + 7 * b * b;
+    const u16 ink = luminance < 20000 ? RGB(31, 31, 31) : RGB(1, 1, 2);
     LoadPalette(badgeColors, BG_PLTT_ID(MOVE_DETAILS_PALETTE) + TYPE_BADGE_FILL, sizeof(badgeColors));
+    LoadPalette(&ink, BG_PLTT_ID(MOVE_DETAILS_PALETTE) + SE_BATTLE_TYPE_BADGE_TEXT_COLOR, sizeof(ink));
 }
 
 static void LoadMoveCardColors(u8 slot, bool32 selected)

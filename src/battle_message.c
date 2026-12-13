@@ -3916,7 +3916,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         if (windowId == B_WIN_MOVE_TYPE)
         {
             printerTemplate.y = printerTemplate.currentY = 6;
-            printerTemplate.color.foreground = 14;
+            printerTemplate.color.foreground = SE_BATTLE_TYPE_BADGE_TEXT_COLOR;
             printerTemplate.color.shadow = TEXT_COLOR_TRANSPARENT;
             printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, 42);
             printerTemplate.x = printerTemplate.currentX =
