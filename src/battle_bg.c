@@ -1027,10 +1027,31 @@ void BattleInitBgsAndWindows(void)
         windows[B_WIN_ACTION_PROMPT].tilemapTop = 34;
         windows[B_WIN_ACTION_PROMPT].height = 6;
         windows[B_WIN_ACTION_PROMPT].baseBlock = 0x240;
-        // The larger action prompt ends at tile 0x294.
+        // Keep the 16-tile left windows for Z-Move names and descriptions.
+        const u16 moveBlocks[MAX_MON_MOVES] = {0x300, 0x330, 0x100, 0x130};
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            struct WindowTemplate *window = &windows[B_WIN_MOVE_NAME_1 + slot];
+            window->tilemapLeft = (slot & 1) * 11;
+            window->tilemapTop = 54 + (slot / 2) * 3;
+            window->width = (slot & 1) ? 11 : 16;
+            window->height = 3;
+            window->baseBlock = moveBlocks[slot];
+        }
+        windows[B_WIN_PP].tilemapLeft = 22;
+        windows[B_WIN_PP].tilemapTop = 57;
+        windows[B_WIN_PP].height = 3;
         windows[B_WIN_PP].baseBlock = 0x2d0;
-        windows[B_WIN_PP_REMAINING].baseBlock = 0x2d8;
-        windows[B_WIN_MOVE_TYPE].baseBlock = 0x2e0;
+        windows[B_WIN_PP_REMAINING].tilemapLeft = 26;
+        windows[B_WIN_PP_REMAINING].tilemapTop = 57;
+        windows[B_WIN_PP_REMAINING].height = 3;
+        windows[B_WIN_PP_REMAINING].baseBlock = 0x2dc;
+        windows[B_WIN_MOVE_TYPE].tilemapLeft = 22;
+        windows[B_WIN_MOVE_TYPE].tilemapTop = 54;
+        windows[B_WIN_MOVE_TYPE].height = 3;
+        windows[B_WIN_MOVE_TYPE].baseBlock = 0x2e8;
+        windows[B_WIN_MOVE_DESCRIPTION].baseBlock = 0x360;
+        windows[B_CATCH_OR_NOT].baseBlock = 0x3cc;
         InitWindows(windows);
     }
     else

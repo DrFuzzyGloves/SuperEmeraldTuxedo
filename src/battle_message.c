@@ -3902,12 +3902,23 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     }
     if (hasActionPrompt)
     {
-        printerTemplate.x = printerTemplate.currentX = 16;
+        printerTemplate.x = printerTemplate.currentX = 7;
         printerTemplate.y = printerTemplate.currentY = 7;
         printerTemplate.color.foreground = 1;
         printerTemplate.color.background = TEXT_COLOR_TRANSPARENT;
         printerTemplate.color.accent = TEXT_COLOR_TRANSPARENT;
-        printerTemplate.color.shadow = 2;
+        printerTemplate.color.shadow = TEXT_COLOR_TRANSPARENT;
+    }
+    if (hasMovePanel)
+    {
+        printerTemplate.y = printerTemplate.currentY = 4;
+        if (windowId == B_WIN_PP || windowId == B_WIN_MOVE_TYPE)
+            printerTemplate.x = printerTemplate.currentX = 4;
+        else if (windowId == B_WIN_PP_REMAINING)
+        {
+            printerTemplate.fontId = GetFontIdToFit(text, FONT_NARROW, printerTemplate.letterSpacing, 28);
+            printerTemplate.x = printerTemplate.currentX = GetStringRightAlignXOffset(printerTemplate.fontId, text, 28);
+        }
     }
 
     if (B_WIN_MOVE_NAME_1 <= windowId && windowId <= B_WIN_MOVE_NAME_4)
@@ -3916,12 +3927,16 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         // B_WIN_MOVE_NAME_1 and B_WIN_MOVE_NAME_3 are 16 wide for
         // Z-move details.
         if (gBattleStruct->zmove.viewing && windowId == B_WIN_MOVE_NAME_1)
-            printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 16 * TILE_WIDTH);
+        {
+            if (SE_UseBattleCommandButtons())
+                printerTemplate.x = printerTemplate.currentX = TILE_WIDTH;
+            printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 16 * TILE_WIDTH - printerTemplate.x);
+        }
         else if (hasMovePanel)
         {
-            printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 7 * TILE_WIDTH);
+            printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, 9 * TILE_WIDTH);
             printerTemplate.x = printerTemplate.currentX =
-                GetStringCenterAlignXOffsetWithLetterSpacing(printerTemplate.fontId, text, 8 * TILE_WIDTH, printerTemplate.letterSpacing);
+                GetStringCenterAlignXOffsetWithLetterSpacing(printerTemplate.fontId, text, 11 * TILE_WIDTH, printerTemplate.letterSpacing);
         }
         else
             printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 8 * TILE_WIDTH);
@@ -3965,7 +3980,10 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
 
     if (copyToVram)
     {
-        PutWindowTilemap(windowId);
+        if (hasMovePanel && B_WIN_MOVE_NAME_1 <= windowId && windowId <= B_WIN_MOVE_NAME_4)
+            PutWindowRectTilemapOverridePalette(windowId, 0, 0, 11, 3, GetWindowAttribute(windowId, WINDOW_PALETTE_NUM));
+        else
+            PutWindowTilemap(windowId);
         CopyWindowToVram(windowId, COPYWIN_FULL);
     }
 }

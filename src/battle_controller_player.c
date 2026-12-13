@@ -1858,6 +1858,9 @@ static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
 
 void MoveSelectionCreateCursorAt(enum MoveSlot cursorPosition, u8 baseTileNum)
 {
+    if (cursorPosition >= MAX_MON_MOVES)
+        return;
+
     if (baseTileNum == 0 && SE_HighlightBattleMoveCard(cursorPosition))
         return;
 
@@ -1865,12 +1868,25 @@ void MoveSelectionCreateCursorAt(enum MoveSlot cursorPosition, u8 baseTileNum)
     src[0] = baseTileNum + 1;
     src[1] = baseTileNum + 2;
 
-    CopyToBgTilemapBufferRect_ChangePalette(0, src, 9 * (cursorPosition & 1) + 1, 55 + (cursorPosition & 2), 1, 2, 0x11);
+    if (SE_UseBattleCommandButtons())
+        CopyToBgTilemapBufferRect_ChangePalette(0, src, 11 * (cursorPosition & 1), 54 + 3 * (cursorPosition / 2), 1, 2, 0x11);
+    else
+        CopyToBgTilemapBufferRect_ChangePalette(0, src, 9 * (cursorPosition & 1) + 1, 55 + (cursorPosition & 2), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);
 }
 
 void MoveSelectionDestroyCursorAt(enum MoveSlot cursorPosition)
 {
+    if (cursorPosition >= MAX_MON_MOVES)
+        return;
+
+    if (SE_UseBattleCommandButtons())
+    {
+        u8 windowId = B_WIN_MOVE_NAME_1 + cursorPosition;
+        PutWindowRectTilemapOverridePalette(windowId, 0, 0, 1, 2, GetWindowAttribute(windowId, WINDOW_PALETTE_NUM));
+        CopyBgTilemapBufferToVram(0);
+        return;
+    }
     u16 src[2];
     src[0] = 0x1016;
     src[1] = 0x1016;

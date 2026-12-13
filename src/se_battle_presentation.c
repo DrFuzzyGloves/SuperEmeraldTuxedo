@@ -90,8 +90,8 @@ const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment)
 #define COMMAND_HEIGHT 24
 #define COMMAND_SHEET_WIDTH (2 * COMMAND_WIDTH)
 #define COMMAND_SHEET_HEIGHT (8 * COMMAND_HEIGHT)
-#define MOVE_CARD_WIDTH 64
-#define MOVE_CARD_HEIGHT 16
+#define MOVE_CARD_WIDTH 88
+#define MOVE_CARD_HEIGHT 24
 
 static const u8 sCommandButtons[] = INCGFX_U8("graphics/battle_interface/modern/commands.png", ".4bpp");
 static const u16 sCommandPalette[] = INCGFX_U16("graphics/battle_interface/modern/commands.pal", ".gbapal");
@@ -226,11 +226,13 @@ bool32 SE_DrawBattleMovePanel(u8 windowId)
         return FALSE;
     if (isMoveName)
         SetWindowAttribute(windowId, WINDOW_PALETTE_NUM, UseTypeMoveCards() ? FIRST_BUTTON_PALETTE + windowId - B_WIN_MOVE_NAME_1 : 5);
-    if (!UseTypeMoveCards())
+    if (!SE_UseBattleCommandButtons())
         return FALSE;
 
     if (isMoveName)
     {
+        if (!UseTypeMoveCards())
+            return FALSE;
         if (sMoveCardTypes[windowId - B_WIN_MOVE_NAME_1] == TYPE_MYSTERY)
             FillWindowPixelBuffer(windowId, PIXEL_FILL(6));
         else
@@ -238,27 +240,18 @@ bool32 SE_DrawBattleMovePanel(u8 windowId)
         return TRUE;
     }
 
-    u32 x, y, width;
-    switch (windowId)
+    u32 x = 0;
+    u32 y = 24;
+    u32 width = 32;
+    if (windowId == B_WIN_MOVE_TYPE)
     {
-    case B_WIN_PP:
-        x = 0;
         y = 0;
-        width = 32;
-        break;
-    case B_WIN_PP_REMAINING:
-        x = 32;
-        y = 0;
-        width = 32;
-        break;
-    case B_WIN_MOVE_TYPE:
-        x = 0;
-        y = 16;
         width = 64;
-        break;
-    default:
-        return FALSE;
     }
-    BlitBitmapRectToWindow(windowId, sMoveDetails, x, y, 64, 32, 0, 0, width, 16);
+    else if (windowId == B_WIN_PP_REMAINING)
+    {
+        x = 32;
+    }
+    BlitBitmapRectToWindow(windowId, sMoveDetails, x, y, 64, 48, 0, 0, width, 24);
     return TRUE;
 }
