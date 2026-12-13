@@ -119,6 +119,18 @@ static const u32 sGraveyardTiles[] = INCGFX_U32("graphics/battle_environment/mod
 static const u32 sGraveyardMap[] = INCGFX_U32("graphics/battle_environment/modern/graveyard/map.bin", ".smolTM");
 static const u16 sGraveyardPalette[] = INCGFX_U16("graphics/battle_environment/modern/graveyard/palette.pal", ".gbapal");
 
+static const u32 sShipCabinTiles[] = INCGFX_U32("graphics/battle_environment/modern/ship-cabin/tiles.png", ".4bpp.smol");
+static const u32 sShipCabinMap[] = INCGFX_U32("graphics/battle_environment/modern/ship-cabin/map.bin", ".smolTM");
+static const u16 sShipCabinPalette[] = INCGFX_U16("graphics/battle_environment/modern/ship-cabin/palette.pal", ".gbapal");
+
+static const u32 sShipDeckTiles[] = INCGFX_U32("graphics/battle_environment/modern/ship-deck/tiles.png", ".4bpp.smol");
+static const u32 sShipDeckMap[] = INCGFX_U32("graphics/battle_environment/modern/ship-deck/map.bin", ".smolTM");
+static const u16 sShipDeckPalette[] = INCGFX_U16("graphics/battle_environment/modern/ship-deck/palette.pal", ".gbapal");
+
+static const u32 sSpearPillarTiles[] = INCGFX_U32("graphics/battle_environment/modern/spear-pillar/tiles.png", ".4bpp.smol");
+static const u32 sSpearPillarMap[] = INCGFX_U32("graphics/battle_environment/modern/spear-pillar/map.bin", ".smolTM");
+static const u16 sSpearPillarPalette[] = INCGFX_U16("graphics/battle_environment/modern/spear-pillar/palette.pal", ".gbapal");
+
 #define BACKDROP(name) { .background = {s##name##Tiles, s##name##Map}, .palette = s##name##Palette }
 
 static const struct SEBattleBackdrop sField = BACKDROP(Field);
@@ -162,6 +174,10 @@ static const struct SEBattleBackdrop sGraveyard = {
     .keepInOverworldFog = TRUE,
 };
 
+static const struct SEBattleBackdrop sShipCabin = BACKDROP(ShipCabin);
+static const struct SEBattleBackdrop sShipDeck = BACKDROP(ShipDeck);
+static const struct SEBattleBackdrop sSpearPillar = BACKDROP(SpearPillar);
+
 #undef BACKDROP
 
 struct SEBattleScenery
@@ -193,6 +209,9 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     static const struct SEBattleScenery sMiningGallery = { .land = &sMine };
     static const struct SEBattleScenery sBurnedTower = { .land = &sCharredTower };
     static const struct SEBattleScenery sMountainCemetery = { .land = &sGraveyard };
+    static const struct SEBattleScenery sPassengerCabin = { .land = &sShipCabin };
+    static const struct SEBattleScenery sPassengerDeck = { &sShipDeck, &sWater };
+    static const struct SEBattleScenery sTempleSummit = { .land = &sSpearPillar };
 
     switch (map)
     {
@@ -203,19 +222,36 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     case MAP_THREE_ISLAND_BERRY_FOREST:
         return &sWoods;
     case MAP_GREAT_MARSH_SINNOH:
+    case MAP_ROUTE212_SOUTH_SINNOH:
         return &sWetlands;
     case MAP_LAKE_OF_RAGE_HNS:
     case MAP_LAKE_VERITY_SINNOH:
     case MAP_LAKE_VERITY_LOW_WATER_SINNOH:
     case MAP_LAKE_VALOR_SINNOH:
     case MAP_SENDOFF_SPRING_SINNOH:
+    case MAP_ROUTE119:
+    case MAP_ROUTE120:
+    case MAP_SAFARI_ZONE_NORTHWEST:
+    case MAP_SAFARI_ZONE_NORTH:
+    case MAP_SAFARI_ZONE_SOUTHWEST:
+    case MAP_SAFARI_ZONE_SOUTH:
+    case MAP_SAFARI_ZONE_SOUTHEAST:
+    case MAP_SAFARI_ZONE_CENTER:
+    case MAP_SAFARI_ZONE_EAST:
+    case MAP_SAFARI_ZONE_NORTH_FRLG:
+    case MAP_SAFARI_ZONE_WEST:
+    case MAP_SAFARI_ZONE_LOW_MID_HNS:
+    case MAP_SAFARI_ZONE_TOP_MID_HNS:
         return &sWoodedLake;
     case MAP_LAKE_ACUITY_SINNOH:
+    case MAP_ACUITY_LAKEFRONT_SINNOH:
         return &sFrozenLake;
     case MAP_MT_SILVER_SNOW_HNS:
     case MAP_MT_SILVER_SUMMIT_DAY_HNS:
         return &sFrozenMountain;
     case MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM:
+    case MAP_ISLAND_CAVE:
+    case MAP_ICEBERG_RUINS_SINNOH:
     case MAP_ICE_PATH_1F_HNS:
     case MAP_ICE_PATH_B1F_HNS:
     case MAP_ICE_PATH_B2F_HNS:
@@ -271,6 +307,42 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     case MAP_MT_PYRE_6F:
         return &sTower;
     case MAP_RUINS_OF_ALPH_B1F_HNS:
+    case MAP_DESERT_RUINS:
+    case MAP_ANCIENT_TOMB:
+    case MAP_ROCK_PEAK_RUINS_SINNOH:
+    case MAP_IRON_RUINS_SINNOH:
+    case MAP_SKY_PILLAR_1F:
+    case MAP_SKY_PILLAR_2F:
+    case MAP_SKY_PILLAR_3F:
+    case MAP_SKY_PILLAR_4F:
+    case MAP_SKY_PILLAR_5F:
+    case MAP_SOLACEON_RUINS_MANIAC_TUNNEL_ROOM_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM1_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM2_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM3_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM4_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM5_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM6_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM7_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM1_NORTHWEST_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM1_SOUTHEAST_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM2_NORTHEAST_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM2_SOUTHEAST_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM3_NORTHWEST_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM3_SOUTHWEST_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM4_SOUTHEAST_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM5_SOUTHEAST_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM5_SOUTHWEST_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM6_NORTHWEST_SINNOH:
+    case MAP_SOLACEON_RUINS_ROOM6_SOUTHEAST_SINNOH:
+    case MAP_TURNBACK_CAVE_ENTRANCE_SINNOH:
+    case MAP_TURNBACK_CAVE_ROOM1_SINNOH:
+    case MAP_TURNBACK_CAVE_PILLAR1_SINNOH:
+    case MAP_TURNBACK_CAVE_ROOM2_SINNOH:
+    case MAP_TURNBACK_CAVE_PILLAR2_SINNOH:
+    case MAP_TURNBACK_CAVE_ROOM3_SINNOH:
+    case MAP_TURNBACK_CAVE_PILLAR3_SINNOH:
+    case MAP_TURNBACK_CAVE_GIRATINA_ROOM_SINNOH:
     case MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER:
     case MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER:
     case MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER:
@@ -285,6 +357,19 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     case MAP_NEW_MAUVILLE_INSIDE:
     case MAP_POWER_PLANT:
     case MAP_FUEGO_IRONWORKS_INSIDE_SINNOH:
+    case MAP_ROUTE119_WEATHER_INSTITUTE_1F:
+    case MAP_ROUTE119_WEATHER_INSTITUTE_2F:
+    case MAP_ROCKET_HIDEOUT_B1F:
+    case MAP_ROCKET_HIDEOUT_B2F:
+    case MAP_ROCKET_HIDEOUT_B3F:
+    case MAP_ROCKET_HIDEOUT_B4F:
+    case MAP_ROCKET_HIDEOUT_B1F_HNS:
+    case MAP_ROCKET_HIDEOUT_B2F_HNS:
+    case MAP_ROCKET_HIDEOUT_B3F_HNS:
+    case MAP_FIVE_ISLAND_ROCKET_WAREHOUSE:
+    case MAP_ETERNA_CITY_GALACTIC_BUILDING_1F_SINNOH:
+    case MAP_ETERNA_CITY_GALACTIC_BUILDING_2F_SINNOH:
+    case MAP_GALACTIC_HQ_4F_SINNOH:
         return &sFactory;
     case MAP_MT_CHIMNEY:
     case MAP_JAGGED_PASS:
@@ -293,6 +378,14 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     case MAP_STARK_MOUNTAIN_SINNOH:
         return &sVolcanicSlopes;
     case MAP_FIERY_PATH:
+    case MAP_MAGMA_HIDEOUT_1F:
+    case MAP_MAGMA_HIDEOUT_2F_1R:
+    case MAP_MAGMA_HIDEOUT_2F_2R:
+    case MAP_MAGMA_HIDEOUT_2F_3R:
+    case MAP_MAGMA_HIDEOUT_3F_1R:
+    case MAP_MAGMA_HIDEOUT_3F_2R:
+    case MAP_MAGMA_HIDEOUT_3F_3R:
+    case MAP_MAGMA_HIDEOUT_4F:
     case MAP_MT_EMBER_SUMMIT_PATH_1F:
     case MAP_MT_EMBER_SUMMIT_PATH_2F:
     case MAP_MT_EMBER_SUMMIT_PATH_3F:
@@ -344,6 +437,49 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     case MAP_MT_PYRE_EXTERIOR:
     case MAP_MT_PYRE_SUMMIT:
         return &sMountainCemetery;
+    case MAP_SS_TIDAL_CORRIDOR:
+    case MAP_SS_TIDAL_LOWER_DECK:
+    case MAP_SS_TIDAL_ROOMS:
+    case MAP_SSANNE_1F_CORRIDOR:
+    case MAP_SSANNE_2F_CORRIDOR:
+    case MAP_SSANNE_3F_CORRIDOR:
+    case MAP_SSANNE_B1F_CORRIDOR:
+    case MAP_SSANNE_KITCHEN:
+    case MAP_SSANNE_CAPTAINS_OFFICE:
+    case MAP_SSANNE_1F_ROOM1:
+    case MAP_SSANNE_1F_ROOM2:
+    case MAP_SSANNE_1F_ROOM3:
+    case MAP_SSANNE_1F_ROOM4:
+    case MAP_SSANNE_1F_ROOM5:
+    case MAP_SSANNE_1F_ROOM6:
+    case MAP_SSANNE_1F_ROOM7:
+    case MAP_SSANNE_2F_ROOM1:
+    case MAP_SSANNE_2F_ROOM2:
+    case MAP_SSANNE_2F_ROOM3:
+    case MAP_SSANNE_2F_ROOM4:
+    case MAP_SSANNE_2F_ROOM5:
+    case MAP_SSANNE_2F_ROOM6:
+    case MAP_SSANNE_B1F_ROOM1:
+    case MAP_SSANNE_B1F_ROOM2:
+    case MAP_SSANNE_B1F_ROOM3:
+    case MAP_SSANNE_B1F_ROOM4:
+    case MAP_SSANNE_B1F_ROOM5:
+    case MAP_SSAQUA_1F_HNS:
+    case MAP_SSAQUA_B1F_HNS:
+    case MAP_SSAQUA_CAPTAINS_ROOM_HNS:
+    case MAP_SSAQUA_PLAYERS_ROOM_HNS:
+    case MAP_SSAQUA_ROOM_NW_HNS:
+    case MAP_SSAQUA_ROOM_NE_HNS:
+    case MAP_SSAQUA_ROOM_NNE_HNS:
+    case MAP_SSAQUA_ROOM_SSW_HNS:
+    case MAP_SSAQUA_ROOM_SSE_HNS:
+    case MAP_SSAQUA_ROOM_SE_HNS:
+    case MAP_SSAQUA_ROOM_SW_HNS:
+        return &sPassengerCabin;
+    case MAP_SSANNE_DECK:
+        return &sPassengerDeck;
+    case MAP_SPEAR_PILLAR_SINNOH:
+        return &sTempleSummit;
     default:
         return NULL;
     }
