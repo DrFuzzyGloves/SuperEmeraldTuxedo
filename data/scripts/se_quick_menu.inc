@@ -19,7 +19,7 @@ SE_EventScript_QuickMenuShow::
 	dynmultipush SE_Text_QuickMenuFly, 4
 SE_EventScript_QuickMenuShowList::
 	dynmultipush SE_Text_QuickMenuExit, 3
-	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_SE_QUICK_MENU
 	switch VAR_RESULT
 	case 0, SE_EventScript_QuickMenuPC
 	case 1, SE_EventScript_QuickMenuToggleRun

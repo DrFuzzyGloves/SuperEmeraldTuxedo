@@ -4,6 +4,7 @@
 #include "event_data.h"
 #include "field_effect.h"
 #include "field_specials.h"
+#include "field_weather.h"
 #include "item.h"
 #include "menu.h"
 #include "palette.h"
@@ -21,6 +22,7 @@
 #include "pokemon_icon.h"
 #include "constants/field_specials.h"
 #include "constants/items.h"
+#include "constants/rgb.h"
 #include "constants/script_menu.h"
 #include "constants/seagallop.h"
 #include "constants/songs.h"
@@ -72,6 +74,69 @@ static void MultichoiceDynamicEventShowItem_OnSelectionChanged(struct DynamicLis
 static void MultichoiceDynamicEventShowPkmn_OnSelectionChanged(struct DynamicListMenuEventArgs *eventArgs);
 static void MultichoiceDynamicEventShowSprite_OnDestroy(struct DynamicListMenuEventArgs *eventArgs);
 
+#define SE_QUICK_MENU_HEADER_HEIGHT 22
+#define SE_QUICK_MENU_ROW_HEIGHT 16
+#define SE_QUICK_MENU_MIN_WIDTH 13
+
+static const u16 sQuickMenuPalette[] = {
+    RGB(0, 0, 0), RGB(30, 31, 30), RGB(18, 30, 22), RGB(4, 9, 7),
+    RGB(6, 14, 11), RGB(4, 21, 13), RGB(10, 24, 16), RGB(16, 29, 21),
+};
+
+static void QuickMenu_OnInit(struct DynamicListMenuEventArgs *eventArgs)
+{
+    u16 offset = BG_PLTT_ID(STD_WINDOW_PALETTE_NUM);
+
+    CpuCopy16(gPlttBufferUnfaded + offset, sDynamicMenuEventScratchPad, sizeof(sQuickMenuPalette));
+    LoadPalette(sQuickMenuPalette, offset, sizeof(sQuickMenuPalette));
+    PreservePaletteInWeather(STD_WINDOW_PALETTE_NUM);
+    SetWindowAttribute(eventArgs->windowId, WINDOW_PALETTE_NUM, STD_WINDOW_PALETTE_NUM);
+    PutWindowTilemap(eventArgs->windowId);
+}
+
+static void QuickMenu_Draw(struct DynamicListMenuEventArgs *eventArgs)
+{
+    static const u8 sTextColors[] = {0, 1, 3};
+    static const u8 sHeaderColors[] = {0, 2, 3};
+    u8 window = eventArgs->windowId;
+    u32 width = GetWindowAttribute(window, WINDOW_WIDTH) * 8;
+    u32 height = GetWindowAttribute(window, WINDOW_HEIGHT) * 8;
+
+    FillWindowPixelBuffer(window, PIXEL_FILL(0));
+    FillWindowPixelRect(window, 3, 0, 6, width, height - 6);
+    FillWindowPixelRect(window, 4, 2, 7, width - 4, height - 9);
+    for (u32 y = 0; y < 6; y++)
+        FillWindowPixelRect(window, y == 0 ? 7 : 5, 6 - y, y, width - 6 + y, 1);
+    FillWindowPixelRect(window, 5, 0, 6, width, SE_QUICK_MENU_HEADER_HEIGHT - 8);
+    FillWindowPixelRect(window, 6, 2, SE_QUICK_MENU_HEADER_HEIGHT - 8, width - 4, 1);
+    AddTextPrinterParameterized4(window, FONT_NARROW, 10, 2, 1, 0,
+                                sHeaderColors, TEXT_SKIP_DRAW, COMPOUND_STRING("QUICK MENU"));
+
+    for (u32 row = 0; row < eventArgs->list->totalItems; row++)
+    {
+        const struct ListMenuItem *item = &eventArgs->list->items[row];
+        u32 y = SE_QUICK_MENU_HEADER_HEIGHT - 4 + row * SE_QUICK_MENU_ROW_HEIGHT;
+        if (item->id == eventArgs->selectedItem)
+        {
+            FillWindowPixelRect(window, 5, 3, y, width - 6, 15);
+            FillWindowPixelRect(window, 6, 3, y, width - 6, 1);
+            FillWindowPixelRect(window, 7, 5, y + 4, 2, 7);
+        }
+        AddTextPrinterParameterized4(window, FONT_NORMAL, 11, y, 0, 0,
+                                    sTextColors, TEXT_SKIP_DRAW, item->name);
+    }
+
+    CopyWindowToVram(window, COPYWIN_FULL);
+}
+
+static void QuickMenu_OnDestroy(struct DynamicListMenuEventArgs *eventArgs)
+{
+    ClearWindowTilemap(eventArgs->windowId);
+    CopyWindowToVram(eventArgs->windowId, COPYWIN_MAP);
+    ResetPaletteColorMapType(STD_WINDOW_PALETTE_NUM);
+    LoadPalette(sDynamicMenuEventScratchPad, BG_PLTT_ID(STD_WINDOW_PALETTE_NUM), sizeof(sQuickMenuPalette));
+}
+
 static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollections[] =
 {
     [DYN_MULTICHOICE_CB_DEBUG] =
@@ -91,7 +156,13 @@ static const struct DynamicListMenuEventCollection sDynamicListMenuEventCollecti
         .OnInit = MultichoiceDynamicEventShowSprite_OnInit,
         .OnSelectionChanged = MultichoiceDynamicEventShowPkmn_OnSelectionChanged,
         .OnDestroy = MultichoiceDynamicEventShowSprite_OnDestroy
-    }
+    },
+    [DYN_MULTICHOICE_CB_SE_QUICK_MENU] =
+    {
+        .OnInit = QuickMenu_OnInit,
+        .OnSelectionChanged = QuickMenu_Draw,
+        .OnDestroy = QuickMenu_OnDestroy,
+    },
 };
 
 static const struct ListMenuTemplate sScriptableListMenuTemplate =
@@ -392,9 +463,15 @@ static void DrawMultichoiceMenuDynamic(u8 left, u8 top, u8 argc, struct ListMenu
     LoadMessageBoxAndBorderGfx();
     windowHeight = (argc < maxBeforeScroll) ? argc * 2 : maxBeforeScroll * 2;
     newWidth = ConvertPixelWidthToTileWidth(width);
+    if (callbackSet == DYN_MULTICHOICE_CB_SE_QUICK_MENU)
+    {
+        windowHeight += (SE_QUICK_MENU_HEADER_HEIGHT + 7) / 8;
+        newWidth = max(newWidth, SE_QUICK_MENU_MIN_WIDTH);
+    }
     left = ScriptMenu_AdjustLeftCoordFromWidth(left, newWidth);
     windowId = CreateWindowFromRect(left, top, newWidth, windowHeight);
-    SetStandardWindowBorderStyle(windowId, FALSE);
+    if (callbackSet != DYN_MULTICHOICE_CB_SE_QUICK_MENU)
+        SetStandardWindowBorderStyle(windowId, FALSE);
     CopyWindowToVram(windowId, COPYWIN_FULL);
 
     // I don't like this being global either, but I could not come up with another solution that
@@ -413,6 +490,11 @@ static void DrawMultichoiceMenuDynamic(u8 left, u8 top, u8 argc, struct ListMenu
     gMultiuseListMenuTemplate.totalItems = argc;
     gMultiuseListMenuTemplate.maxShowed = maxBeforeScroll;
     gMultiuseListMenuTemplate.moveCursorFunc = MultichoiceDynamic_MoveCursor;
+    if (callbackSet == DYN_MULTICHOICE_CB_SE_QUICK_MENU)
+    {
+        gMultiuseListMenuTemplate.cursorKind = CURSOR_INVISIBLE;
+        gMultiuseListMenuTemplate.fillValue = 0;
+    }
 
     taskId = CreateTask(Task_HandleScrollingMultichoiceInput, 80);
     gTasks[taskId].data[0] = ListMenuInit(&gMultiuseListMenuTemplate, 0, 0);
@@ -541,6 +623,7 @@ static void Task_HandleScrollingMultichoiceInput(u8 taskId)
     if (done)
     {
         struct ListMenuItem *items;
+        bool32 quickMenu = sDynamicMenuEventId == DYN_MULTICHOICE_CB_SE_QUICK_MENU;
 
         PlaySE(SE_SELECT);
 
@@ -561,7 +644,8 @@ static void Task_HandleScrollingMultichoiceInput(u8 taskId)
         FreeListMenuItems(items, gTasks[taskId].data[5]);
         TRY_FREE_AND_SET_NULL(sDynamicMenuEventScratchPad);
         DestroyListMenuTask(gTasks[taskId].data[0], NULL, NULL);
-        ClearStdWindowAndFrame(gTasks[taskId].data[2], TRUE);
+        if (!quickMenu)
+            ClearStdWindowAndFrame(gTasks[taskId].data[2], TRUE);
         RemoveWindow(gTasks[taskId].data[2]);
         ScriptContext_Enable();
         DestroyTask(taskId);

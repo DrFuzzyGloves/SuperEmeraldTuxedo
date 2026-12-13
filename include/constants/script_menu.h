@@ -244,6 +244,7 @@ enum
     //add new callback choices after this comment!
     
     DYN_MULTICHOICE_CB_NONE,
+    DYN_MULTICHOICE_CB_SE_QUICK_MENU,
 };
 
 
