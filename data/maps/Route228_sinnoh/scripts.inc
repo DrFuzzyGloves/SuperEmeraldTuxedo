@@ -1,3 +1,6 @@
+@ The southern seven rows use the shared General_Sinnoh desert blocks
+@ (0x1A1, 0x1A9, 0x1B0, 0x1B1, 0x1EC, 0x1ED). Route 229 loads
+@ Valor_Sinnoh instead of Mauville_Sinnoh while those rows are still visible.
 Route228_sinnoh_MapScripts::
 	.byte 0
 

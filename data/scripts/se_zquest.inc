@@ -2016,19 +2016,18 @@ SE_ZQ_Text_SophoclesIntro::
 
 SE_ZQ_Text_SophoclesTask::
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sophocles:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Thanks! The sensors are small\n"
-	.string "posts with my sticker on them.\p"
-	.string "One is at the north tip of the cape,\n"
-	.string "one on the west path…\p"
-	.string "…and one in the middle, by the\n"
-	.string "rocks on the way north.\p"
+	.string "posts with red stickers.\p"
+	.string "One is west of the house up north,\n"
+	.string "one is in the grass on the west path,\l"
+	.string "and one is by the steps halfway up.\p"
 	.string "Check all three, then show the\n"
 	.string "readings to my cousin Molayne.\l"
 	.string "He's great at reading data!$"
 
 SE_ZQ_Text_SophoclesSensorsLeft::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sophocles:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The sensors are at the north\n"
-	.string "tip, on the west path and by the\l"
-	.string "rocks in the middle of the cape.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sophocles:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Look for the red posts west\n"
+	.string "of the house, in the grass on the\l"
+	.string "west path and by the middle steps.\p"
 	.string "Check all three, then talk to\n"
 	.string "Molayne!$"
 
