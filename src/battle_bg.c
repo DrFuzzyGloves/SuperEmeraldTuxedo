@@ -24,6 +24,7 @@
 #include "text_window.h"
 #include "trig.h"
 #include "window.h"
+#include "constants/maps.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
@@ -898,15 +899,26 @@ static void SfrTintBattleEnvironmentPalette(u32 environment)
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(2)], &gPlttBufferFaded[BG_PLTT_ID(2)], 3 * PLTT_SIZE_4BPP);
 }
 
+static const struct SEBattleBackdrop *GetModernBattleBackdrop(u16 environment)
+{
+    u16 map = MAP_UNDEFINED;
+    if (!TestRunner_Battle_GetForcedEnvironment()
+     && !HasAnyBattleFlags(BATTLE_TYPE_RECORDED)
+     && GetCurrentMapBattleScene() == MAP_BATTLE_SCENE_NORMAL)
+        map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+
+    return SE_GetBattleBackdrop(environment, map);
+}
+
 static const struct BattleBackground *GetBattleBackground(u16 environment)
 {
-    const struct SEBattleBackdrop *modern = SE_GetBattleBackdrop(environment);
+    const struct SEBattleBackdrop *modern = GetModernBattleBackdrop(environment);
     return modern == NULL ? &gBattleEnvironmentInfo[environment].background : &modern->background;
 }
 
 static void LoadBattleEnvironmentPalette(u16 environment)
 {
-    const struct SEBattleBackdrop *modern = SE_GetBattleBackdrop(environment);
+    const struct SEBattleBackdrop *modern = GetModernBattleBackdrop(environment);
     const void *palette = modern == NULL ? gBattleEnvironmentInfo[environment].palette : modern->palette;
     LoadPalette(palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
     SfrTintBattleEnvironmentPalette(environment);

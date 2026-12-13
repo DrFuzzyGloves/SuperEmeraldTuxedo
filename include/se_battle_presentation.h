@@ -11,7 +11,7 @@ struct SEBattleBackdrop
     const u16 *palette;
 };
 
-const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment);
+const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment, u16 map);
 bool32 SE_UseBattleCommandButtons(void);
 void SE_LoadBattleMovePanelPalette(void);
 void SE_DrawBattleCommandButtons(u8 selected);

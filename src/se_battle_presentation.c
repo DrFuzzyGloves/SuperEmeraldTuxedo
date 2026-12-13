@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_message.h"
 #include "constants/battle.h"
+#include "constants/maps.h"
 #include "constants/rgb.h"
 #include "international_string_util.h"
 #include "palette.h"
@@ -42,9 +43,51 @@ static const u32 sIndoorTiles[] = INCGFX_U32("graphics/battle_environment/modern
 static const u32 sIndoorMap[] = INCGFX_U32("graphics/battle_environment/modern/indoor/map.bin", ".smolTM");
 static const u16 sIndoorPalette[] = INCGFX_U16("graphics/battle_environment/modern/indoor/palette.pal", ".gbapal");
 
+static const u32 sForestWaterTiles[] = INCGFX_U32("graphics/battle_environment/modern/forest-water/tiles.png", ".4bpp.smol");
+static const u32 sForestWaterMap[] = INCGFX_U32("graphics/battle_environment/modern/forest-water/map.bin", ".smolTM");
+static const u16 sForestWaterPalette[] = INCGFX_U16("graphics/battle_environment/modern/forest-water/palette.pal", ".gbapal");
+
+static const u32 sMarshTiles[] = INCGFX_U32("graphics/battle_environment/modern/marsh/tiles.png", ".4bpp.smol");
+static const u32 sMarshMap[] = INCGFX_U32("graphics/battle_environment/modern/marsh/map.bin", ".smolTM");
+static const u16 sMarshPalette[] = INCGFX_U16("graphics/battle_environment/modern/marsh/palette.pal", ".gbapal");
+
+static const u32 sCaveIceTiles[] = INCGFX_U32("graphics/battle_environment/modern/cave-ice/tiles.png", ".4bpp.smol");
+static const u32 sCaveIceMap[] = INCGFX_U32("graphics/battle_environment/modern/cave-ice/map.bin", ".smolTM");
+static const u16 sCaveIcePalette[] = INCGFX_U16("graphics/battle_environment/modern/cave-ice/palette.pal", ".gbapal");
+
 #define BACKDROP(name) { .background = {s##name##Tiles, s##name##Map}, .palette = s##name##Palette }
 
-const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment)
+static bool32 IsForestBattleMap(u16 map)
+{
+    switch (map)
+    {
+    case MAP_PETALBURG_WOODS:
+    case MAP_VIRIDIAN_FOREST:
+    case MAP_ILEX_FOREST_HNS:
+    case MAP_ETERNA_FOREST_SINNOH:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static bool32 IsIceCaveBattleMap(u16 map)
+{
+    switch (map)
+    {
+    case MAP_ICE_PATH_1F_HNS:
+    case MAP_ICE_PATH_B1F_HNS:
+    case MAP_ICE_PATH_B2F_HNS:
+    case MAP_ICE_PATH_B3F_HNS:
+    case MAP_ICE_PATH_B4F_HNS:
+    case MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment, u16 map)
 {
     static const struct SEBattleBackdrop sField = BACKDROP(Field);
     static const struct SEBattleBackdrop sForest = BACKDROP(Forest);
@@ -54,29 +97,41 @@ const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment)
     static const struct SEBattleBackdrop sCave = BACKDROP(Cave);
     static const struct SEBattleBackdrop sSnow = BACKDROP(Snow);
     static const struct SEBattleBackdrop sIndoor = BACKDROP(Indoor);
+    static const struct SEBattleBackdrop sForestWater = BACKDROP(ForestWater);
+    static const struct SEBattleBackdrop sMarsh = BACKDROP(Marsh);
+    static const struct SEBattleBackdrop sCaveIce = BACKDROP(CaveIce);
 
+    // The map supplies the scenery. The environment still supplies the battle mechanics.
     switch (environment)
     {
     case BATTLE_ENVIRONMENT_GRASS:
     case BATTLE_ENVIRONMENT_PLAIN:
     case BATTLE_ENVIRONMENT_PUDDLE:
-        return &sField;
     case BATTLE_ENVIRONMENT_LONG_GRASS:
     case BATTLE_ENVIRONMENT_MARSH:
     case BATTLE_ENVIRONMENT_SWAMP:
-        return &sForest;
+        if (map == MAP_GREAT_MARSH_SINNOH)
+            return &sMarsh;
+        if (IsForestBattleMap(map)
+         || environment == BATTLE_ENVIRONMENT_LONG_GRASS
+         || environment == BATTLE_ENVIRONMENT_MARSH
+         || environment == BATTLE_ENVIRONMENT_SWAMP)
+            return &sForest;
+        return &sField;
     case BATTLE_ENVIRONMENT_WATER:
     case BATTLE_ENVIRONMENT_POND:
+        if (map == MAP_GREAT_MARSH_SINNOH || IsForestBattleMap(map))
+            return &sForestWater;
         return &sWater;
     case BATTLE_ENVIRONMENT_SAND:
-        return &sSand;
+        return map == MAP_GREAT_MARSH_SINNOH ? &sMarsh : &sSand;
     case BATTLE_ENVIRONMENT_MOUNTAIN:
         return &sMountain;
     case BATTLE_ENVIRONMENT_CAVE:
-        return &sCave;
+        return IsIceCaveBattleMap(map) ? &sCaveIce : &sCave;
     case BATTLE_ENVIRONMENT_SNOW:
     case BATTLE_ENVIRONMENT_ICE:
-        return &sSnow;
+        return IsIceCaveBattleMap(map) ? &sCaveIce : &sSnow;
     case BATTLE_ENVIRONMENT_BUILDING:
         return &sIndoor;
     default:
