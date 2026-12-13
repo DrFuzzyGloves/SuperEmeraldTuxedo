@@ -62,34 +62,6 @@ Route25_EventScript_ItemTM43::
 	finditem ITEM_TM43
 	end
 
-SSAnne_1F_Room2_EventScript_ItemTM31::
-	finditem ITEM_TM31
-	end
-
-SSAnne_2F_Room2_EventScript_ItemStardust::
-	finditem ITEM_STARDUST
-	end
-
-SSAnne_2F_Room4_EventScript_ItemXAttack::
-	finditem ITEM_X_ATTACK
-	end
-
-SSAnne_B1F_Room2_EventScript_ItemTM44::
-	finditem ITEM_TM44
-	end
-
-SSAnne_B1F_Room3_EventScript_ItemEther::
-	finditem ITEM_ETHER
-	end
-
-SSAnne_B1F_Room5_EventScript_ItemSuperPotion::
-	finditem ITEM_SUPER_POTION
-	end
-
-SSAnne_Kitchen_EventScript_ItemGreatBall::
-	finditem ITEM_GREAT_BALL
-	end
-
 Route9_EventScript_ItemTM40::
 	finditem ITEM_TM40
 	end

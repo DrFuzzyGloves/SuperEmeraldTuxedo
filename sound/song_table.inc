@@ -262,7 +262,7 @@ gSongTable::
 	song se_rg_bag_pocket, MUSIC_PLAYER_SE1, 1
 	song se_rg_ball_click, MUSIC_PLAYER_SE1, 1
 	song se_rg_shop, MUSIC_PLAYER_SE1, 1
-	song se_rg_ss_anne_horn, MUSIC_PLAYER_SE1, 1
+	song se_ship, MUSIC_PLAYER_SE1, 1 @ Retired S.S. Anne horn slot
 	song se_rg_help_open, MUSIC_PLAYER_SE1, 1
 	song se_rg_help_close, MUSIC_PLAYER_SE1, 1
 	song se_rg_help_error, MUSIC_PLAYER_SE1, 1
@@ -522,7 +522,7 @@ gSongTable::
 	song mus_rg_oak_lab, MUSIC_PLAYER_BGM, 0
 	song mus_rg_oak, MUSIC_PLAYER_BGM, 0
 	song mus_poke_center, MUSIC_PLAYER_BGM, 0 @ mus_rg_poke_center: Pokemon Centers use the Hoenn song
-	song mus_rg_ss_anne, MUSIC_PLAYER_BGM, 0
+	song mus_oceanic_museum, MUSIC_PLAYER_BGM, 0 @ Retired S.S. Anne slot
 	song mus_rg_surf, MUSIC_PLAYER_BGM, 0
 	song mus_rg_poke_tower, MUSIC_PLAYER_BGM, 0
 	song mus_rg_silph, MUSIC_PLAYER_BGM, 0

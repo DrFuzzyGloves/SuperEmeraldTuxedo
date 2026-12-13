@@ -4220,7 +4220,6 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_RG_OAK_LAB)               \
     X(MUS_RG_OAK)                   \
     X(MUS_RG_POKE_CENTER)           \
-    X(MUS_RG_SS_ANNE)               \
     X(MUS_RG_SURF)                  \
     X(MUS_RG_POKE_TOWER)            \
     X(MUS_RG_SILPH)                 \
@@ -4520,7 +4519,6 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(SE_RG_BAG_POCKET)             \
     X(SE_RG_BALL_CLICK)             \
     X(SE_RG_SHOP)                   \
-    X(SE_RG_SS_ANNE_HORN)           \
     X(SE_RG_HELP_OPEN)              \
     X(SE_RG_HELP_CLOSE)             \
     X(SE_RG_HELP_ERROR)             \

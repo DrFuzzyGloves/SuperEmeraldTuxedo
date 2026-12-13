@@ -2,7 +2,7 @@
   "id": "MAP_HOTEL_GRAND_LAKE_SINNOH",
   "name": "HotelGrandLake_sinnoh",
   "layout": "LAYOUT_HOTEL_GRAND_LAKE_SINNOH",
-  "music": "MUS_RG_SS_ANNE",
+  "music": "MUS_OCEANIC_MUSEUM",
   "region_map_section": "MAPSEC_LAKE_VALOR",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

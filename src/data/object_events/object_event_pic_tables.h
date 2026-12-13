@@ -2001,18 +2001,6 @@ static const struct SpriteFrameImage sPicTable_Seagallop[] = {
     overworld_frame(gObjectEventPic_Seagallop, 4, 16, 0),
 };
 
-static const struct SpriteFrameImage sPicTable_SSAnne[] = {
-    overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
-    overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
-    overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
-    overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
-    overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
-    overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
-    overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
-    overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
-    overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
-};
-
 static const struct SpriteFrameImage sPicTable_Snorlax[] = {
     overworld_frame(gObjectEventPic_SnorlaxOld, 4, 4, 0),
     overworld_frame(gObjectEventPic_SnorlaxOld, 4, 4, 0),

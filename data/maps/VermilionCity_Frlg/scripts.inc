@@ -4,22 +4,8 @@ VermilionCity_Frlg_MapScripts::
 	.byte 0
 
 VermilionCity_OnFrame::
-	map_script_2 VAR_MAP_SCENE_VERMILION_CITY, 2, VermilionCity_EventScript_ExitSSAnne
 	map_script_2 VAR_SE_KANTO_ARRIVAL, 1, SE_EventScript_VermilionOakArrivalCheck @ Super Emerald
 	.2byte 0
-
-VermilionCity_EventScript_ExitSSAnne::
-	lockall
-	applymovement LOCALID_PLAYER, VermilionCity_Movement_ExitSSAnne
-	waitmovement 0
-	setvar VAR_MAP_SCENE_VERMILION_CITY, 3
-	releaseall
-	end
-
-VermilionCity_Movement_ExitSSAnne::
-	walk_up
-	walk_up
-	step_end
 
 VermilionCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_VERMILION_CITY
@@ -36,16 +22,7 @@ VermilionCity_EventScript_Woman::
 	end
 
 VermilionCity_EventScript_OldMan1::
-	lock
-	faceplayer
-	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_OldMan1SSAnneLeft
-	msgbox VermilionCity_Text_DidYouSeeSSAnneInHarbor
-	release
-	end
-
-VermilionCity_EventScript_OldMan1SSAnneLeft::
-	msgbox VermilionCity_Text_SSAnneHasDepartedForYear
-	release
+	msgbox VermilionCity_Text_SSAnneHasDepartedForYear, MSGBOX_NPC
 	end
 
 @ Super Emerald: the SEAGALLOP sailor runs every trip from VERMILION: the S.S. AQUA to SLATEPORT,
@@ -54,11 +31,6 @@ VermilionCity_EventScript_OldMan1SSAnneLeft::
 VermilionCity_EventScript_FerrySailor::
 	lock
 	faceplayer
-	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_FerryGreet
-	msgbox VermilionCity_Text_WelcomeToTheSSAnne
-	release
-	end
-
 VermilionCity_EventScript_FerryGreet::
 	checkitem ITEM_RAINBOW_PASS
 	call_if_eq VAR_RESULT, FALSE, VermilionCity_EventScript_FerryNoPassHint
@@ -138,21 +110,6 @@ VermilionCity_EventScript_CheckTicket::
 	applymovement LOCALID_VERMILION_FERRY_SAILOR, Common_Movement_WalkInPlaceFasterLeft
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
-	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_CheckSeagallopPresentTrigger
-	msgbox VermilionCity_Text_DoYouHaveATicket
-	goto_if_unset FLAG_GOT_SS_TICKET, VermilionCity_EventScript_DontHaveSSTicket
-	msgbox VermilionCity_Text_FlashedSSTicket
-	setvar VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 1
-	releaseall
-	end
-
-VermilionCity_EventScript_DontHaveSSTicket::
-	msgbox VermilionCity_Text_DontHaveNeededSSTicket
-	closemessage
-	goto VermilionCity_EventScript_WalkUpPier
-	end
-
-VermilionCity_EventScript_CheckSeagallopPresentTrigger::
 	goto VermilionCity_EventScript_FerryGreet
 	end
 
@@ -217,10 +174,6 @@ VermilionCity_Text_GrimerMultipliesInSludge::
 	.string "We've heard Grimer multiplies in\n"
 	.string "toxic sludge.$"
 
-VermilionCity_Text_DidYouSeeSSAnneInHarbor::
-	.string "Did you see the S.S. Anne moored\n"
-	.string "in the harbor?$"
-
 VermilionCity_Text_SSAnneHasDepartedForYear::
 	.string "The S.S. Anne has already set sail.\p"
 	.string "She only visits Vermilion about\n"
@@ -266,27 +219,6 @@ VermilionCity_Text_GymSign::
 
 VermilionCity_Text_VermilionHarbor::
 	.string "Vermilion Harbor$"
-
-VermilionCity_Text_WelcomeToTheSSAnne::
-	.string "Welcome to the S.S. Anne!$"
-
-VermilionCity_Text_DoYouHaveATicket::
-	.string "Welcome to the S.S. Anne!\p"
-	.string "Excuse me, do you have a ticket?$"
-
-VermilionCity_Text_FlashedSSTicket::
-	.string "{FONT_NORMAL}{PLAYER} flashed the S.S. TICKET!\p"
-	.string "{FONT_MALE}Great!\n"
-	.string "Welcome to the S.S. Anne!$"
-
-VermilionCity_Text_DontHaveNeededSSTicket::
-	.string "{FONT_NORMAL}{PLAYER} doesn't have the needed\n"
-	.string "S.S. TICKET.\p"
-	.string "{FONT_MALE}Sorry!\p"
-	.string "You need a ticket to get aboard.$"
-
-VermilionCity_Text_TheShipSetSail::
-	.string "The ship set sail.$"
 
 VermilionCity_Text_BoardSeagallopTriPass::
 	.string "Ah, you have a TRI-PASS.\p"

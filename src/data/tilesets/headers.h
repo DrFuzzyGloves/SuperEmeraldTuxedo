@@ -1126,17 +1126,6 @@ const struct Tileset gTileset_CinnabarGym =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_SSAnne =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_SSAnne,
-    .palettes = gTilesetPalettes_SSAnne,
-    .metatiles = gMetatiles_SSAnne,
-    .metatileAttributes = gMetatileAttributes_SSAnne,
-    .callback = NULL,
-};
-
 const struct Tileset gTileset_ViridianForest =
 {
     .isCompressed = TRUE,

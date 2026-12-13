@@ -789,7 +789,6 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NpcGreenReflection,    OBJ_EVENT_PAL_TAG_NPC_GREEN_REFLECTION},
     {gObjectEventPal_NpcWhiteReflection,    OBJ_EVENT_PAL_TAG_NPC_WHITE_REFLECTION},
     {gObjectEventPal_Meteorite,             OBJ_EVENT_PAL_TAG_METEORITE},
-    {gObjectEventPal_SSAnne,                OBJ_EVENT_PAL_TAG_SS_ANNE},
     {gObjectEventPal_Seagallop,             OBJ_EVENT_PAL_TAG_SEAGALLOP},
 #endif // IS_FRLG
 #if OW_FOLLOWERS_POKEBALLS
@@ -9957,11 +9956,7 @@ static void UpdateObjectEventOffscreen(struct ObjectEvent *objectEvent, struct S
     x2 = x + graphicsInfo->width;
     y2 = y + graphicsInfo->height;
 
-    s32 minX = -16;
-    if (objectEvent->graphicsId == OBJ_EVENT_GFX_SS_ANNE)
-        minX = -32;
-
-    if (x >= DISPLAY_WIDTH + 16 || x2 < minX)
+    if (x >= DISPLAY_WIDTH + 16 || x2 < -16)
         objectEvent->offScreen = TRUE;
 
     if (y >= DISPLAY_HEIGHT + 16 || y2 < -16)

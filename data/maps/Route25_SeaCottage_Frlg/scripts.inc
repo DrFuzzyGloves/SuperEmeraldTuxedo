@@ -375,14 +375,10 @@ Route25_SeaCottage_Text_YouveGotTooMuchStuff::
 	.string "You've got too much stuff!$"
 
 Route25_SeaCottage_Text_SSAnnePartyYouGoInstead::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That cruise ship S.S. Anne is in\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The S.S. Anne already left\n"
 	.string "Vermilion City.\p"
-	.string "I hear there are lots of trainers\n"
-	.string "on board, too.\p"
-	.string "They invited me to their party, but\n"
-	.string "I can't stand fancy do's.\p"
-	.string "Why don't you go instead of me?\n"
-	.string "Go on and have a good time.$"
+	.string "The ferries still leave from\n"
+	.string "that same harbor, though.$"
 
 Route25_SeaCottage_Text_CheckOutRareMonsOnPC::
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Feel like checking out some\n"

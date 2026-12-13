@@ -123,9 +123,6 @@ static const u32 sShipCabinTiles[] = INCGFX_U32("graphics/battle_environment/mod
 static const u32 sShipCabinMap[] = INCGFX_U32("graphics/battle_environment/modern/ship-cabin/map.bin", ".smolTM");
 static const u16 sShipCabinPalette[] = INCGFX_U16("graphics/battle_environment/modern/ship-cabin/palette.pal", ".gbapal");
 
-static const u32 sShipDeckTiles[] = INCGFX_U32("graphics/battle_environment/modern/ship-deck/tiles.png", ".4bpp.smol");
-static const u32 sShipDeckMap[] = INCGFX_U32("graphics/battle_environment/modern/ship-deck/map.bin", ".smolTM");
-static const u16 sShipDeckPalette[] = INCGFX_U16("graphics/battle_environment/modern/ship-deck/palette.pal", ".gbapal");
 
 static const u32 sSpearPillarTiles[] = INCGFX_U32("graphics/battle_environment/modern/spear-pillar/tiles.png", ".4bpp.smol");
 static const u32 sSpearPillarMap[] = INCGFX_U32("graphics/battle_environment/modern/spear-pillar/map.bin", ".smolTM");
@@ -175,7 +172,6 @@ static const struct SEBattleBackdrop sGraveyard = {
 };
 
 static const struct SEBattleBackdrop sShipCabin = BACKDROP(ShipCabin);
-static const struct SEBattleBackdrop sShipDeck = BACKDROP(ShipDeck);
 static const struct SEBattleBackdrop sSpearPillar = BACKDROP(SpearPillar);
 
 #undef BACKDROP
@@ -210,7 +206,6 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     static const struct SEBattleScenery sBurnedTower = { .land = &sCharredTower };
     static const struct SEBattleScenery sMountainCemetery = { .land = &sGraveyard };
     static const struct SEBattleScenery sPassengerCabin = { .land = &sShipCabin };
-    static const struct SEBattleScenery sPassengerDeck = { &sShipDeck, &sWater };
     static const struct SEBattleScenery sTempleSummit = { .land = &sSpearPillar };
 
     switch (map)
@@ -440,30 +435,6 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     case MAP_SS_TIDAL_CORRIDOR:
     case MAP_SS_TIDAL_LOWER_DECK:
     case MAP_SS_TIDAL_ROOMS:
-    case MAP_SSANNE_1F_CORRIDOR:
-    case MAP_SSANNE_2F_CORRIDOR:
-    case MAP_SSANNE_3F_CORRIDOR:
-    case MAP_SSANNE_B1F_CORRIDOR:
-    case MAP_SSANNE_KITCHEN:
-    case MAP_SSANNE_CAPTAINS_OFFICE:
-    case MAP_SSANNE_1F_ROOM1:
-    case MAP_SSANNE_1F_ROOM2:
-    case MAP_SSANNE_1F_ROOM3:
-    case MAP_SSANNE_1F_ROOM4:
-    case MAP_SSANNE_1F_ROOM5:
-    case MAP_SSANNE_1F_ROOM6:
-    case MAP_SSANNE_1F_ROOM7:
-    case MAP_SSANNE_2F_ROOM1:
-    case MAP_SSANNE_2F_ROOM2:
-    case MAP_SSANNE_2F_ROOM3:
-    case MAP_SSANNE_2F_ROOM4:
-    case MAP_SSANNE_2F_ROOM5:
-    case MAP_SSANNE_2F_ROOM6:
-    case MAP_SSANNE_B1F_ROOM1:
-    case MAP_SSANNE_B1F_ROOM2:
-    case MAP_SSANNE_B1F_ROOM3:
-    case MAP_SSANNE_B1F_ROOM4:
-    case MAP_SSANNE_B1F_ROOM5:
     case MAP_SSAQUA_1F_HNS:
     case MAP_SSAQUA_B1F_HNS:
     case MAP_SSAQUA_CAPTAINS_ROOM_HNS:
@@ -476,8 +447,6 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     case MAP_SSAQUA_ROOM_SE_HNS:
     case MAP_SSAQUA_ROOM_SW_HNS:
         return &sPassengerCabin;
-    case MAP_SSANNE_DECK:
-        return &sPassengerDeck;
     case MAP_SPEAR_PILLAR_SINNOH:
         return &sTempleSummit;
     default:
