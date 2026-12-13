@@ -87,6 +87,38 @@ static const u32 sIndoorWaterTiles[] = INCGFX_U32("graphics/battle_environment/m
 static const u32 sIndoorWaterMap[] = INCGFX_U32("graphics/battle_environment/modern/indoor-water/map.bin", ".smolTM");
 static const u16 sIndoorWaterPalette[] = INCGFX_U16("graphics/battle_environment/modern/indoor-water/palette.pal", ".gbapal");
 
+static const u32 sIndustrialTiles[] = INCGFX_U32("graphics/battle_environment/modern/industrial/tiles.png", ".4bpp.smol");
+static const u32 sIndustrialMap[] = INCGFX_U32("graphics/battle_environment/modern/industrial/map.bin", ".smolTM");
+static const u16 sIndustrialPalette[] = INCGFX_U16("graphics/battle_environment/modern/industrial/palette.pal", ".gbapal");
+
+static const u32 sVolcanicRidgeTiles[] = INCGFX_U32("graphics/battle_environment/modern/volcanic-ridge/tiles.png", ".4bpp.smol");
+static const u32 sVolcanicRidgeMap[] = INCGFX_U32("graphics/battle_environment/modern/volcanic-ridge/map.bin", ".smolTM");
+static const u16 sVolcanicRidgePalette[] = INCGFX_U16("graphics/battle_environment/modern/volcanic-ridge/palette.pal", ".gbapal");
+
+static const u32 sVolcanicCaveTiles[] = INCGFX_U32("graphics/battle_environment/modern/volcanic-cave/tiles.png", ".4bpp.smol");
+static const u32 sVolcanicCaveMap[] = INCGFX_U32("graphics/battle_environment/modern/volcanic-cave/map.bin", ".smolTM");
+static const u16 sVolcanicCavePalette[] = INCGFX_U16("graphics/battle_environment/modern/volcanic-cave/palette.pal", ".gbapal");
+
+static const u32 sManorTiles[] = INCGFX_U32("graphics/battle_environment/modern/manor/tiles.png", ".4bpp.smol");
+static const u32 sManorMap[] = INCGFX_U32("graphics/battle_environment/modern/manor/map.bin", ".smolTM");
+static const u16 sManorPalette[] = INCGFX_U16("graphics/battle_environment/modern/manor/palette.pal", ".gbapal");
+
+static const u32 sTatamiTiles[] = INCGFX_U32("graphics/battle_environment/modern/tatami/tiles.png", ".4bpp.smol");
+static const u32 sTatamiMap[] = INCGFX_U32("graphics/battle_environment/modern/tatami/map.bin", ".smolTM");
+static const u16 sTatamiPalette[] = INCGFX_U16("graphics/battle_environment/modern/tatami/palette.pal", ".gbapal");
+
+static const u32 sMineTiles[] = INCGFX_U32("graphics/battle_environment/modern/mine/tiles.png", ".4bpp.smol");
+static const u32 sMineMap[] = INCGFX_U32("graphics/battle_environment/modern/mine/map.bin", ".smolTM");
+static const u16 sMinePalette[] = INCGFX_U16("graphics/battle_environment/modern/mine/palette.pal", ".gbapal");
+
+static const u32 sCharredTowerTiles[] = INCGFX_U32("graphics/battle_environment/modern/charred-tower/tiles.png", ".4bpp.smol");
+static const u32 sCharredTowerMap[] = INCGFX_U32("graphics/battle_environment/modern/charred-tower/map.bin", ".smolTM");
+static const u16 sCharredTowerPalette[] = INCGFX_U16("graphics/battle_environment/modern/charred-tower/palette.pal", ".gbapal");
+
+static const u32 sGraveyardTiles[] = INCGFX_U32("graphics/battle_environment/modern/graveyard/tiles.png", ".4bpp.smol");
+static const u32 sGraveyardMap[] = INCGFX_U32("graphics/battle_environment/modern/graveyard/map.bin", ".smolTM");
+static const u16 sGraveyardPalette[] = INCGFX_U16("graphics/battle_environment/modern/graveyard/palette.pal", ".gbapal");
+
 #define BACKDROP(name) { .background = {s##name##Tiles, s##name##Map}, .palette = s##name##Palette }
 
 static const struct SEBattleBackdrop sField = BACKDROP(Field);
@@ -113,6 +145,23 @@ static const struct SEBattleBackdrop sTowerStone = {
 static const struct SEBattleBackdrop sRuinsStone = BACKDROP(RuinsStone);
 static const struct SEBattleBackdrop sIndoorWater = BACKDROP(IndoorWater);
 
+static const struct SEBattleBackdrop sIndustrial = BACKDROP(Industrial);
+static const struct SEBattleBackdrop sVolcanicRidge = BACKDROP(VolcanicRidge);
+static const struct SEBattleBackdrop sVolcanicCave = BACKDROP(VolcanicCave);
+static const struct SEBattleBackdrop sManor = BACKDROP(Manor);
+static const struct SEBattleBackdrop sTatami = BACKDROP(Tatami);
+static const struct SEBattleBackdrop sMine = {
+    .background = {sMineTiles, sMineMap},
+    .palette = sMinePalette,
+    .keepInOverworldFog = TRUE,
+};
+static const struct SEBattleBackdrop sCharredTower = BACKDROP(CharredTower);
+static const struct SEBattleBackdrop sGraveyard = {
+    .background = {sGraveyardTiles, sGraveyardMap},
+    .palette = sGraveyardPalette,
+    .keepInOverworldFog = TRUE,
+};
+
 #undef BACKDROP
 
 struct SEBattleScenery
@@ -136,6 +185,14 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     static const struct SEBattleScenery sTower = { .land = &sTowerStone };
     static const struct SEBattleScenery sRuins = { .land = &sRuinsStone };
     static const struct SEBattleScenery sFloodedShip = { .water = &sIndoorWater };
+    static const struct SEBattleScenery sFactory = { .land = &sIndustrial };
+    static const struct SEBattleScenery sVolcanicSlopes = { .land = &sVolcanicRidge };
+    static const struct SEBattleScenery sVolcanicTunnels = { .land = &sVolcanicCave };
+    static const struct SEBattleScenery sHauntedManor = { .land = &sManor };
+    static const struct SEBattleScenery sWoodenTower = { .land = &sTatami };
+    static const struct SEBattleScenery sMiningGallery = { .land = &sMine };
+    static const struct SEBattleScenery sBurnedTower = { .land = &sCharredTower };
+    static const struct SEBattleScenery sMountainCemetery = { .land = &sGraveyard };
 
     switch (map)
     {
@@ -206,6 +263,12 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     case MAP_LOST_TOWER_3F_SINNOH:
     case MAP_LOST_TOWER_4F_SINNOH:
     case MAP_LOST_TOWER_5F_SINNOH:
+    case MAP_MT_PYRE_1F:
+    case MAP_MT_PYRE_2F:
+    case MAP_MT_PYRE_3F:
+    case MAP_MT_PYRE_4F:
+    case MAP_MT_PYRE_5F:
+    case MAP_MT_PYRE_6F:
         return &sTower;
     case MAP_RUINS_OF_ALPH_B1F_HNS:
     case MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER:
@@ -219,6 +282,68 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     case MAP_ABANDONED_SHIP_ROOMS_B1F:
     case MAP_ABANDONED_SHIP_HIDDEN_FLOOR_CORRIDORS:
         return &sFloodedShip;
+    case MAP_NEW_MAUVILLE_INSIDE:
+    case MAP_POWER_PLANT:
+    case MAP_FUEGO_IRONWORKS_INSIDE_SINNOH:
+        return &sFactory;
+    case MAP_MT_CHIMNEY:
+    case MAP_JAGGED_PASS:
+    case MAP_MT_EMBER_EXTERIOR:
+    case MAP_MT_EMBER_SUMMIT:
+    case MAP_STARK_MOUNTAIN_SINNOH:
+        return &sVolcanicSlopes;
+    case MAP_FIERY_PATH:
+    case MAP_MT_EMBER_SUMMIT_PATH_1F:
+    case MAP_MT_EMBER_SUMMIT_PATH_2F:
+    case MAP_MT_EMBER_SUMMIT_PATH_3F:
+    case MAP_MT_EMBER_RUBY_PATH_1F:
+    case MAP_MT_EMBER_RUBY_PATH_B1F:
+    case MAP_MT_EMBER_RUBY_PATH_B2F:
+    case MAP_MT_EMBER_RUBY_PATH_B3F:
+    case MAP_MT_EMBER_RUBY_PATH_B4F:
+    case MAP_MT_EMBER_RUBY_PATH_B5F:
+    case MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS:
+    case MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS:
+    case MAP_STARK_MOUNTAIN_ROOM1_SINNOH:
+    case MAP_STARK_MOUNTAIN_ROOM2_WEST_SINNOH:
+    case MAP_STARK_MOUNTAIN_ROOM2_EAST_SINNOH:
+    case MAP_STARK_MOUNTAIN_ROOM3_SINNOH:
+        return &sVolcanicTunnels;
+    case MAP_OLD_CHATEAU_ENTRANCE_SINNOH:
+    case MAP_OLD_CHATEAU_SIDE_ROOM_1_SINNOH:
+    case MAP_OLD_CHATEAU_SIDE_ROOM_2_SINNOH:
+    case MAP_OLD_CHATEAU_DINING_ROOM_SINNOH:
+    case MAP_OLD_CHATEAU_2F_SINNOH:
+        return &sHauntedManor;
+    case MAP_SPROUT_TOWER_1F_HNS:
+    case MAP_SPROUT_TOWER_2F_HNS:
+    case MAP_SPROUT_TOWER_3F_HNS:
+    case MAP_TIN_TOWER_1F_HNS:
+    case MAP_TIN_TOWER_2F_HNS:
+    case MAP_TIN_TOWER_3F_HNS:
+    case MAP_TIN_TOWER_4F_HNS:
+    case MAP_TIN_TOWER_5F_HNS:
+    case MAP_TIN_TOWER_6F_HNS:
+    case MAP_TIN_TOWER_7F_HNS:
+    case MAP_TIN_TOWER_8F_HNS:
+    case MAP_TIN_TOWER_9F_HNS:
+        return &sWoodenTower;
+    case MAP_RUSTURF_TUNNEL:
+    case MAP_OREBURGH_MINE_B1F_SINNOH:
+    case MAP_OREBURGH_MINE_B2F_SINNOH:
+    case MAP_IRON_ISLAND_1F_SINNOH:
+    case MAP_IRON_ISLAND_B1F_LEFT_SINNOH:
+    case MAP_IRON_ISLAND_B1F_RIGHT_SINNOH:
+    case MAP_IRON_ISLAND_B2F_LEFT_SINNOH:
+    case MAP_IRON_ISLAND_B2F_RIGHT_SINNOH:
+    case MAP_IRON_ISLAND_B3F_SINNOH:
+        return &sMiningGallery;
+    case MAP_BURNED_TOWER_1F_HNS:
+    case MAP_BURNED_TOWER_B1F_HNS:
+        return &sBurnedTower;
+    case MAP_MT_PYRE_EXTERIOR:
+    case MAP_MT_PYRE_SUMMIT:
+        return &sMountainCemetery;
     default:
         return NULL;
     }
