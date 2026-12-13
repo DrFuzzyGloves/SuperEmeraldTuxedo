@@ -981,8 +981,7 @@ enum
 #define OBJ_EVENT_GFX_MON_BASE OBJ_EVENT_MON // HnS map data
 // Super Emerald: HnS end (tags)
 // Super Emerald: Sinnoh begin (tags)
-#define OBJ_EVENT_PAL_TAG_SINNOH_AARON           0x1200
-#define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_F   0x1201
+// 0x1200 and 0x1201 are used by weather sprite palettes.
 #define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_M   0x1202
 #define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_SNOW_F 0x1203
 #define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_SNOW_M 0x1204
@@ -1140,6 +1139,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_SE_TULIP                    0x129C
 #define OBJ_EVENT_PAL_TAG_SE_GRUSHA                   0x129D
 #define OBJ_EVENT_PAL_TAG_SE_GEETA                      0x129E
+#define OBJ_EVENT_PAL_TAG_SINNOH_AARON                  0x129F
+#define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_F          0x12A0
 // Super Emerald: Sinnoh end (tags)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
