@@ -11,7 +11,6 @@
   "allow_escaping": false,
   "allow_running": true,
   "show_map_name": true,
-  "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
@@ -27,7 +26,6 @@
   ],
   "object_events": [
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2_FRLG",
       "x": 9,
       "y": 17,
@@ -41,7 +39,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
       "x": 31,
       "y": 27,
@@ -56,7 +53,6 @@
     },
     {
       "local_id": "LOCALID_CINNABAR_BILL",
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BILL",
       "x": 40,
       "y": 27,
@@ -71,7 +67,6 @@
     },
     {
       "local_id": "LOCALID_CINNABAR_SEAGALLOP",
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SEAGALLOP",
       "x": 43,
       "y": 28,
@@ -86,10 +81,9 @@
     },
     {
       "local_id": "LOCALID_SE_LEG_RESHIRAM",
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(RESHIRAM)",
-      "x": 36,
-      "y": 3,
+      "x": 12,
+      "y": -4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -100,7 +94,6 @@
       "flag": "FLAG_SE_LEG_RESHIRAM"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BEAUTY_FRLG",
       "x": 18,
       "y": 30,
@@ -114,7 +107,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
       "x": 34,
       "y": 30,
@@ -128,7 +120,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_TUBER_F_FRLG",
       "x": 27,
       "y": 29,
@@ -142,7 +133,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_CAMPER_FRLG",
       "x": 5,
       "y": 13,
@@ -156,7 +146,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN_FRLG",
       "x": 24,
       "y": 3,
@@ -170,7 +159,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN_FRLG",
       "x": 25,
       "y": 3,
@@ -184,7 +172,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_1_FRLG",
       "x": 13,
       "y": 26,
@@ -198,7 +185,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_FRLG",
       "x": 41,
       "y": 12,
@@ -212,7 +198,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LASS_FRLG",
       "x": 12,
       "y": 11,
@@ -226,7 +211,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FAT_MAN_FRLG",
       "x": 21,
       "y": 26,
@@ -240,7 +224,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3_FRLG",
       "x": 41,
       "y": 25,
@@ -254,7 +237,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_FRLG",
       "x": 39,
       "y": 29,
@@ -350,5 +332,6 @@
       "script": "CinnabarIsland_EventScript_PokemonLabSign"
     }
   ],
+  "floor_number": 0,
   "region": "REGION_KANTO"
 }
