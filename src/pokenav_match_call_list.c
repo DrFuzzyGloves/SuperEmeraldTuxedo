@@ -366,6 +366,7 @@ const u8 *GetMatchCallMessageText(int index, bool8 *newRematchRequest)
     else
         MatchCall_GetMessage(state->matchCallEntries[index].headerId, gStringVar4);
 
+    StripMatchCallColorCodes(gStringVar4);
     return gStringVar4;
 }
 

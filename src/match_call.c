@@ -1326,6 +1326,7 @@ static bool32 MatchCall_PrintIntro(u8 taskId)
         if (!sMatchCallState.triggeredFromScript)
             SelectMatchCallMessage(sMatchCallState.trainerId, gStringVar4);
 
+        StripMatchCallColorCodes(gStringVar4);
         if (IsSpeakerBuffered(gStringVar4))
             TrySpawnAndShowNamebox(gSpeakerName, NAME_BOX_BASE_TILE_NUM);
 
@@ -1433,6 +1434,46 @@ void RedrawMatchCallTextBoxBorder(void)
     FillBgTilemapBufferRect_Palette0(bg, ((paletteId << 12) & 0xF000) | (tileNum + 0), x - 1,     y - 1, 1,     1);
     FillBgTilemapBufferRect_Palette0(bg, ((paletteId << 12) & 0xF000) | (tileNum + 1), x,         y - 1, width, 1);
     FillBgTilemapBufferRect_Palette0(bg, ((paletteId << 12) & 0xF000) | (tileNum + 2), x + width, y - 1, 1,     1);
+}
+
+// Calls use their own palettes. Dialogue color indices can select icon colors
+// in the call window and paint rectangles around the letters.
+void StripMatchCallColorCodes(u8 *str)
+{
+    const u8 *read = str;
+    u8 *write = str;
+
+    while (*read != EOS)
+    {
+        u32 length = 1;
+        if (*read == EXT_CTRL_CODE_BEGIN)
+        {
+            u8 code = read[1];
+            length += max(1, GetExtCtrlCodeLength(code));
+            switch (code)
+            {
+            case EXT_CTRL_CODE_COLOR:
+            case EXT_CTRL_CODE_HIGHLIGHT:
+            case EXT_CTRL_CODE_SHADOW:
+            case EXT_CTRL_CODE_COLOR_HIGHLIGHT_SHADOW:
+            case EXT_CTRL_CODE_PALETTE:
+            case EXT_CTRL_CODE_ACCENT:
+            case EXT_CTRL_CODE_BACKGROUND:
+            case EXT_CTRL_CODE_TEXT_COLORS:
+                read += length;
+                continue;
+            }
+        }
+        else if (*read == CHAR_EXTRA_SYMBOL)
+        {
+            length = 2;
+        }
+
+        for (u32 i = 0; i < length; i++)
+            *write++ = *read++;
+    }
+
+    *write = EOS;
 }
 
 static void InitMatchCallTextPrinter(int windowId, const u8 *str)
