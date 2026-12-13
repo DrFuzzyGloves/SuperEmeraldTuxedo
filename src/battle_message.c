@@ -3870,6 +3870,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         return;
 
     bool32 hasMovePanel = FALSE;
+    bool32 hasActionPrompt = FALSE;
     if (windowId & B_WIN_COPYTOVRAM)
     {
         windowId &= ~B_WIN_COPYTOVRAM;
@@ -3879,6 +3880,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     {
         FillWindowPixelBuffer(windowId, textInfo[windowId].fillValue);
         hasMovePanel = SE_DrawBattleMovePanel(windowId);
+        hasActionPrompt = windowId == B_WIN_ACTION_PROMPT && SE_DrawBattleActionPrompt();
         copyToVram = TRUE;
     }
 
@@ -3898,6 +3900,15 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         printerTemplate.color.background = TEXT_COLOR_TRANSPARENT;
         printerTemplate.color.accent = TEXT_COLOR_TRANSPARENT;
     }
+    if (hasActionPrompt)
+    {
+        printerTemplate.x = printerTemplate.currentX = 16;
+        printerTemplate.y = printerTemplate.currentY = 7;
+        printerTemplate.color.foreground = 1;
+        printerTemplate.color.background = TEXT_COLOR_TRANSPARENT;
+        printerTemplate.color.accent = TEXT_COLOR_TRANSPARENT;
+        printerTemplate.color.shadow = 2;
+    }
 
     if (B_WIN_MOVE_NAME_1 <= windowId && windowId <= B_WIN_MOVE_NAME_4)
     {
@@ -3908,8 +3919,9 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
             printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 16 * TILE_WIDTH);
         else if (hasMovePanel)
         {
-            printerTemplate.x = printerTemplate.currentX = 4;
             printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 7 * TILE_WIDTH);
+            printerTemplate.x = printerTemplate.currentX =
+                GetStringCenterAlignXOffsetWithLetterSpacing(printerTemplate.fontId, text, 8 * TILE_WIDTH, printerTemplate.letterSpacing);
         }
         else
             printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 8 * TILE_WIDTH);

@@ -1014,7 +1014,29 @@ void BattleInitBgsAndWindows(void)
         gBattleScripting.windowsType = B_WIN_TYPE_NORMAL;
     }
 
-    InitWindows(gBattleWindowTemplates[gBattleScripting.windowsType]);
+    if (SE_UseBattleCommandButtons())
+    {
+        struct WindowTemplate windows[ARRAY_COUNT(sStandardBattleWindowTemplates)];
+        memcpy(windows, sStandardBattleWindowTemplates, sizeof(windows));
+        windows[B_WIN_ACTION_MENU].tilemapLeft = 14;
+        windows[B_WIN_ACTION_MENU].tilemapTop = 34;
+        windows[B_WIN_ACTION_MENU].width = 16;
+        windows[B_WIN_ACTION_MENU].height = 6;
+        windows[B_WIN_ACTION_MENU].baseBlock = 0x1e0;
+        windows[B_WIN_ACTION_PROMPT].tilemapLeft = 0;
+        windows[B_WIN_ACTION_PROMPT].tilemapTop = 34;
+        windows[B_WIN_ACTION_PROMPT].height = 6;
+        windows[B_WIN_ACTION_PROMPT].baseBlock = 0x240;
+        // The larger action prompt ends at tile 0x294.
+        windows[B_WIN_PP].baseBlock = 0x2d0;
+        windows[B_WIN_PP_REMAINING].baseBlock = 0x2d8;
+        windows[B_WIN_MOVE_TYPE].baseBlock = 0x2e0;
+        InitWindows(windows);
+    }
+    else
+    {
+        InitWindows(gBattleWindowTemplates[gBattleScripting.windowsType]);
+    }
     DeactivateAllTextPrinters();
 }
 

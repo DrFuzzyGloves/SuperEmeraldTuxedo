@@ -84,16 +84,19 @@ const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment)
     }
 }
 
-#define COMMAND_PALETTE 13
-#define COMMAND_WIDTH 48
-#define COMMAND_HEIGHT 16
+#define FIRST_BUTTON_PALETTE 10
+#define PROMPT_PALETTE 14
+#define COMMAND_WIDTH 64
+#define COMMAND_HEIGHT 24
 #define COMMAND_SHEET_WIDTH (2 * COMMAND_WIDTH)
-#define COMMAND_SHEET_HEIGHT (4 * COMMAND_HEIGHT)
+#define COMMAND_SHEET_HEIGHT (8 * COMMAND_HEIGHT)
 #define MOVE_CARD_WIDTH 64
 #define MOVE_CARD_HEIGHT 16
 
 static const u8 sCommandButtons[] = INCGFX_U8("graphics/battle_interface/modern/commands.png", ".4bpp");
 static const u16 sCommandPalette[] = INCGFX_U16("graphics/battle_interface/modern/commands.pal", ".gbapal");
+static const u8 sActionPrompt[] = INCGFX_U8("graphics/battle_interface/modern/prompt.png", ".4bpp");
+static const u16 sActionPromptPalette[] = INCGFX_U16("graphics/battle_interface/modern/prompt.pal", ".gbapal");
 static const u8 sMoveCard[] = INCGFX_U8("graphics/battle_interface/modern/move.png", ".4bpp");
 static const u8 sMoveDetails[] = INCGFX_U8("graphics/battle_interface/modern/details.png", ".4bpp");
 
@@ -127,23 +130,93 @@ void SE_DrawBattleCommandButtons(u8 selected)
     if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
         labels = GetSafariActions() == SAFARI_ACTIONS_FRLG ? 2 : 1;
 
-    LoadPalette(sCommandPalette, BG_PLTT_ID(COMMAND_PALETTE), PLTT_SIZE_4BPP);
-    SetWindowAttribute(B_WIN_ACTION_MENU, WINDOW_PALETTE_NUM, COMMAND_PALETTE);
     for (u32 slot = 0; slot < ARRAY_COUNT(sLabels[0]); slot++)
     {
         u32 x = (slot & 1) * COMMAND_WIDTH;
         u32 y = (slot >> 1) * COMMAND_HEIGHT;
         u32 srcY = y + (slot == selected ? 2 * COMMAND_HEIGHT : 0);
+        if (labels != 0)
+            srcY += 4 * COMMAND_HEIGHT;
+        u32 palette = FIRST_BUTTON_PALETTE + slot;
+        LoadPalette(&sCommandPalette[PLTT_ID(slot)], BG_PLTT_ID(palette), PLTT_SIZE_4BPP);
         BlitBitmapRectToWindow(B_WIN_ACTION_MENU, sCommandButtons,
                               x, srcY, COMMAND_SHEET_WIDTH, COMMAND_SHEET_HEIGHT,
                               x, y, COMMAND_WIDTH, COMMAND_HEIGHT);
-        s32 textX = x + GetStringCenterAlignXOffset(FONT_SMALL_NARROWER, sLabels[labels][slot], COMMAND_WIDTH);
-        AddTextPrinterParameterized4(B_WIN_ACTION_MENU, FONT_SMALL_NARROWER, textX, y + 1,
-                                    0, 0, slot == selected ? sSelectedColor : sIdleColor,
-                                    TEXT_SKIP_DRAW, sLabels[labels][slot]);
+        if (labels != 0)
+        {
+            s32 textX = x + GetStringCenterAlignXOffset(FONT_NARROW, sLabels[labels][slot], COMMAND_WIDTH);
+            AddTextPrinterParameterized4(B_WIN_ACTION_MENU, FONT_NARROW, textX, y + 4,
+                                        0, 0, slot == selected ? sSelectedColor : sIdleColor,
+                                        TEXT_SKIP_DRAW, sLabels[labels][slot]);
+        }
+        PutWindowRectTilemapOverridePalette(B_WIN_ACTION_MENU, x / 8, y / 8,
+                                            COMMAND_WIDTH / 8, COMMAND_HEIGHT / 8, palette);
     }
-    PutWindowTilemap(B_WIN_ACTION_MENU);
     CopyWindowToVram(B_WIN_ACTION_MENU, COPYWIN_FULL);
+}
+
+bool32 SE_DrawBattleActionPrompt(void)
+{
+    if (!SE_UseBattleCommandButtons())
+        return FALSE;
+    SetWindowAttribute(B_WIN_ACTION_PROMPT, WINDOW_PALETTE_NUM, PROMPT_PALETTE);
+    LoadPalette(sActionPromptPalette, BG_PLTT_ID(PROMPT_PALETTE), PLTT_SIZE_4BPP);
+    BlitBitmapToWindow(B_WIN_ACTION_PROMPT, sActionPrompt, 0, 0, 112, 48);
+    return TRUE;
+}
+
+static EWRAM_DATA enum Type sMoveCardTypes[MAX_MON_MOVES];
+
+static bool32 UseTypeMoveCards(void)
+{
+    return SE_UseBattleCommandButtons() && gBattleStruct != NULL && !gBattleStruct->zmove.viewing;
+}
+
+static void LoadMoveCardColors(u8 slot, bool32 selected)
+{
+    static const u16 sTypeColors[NUMBER_OF_MON_TYPES] = {
+        [TYPE_NORMAL] = RGB(20, 17, 25), [TYPE_FIGHTING] = RGB(28, 12, 6),
+        [TYPE_FLYING] = RGB(19, 20, 30), [TYPE_POISON] = RGB(24, 8, 24),
+        [TYPE_GROUND] = RGB(25, 16, 7), [TYPE_ROCK] = RGB(22, 18, 8),
+        [TYPE_BUG] = RGB(20, 24, 5), [TYPE_GHOST] = RGB(17, 9, 23),
+        [TYPE_STEEL] = RGB(16, 19, 24), [TYPE_FIRE] = RGB(31, 7, 5),
+        [TYPE_WATER] = RGB(6, 18, 30), [TYPE_GRASS] = RGB(9, 25, 8),
+        [TYPE_ELECTRIC] = RGB(30, 25, 5), [TYPE_PSYCHIC] = RGB(31, 10, 19),
+        [TYPE_ICE] = RGB(12, 24, 30), [TYPE_DRAGON] = RGB(15, 11, 29),
+        [TYPE_DARK] = RGB(13, 9, 12), [TYPE_FAIRY] = RGB(30, 16, 24),
+        [TYPE_STELLAR] = RGB(12, 23, 24), [TYPE_MYSTERY] = RGB(13, 12, 17),
+    };
+    u16 palette[16] = {0};
+    u16 color = sTypeColors[sMoveCardTypes[slot]];
+    u16 r = color & 31, g = (color >> 5) & 31, b = color >> 10;
+
+    palette[5] = RGB(6, 5, 8);
+    palette[6] = selected ? RGB((r + 31) / 2, (g + 31) / 2, (b + 31) / 2) : color;
+    palette[7] = selected ? RGB(31, 31, 31) : RGB((r + 18) / 2, (g + 18) / 2, (b + 18) / 2);
+    palette[8] = RGB(9, 8, 11);
+    palette[9] = RGB(24, 22, 27);
+    palette[10] = selected ? palette[6] : RGB(r / 2, g / 2, b / 2);
+    palette[13] = RGB(7, 6, 9);
+    palette[14] = RGB(31, 31, 31);
+    palette[15] = RGB(25, 24, 26);
+    LoadPalette(palette, BG_PLTT_ID(FIRST_BUTTON_PALETTE + slot), sizeof(palette));
+}
+
+void SE_SetBattleMoveCard(u8 slot, enum Type type)
+{
+    if (!UseTypeMoveCards())
+        return;
+    sMoveCardTypes[slot] = type < NUMBER_OF_MON_TYPES ? type : TYPE_MYSTERY;
+    LoadMoveCardColors(slot, FALSE);
+}
+
+bool32 SE_HighlightBattleMoveCard(u8 selected)
+{
+    if (!UseTypeMoveCards() || gMultiUsePlayerCursor != 0xff)
+        return FALSE;
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        LoadMoveCardColors(slot, slot == selected);
+    return TRUE;
 }
 
 bool32 SE_DrawBattleMovePanel(u8 windowId)
@@ -151,12 +224,17 @@ bool32 SE_DrawBattleMovePanel(u8 windowId)
     bool32 isMoveName = windowId >= B_WIN_MOVE_NAME_1 && windowId <= B_WIN_MOVE_NAME_4;
     if (!isMoveName && windowId != B_WIN_PP && windowId != B_WIN_PP_REMAINING && windowId != B_WIN_MOVE_TYPE)
         return FALSE;
-    if (!SE_UseBattleCommandButtons() || gBattleStruct == NULL || gBattleStruct->zmove.viewing)
+    if (isMoveName)
+        SetWindowAttribute(windowId, WINDOW_PALETTE_NUM, UseTypeMoveCards() ? FIRST_BUTTON_PALETTE + windowId - B_WIN_MOVE_NAME_1 : 5);
+    if (!UseTypeMoveCards())
         return FALSE;
 
     if (isMoveName)
     {
-        BlitBitmapToWindow(windowId, sMoveCard, 0, 0, MOVE_CARD_WIDTH, MOVE_CARD_HEIGHT);
+        if (sMoveCardTypes[windowId - B_WIN_MOVE_NAME_1] == TYPE_MYSTERY)
+            FillWindowPixelBuffer(windowId, PIXEL_FILL(6));
+        else
+            BlitBitmapToWindow(windowId, sMoveCard, 0, 0, MOVE_CARD_WIDTH, MOVE_CARD_HEIGHT);
         return TRUE;
     }
 

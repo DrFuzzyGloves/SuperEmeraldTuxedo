@@ -13,6 +13,9 @@ const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment);
 bool32 SE_UseBattleCommandButtons(void);
 void SE_LoadBattleMovePanelPalette(void);
 void SE_DrawBattleCommandButtons(u8 selected);
+bool32 SE_DrawBattleActionPrompt(void);
+void SE_SetBattleMoveCard(u8 slot, enum Type type);
+bool32 SE_HighlightBattleMoveCard(u8 selected);
 bool32 SE_DrawBattleMovePanel(u8 windowId);
 
 #endif
