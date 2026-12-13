@@ -2,6 +2,7 @@
 #define GUARD_SE_BATTLE_PRESENTATION_H
 
 #include "battle_bg.h"
+#include "constants/map_types.h"
 
 #define SE_BATTLE_TYPE_BADGE_SHADOW_COLOR 4
 
@@ -9,9 +10,10 @@ struct SEBattleBackdrop
 {
     struct BattleBackground background;
     const u16 *palette;
+    bool32 keepInOverworldFog;
 };
 
-const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment, u16 map);
+const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment, u16 map, enum MapType mapType);
 bool32 SE_UseBattleCommandButtons(void);
 void SE_LoadBattleMovePanelPalette(void);
 void SE_DrawBattleCommandButtons(u8 selected);

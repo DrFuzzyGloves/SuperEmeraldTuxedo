@@ -6,10 +6,12 @@
 #include "battle_main.h"
 #include "battle_message.h"
 #include "battle_setup.h"
+#include "battle_util.h"
 #include "battle_environment.h"
 #include "bg.h"
 #include "data.h"
 #include "decompress.h"
+#include "field_weather.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "link.h"
@@ -901,13 +903,13 @@ static void SfrTintBattleEnvironmentPalette(u32 environment)
 
 static const struct SEBattleBackdrop *GetModernBattleBackdrop(u16 environment)
 {
-    u16 map = MAP_UNDEFINED;
-    if (!TestRunner_Battle_GetForcedEnvironment()
-     && !HasAnyBattleFlags(BATTLE_TYPE_RECORDED)
-     && GetCurrentMapBattleScene() == MAP_BATTLE_SCENE_NORMAL)
-        map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    if (TestRunner_Battle_GetForcedEnvironment()
+     || HasAnyBattleFlags(BATTLE_TYPE_RECORDED)
+     || GetCurrentMapBattleScene() != MAP_BATTLE_SCENE_NORMAL)
+        return SE_GetBattleBackdrop(environment, MAP_UNDEFINED, MAP_TYPE_NONE);
 
-    return SE_GetBattleBackdrop(environment, map);
+    u16 map = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    return SE_GetBattleBackdrop(environment, map, gMapHeader.mapType);
 }
 
 static const struct BattleBackground *GetBattleBackground(u16 environment)
@@ -1483,9 +1485,25 @@ bool8 LoadChosenBattleElement(u8 caseId)
 
 void DrawTerrainTypeBattleBackground(void)
 {
-    if (gFieldTimers.terrain != B_TERRAIN_NONE)
-        LoadMoveBg(gBattleTerrainInfo[gFieldTimers.terrain].battleBackground);
-    else
+    if (gFieldTimers.terrain == B_TERRAIN_NONE)
+    {
         DrawMainBattleBackground();
+        return;
+    }
+
+    // Ambient fog already has a themed backdrop here. Timed terrain from moves still uses its own scenery.
+    if (gFieldTimers.terrain == B_TERRAIN_MISTY
+     && gFieldTimers.terrainTimer == 0
+     && GetBattleTerrainFromOverworldWeather(GetCurrentWeather()) == B_TERRAIN_MISTY)
+    {
+        const struct SEBattleBackdrop *backdrop = GetModernBattleBackdrop(GetBattleEnvironmentOverride());
+        if (backdrop != NULL && backdrop->keepInOverworldFog)
+        {
+            DrawMainBattleBackground();
+            return;
+        }
+    }
+
+    LoadMoveBg(gBattleTerrainInfo[gFieldTimers.terrain].battleBackground);
 }
 
