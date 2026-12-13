@@ -340,6 +340,7 @@ struct SaveBlock3
     struct SEFormatRecords seFormats; // Super Emerald: TACTICAL and FREE frontier records
     struct ItemSlot seTMsHMs[SE_BAG_TMHM_COUNT]; // Super Emerald: the TM/HM pocket (was 64 slots in SaveBlock1)
     u8 seTMsHMsMoved;                 // TRUE once the old pocket was moved here
+    u8 seStartMenuOrder[15];          // Order of the graphical start menu icons
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

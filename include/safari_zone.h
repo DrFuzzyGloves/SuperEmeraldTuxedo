@@ -16,6 +16,8 @@ enum SafariActions
 };
 
 bool32 GetSafariZoneFlag(void);
+u16 GetSafariZoneStepsRemaining(void);
+u8 GetSafariZoneBallsRemaining(void);
 void ResetSafariZoneFlag(void);
 
 void EnterSafariMode(enum SafariEvents safariId);

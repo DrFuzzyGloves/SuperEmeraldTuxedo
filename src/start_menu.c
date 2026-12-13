@@ -37,6 +37,7 @@
 #include "script.h"
 #include "sound.h"
 #include "start_menu.h"
+#include "unbound_start_menu.h"
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
@@ -50,26 +51,6 @@
 #include "constants/battle_frontier.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
-
-// Menu actions
-enum
-{
-    MENU_ACTION_POKEDEX,
-    MENU_ACTION_POKEMON,
-    MENU_ACTION_BAG,
-    MENU_ACTION_POKENAV,
-    MENU_ACTION_PLAYER,
-    MENU_ACTION_SAVE,
-    MENU_ACTION_OPTION,
-    MENU_ACTION_EXIT,
-    MENU_ACTION_RETIRE_SAFARI,
-    MENU_ACTION_PLAYER_LINK,
-    MENU_ACTION_REST_FRONTIER,
-    MENU_ACTION_RETIRE_FRONTIER,
-    MENU_ACTION_PYRAMID_BAG,
-    MENU_ACTION_DEBUG,
-    MENU_ACTION_DEXNAV,
-};
 
 // Save status
 enum
@@ -459,6 +440,9 @@ static void ShowPyramidFloorWindow(void)
 
 static void RemoveExtraStartMenuWindows(void)
 {
+    if (GetStartMenuWindowId() == WINDOW_NONE)
+        return;
+
     if (GetSafariZoneFlag())
     {
         ClearStdWindowAndFrameToTransparent(sSafariBallsWindowId, FALSE);
@@ -514,6 +498,8 @@ static bool32 InitStartMenuStep(void)
         break;
     case 1:
         BuildStartMenuActions();
+        if (!IsOverworldLinkActive() && !InUnionRoom() && Usm_Open(sCurrentStartMenuActions, sNumStartMenuActions))
+            return TRUE;
         sInitStartMenuData[0]++;
         break;
     case 2:
@@ -618,6 +604,31 @@ void ShowStartMenu(void)
 
 static bool8 HandleStartMenuInput(void)
 {
+    if (Usm_IsOpen())
+    {
+        enum StartMenuAction action = Usm_HandleInput();
+        if (action == MENU_ACTION_NONE)
+            return FALSE;
+        if (action == MENU_ACTION_POKEDEX && GetNationalPokedexCount(FLAG_GET_SEEN) == 0)
+            return FALSE;
+        if (action == MENU_ACTION_DEXNAV && MapHasNoEncounterData())
+            return FALSE;
+
+        Usm_Close();
+        if (action == MENU_ACTION_EXIT)
+        {
+            HideStartMenu();
+            return TRUE;
+        }
+        PlaySE(SE_SELECT);
+        gMenuCallback = sStartMenuItems[action].func.u8_void;
+        if (action != MENU_ACTION_SAVE && action != MENU_ACTION_REST_FRONTIER
+         && action != MENU_ACTION_DEBUG && action != MENU_ACTION_RETIRE_SAFARI
+         && action != MENU_ACTION_RETIRE_FRONTIER)
+            FadeScreen(FADE_TO_BLACK, 0);
+        return FALSE;
+    }
+
     if (JOY_NEW(DPAD_UP))
     {
         PlaySE(SE_SELECT);
@@ -808,8 +819,11 @@ static bool8 StartMenuSafariZoneRetireCallback(void)
 static void HideStartMenuDebug(void)
 {
     PlaySE(SE_SELECT);
-    ClearStdWindowAndFrame(GetStartMenuWindowId(), TRUE);
-    RemoveStartMenuWindow();
+    if (GetStartMenuWindowId() != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrame(GetStartMenuWindowId(), TRUE);
+        RemoveStartMenuWindow();
+    }
 }
 
 static bool8 StartMenuLinkModePlayerNameCallback(void)
@@ -1028,8 +1042,11 @@ static bool8 SaveErrorTimer(void)
 
 static u8 SaveConfirmSaveCallback(void)
 {
-    ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
-    RemoveStartMenuWindow();
+    if (GetStartMenuWindowId() != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
+        RemoveStartMenuWindow();
+    }
     ShowSaveInfoWindow();
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
@@ -1219,8 +1236,11 @@ static void InitBattlePyramidRetire(void)
 
 static u8 BattlePyramidConfirmRetireCallback(void)
 {
-    ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
-    RemoveStartMenuWindow();
+    if (GetStartMenuWindowId() != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
+        RemoveStartMenuWindow();
+    }
     ShowSaveMessage(gText_BattlePyramidConfirmRetire, BattlePyramidRetireYesNoCallback);
 
     return SAVE_IN_PROGRESS;
@@ -1472,8 +1492,11 @@ void SaveForBattleTowerLink(void)
 
 static void HideStartMenuWindow(void)
 {
-    ClearStdWindowAndFrame(GetStartMenuWindowId(), TRUE);
-    RemoveStartMenuWindow();
+    if (GetStartMenuWindowId() != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrame(GetStartMenuWindowId(), TRUE);
+        RemoveStartMenuWindow();
+    }
     ScriptUnfreezeObjectEvents();
     UnlockPlayerFieldControls();
 }

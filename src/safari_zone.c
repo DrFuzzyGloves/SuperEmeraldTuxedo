@@ -65,6 +65,16 @@ void ResetSafariZoneFlag(void)
     sActiveSafari = SAFARI_EVENT_NONE;
 }
 
+u16 GetSafariZoneStepsRemaining(void)
+{
+    return sSafariZoneStepCounter;
+}
+
+u8 GetSafariZoneBallsRemaining(void)
+{
+    return sNumSafariBalls;
+}
+
 void EnterSafariMode(enum SafariEvents safariId)
 {
     assertf(!GetSafariZoneFlag(), "Game is already in a safari")
@@ -75,14 +85,16 @@ void EnterSafariMode(enum SafariEvents safariId)
     {
         return;
     }
+    const struct SafariData *safari = &sSafariZones[safariId];
+    assertf(safari->startingBalls < 100, "Safari ball count %u exceeds two digits", safari->startingBalls)
+    {
+        return;
+    }
     IncrementGameStat(GAME_STAT_ENTERED_SAFARI_ZONE);
     VarSet(VAR_SAFARI_WARP_STATE, SAFARI_WARP_ENTERING);
     sActiveSafari = safariId;
-    sNumSafariBalls = sSafariZones[safariId].startingBalls;
-    assertf(sNumSafariBalls < 100, "\nStarting Safari Ball count set to %d\n"
-                                    "UI was not designed to support 3 digit values for safari ball count",
-                                    sNumSafariBalls)
-    sSafariZoneStepCounter = sSafariZones[safariId].startingSteps;
+    sNumSafariBalls = safari->startingBalls;
+    sSafariZoneStepCounter = safari->startingSteps;
 }
 
 void SetSafariExitWarp(void)
