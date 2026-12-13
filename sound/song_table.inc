@@ -650,7 +650,7 @@ gSongTable::
 	song mus_dpp_route225, MUSIC_PLAYER_BGM, 0
 	song mus_dpp_route228, MUSIC_PLAYER_BGM, 0
 	song mus_dpp_pc, MUSIC_PLAYER_BGM, 0
-	song mus_dpp_mart, MUSIC_PLAYER_BGM, 0
+	song mus_poke_mart, MUSIC_PLAYER_BGM, 0 @ MUS_DPP_MART uses the standard Mart track as a fallback
 	song mus_dpp_gym, MUSIC_PLAYER_BGM, 0
 	song mus_dpp_celestic, MUSIC_PLAYER_BGM, 0
 	song mus_dpp_survival_area, MUSIC_PLAYER_BGM, 0

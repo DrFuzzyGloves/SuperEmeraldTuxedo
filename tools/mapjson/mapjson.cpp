@@ -814,6 +814,7 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
 
 string generate_layout_headers_text(Json layouts_data) {
     ostringstream text;
+    map<string, string> data_labels;
 
     text << get_generated_warning("data/layouts/layouts.json", true);
 
@@ -832,18 +833,22 @@ string generate_layout_headers_text(Json layouts_data) {
         if (!is_layout_version_included(layout_version))
             continue;
         string layoutName = json_to_string(layout, "name");
-        string border_label = layoutName + "_Border";
-        string blockdata_label = layoutName + "_Blockdata";
-        text << border_label << "::\n"
-             << "\t.incbin \"" << json_to_string(layout, "border_filepath") << "\"\n\n"
-             << blockdata_label << "::\n"
-             << "\t.incbin \"" << json_to_string(layout, "blockdata_filepath") << "\"\n\n"
-             << "\t.align 2\n"
+        string border_path = json_to_string(layout, "border_filepath");
+        string blockdata_path = json_to_string(layout, "blockdata_filepath");
+        auto [border, new_border] = data_labels.emplace(border_path, layoutName + "_Border");
+        auto [blockdata, new_blockdata] = data_labels.emplace(blockdata_path, layoutName + "_Blockdata");
+
+        if (new_border)
+            text << border->second << "::\n\t.incbin \"" << border_path << "\"\n\n";
+        if (new_blockdata)
+            text << blockdata->second << "::\n\t.incbin \"" << blockdata_path << "\"\n\n";
+
+        text << "\t.align 2\n"
              << layoutName << "::\n"
              << "\t.4byte " << json_to_string(layout, "width") << "\n"
              << "\t.4byte " << json_to_string(layout, "height") << "\n"
-             << "\t.4byte " << border_label << "\n"
-             << "\t.4byte " << blockdata_label << "\n"
+             << "\t.4byte " << border->second << "\n"
+             << "\t.4byte " << blockdata->second << "\n"
              << "\t.4byte " << json_to_string(layout, "primary_tileset") << "\n"
              << "\t.4byte " << json_to_string(layout, "secondary_tileset") << "\n";
         if (layout_version == "frlg")
