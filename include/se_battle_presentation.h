@@ -3,7 +3,7 @@
 
 #include "battle_bg.h"
 
-#define SE_BATTLE_TYPE_BADGE_TEXT_COLOR 4
+#define SE_BATTLE_TYPE_BADGE_SHADOW_COLOR 4
 
 struct SEBattleBackdrop
 {

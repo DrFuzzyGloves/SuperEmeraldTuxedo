@@ -114,11 +114,13 @@ bool32 SE_UseBattleCommandButtons(void)
 void SE_LoadBattleMovePanelPalette(void)
 {
     static const u16 sMoveFrameColors[] = {
+        RGB(2, 2, 4), // White type-label lettering uses a dark pixel shadow.
         RGB(14, 13, 16), RGB(6, 5, 8), RGB(29, 24, 13),
         RGB(12, 11, 15), RGB(24, 23, 27), RGB(18, 17, 22),
     };
     if (SE_UseBattleCommandButtons())
-        LoadPalette(sMoveFrameColors, BG_PLTT_ID(MOVE_DETAILS_PALETTE) + 5, sizeof(sMoveFrameColors));
+        LoadPalette(sMoveFrameColors, BG_PLTT_ID(MOVE_DETAILS_PALETTE) + SE_BATTLE_TYPE_BADGE_SHADOW_COLOR,
+                    sizeof(sMoveFrameColors));
 }
 
 void SE_DrawBattleCommandButtons(u8 selected)
@@ -198,11 +200,7 @@ void SE_SetBattleMoveTypeBadge(enum Type type)
         color,
         RGB(r * 2 / 3, g * 2 / 3, b * 2 / 3),
     };
-    // Approximate linear luminance from the 5-bit sRGB channels to pick the higher-contrast ink.
-    u32 luminance = 21 * r * r + 72 * g * g + 7 * b * b;
-    const u16 ink = luminance < 20000 ? RGB(31, 31, 31) : RGB(1, 1, 2);
     LoadPalette(badgeColors, BG_PLTT_ID(MOVE_DETAILS_PALETTE) + TYPE_BADGE_FILL, sizeof(badgeColors));
-    LoadPalette(&ink, BG_PLTT_ID(MOVE_DETAILS_PALETTE) + SE_BATTLE_TYPE_BADGE_TEXT_COLOR, sizeof(ink));
 }
 
 static void LoadMoveCardColors(u8 slot, bool32 selected)
