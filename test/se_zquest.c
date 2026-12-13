@@ -60,6 +60,52 @@ TEST("SE Z-quest: continuing an old Cape Brink save replaces the old item ball w
     EXPECT(!SE_RefreshSavedMapObjects());
 }
 
+TEST("SE map saves: Reshiram moves to the coast when continuing a Cinnabar save")
+{
+    const u8 group = MAP_GROUP(MAP_CINNABAR_ISLAND);
+    const u8 num = MAP_NUM(MAP_CINNABAR_ISLAND);
+    gSaveBlock1Ptr->location.mapGroup = group;
+    gSaveBlock1Ptr->location.mapNum = num;
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(group, num);
+    LoadObjEventTemplatesFromHeader();
+    struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+    struct ObjectEventTemplate *reshiram = NULL;
+    struct ObjectEventTemplate *bill = NULL;
+    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+    {
+        if (templates[i].flagId == FLAG_SE_LEG_RESHIRAM)
+            reshiram = &templates[i];
+        if (templates[i].flagId == FLAG_HIDE_CINNABAR_BILL)
+            bill = &templates[i];
+    }
+    ASSUME(reshiram != NULL);
+    ASSUME(bill != NULL);
+    const s16 coastX = reshiram->x;
+    const s16 coastY = reshiram->y;
+    reshiram->x = 26;
+    reshiram->y = 21;
+    bill->x = 21;
+    bill->y = 8;
+    gObjectEvents[0].active = TRUE;
+    gObjectEvents[0].mapGroup = group;
+    gObjectEvents[0].mapNum = num;
+    gObjectEvents[0].localId = reshiram->localId;
+    VarSet(VAR_SE_MAPVIEW_VERSION, 7);
+    EXPECT(SE_RefreshSavedMapObjects());
+    EXPECT(!gObjectEvents[0].active);
+    EXPECT_EQ(reshiram->x, coastX);
+    EXPECT_EQ(reshiram->y, coastY);
+    EXPECT_EQ(bill->x, 21);
+    EXPECT_EQ(bill->y, 8);
+
+    FlagSet(FLAG_SE_LEG_RESHIRAM);
+    reshiram->x = 26;
+    reshiram->y = 21;
+    EXPECT(SE_RefreshSavedMapObjects());
+    EXPECT(FlagGet(FLAG_SE_LEG_RESHIRAM));
+    EXPECT(!SE_RefreshSavedMapObjects());
+}
+
 TEST("SE map saves: a cloned object keeps the script of its source on continue")
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_FIVE_ISLAND), MAP_NUM(MAP_FIVE_ISLAND));

@@ -2409,13 +2409,15 @@ bool32 SE_RefreshSavedMapObjects(void)
     const struct WarpData *location = &gSaveBlock1Ptr->location;
     const struct MapEvents *events = gMapHeader.events;
     struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+    u16 map = ((u8)location->mapGroup << 8) | (u8)location->mapNum;
     bool32 changed = FALSE;
 
-    if (VarGet(VAR_SE_MAPVIEW_VERSION) >= 6)
+    if (map != MAP_CINNABAR_ISLAND && VarGet(VAR_SE_MAPVIEW_VERSION) >= 6)
         return FALSE;
 
-    switch (((u8)location->mapGroup << 8) | (u8)location->mapNum)
+    switch (map)
     {
+    case MAP_CINNABAR_ISLAND:
     case MAP_MT_EMBER_EXTERIOR:
     case MAP_MT_EMBER_SUMMIT:
     case MAP_SIX_ISLAND_RUIN_VALLEY:
@@ -2438,11 +2440,21 @@ bool32 SE_RefreshSavedMapObjects(void)
         struct ObjectEventTemplate *saved = &templates[i];
         u8 objectEventId;
 
-        if (rom == NULL && !saved->localId)
-            continue;
-        if (rom != NULL && saved->localId == rom->localId && saved->kind == rom->kind
-         && (rom->kind == OBJ_KIND_CLONE || (saved->graphicsId == rom->graphicsId && saved->flagId == rom->flagId)))
-            continue;
+        if (map == MAP_CINNABAR_ISLAND)
+        {
+            // Reshiram keeps its local ID and caught flag when moved. Preserve Bill's scripted position.
+            if (rom == NULL || rom->kind == OBJ_KIND_CLONE || rom->flagId != FLAG_SE_LEG_RESHIRAM
+             || (saved->x == rom->x && saved->y == rom->y))
+                continue;
+        }
+        else
+        {
+            if (rom == NULL && !saved->localId)
+                continue;
+            if (rom != NULL && saved->localId == rom->localId && saved->kind == rom->kind
+             && (rom->kind == OBJ_KIND_CLONE || (saved->graphicsId == rom->graphicsId && saved->flagId == rom->flagId)))
+                continue;
+        }
         if (saved->localId && !TryGetObjectEventIdByLocalIdAndMap(saved->localId, location->mapNum, location->mapGroup, &objectEventId))
             gObjectEvents[objectEventId].active = FALSE;
         if (rom != NULL)
