@@ -7,6 +7,7 @@
 #include "battle_message.h"
 #include "battle_partner.h"
 #include "battle_setup.h"
+#include "se_battle_presentation.h"
 #include "battle_special.h"
 #include "battle_z_move.h"
 #include "data.h"
@@ -3865,6 +3866,10 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     struct TextPrinterTemplate printerTemplate;
     u8 speed;
 
+    if (windowId == B_WIN_ACTION_MENU && SE_UseBattleCommandButtons())
+        return;
+
+    bool32 hasMovePanel = FALSE;
     if (windowId & B_WIN_COPYTOVRAM)
     {
         windowId &= ~B_WIN_COPYTOVRAM;
@@ -3873,6 +3878,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     else
     {
         FillWindowPixelBuffer(windowId, textInfo[windowId].fillValue);
+        hasMovePanel = SE_DrawBattleMovePanel(windowId);
         copyToVram = TRUE;
     }
 
@@ -3887,6 +3893,11 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     printerTemplate.letterSpacing = textInfo[windowId].letterSpacing;
     printerTemplate.lineSpacing = textInfo[windowId].lineSpacing;
     printerTemplate.color = textInfo[windowId].color;
+    if (hasMovePanel)
+    {
+        printerTemplate.color.background = TEXT_COLOR_TRANSPARENT;
+        printerTemplate.color.accent = TEXT_COLOR_TRANSPARENT;
+    }
 
     if (B_WIN_MOVE_NAME_1 <= windowId && windowId <= B_WIN_MOVE_NAME_4)
     {
@@ -3895,6 +3906,11 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         // Z-move details.
         if (gBattleStruct->zmove.viewing && windowId == B_WIN_MOVE_NAME_1)
             printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 16 * TILE_WIDTH);
+        else if (hasMovePanel)
+        {
+            printerTemplate.x = printerTemplate.currentX = 4;
+            printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 7 * TILE_WIDTH);
+        }
         else
             printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 8 * TILE_WIDTH);
     }

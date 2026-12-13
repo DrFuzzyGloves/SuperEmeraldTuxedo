@@ -146,6 +146,11 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 ### Super Fire Red: Hoenn tilesets and maps in FireRed style
 - [Hoenn_FR_Style](https://github.com/Jaizu/Hoenn_FR_Style): Jaizu, Citrus Bolt, TheDeadHeroAlistair, Poffin_Case (special thanks: Syreldar)
 
+### Super Emerald: battle presentation
+
+- [pansygum](https://www.pokecommunity.com/threads/hg-ss-style-battle-screen.434907/): square battle buttons and move panel adapted from the shared Pokémon Essentials graphics.
+- Battle backdrops and platforms adapted from the supplied `Backgrounds.png` sheet.
+
 ### Super Emerald: graphical start menu
 
 - [Miriam (miriamlefae)](https://github.com/miriamlefae/pokeemerald-expansion/tree/feat/usm/upcoming): Unbound Style Start Menu and original presentation.

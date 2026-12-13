@@ -7,6 +7,7 @@
 #include "battle_interface.h"
 #include "battle_message.h"
 #include "battle_setup.h"
+#include "se_battle_presentation.h"
 #include "battle_tv.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
@@ -1870,6 +1871,11 @@ void MoveSelectionDestroyCursorAt(enum MoveSlot cursorPosition)
 
 void ActionSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
 {
+    if (SE_UseBattleCommandButtons())
+    {
+        SE_DrawBattleCommandButtons(cursorPosition);
+        return;
+    }
     u16 src[2];
     src[0] = 1;
     src[1] = 2;
@@ -1880,6 +1886,9 @@ void ActionSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
 
 void ActionSelectionDestroyCursorAt(u8 cursorPosition)
 {
+    if (SE_UseBattleCommandButtons())
+        return;
+
     u16 src[2];
     src[0] = 0x1016;
     src[1] = 0x1016;

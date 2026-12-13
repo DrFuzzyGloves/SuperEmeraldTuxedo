@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_bg.h"
+#include "se_battle_presentation.h"
 #include "battle_main.h"
 #include "battle_message.h"
 #include "battle_setup.h"
@@ -897,16 +898,29 @@ static void SfrTintBattleEnvironmentPalette(u32 environment)
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(2)], &gPlttBufferFaded[BG_PLTT_ID(2)], 3 * PLTT_SIZE_4BPP);
 }
 
+static const struct BattleBackground *GetBattleBackground(u16 environment)
+{
+    const struct SEBattleBackdrop *modern = SE_GetBattleBackdrop(environment);
+    return modern == NULL ? &gBattleEnvironmentInfo[environment].background : &modern->background;
+}
+
+static void LoadBattleEnvironmentPalette(u16 environment)
+{
+    const struct SEBattleBackdrop *modern = SE_GetBattleBackdrop(environment);
+    const void *palette = modern == NULL ? gBattleEnvironmentInfo[environment].palette : modern->palette;
+    LoadPalette(palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+    SfrTintBattleEnvironmentPalette(environment);
+}
+
 // Loads the initial battle environment.
 static void LoadBattleEnvironmentGfx(u16 environment)
 {
     if (environment >= NELEMS(gBattleEnvironmentInfo))
-        environment = BATTLE_ENVIRONMENT_PLAIN;  // If higher than the number of entries in gBattleEnvironmentInfo, use the default.
-    // Copy to bg3
-    DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tileset, (void *)(BG_CHAR_ADDR(2)));
-    DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
-    LoadPalette(gBattleEnvironmentInfo[environment].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
-    SfrTintBattleEnvironmentPalette(environment);
+        environment = BATTLE_ENVIRONMENT_PLAIN;
+    const struct BattleBackground *background = GetBattleBackground(environment);
+    DecompressDataWithHeaderVram(background->tileset, (void *)BG_CHAR_ADDR(2));
+    DecompressDataWithHeaderVram(background->tilemap, (void *)BG_SCREEN_ADDR(26));
+    LoadBattleEnvironmentPalette(environment);
 }
 
 // Loads the entry associated with the battle environment.
@@ -1020,6 +1034,7 @@ void LoadBattleMenuWindowGfx(void)
     LoadUserWindowBorderGfx(2, 0x12, BG_PLTT_ID(1));
     LoadUserWindowBorderGfx(2, 0x22, BG_PLTT_ID(1));
     LoadPalette(gBattleWindowTextPalette, BG_PLTT_ID(5), PLTT_SIZE_4BPP);
+    SE_LoadBattleMovePanelPalette();
 
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA | BATTLE_TYPE_POKEDUDE)
     || (FALSE /* Super Emerald: was IS_FRLG */ && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE)))
@@ -1390,14 +1405,13 @@ bool8 LoadChosenBattleElement(u8 caseId)
         LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         break;
     case 3:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset, (void *)(BG_CHAR_ADDR(2)));
+        DecompressDataWithHeaderVram(GetBattleBackground(GetBattleEnvironmentOverride())->tileset, (void *)(BG_CHAR_ADDR(2)));
         break;
     case 4:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
+        DecompressDataWithHeaderVram(GetBattleBackground(GetBattleEnvironmentOverride())->tilemap, (void *)(BG_SCREEN_ADDR(26)));
         break;
     case 5:
-        LoadPalette(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
-        SfrTintBattleEnvironmentPalette(GetBattleEnvironmentOverride());
+        LoadBattleEnvironmentPalette(GetBattleEnvironmentOverride());
         break;
     case 6:
         LoadBattleMenuWindowGfx();
