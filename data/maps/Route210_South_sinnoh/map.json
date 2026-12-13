@@ -317,8 +317,8 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 26,
-      "y": 86,
+      "x": 27,
+      "y": 88,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route210_South_EventScript_PtSign1"

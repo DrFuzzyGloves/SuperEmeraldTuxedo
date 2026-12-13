@@ -180,19 +180,11 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 20,
-      "y": 25,
+      "x": 33,
+      "y": 20,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SunyshoreCity_EventScript_PtSign1"
-    },
-    {
-      "type": "sign",
-      "x": 34,
-      "y": 43,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SunyshoreCity_EventScript_PtSign2"
     },
     {
       "type": "sign",
@@ -200,12 +192,20 @@
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SunyshoreCity_EventScript_PtSign2"
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 25,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SunyshoreCity_EventScript_PtSign3"
     },
     {
       "type": "hidden_item",
-      "x": 33,
-      "y": 20,
+      "x": 54,
+      "y": 6,
       "elevation": 4,
       "item": "ITEM_CARBOS",
       "flag": "FLAG_SN_HIDDEN_ITEM_MT_PYRE_EXTERIOR_ULTRA_BALL"

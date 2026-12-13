@@ -263,7 +263,7 @@
 #define METATILE_General_BlueCaveOpen          0x1B1
 #define METATILE_General_CalmWater             0x170
 #define METATILE_General_CaveEntrance_Bottom   0x0A7
-#define METATILE_General_CaveEntrance_Top      0x0A9 // Super Emerald: 0x09F is grass in this General tileset; 0x0A9 is the rock above the Rusturf and Shoal cave entrances
+#define METATILE_General_CaveEntrance_Top      0x0A9
 #define METATILE_General_Door                  0x021
 #define METATILE_General_Door_Contest          0x1DB
 #define METATILE_General_Door_Gym              0x1CD
@@ -879,10 +879,10 @@
 
 // gTileset_SeviiIslands123
 #define METATILE_SeviiIslands123_Door            0x297
-#define METATILE_SeviiIslands123_GameCornerDoor  0x29B
-#define METATILE_SeviiIslands123_PokeCenterDoor  0x2EB
 #define METATILE_SeviiIslands123_FireVent        0x357
+#define METATILE_SeviiIslands123_GameCornerDoor  0x29B
 #define METATILE_SeviiIslands123_LitFireVent     0x39D
+#define METATILE_SeviiIslands123_PokeCenterDoor  0x2EB
 
 // gTileset_SeviiIslands45
 #define METATILE_SeviiIslands45_DayCareDoor                   0x2B9

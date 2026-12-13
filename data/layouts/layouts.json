@@ -13317,7 +13317,7 @@
       "id": "LAYOUT_ETERNA_FOREST_SINNOH",
       "name": "EternaForest_Layout_Sinnoh",
       "width": 82,
-      "height": 84,
+      "height": 86,
       "primary_tileset": "gTileset_General_Sinnoh",
       "secondary_tileset": "gTileset_Valor_Sinnoh",
       "border_filepath": "data/layouts/EternaForest_sinnoh/border.bin",

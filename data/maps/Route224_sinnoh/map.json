@@ -223,7 +223,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 42,
-      "y": 37,
+      "y": 36,
       "elevation": 4,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -236,7 +236,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 43,
-      "y": 37,
+      "y": 36,
       "elevation": 4,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -249,7 +249,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 44,
-      "y": 37,
+      "y": 36,
       "elevation": 4,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -262,7 +262,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 45,
-      "y": 37,
+      "y": 36,
       "elevation": 4,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -367,8 +367,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 19,
-      "y": 74,
+      "x": 16,
+      "y": 65,
       "elevation": 6,
       "item": "ITEM_ZINC",
       "flag": "FLAG_SN_HIDDEN_ITEM_ARTISAN_CAVE_B1F_IRON"

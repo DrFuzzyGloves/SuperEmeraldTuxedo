@@ -364,7 +364,7 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 6,
+      "x": 5,
       "y": 23,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -372,8 +372,8 @@
     },
     {
       "type": "sign",
-      "x": 82,
-      "y": 23,
+      "x": 80,
+      "y": 24,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route215_EventScript_PtSign2"
@@ -381,7 +381,7 @@
     {
       "type": "sign",
       "x": 41,
-      "y": 13,
+      "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route215_EventScript_PtSign3"

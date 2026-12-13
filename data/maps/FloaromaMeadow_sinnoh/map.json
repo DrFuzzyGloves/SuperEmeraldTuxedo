@@ -179,8 +179,8 @@
     },
     {
       "type": "hidden_item",
-      "x": 35,
-      "y": 38,
+      "x": 40,
+      "y": 37,
       "elevation": 3,
       "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_SN_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_1"

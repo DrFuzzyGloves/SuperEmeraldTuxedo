@@ -422,15 +422,15 @@
     },
     {
       "type": "sign",
-      "x": 48,
-      "y": 0,
+      "x": 38,
+      "y": 22,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OreburghCity_EventScript_Sign1"
     },
     {
       "type": "hidden_item",
-      "x": 40,
+      "x": 41,
       "y": 38,
       "elevation": 3,
       "item": "ITEM_PEARL",

@@ -81,7 +81,7 @@
     {
       "type": "hidden_item",
       "x": 19,
-      "y": 18,
+      "y": 19,
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
       "flag": "FLAG_HIDDEN_ITEM_FUEGOIRONWORKS_ULTRA_BALL"

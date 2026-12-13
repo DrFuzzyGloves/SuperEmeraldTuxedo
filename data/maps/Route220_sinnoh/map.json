@@ -161,7 +161,7 @@
   "bg_events": [
     {
       "type": "hidden_item",
-      "x": 20,
+      "x": 29,
       "y": 24,
       "elevation": 3,
       "item": "ITEM_BIG_PEARL",
