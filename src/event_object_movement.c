@@ -3163,6 +3163,7 @@ static const struct { u16 flag; u16 var; u8 minStage; u8 maxStage; u16 reqFlag; 
 bool32 SE_ZQ_IsObjectHidden(u16 flagId);
 bool32 SE_DMAX_IsObjectHidden(u16 flagId);
 bool32 SE_TERA_IsObjectHidden(u16 flagId);
+bool32 SE_HOENN_IsObjectHidden(u16 flagId);
 
 // Continuing a save rebuilds active sprites from the save before normal map spawning.
 void SE_RemoveHiddenSavedLegends(void)
@@ -3207,6 +3208,9 @@ static bool32 IsObjectTemplateHidden(u16 flagId)
     // Super Emerald: Geeta and Terastallization in Johto
     if (flagId >= FLAG_SE_TOBJ_START && flagId <= FLAG_SE_TOBJ_END)
         return SE_TERA_IsObjectHidden(flagId);
+    // Super Emerald: new Hoenn story scenes
+    if (flagId >= FLAG_SE_HOBJ_START && flagId <= FLAG_SE_HOBJ_END)
+        return SE_HOENN_IsObjectHidden(flagId);
     if (flagId == FLAG_SE_QUEST_JASMINE_LIGHTHOUSE)
         return !FlagGet(FLAG_JOHTO_BADGE6_GET);
     if (FlagGet(flagId) || SE_ShouldHideLegend(flagId, gMapHeader.regionMapSectionId))

@@ -123,7 +123,7 @@
 #define TRAINER_CINDY_1                     114
 #define TRAINER_DAPHNE                      115
 #define TRAINER_GRUNT_SPACE_CENTER_2        116
-#define TRAINER_CINDY_2                     117
+#define TRAINER_SE_MAY_EVERGRANDE_TORCHIC 117 // Super Emerald: was the unused TRAINER_CINDY_2
 #define TRAINER_BRIANNA                     118
 #define TRAINER_NAOMI                       119
 #define TRAINER_CINDY_3                     120
@@ -491,8 +491,8 @@
 #define TRAINER_AMY_AND_LIV_2               482
 #define TRAINER_GINA_AND_MIA_1              483
 #define TRAINER_MIU_AND_YUKI                484
-#define TRAINER_AMY_AND_LIV_3               485
-#define TRAINER_GINA_AND_MIA_2              486
+#define TRAINER_SE_BRENDAN_EVERGRANDE_MUDKIP 485 // Super Emerald: was the unused TRAINER_AMY_AND_LIV_3
+#define TRAINER_SE_BRENDAN_EVERGRANDE_TREECKO 486 // Super Emerald: was the unused TRAINER_GINA_AND_MIA_2
 #define TRAINER_AMY_AND_LIV_4               487
 #define TRAINER_AMY_AND_LIV_5               488
 #define TRAINER_AMY_AND_LIV_6               489
@@ -587,7 +587,7 @@
 #define TRAINER_HARRISON                    578
 #define TRAINER_GRUNT_MT_CHIMNEY_2          579
 #define TRAINER_CLARENCE                    580
-#define TRAINER_TERRY                       581
+#define TRAINER_SE_MAY_EVERGRANDE_MUDKIP 581 // Super Emerald: was the unused TRAINER_TERRY
 #define TRAINER_NATE                        582
 #define TRAINER_KATHLEEN                    583
 #define TRAINER_CLIFFORD                    584
@@ -639,8 +639,8 @@
 #define TRAINER_ALAN                        630
 #define TRAINER_CLARK                       631
 #define TRAINER_ERIC                        632
-#define TRAINER_LUCAS_2                     633
-#define TRAINER_MIKE_1                      634
+#define TRAINER_SE_MAY_EVERGRANDE_TREECKO 633 // Super Emerald: was the unused TRAINER_LUCAS_2
+#define TRAINER_SE_BRENDAN_EVERGRANDE_TORCHIC 634 // Super Emerald: was the unused TRAINER_MIKE_1
 #define TRAINER_MIKE_2                      635
 #define TRAINER_TRENT_2                     636
 #define TRAINER_TRENT_3                     637

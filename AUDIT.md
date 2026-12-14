@@ -4125,6 +4125,20 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
   - Devon Corp. 1F: after the goods are recovered, Silph Co. of Kanto is named as Devon's rival, with its own thieves.
 - Source (Primal Reversion): The Mt. Pyre summit old woman, after the orbs are returned, gives the Red Orb once Groudon has been faced (`FLAG_DEFEATED_GROUDON`) and the Blue Orb once Kyogre has been faced. New flags `FLAG_SE_RECEIVED_RED_ORB` 0x268E and `FLAG_SE_RECEIVED_BLUE_ORB` 0x268F (free slots of the Johto extended block, kept by old saves). A full Bag keeps the orb for the next visit.
 - Journal: New side quest "The Ancient Orbs" (Mt. Pyre). It appears after facing Groudon or Kyogre and is done once every orb owed has been given.
-- Played (headless mGBA): Mt. Pyre summit with both legendaries faced. The old woman gave the Red Orb, then the Blue Orb, then said her usual line. Talking again gives nothing more.
+- Played (headless mGBA): Mt. Pyre summit with both legendaries faced. The old woman gave the Red Orb, then the Blue Orb, then said her usual line. (Source: the received flags stop a second gift.)
 - Prepared: Primal Reversion itself is the expansion's hold effect (`HOLD_EFFECT_PRIMAL_ORB`), covered by its own battle tests.
+- `make check-se`: 0 problems. Every new line fits 208 px.
+
+## Pass 57: May and Brendan late in Hoenn (14 Dec 2026)
+
+- Source (new rival scenes on existing maps; new flags in `flags_se_hoenn.h`, free block 0x26A0-0x26EF):
+  - Mossdeep City, outside Steven's house: from HM08 Dive until the player talks to them. The rival heard about the Space Center and gives 5 Dive Balls, then flies off. A full Bag keeps the gift for later.
+  - Ever Grande City, in front of the Victory Road entrance: with eight badges, before the Hall of Fame. One last battle (YES/NO; NO keeps them waiting). Teams follow the Lilycove ones: four Lv46 Pokémon plus the ace starter Lv48 holding its Mega Stone (Swampertite, Sceptilite or Blazikenite), two Full Restores. They fly off after the battle.
+  - The six teams use the unused trainer slots TRAINER_CINDY_2, TERRY, LUCAS_2, MIKE_1, AMY_AND_LIV_3 and GINA_AND_MIA_2 (no script, rematch table or map referred to them). Old saves never set their trainer flags.
+  - Both objects are hidden by `SE_HOENN_IsObjectHidden` (`src/se_hoenn.c`), and always after the Hall of Fame.
+  - Birch's Lab, postgame: the rival's Battle Frontier line now asks about the player's family in Johto.
+- Played (headless mGBA, male player, May):
+  - Mossdeep with HM08: May's lines, 5 Dive Balls to the Poké Balls pocket, fly-away; she is gone afterwards.
+  - Ever Grande with eight badges and Torchic as starter: YES, the battle starts (five Poké Balls on her side), the win text and her parting lines, then fly-away. The Victory Road entrance is free.
+- Prepared: Brendan's lines and the Treecko/Mudkip teams use the same branches.
 - `make check-se`: 0 problems. Every new line fits 208 px.
