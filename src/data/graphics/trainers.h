@@ -865,6 +865,8 @@ const u32 gTrainerFrontPic_SEGrusha[] = INCGFX_U32("graphics/trainers/front_pics
 const u16 gTrainerPalette_SEGrusha[] = INCGFX_U16("graphics/trainers/front_pics/se/grusha.png", ".gbapal");
 const u32 gTrainerFrontPic_SEGeeta[] = INCGFX_U32("graphics/trainers/front_pics/se/geeta.png", ".4bpp.smol");
 const u16 gTrainerPalette_SEGeeta[] = INCGFX_U16("graphics/trainers/front_pics/se/geeta.png", ".gbapal");
+const u32 gTrainerFrontPic_SEZinnia[] = INCGFX_U32("graphics/trainers/front_pics/se/zinnia.png", ".4bpp.smol");
+const u16 gTrainerPalette_SEZinnia[] = INCGFX_U16("graphics/trainers/front_pics/se/zinnia.png", ".gbapal");
 const u32 gTrainerFrontPic_SinnohGalacticGruntM[] = INCGFX_U32("graphics/trainers/front_pics/sinnoh/galactic_grunt_m.png", ".4bpp.smol");
 const u16 gTrainerPalette_SinnohGalacticGruntM[] = INCGFX_U16("graphics/trainers/front_pics/sinnoh/galactic_grunt_m.png", ".gbapal");
 const u32 gTrainerFrontPic_SinnohGalacticGruntF[] = INCGFX_U32("graphics/trainers/front_pics/sinnoh/galactic_grunt_f.png", ".4bpp.smol");
@@ -2097,5 +2099,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SE_GEETA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SEGeeta, gTrainerPalette_SEGeeta),
+    },
+    [TRAINER_PIC_SE_ZINNIA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SEZinnia, gTrainerPalette_SEZinnia),
     },
 };

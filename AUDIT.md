@@ -4142,3 +4142,20 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
   - Ever Grande with eight badges and Torchic as starter: YES, the battle starts (five Poké Balls on her side), the win text and her parting lines, then fly-away. The Victory Road entrance is free.
 - Prepared: Brendan's lines and the Treecko/Mudkip teams use the same branches.
 - `make check-se`: 0 problems. Every new line fits 208 px.
+
+## Pass 58: Zinnia and the meteoroid (14 Dec 2026)
+
+- Source (after the Hall of Fame, on existing maps; a short take on the Delta Episode that keeps Emerald's story, where Rayquaza already came down over Sootopolis):
+  - Meteor Falls 1F, by the Route 114 entrance: Zinnia, a Draconid Lorekeeper, warns of a meteoroid and battles (Lv60-64: Whismur, Altaria, Noivern, Tyrantrum, Goodra, Salamence).
+  - Mossdeep Space Center 1F: she explains that only Rayquaza can stop it and asks the player to meet her at Sky Pillar.
+  - Sky Pillar top, in front of Rayquaza: second battle (Lv68-72, Salamence holds Salamencite). Then Rayquaza flies up (if it is still there, it leaves and comes back, so it can still be caught), the camera shakes, and the meteoroid is gone. Zinnia gives a Meteorite (Deoxys's form item; the story ones go to Cozmo and Bill) unless the player already has one. She mentions Dragon Ascent and the Fallarbor Move Tutor for Mega Rayquaza.
+  - Epilogue: the Space Center scientist (left, 1F) tells of a signal that fell toward Birth Island and sends the player to Prof. Cozmo (Aurora Ticket, already given after the League).
+  - New: Zinnia's overworld and battle sprites (from the user's art: 2x sheet scaled to 16x32 frames, 15 colors), OBJ_EVENT_GFX_SE_ZINNIA, TRAINER_PIC_SE_ZINNIA, trainers TRAINER_SE_ZINNIA_METEOR_FALLS 1921 and _SKY_PILLAR 1922 (free Johto ids). Flags 0x26A2-0x26A5, objects 0x26B2-0x26B4 (`SE_HOENN_IsObjectHidden`).
+  - Journal: side quest "The Falling Star", from the Hall of Fame (points to Meteor Falls) to Birth Island.
+- Played (headless mGBA):
+  - Meteor Falls after the Hall of Fame: her lines, the battle, she leaves.
+  - Space Center: her six lines, she leaves.
+  - Sky Pillar with Rayquaza present: battle won, "Call it with me", Rayquaza leaves and returns, Meteorite received in Key Items, farewell, she leaves.
+  - The test screens darken gradually because the day/night tint follows the host clock (evening); not a script effect.
+- Prepared: the path where Rayquaza was already caught (no object; "a roar answered from far away"), the Meteorite skipped when one is in the Bag, and the scientist's epilogue line.
+- `make check-se`: 0 problems. Every new line fits 208 px. ROM free space: 122,900 bytes.

@@ -200,6 +200,28 @@ static void Side_GSBall(struct JournalBuilder *b)
         SET(e, "JOHTO · ILEX FOREST", "You found a strange GS Ball in the\nRuins of Alph. Take it to the old\nshrine in Ilex Forest.");
 }
 
+static void Side_Zinnia(struct JournalBuilder *b)
+{
+    struct JournalEntry *e;
+
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+        return;
+    e = Add(b, JOURNAL_SECTION_SIDE, COMPOUND_STRING("The Falling Star"));
+    if (FlagGet(FLAG_SE_ZINNIA_EPILOGUE))
+    {
+        SET(e, "HOENN · BIRTH ISLAND", "Rayquaza destroyed the meteoroid.\nSomething fell toward Birth Island.\nProf. Cozmo knows the way there.");
+        Done(e);
+    }
+    else if (FlagGet(FLAG_SE_ZINNIA_SKY_PILLAR))
+        SET(e, "HOENN · MOSSDEEP CITY", "Rayquaza destroyed the meteoroid.\nThe Space Center in Mossdeep City\nmay have news.");
+    else if (FlagGet(FLAG_SE_ZINNIA_SPACE_CENTER))
+        SET(e, "HOENN · SKY PILLAR", "Zinnia will call Rayquaza from the\ntop of Sky Pillar. Meet her there.");
+    else if (FlagGet(FLAG_SE_ZINNIA_MET_FALLS))
+        SET(e, "HOENN · MOSSDEEP CITY", "Zinnia warned of a meteoroid heading\nfor Hoenn. Meet her at the Space\nCenter in Mossdeep City.");
+    else
+        SET(e, "HOENN · METEOR FALLS", "Strange lights were seen over\nMeteor Falls. Someone is waiting\ninside.");
+}
+
 static void Side_PrimalOrbs(struct JournalBuilder *b)
 {
     struct JournalEntry *e;
@@ -222,6 +244,7 @@ void SE_Journal_BuildSide(struct JournalBuilder *b)
     Side_MegaRing(b);
     Side_GSBall(b);
     Side_PrimalOrbs(b);
+    Side_Zinnia(b);
     Side_Kukui(b);
     Side_Magnolia(b);
     Side_Geeta(b);

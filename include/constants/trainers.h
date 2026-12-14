@@ -322,6 +322,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_SE_TULIP,
     TRAINER_PIC_SE_GRUSHA,
     TRAINER_PIC_SE_GEETA,
+    TRAINER_PIC_SE_ZINNIA,
     TRAINER_PIC_COUNT,
 };
 

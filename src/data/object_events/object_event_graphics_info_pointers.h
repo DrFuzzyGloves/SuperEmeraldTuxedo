@@ -681,6 +681,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SERyme;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SETulip;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SEGrusha;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SEGeeta;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SEZinnia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SEHoneyTree;
 // Super Emerald: Sinnoh end
 
@@ -844,6 +845,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SE_TULIP] = &gObjectEventGraphicsInfo_SETulip,
     [OBJ_EVENT_GFX_SE_GRUSHA] = &gObjectEventGraphicsInfo_SEGrusha,
     [OBJ_EVENT_GFX_SE_GEETA] = &gObjectEventGraphicsInfo_SEGeeta,
+    [OBJ_EVENT_GFX_SE_ZINNIA] = &gObjectEventGraphicsInfo_SEZinnia,
     [OBJ_EVENT_GFX_SE_HONEY_TREE] = &gObjectEventGraphicsInfo_SEHoneyTree,
     // Super Emerald: Sinnoh end
     // Super Emerald: HnS begin

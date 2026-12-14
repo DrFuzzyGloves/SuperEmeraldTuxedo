@@ -2325,3 +2325,120 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Wave
 - Earth Power
 - Mortal Spin
+
+=== TRAINER_SE_ZINNIA_METEOR_FALLS ===
+Name: Zinnia
+Class: Pkmn Trainer 1
+Pic: SE Zinnia
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: SE Boss
+
+Whismur
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Ice Beam
+- Fire Blast
+- Rest
+
+Altaria
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Moonblast
+- Fire Blast
+- Roost
+
+Noivern
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Dragon Pulse
+- Flamethrower
+- Boomburst
+
+Tyrantrum
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Head Smash
+- Earthquake
+- Crunch
+
+Goodra
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Sludge Bomb
+- Thunderbolt
+- Fire Blast
+
+Salamence
+Level: 64
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Double-Edge
+- Earthquake
+- Dragon Dance
+
+=== TRAINER_SE_ZINNIA_SKY_PILLAR ===
+Name: Zinnia
+Class: Pkmn Trainer 1
+Pic: SE Zinnia
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: SE Boss
+Mugshot: Purple
+
+Whismur
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Ice Beam
+- Fire Blast
+- Rest
+
+Altaria
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Moonblast
+- Fire Blast
+- Roost
+
+Noivern
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
+- Draco Meteor
+- Flamethrower
+- Boomburst
+
+Tyrantrum
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Head Smash
+- Earthquake
+- Crunch
+
+Goodra
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Sludge Bomb
+- Thunderbolt
+- Fire Blast
+
+Salamence @ Salamencite
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Dragon Claw
+- Earthquake
+- Dragon Dance

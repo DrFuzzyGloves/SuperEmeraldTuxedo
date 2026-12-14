@@ -663,6 +663,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_SETulip, OBJ_EVENT_PAL_TAG_SE_TULIP},
     {gObjectEventPal_SEGrusha, OBJ_EVENT_PAL_TAG_SE_GRUSHA},
     {gObjectEventPal_SEGeeta, OBJ_EVENT_PAL_TAG_SE_GEETA},
+    {gObjectEventPal_SEZinnia, OBJ_EVENT_PAL_TAG_SE_ZINNIA},
     {gObjectEventPal_SEHoneyTree, OBJ_EVENT_PAL_TAG_SE_HONEY_TREE},
 // Super Emerald: Sinnoh end
 // Super Emerald: HnS begin
