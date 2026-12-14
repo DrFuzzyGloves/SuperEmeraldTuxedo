@@ -94,7 +94,8 @@
     F(U_TURN) \
     F(SUBSTITUTE) \
     F(FLASH_CANNON) \
-    F(TRICK_ROOM)
+    F(TRICK_ROOM) \
+    F(TERA_BLAST)
 
 #define FOREACH_HM(F) \
     F(CUT) \

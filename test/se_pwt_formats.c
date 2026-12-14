@@ -122,9 +122,8 @@ DOUBLE_BATTLE_TEST("SE PWT: in Tactical doubles both Pokemon share the one gimmi
     }
 }
 
-// Terastallization (AUDIT pass 43): not under STANDARD; TACTICAL counts it as the one gimmick; the Tera Orb
-// is always charged during a challenge
-TEST("SE PWT: Terastallization is allowed everywhere but under the STANDARD rules")
+// The Tera Orb stays charged independently of the active tournament rules.
+TEST("SE PWT: The Tera Orb stays charged and Standard still blocks Terastallization")
 {
     SetPwtFormat(TRUE, SE_PWT_FORMAT_STANDARD);
     EXPECT(!SE_PwtTeraAllowed());
@@ -133,10 +132,10 @@ TEST("SE PWT: Terastallization is allowed everywhere but under the STANDARD rule
     EXPECT(SE_PwtTeraAllowed());
     SetPwtFormat(TRUE, SE_PWT_FORMAT_FREE);
     EXPECT(SE_PwtTeraAllowed());
-    SetPwtFormat(FALSE, SE_PWT_FORMAT_STANDARD); // outside the facilities: the Orb's own charge
+    SetPwtFormat(FALSE, SE_PWT_FORMAT_STANDARD);
     EXPECT(SE_PwtTeraAllowed());
     FlagClear(FLAG_SE_TERA_ORB_CHARGED);
-    EXPECT(!IsTeraOrbCharged());
+    EXPECT(IsTeraOrbCharged());
 }
 
 SINGLE_BATTLE_TEST("SE PWT: Standard blocks Terastallization, Tactical counts it as the one gimmick")

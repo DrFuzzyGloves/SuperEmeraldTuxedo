@@ -8,6 +8,7 @@
 #define FLAG_SE_TERA_GEETA_LOST          0x2672 // lost her first battle once (her lines change)
 #define FLAG_SE_TERA_GEETA_BLACKTHORN    0x2673 // talked to her in Blackthorn City
 #define FLAG_SE_TERA_GEETA_REMATCH       0x2674 // beat her stronger team on Route 26, before Victory Road
+#define FLAG_SE_TERA_BLAST_TM_RECEIVED   0x2675 // received TM93 at the Safari Zone gate
 #define FLAG_SE_TERA_SHARDS_EXPLAINED    0x2676 // the Tera researcher of the Safari Zone gate introduced herself
 
 // Geeta's objects: shown or hidden by SE_TERA_IsObjectHidden (event_object_movement.c), not by their own value

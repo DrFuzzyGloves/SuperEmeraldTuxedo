@@ -159,7 +159,7 @@ static void Side_Geeta(struct JournalBuilder *b)
         SET(e, "JOHTO · SAFARI ZONE GATE", "Geeta is waiting for another try at\nthe Johto Safari Zone gate.");
     else
     {
-        SET(e, "JOHTO · SAFARI ZONE GATE", "Geeta showed you Terastallization.\nThe Tera Orb recharges at any\nPokémon Center.");
+        SET(e, "JOHTO · SAFARI ZONE GATE", "Geeta showed you Terastallization.\nThe Tera Orb stays charged\nbetween battles.");
         Done(e);
     }
 }

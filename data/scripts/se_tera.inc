@@ -19,6 +19,7 @@ SE_TERA_EventScript_GeetaSafari::
 	setflag FLAG_SE_TERA_ORB_CHARGED
 	msgbox SE_TERA_Text_GeetaOrbExplain
 SE_TERA_EventScript_GeetaAskBattle::
+	call SE_TERA_EventScript_GiveTeraBlastTM
 	msgbox SE_TERA_Text_GeetaAskBattle, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SE_TERA_EventScript_GeetaLater
 SE_TERA_EventScript_GeetaBattle::
@@ -43,6 +44,7 @@ SE_TERA_EventScript_GeetaLost::
 	end
 
 SE_TERA_EventScript_GeetaAgain::
+	call SE_TERA_EventScript_GiveTeraBlastTM
 	msgbox SE_TERA_Text_GeetaAgain, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, SE_TERA_EventScript_GeetaBattle
 SE_TERA_EventScript_GeetaLater::
@@ -84,10 +86,20 @@ SE_TERA_EventScript_GeetaRoute26Later::
 	release
 	end
 
+SE_TERA_EventScript_GiveTeraBlastTM:
+	goto_if_set FLAG_SE_TERA_BLAST_TM_RECEIVED, SE_TERA_EventScript_TeraBlastTMDone
+	msgbox SE_TERA_Text_TeraBlastTM
+	giveitem ITEM_TM_TERA_BLAST
+	goto_if_eq VAR_RESULT, FALSE, SE_TERA_EventScript_TeraBlastTMDone
+	setflag FLAG_SE_TERA_BLAST_TM_RECEIVED
+SE_TERA_EventScript_TeraBlastTMDone:
+	return
+
 @ --- Tera researcher: the Tera Type for 10 Tera Shards ------------------------------------------
 SE_TERA_EventScript_Researcher::
 	lock
 	faceplayer
+	call SE_TERA_EventScript_GiveTeraBlastTM
 	goto_if_set FLAG_SE_TERA_SHARDS_EXPLAINED, SE_TERA_EventScript_ResearcherAsk
 	msgbox SE_TERA_Text_ResearcherIntro
 	setflag FLAG_SE_TERA_SHARDS_EXPLAINED
@@ -226,10 +238,14 @@ SE_TERA_Text_GeetaIntro:
 SE_TERA_Text_GeetaOrbExplain:
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Geeta:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Tera Orb lets one Pokémon\n"
 	.string "Terastallize once per battle.\p"
-	.string "It needs to recharge afterwards.\n"
-	.string "A Pokémon Center refills it.\p"
+	.string "It stays charged between battles.\p"
 	.string "Each Pokémon has its own Tera Type.\n"
 	.string "You can see it in its summary.$"
+
+SE_TERA_Text_TeraBlastTM:
+	.string "This TM teaches Tera Blast.\p"
+	.string "When a Pokémon Terastallizes, the\n"
+	.string "move changes to its Tera Type.$"
 
 SE_TERA_Text_GeetaAskBattle:
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Geeta:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Why not try it right away? A short\n"

@@ -5077,7 +5077,8 @@ bool32 CanLearnTeachableMove(enum Species species, enum Move move)
         return FALSE;
     for (u32 i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
     {
-        if (teachableLearnset[i] == move)
+        // Tera Blast has the same broad compatibility as Protect.
+        if (teachableLearnset[i] == move || (move == MOVE_TERA_BLAST && teachableLearnset[i] == MOVE_PROTECT))
             return TRUE;
     }
     return FALSE;

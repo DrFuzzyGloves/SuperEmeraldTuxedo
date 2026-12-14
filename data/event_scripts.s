@@ -2341,6 +2341,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/se_pwt.inc" @ Super Emerald
 	.include "data/scripts/se_visitors.inc" @ Super Emerald
 	.include "data/scripts/se_tera.inc" @ Super Emerald
+	.include "data/scripts/se_contest_condition.inc"
 	.include "data/scripts/se_gamecorner.inc" @ Super Emerald
 	.include "data/scripts/se_battle_tower_sinnoh.inc" @ Super Emerald
 	.include "data/scripts/se_elevators.inc" @ Super Emerald

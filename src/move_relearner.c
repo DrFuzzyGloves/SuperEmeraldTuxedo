@@ -1489,7 +1489,7 @@ static void SE_PrintEntryStatus(s32 index)
         if (status == SE_ENTRY_KNOWN)
             dst = StringCopy(dst, COMPOUND_STRING("{STR_VAR_1} already\nknows this move."));
         else
-            dst = StringCopy(dst, COMPOUND_STRING("Egg move: Hatch an Egg from a\nparent that knows it (Day Care)."));
+            dst = StringCopy(dst, COMPOUND_STRING("Egg move: Breed it or visit\nthe Move Tutor in Fallarbor."));
         break;
     case MOVE_RELEARNER_TM_MOVES:
         dst = StringCopy(dst, GetItemName(GetTMHMItemId(sMoveRelearnerStruct->seAux[index])));

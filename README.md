@@ -58,7 +58,17 @@ The PokéNav has a **Travel Journal** (JOURNAL in its menu). It opens on your NE
 
 **Battle facilities**
 - Hoenn's Battle Frontier, Battle Tents and Trainer Hill; the Trainer Tower on Seven Island.
-- **Terastallization** in Johto: Geeta, Top Champion of Paldea, visits the Johto Safari Zone gate to check on the Paldean Pokémon her Academy donated. She gives you the **Tera Orb** and a first battle, and you can meet her again in Blackthorn City and, for a rematch, on Route 26. A researcher at the gate changes a Pokémon's Tera Type for 10 **Tera Shards** (the first 10 are a gift; more at the PWT for BP). The Orb recharges at any Pokémon Center.
+- **Terastallization** in Johto: Geeta, Top Champion of Paldea, visits the Johto Safari Zone gate to check on the Paldean Pokémon her Academy donated. She gives you the **Tera Orb** and a first battle, and you can meet her again in Blackthorn City and, for a rematch, on Route 26. A researcher at the gate changes a Pokémon's Tera Type for 10 **Tera Shards** (the first 10 are a gift; more at the PWT for BP). The Orb stays charged between battles. Geeta gives you the Tera Blast TM, which is also available from the researcher if you already have the Orb.
+- **Wild starter Pokémon.** All nine starter trios are obtainable in the wild. Look in the grass at these locations:
+  - **Kanto and Johto:** Routes 26 and 27 respectively. Some starters appear only at night.
+  - **Hoenn:** Treecko and Torchic in the northeast Safari Zone expansion, and Mudkip in the southeast.
+  - **Sinnoh:** Turtwig and Chimchar on Route 229, and Piplup on Route 230.
+  - **Unova:** Snivy, Tepig and Oshawott in the center, east and north areas of Kanto's Safari Zone respectively.
+  - **Kalos:** Chespin, Fennekin and Froakie in the northwest, south and north areas of Hoenn's Safari Zone respectively.
+  - **Alola:** Rowlet in Berry Forest, Litten on Kindle Road and Popplio on Water Path.
+  - **Galar:** Grookey in the Great Marsh during the day, Scorbunny on Route 212 North and Sobble on Route 212 South.
+  - **Paldea:** Sprigatito, Fuecoco and Quaxly in the top-left, bottom-middle and top-right areas of Johto's Safari Zone respectively.
+- **Egg Moves and Contest training.** The Move Tutor in Fallarbor teaches Egg Moves for a Heart Scale. A Hex Maniac at each Contest Hall in Lilycove and Hearthome can clear a Pokémon's Contest condition and Sheen so it can start over with Pokéblocks.
 - **Pokémon World Tournament** (Johto, Route 40): your whole party, six against six at level 50. Kanto, Johto, Hoenn, Sinnoh, Kalos, Galar and Paldea Leaders cups, the Alola Trials Cup (captains, kahuna Olivia, Molayne and Kahili; after Burnet's report), a Champions Cup (now with Leon, Alder and Geeta) and a World Cup with Gym Leaders, Elite Four, Champions, rivals, Palmer and guests from Alola, Galar and Paldea. Three rule sets: **Standard** (Mega Evolution and Z-Moves), **Tactical** (one Mega Evolution, Z-Move, Dynamax or Terastallization per battle) and **Free** (one of each per battle). Opponents follow the same rules.
 - **Sinnoh Battle Tower** (Fight Area), with a **Dynamax Challenge** that keeps its own streak.
 
