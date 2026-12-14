@@ -312,48 +312,18 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
             case Z_EFFECT_RESTORE_REPLACEMENT_HP:
                 StringCopy(gDisplayedStringBattle, sText_HealAllyHP);
                 break;
-            case Z_EFFECT_ATK_UP_1:
-            case Z_EFFECT_DEF_UP_1:
-            case Z_EFFECT_SPD_UP_1:
-            case Z_EFFECT_SPATK_UP_1:
-            case Z_EFFECT_SPDEF_UP_1:
-            case Z_EFFECT_ACC_UP_1:
-            case Z_EFFECT_EVSN_UP_1:
-                gDisplayedStringBattle[0] = CHAR_PLUS;
-                gDisplayedStringBattle[1] = 0;
-                gDisplayedStringBattle[2] = EOS;
-                PREPARE_STAT_BUFFER(gBattleTextBuff1, zEffect - Z_EFFECT_ATK_UP_1 + 1);
-                ExpandBattleTextBuffPlaceholders(gBattleTextBuff1, gDisplayedStringBattle + 2);
+            case Z_EFFECT_ATK_UP_1 ... Z_EFFECT_EVSN_UP_3:
+            {
+                // Z effects are grouped by stat, with three consecutive stages each.
+                u32 offset = zEffect - Z_EFFECT_ATK_UP_1;
+                enum Stat stat = STAT_ATK + offset / 3;
+                u32 stages = 1 + offset % 3;
+                for (u32 stage = 0; stage < stages; stage++)
+                    gDisplayedStringBattle[stage] = CHAR_PLUS;
+                gDisplayedStringBattle[stages] = CHAR_SPACE;
+                StringCopy(&gDisplayedStringBattle[stages + 1], gStatNamesTable[stat]);
                 break;
-            case Z_EFFECT_ATK_UP_2:
-            case Z_EFFECT_DEF_UP_2:
-            case Z_EFFECT_SPD_UP_2:
-            case Z_EFFECT_SPATK_UP_2:
-            case Z_EFFECT_SPDEF_UP_2:
-            case Z_EFFECT_ACC_UP_2:
-            case Z_EFFECT_EVSN_UP_2:
-                gDisplayedStringBattle[0] = CHAR_PLUS;
-                gDisplayedStringBattle[1] = CHAR_PLUS;
-                gDisplayedStringBattle[2] = 0;
-                gDisplayedStringBattle[3] = EOS;
-                PREPARE_STAT_BUFFER(gBattleTextBuff1, zEffect - Z_EFFECT_ATK_UP_2 + 1);
-                ExpandBattleTextBuffPlaceholders(gBattleTextBuff1, gDisplayedStringBattle + 3);
-                break;
-            case Z_EFFECT_ATK_UP_3:
-            case Z_EFFECT_DEF_UP_3:
-            case Z_EFFECT_SPD_UP_3:
-            case Z_EFFECT_SPATK_UP_3:
-            case Z_EFFECT_SPDEF_UP_3:
-            case Z_EFFECT_ACC_UP_3:
-            case Z_EFFECT_EVSN_UP_3:
-                gDisplayedStringBattle[0] = CHAR_PLUS;
-                gDisplayedStringBattle[1] = CHAR_PLUS;
-                gDisplayedStringBattle[2] = CHAR_PLUS;
-                gDisplayedStringBattle[3] = 0;
-                gDisplayedStringBattle[4] = EOS;
-                PREPARE_STAT_BUFFER(gBattleTextBuff1, zEffect - Z_EFFECT_ATK_UP_3 + 1);
-                ExpandBattleTextBuffPlaceholders(gBattleTextBuff1, gDisplayedStringBattle + 4);
-                break;
+            }
             default:
                 if (B_SHOW_USELESS_Z_MOVE_INFO == TRUE)
                     StringCopy(gDisplayedStringBattle, sText_NoAdditionalEffect);

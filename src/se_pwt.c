@@ -264,6 +264,24 @@ void SE_PwtKeepRealLevel(u32 index, struct Pokemon *mon)
 // The save holds the Dome records of the facility in use (Hoenn's Battle Dome or the PWT);
 // the other one's are kept in VAR_SE_DOME_DATA_START..END.
 
+enum { DOME_CHAMPIONSHIP_RECORD_OFFSET = 8 };
+
+u32 SE_GetPwtChampionships(void)
+{
+    const struct BattleFrontier *frontier = &gSaveBlock2Ptr->frontier;
+    bool32 pwtRecordsLoaded = FlagGet(FLAG_SE_DOME_DATA_PWT);
+    u32 wins = 0;
+    u32 record = VAR_SE_DOME_DATA_START + DOME_CHAMPIONSHIP_RECORD_OFFSET;
+
+    for (u32 mode = 0; mode < ARRAY_COUNT(frontier->domeTotalChampionships); mode++)
+    {
+        for (u32 level = 0; level < FRONTIER_LVL_MODE_COUNT; level++, record++)
+            wins += pwtRecordsLoaded ? frontier->domeTotalChampionships[mode][level] : VarGet(record);
+    }
+
+    return wins;
+}
+
 static void SE_SwapDomeData(void)
 {
     u32 i, j, n = 0;
@@ -281,8 +299,8 @@ static void SE_SwapDomeData(void)
             f->domeRecordWinStreaks[i][j] = VarGet(VAR_SE_DOME_DATA_START + 4 + n);
             VarSet(VAR_SE_DOME_DATA_START + 4 + n, tmp);
             tmp = f->domeTotalChampionships[i][j];
-            f->domeTotalChampionships[i][j] = VarGet(VAR_SE_DOME_DATA_START + 8 + n);
-            VarSet(VAR_SE_DOME_DATA_START + 8 + n, tmp);
+            f->domeTotalChampionships[i][j] = VarGet(VAR_SE_DOME_DATA_START + DOME_CHAMPIONSHIP_RECORD_OFFSET + n);
+            VarSet(VAR_SE_DOME_DATA_START + DOME_CHAMPIONSHIP_RECORD_OFFSET + n, tmp);
             n++;
         }
     }

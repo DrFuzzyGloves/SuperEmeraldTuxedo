@@ -5,6 +5,7 @@
 extern bool8 gSEPwtPartyScaled;
 
 bool32 SE_IsPwt(void);
+u32 SE_GetPwtChampionships(void);
 u32 SE_PwtFormat(void);
 u32 SE_ActiveFormat(void);
 u32 SE_ChallengeFormat(void);

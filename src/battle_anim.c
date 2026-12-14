@@ -3,9 +3,11 @@
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
 #include "battle_controllers.h"
+#include "battle_dynamax.h"
 #include "battle_environment.h"
 #include "battle_interface.h"
 #include "battle_util.h"
+#include "battle_z_move.h"
 #include "bg.h"
 #include "contest.h"
 #include "decompress.h"
@@ -374,7 +376,8 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
         }
     }
 
-    sAnimHideHpBoxes = !(animType == ANIM_TYPE_MOVE && animId == MOVE_TRANSFORM);
+    // Keep HP readable through regular moves, including background flashes.
+    sAnimHideHpBoxes = animType == ANIM_TYPE_MOVE && (IsZMove(animId) || IsMaxMove(animId));
     if (animType != ANIM_TYPE_MOVE)
     {
         switch (animId)

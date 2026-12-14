@@ -18,6 +18,7 @@
 #include "strings.h"
 #include "string_util.h"
 #include "trainer_card.h"
+#include "se_pwt.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "pokedex.h"
@@ -150,6 +151,7 @@ static void PrintUnionStringOnCard(void);
 static void PrintContestStringOnCard(void);
 static void PrintPokemonIconsOnCard(void);
 static void PrintBattleFacilityStringOnCard(void);
+static void PrintPwtChampionshipsOnCard(void);
 static void PrintStickersOnCard(void);
 static void BufferTextsVarsForCardPage2(void);
 static void BufferNameForCardBack(void);
@@ -1229,6 +1231,7 @@ static bool8 PrintAllOnCardBack(void)
     case 6:
         PrintPokemonIconsOnCard();
         PrintBattleFacilityStringOnCard();
+        PrintPwtChampionshipsOnCard();
         break;
     case 7:
         PrintStickersOnCard();
@@ -1591,6 +1594,42 @@ static void PrintBattleFacilityStringOnCard(void)
         break;
     case CARD_TYPE_FRLG:
         break;
+    }
+}
+
+static void PrintPwtChampionshipsOnCard(void)
+{
+    if (sData->isLink || sData->cardType != CARD_TYPE_EMERALD)
+        return;
+
+    u32 wins = SE_GetPwtChampionships();
+    if (wins == 0)
+        return;
+
+    u8 winsText[5];
+    const u8 *title = COMPOUND_STRING("PWT TITLES");
+    ConvertIntToDecimalStringN(winsText, wins, STR_CONV_MODE_LEFT_ALIGN, 4);
+
+    if (!sData->trainerCard.contestsWithFriends)
+        PrintStatOnBackOfCard(4, title, winsText, sTrainerCardStatColors);
+    else if (!sData->trainerCard.pokeblocksWithFriends)
+        PrintStatOnBackOfCard(3, title, winsText, sTrainerCardStatColors);
+    else if (!sData->hasTrades)
+        PrintStatOnBackOfCard(2, title, winsText, sTrainerCardStatColors);
+    else if (!sData->hasLinkResults)
+        PrintStatOnBackOfCard(1, title, winsText, sTrainerCardStatColors);
+    else if (!sData->hasHofResult)
+        PrintStatOnBackOfCard(0, title, winsText, sTrainerCardStatColors);
+    else if (!sData->trainerCard.frontierBP)
+        PrintStatOnBackOfCard(5, title, winsText, sTrainerCardStatColors);
+    else
+    {
+        // Keep both facility records visible when the other five rows are full.
+        u8 label[16];
+        u8 *end = StringCopy(label, COMPOUND_STRING("PWT TITLES "));
+        StringCopy(end, winsText);
+        FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(TEXT_COLOR_TRANSPARENT), 8, 113, 210, 15);
+        PrintStatOnBackOfCard(5, label, sData->textBattleFacilityStat, sTrainerCardStatColors);
     }
 }
 
