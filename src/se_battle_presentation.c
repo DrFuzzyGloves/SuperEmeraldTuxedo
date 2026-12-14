@@ -1,4 +1,5 @@
 #include "global.h"
+#include "graphics.h"
 #include "battle.h"
 #include "battle_message.h"
 #include "bg.h"
@@ -506,7 +507,6 @@ const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment, u16 map, en
 #define MOVE_CARD_HEIGHT 24
 #define MOVE_DETAILS_WIDTH 64
 #define MOVE_DETAILS_ROW_HEIGHT 24
-#define PP_LABEL_WIDTH 24
 #define MOVE_DETAILS_PALETTE 5
 #define TYPE_BADGE_FILL 9
 
@@ -539,6 +539,12 @@ void SE_LoadBattleMenuGfx(void)
     {
         LoadPalette(sMoveFrameColors, BG_PLTT_ID(MOVE_DETAILS_PALETTE) + SE_BATTLE_TYPE_BADGE_SHADOW_COLOR,
                     sizeof(sMoveFrameColors));
+        u16 effectivenessPalette[16];
+        memcpy(effectivenessPalette, gBattleWindowTextPalette, sizeof(effectivenessPalette));
+        memcpy(effectivenessPalette + SE_BATTLE_TYPE_BADGE_SHADOW_COLOR, sMoveFrameColors, sizeof(sMoveFrameColors));
+        effectivenessPalette[SE_BATTLE_EFFECTIVENESS_RED] = RGB(20, 4, 5);
+        effectivenessPalette[SE_BATTLE_EFFECTIVENESS_GREEN] = RGB(3, 14, 7);
+        LoadPalette(effectivenessPalette, BG_PLTT_ID(SE_BATTLE_EFFECTIVENESS_PALETTE), sizeof(effectivenessPalette));
         LoadPalette(sActionPromptPalette, BG_PLTT_ID(SE_BATTLE_FRAME_PALETTE), PLTT_SIZE_4BPP);
         LoadBgTiles(0, sMessageFrame, sizeof(sMessageFrame), MESSAGE_FRAME_TILE);
         FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 0, 0, 14, 1, 1, SE_BATTLE_FRAME_PALETTE);
@@ -700,17 +706,11 @@ bool32 SE_DrawBattleMovePanel(u8 windowId)
 
     u32 x = 0;
     u32 y = MOVE_DETAILS_ROW_HEIGHT;
-    u32 width = PP_LABEL_WIDTH;
+    u32 width = WindowWidthPx(windowId);
     if (windowId == B_WIN_MOVE_TYPE)
-    {
         y = 0;
-        width = MOVE_DETAILS_WIDTH;
-    }
     else if (windowId == B_WIN_PP_REMAINING)
-    {
-        x = PP_LABEL_WIDTH;
-        width = MOVE_DETAILS_WIDTH - PP_LABEL_WIDTH;
-    }
+        x = WindowWidthPx(B_WIN_PP);
     BlitBitmapRectToWindow(windowId, sMoveDetails, x, y, MOVE_DETAILS_WIDTH, 2 * MOVE_DETAILS_ROW_HEIGHT,
                           0, 0, width, MOVE_DETAILS_ROW_HEIGHT);
     return TRUE;

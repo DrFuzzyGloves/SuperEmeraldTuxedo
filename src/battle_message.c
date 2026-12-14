@@ -3930,16 +3930,17 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
             printerTemplate.x = printerTemplate.currentX =
                 11 + GetStringCenterAlignXOffsetWithLetterSpacing(printerTemplate.fontId, text, 42, printerTemplate.letterSpacing);
         }
-        else if (windowId == B_WIN_PP)
+        else if (windowId == B_WIN_PP || windowId == B_WIN_PP_REMAINING)
         {
-            printerTemplate.x = printerTemplate.currentX = 4;
-            printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, WindowWidthPx(windowId) - 4);
-        }
-        else if (windowId == B_WIN_PP_REMAINING)
-        {
-            u32 textWidth = WindowWidthPx(windowId) - 6;
-            printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, textWidth);
-            printerTemplate.x = printerTemplate.currentX = textWidth - GetStringWidth(printerTemplate.fontId, text, printerTemplate.letterSpacing);
+            const s32 width = WindowWidthPx(windowId);
+            printerTemplate.fontId = FONT_NARROW;
+            printerTemplate.y = printerTemplate.currentY = 2;
+            const s32 textWidth = GetStringWidth(printerTemplate.fontId, text, printerTemplate.letterSpacing);
+            const s32 freeSpace = max(0, width - textWidth);
+            if (windowId == B_WIN_PP)
+                printerTemplate.x = printerTemplate.currentX = min(7, freeSpace);
+            else
+                printerTemplate.x = printerTemplate.currentX = max(0, freeSpace - 6);
         }
     }
 

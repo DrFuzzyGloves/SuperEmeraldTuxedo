@@ -2511,6 +2511,12 @@ static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum Bat
 
     uq4_12_t modifier = foeEffectiveness - 1;
     u8 *text = gDisplayedStringBattle;
+    if (SE_UseBattleCommandButtons() && modifier != UQ_4_12(1.0))
+    {
+        *text++ = EXT_CTRL_CODE_BEGIN;
+        *text++ = EXT_CTRL_CODE_COLOR;
+        *text++ = modifier > UQ_4_12(1.0) ? SE_BATTLE_EFFECTIVENESS_GREEN : SE_BATTLE_EFFECTIVENESS_RED;
+    }
     *text++ = CHAR_MULT_SIGN;
     if (modifier != 0 && modifier < UQ_4_12(1.0))
     {
