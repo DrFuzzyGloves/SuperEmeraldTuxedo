@@ -4211,3 +4211,10 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
 - Played (headless mGBA): Route 34, Ivy sees the player, her intro and the battle start.
 - Prepared: the other seven use the same script shape.
 - `make check-se`: 0 problems. Every new line fits 208 px.
+
+## Pass 64: Journal coverage check and regional legend counters (14 Dec 2026)
+
+- Checked every Super Emerald script file (`data/scripts/se_*.inc`) against the journal. Every quest and side story has an entry: the four main stories, Rocket and Galactic cases, Wally, Steven, Kukui, Magnolia, Geeta, the Mega Ring, the GS Ball, Mt. Coronet, the Plates, Zinnia, the ancient orbs, the requests, Moomoo, the museum thief, the spirits, the Eevee fan, the Rotom collector, Rydel, Wattson, Mr. Stone and the activities.
+- Gap found: the journal named only 19 legendary Pokémon, while 72 more wait on the maps (the SE legends added across the regions, the Sinnoh lake trio, Heatran, Regigigas, Cresselia, Darkrai and others, the roaming beasts, Latias and Latios, Solgaleo and Lunala).
+- Source: five counters in the Legendary section, "Legends of Hoenn" (18), "Johto" (25), "Kanto" (15), "Sevii" (21) and "Sinnoh" (29). Each counts the Pokédex catches of the legendaries met on that region's maps; the Galarian birds count by their own catch flags, since they share Kanto's Pokédex numbers. A counter shows from the region's arrival (Hoenn: the Hall of Fame) or from its first catch, and is done when the region is complete. No hints are given, only the number.
+- `test/se_journal.c`: new test for the counters. `make check TESTS="SE journal"`: 12/12 pass.

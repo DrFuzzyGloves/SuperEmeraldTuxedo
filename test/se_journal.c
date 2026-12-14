@@ -267,3 +267,21 @@ TEST("SE journal: the Plates count those in the Bag and held by the party")
     FlagSet(FLAG_SE_PLATES_REWARD);
     EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_DONE);
 }
+
+TEST("SE journal: the regional legend counters count Pokédex catches and the Galarian birds' flags")
+{
+    const u8 *hoenn = COMPOUND_STRING("Legends of Hoenn");
+    const u8 *sinnoh = COMPOUND_STRING("Legends of Sinnoh");
+
+    EXPECT(FindEntry(hoenn) == NULL);
+    FlagSet(FLAG_SYS_GAME_CLEAR);
+    EXPECT_EQ(FindEntry(hoenn)->progress, 0);
+    EXPECT_EQ(FindEntry(hoenn)->total, 18);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_JIRACHI), FLAG_SET_CAUGHT);
+    EXPECT_EQ(FindEntry(hoenn)->progress, 1);
+
+    EXPECT(FindEntry(sinnoh) == NULL);
+    FlagSet(FLAG_SE_LEG_ZAPDOS_GALAR);
+    EXPECT_EQ(FindEntry(sinnoh)->progress, 1);
+    EXPECT_EQ(FindEntry(sinnoh)->total, 29);
+}

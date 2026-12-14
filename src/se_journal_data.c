@@ -522,6 +522,170 @@ static const struct JournalLegend sJournalLegends[] =
 
 #undef LEGEND
 
+// Regional legend counters (AUDIT pass 64): every legendary or mythical Pokémon met in a region's
+// maps, counted from the Pokédex. The Galarian birds share their number with Kanto's, so they are
+// counted by their own catch flags.
+static const u16 sLegendsHoenn[] = {
+    SPECIES_GROUDON,
+    SPECIES_KYOGRE,
+    SPECIES_RAYQUAZA,
+    SPECIES_REGIROCK,
+    SPECIES_REGICE,
+    SPECIES_REGISTEEL,
+    SPECIES_LATIAS,
+    SPECIES_LATIOS,
+    SPECIES_MEW,
+    SPECIES_DEOXYS,
+    SPECIES_SOLGALEO,
+    SPECIES_LUNALA,
+    SPECIES_JIRACHI,
+    SPECIES_XERNEAS,
+    SPECIES_YVELTAL,
+    SPECIES_ZYGARDE,
+    SPECIES_DIANCIE,
+    SPECIES_VOLCANION,
+};
+static const u16 sLegendsJohto[] = {
+    SPECIES_LUGIA,
+    SPECIES_HO_OH,
+    SPECIES_SUICUNE,
+    SPECIES_RAIKOU,
+    SPECIES_ENTEI,
+    SPECIES_CELEBI,
+    SPECIES_PECHARUNT,
+    SPECIES_CHI_YU,
+    SPECIES_IRON_BOULDER,
+    SPECIES_MIRAIDON,
+    SPECIES_HOOPA,
+    SPECIES_CHIEN_PAO,
+    SPECIES_WO_CHIEN,
+    SPECIES_WALKING_WAKE,
+    SPECIES_KORAIDON,
+    SPECIES_TERAPAGOS,
+    SPECIES_FEZANDIPITI,
+    SPECIES_IRON_CROWN,
+    SPECIES_GOUGING_FIRE,
+    SPECIES_IRON_LEAVES,
+    SPECIES_RAGING_BOLT,
+    SPECIES_OKIDOGI,
+    SPECIES_MUNKIDORI,
+    SPECIES_TING_LU,
+    SPECIES_RESHIRAM,
+};
+static const u16 sLegendsKanto[] = {
+    SPECIES_MEWTWO,
+    SPECIES_ARTICUNO,
+    SPECIES_ZAPDOS,
+    SPECIES_MOLTRES,
+    SPECIES_TERRAKION,
+    SPECIES_LANDORUS,
+    SPECIES_VICTINI,
+    SPECIES_THUNDURUS,
+    SPECIES_COBALION,
+    SPECIES_ZEKROM,
+    SPECIES_MELOETTA,
+    SPECIES_KELDEO,
+    SPECIES_TORNADUS,
+    SPECIES_KYUREM,
+    SPECIES_VIRIZION,
+};
+static const u16 sLegendsSevii[] = {
+    SPECIES_MAGEARNA,
+    SPECIES_ZERAORA,
+    SPECIES_TAPU_LELE,
+    SPECIES_BLACEPHALON,
+    SPECIES_MARSHADOW,
+    SPECIES_TAPU_KOKO,
+    SPECIES_POIPOLE,
+    SPECIES_TAPU_FINI,
+    SPECIES_NAGANADEL,
+    SPECIES_TYPE_NULL,
+    SPECIES_GUZZLORD,
+    SPECIES_STAKATAKA,
+    SPECIES_BUZZWOLE,
+    SPECIES_PHEROMOSA,
+    SPECIES_COSMOG,
+    SPECIES_NECROZMA,
+    SPECIES_CELESTEELA,
+    SPECIES_XURKITREE,
+    SPECIES_KARTANA,
+    SPECIES_TAPU_BULU,
+    SPECIES_NIHILEGO,
+};
+static const u16 sLegendsSinnoh[] = {
+    SPECIES_DIALGA,
+    SPECIES_PALKIA,
+    SPECIES_GIRATINA,
+    SPECIES_ARCEUS,
+    SPECIES_UXIE,
+    SPECIES_MESPRIT,
+    SPECIES_AZELF,
+    SPECIES_HEATRAN,
+    SPECIES_REGIGIGAS,
+    SPECIES_REGIDRAGO,
+    SPECIES_REGIELEKI,
+    SPECIES_CRESSELIA,
+    SPECIES_DARKRAI,
+    SPECIES_SHAYMIN,
+    SPECIES_ZACIAN,
+    SPECIES_ZAMAZENTA,
+    SPECIES_CALYREX,
+    SPECIES_MELTAN,
+    SPECIES_MELMETAL,
+    SPECIES_SPECTRIER,
+    SPECIES_GLASTRIER,
+    SPECIES_ENAMORUS,
+    SPECIES_KUBFU,
+    SPECIES_ZARUDE,
+    SPECIES_MANAPHY,
+    SPECIES_ETERNATUS,
+};
+
+static u32 CountCaughtSpecies(const u16 *list, u32 count)
+{
+    u32 caught = 0;
+    for (u32 i = 0; i < count; i++)
+        caught += GetSetPokedexFlag(SpeciesToNationalPokedexNum(list[i]), FLAG_GET_CAUGHT) != 0;
+    return caught;
+}
+
+static void LegendCounter(struct JournalBuilder *b, const u8 *title, const u8 *place, u32 caught, u32 total, bool32 known)
+{
+    if (!known && caught == 0)
+        return;
+    struct JournalEntry *e = Add(b, JOURNAL_SECTION_LEGENDARIES, title);
+    if (e == NULL)
+        return;
+    e->place = place;
+    e->total = total;
+    e->progress = caught;
+    if (caught >= total)
+    {
+        e->text = COMPOUND_STRING("Every legendary Pokémon met in this\nregion is in your Pokédex.");
+        e->status = JOURNAL_STATUS_DONE;
+    }
+    else
+    {
+        e->text = COMPOUND_STRING("Legendary and mythical Pokémon wait\nin far corners of this region. The\nPokédex counts those you caught.");
+    }
+}
+
+static void BuildLegendCounters(struct JournalBuilder *b)
+{
+    u32 galar = !!FlagGet(FLAG_SE_LEG_ARTICUNO_GALAR) + !!FlagGet(FLAG_SE_LEG_ZAPDOS_GALAR) + !!FlagGet(FLAG_SE_LEG_MOLTRES_GALAR);
+
+    LegendCounter(b, COMPOUND_STRING("Legends of Hoenn"), COMPOUND_STRING("HOENN"),
+                  CountCaughtSpecies(sLegendsHoenn, ARRAY_COUNT(sLegendsHoenn)), ARRAY_COUNT(sLegendsHoenn), FlagGet(FLAG_SYS_GAME_CLEAR));
+    LegendCounter(b, COMPOUND_STRING("Legends of Johto"), COMPOUND_STRING("JOHTO"),
+                  CountCaughtSpecies(sLegendsJohto, ARRAY_COUNT(sLegendsJohto)), ARRAY_COUNT(sLegendsJohto), VarGet(VAR_SE_JOHTO_ARRIVAL) != 0);
+    LegendCounter(b, COMPOUND_STRING("Legends of Kanto"), COMPOUND_STRING("KANTO"),
+                  CountCaughtSpecies(sLegendsKanto, ARRAY_COUNT(sLegendsKanto)), ARRAY_COUNT(sLegendsKanto), VarGet(VAR_SE_KANTO_ARRIVAL) != 0);
+    LegendCounter(b, COMPOUND_STRING("Legends of Sevii"), COMPOUND_STRING("SEVII ISLANDS"),
+                  CountCaughtSpecies(sLegendsSevii, ARRAY_COUNT(sLegendsSevii)), ARRAY_COUNT(sLegendsSevii), VarGet(VAR_SE_SEVII_ALOLA_STORY) != 0 || VarGet(VAR_SE_ZQ_STATE) != 0);
+    LegendCounter(b, COMPOUND_STRING("Legends of Sinnoh"), COMPOUND_STRING("SINNOH"),
+                  CountCaughtSpecies(sLegendsSinnoh, ARRAY_COUNT(sLegendsSinnoh)) + galar, ARRAY_COUNT(sLegendsSinnoh) + 3, VarGet(VAR_SE_SINNOH_ARRIVAL) != 0);
+}
+
 static void BuildLegendaryJournal(struct JournalBuilder *b)
 {
     for (u32 i = 0; i < ARRAY_COUNT(sJournalLegends); i++)
@@ -587,6 +751,7 @@ u32 SE_Journal_Build(struct JournalEntry *entries, u32 max)
     SE_Journal_BuildActivities(&b);
     Side_CoronetInvestigation(&b);
     Side_Plates(&b);
+    BuildLegendCounters(&b);
     BuildLegendaryJournal(&b);
 
     // With nothing left in the main story, the NEXT OBJECTIVE card says so
