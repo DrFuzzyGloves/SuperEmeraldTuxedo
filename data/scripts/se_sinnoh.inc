@@ -1016,6 +1016,7 @@ SE_EventScript_RowanAideB_Text:
 @ ---------------------------------------------------------------
 SE_EventScript_SpearPillarAltar::
 	lockall
+	call_if_set FLAG_SE_CORONET_STARTED, SE_Coronet_ReadPillar
 	goto_if_unset FLAG_SE_SINNOH_LEAGUE_CLEARED, SE_EventScript_SpearPillarAltarSealed
 	goto_if_set FLAG_SN_DONE_ARCEUS, SE_EventScript_SpearPillarAltarQuiet
 	msgbox SE_Text_SpearPillarAltarStairs, MSGBOX_YESNO
@@ -1027,6 +1028,18 @@ SE_EventScript_SpearPillarAltar::
 	waitstate
 	releaseall
 	end
+
+SE_Coronet_ReadPillar:
+	goto_if_set FLAG_SE_CORONET_PILLAR_NOTE, Common_EventScript_NopReturn
+	msgbox SE_Coronet_Text_PillarNote, MSGBOX_DEFAULT
+	setflag FLAG_SE_CORONET_PILLAR_NOTE
+	return
+
+SE_Coronet_Text_PillarNote:
+	.string "Two powers keep the world in balance.\p"
+	.string "Where their lines meet, a third\n"
+	.string "mark has been worn away.\p"
+	.string "{PLAYER} copied the inscription.$"
 
 SE_EventScript_SpearPillarAltarSealed::
 	msgbox SE_Text_SpearPillarAltarSealed, MSGBOX_DEFAULT

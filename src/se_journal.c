@@ -105,6 +105,7 @@ static const u8 *const sSectionNames[JOURNAL_SECTION_COUNT] =
     [JOURNAL_SECTION_SIDE]       = COMPOUND_STRING("Side Quests"),
     [JOURNAL_SECTION_HELP]       = COMPOUND_STRING("Helping People"),
     [JOURNAL_SECTION_ACTIVITIES] = COMPOUND_STRING("Activities"),
+    [JOURNAL_SECTION_LEGENDARIES] = COMPOUND_STRING("Legendary Pokemon"),
 };
 
 // The place line starts with the region's name ("KANTO · CELADON CITY"); the Sevii Islands count as Kanto
@@ -463,7 +464,7 @@ static void DrawHome(struct Pokenav_Journal *journal)
     PrintLines(win, sText_TravelJournal, 4, 0, sColor_Title);
     for (i = 0; i < JOURNAL_HOME_ITEMS; i++)
     {
-        y = 24 + i * 16;
+        y = 22 + i * 16;
         if (i == journal->homeCursor)
             PrintLines(win, COMPOUND_STRING("▶"), 4, y, sColor_Normal);
         PrintLines(win, i == 0 ? sText_NextObjective : sSectionNames[i - 1], 14, y, sColor_Normal);

@@ -7,6 +7,7 @@
 #include "item.h"
 #include "battle_setup.h"
 #include "se_journal.h"
+#include "pokedex.h"
 #include "se_ships.h"
 #include "constants/items.h"
 #include "constants/opponents.h"
@@ -408,6 +409,118 @@ static void Main_GalacticCase(struct JournalBuilder *b)
     }
 }
 
+static void Side_CoronetInvestigation(struct JournalBuilder *b)
+{
+    if (!FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED) || !IsGalacticCaseClosed())
+        return;
+
+    struct JournalEntry *e = Add(b, JOURNAL_SECTION_SIDE, COMPOUND_STRING("Echoes of Mt. Coronet"));
+    if (e == NULL)
+        return;
+
+    e->total = 2;
+    e->progress = !!FlagGet(FLAG_SE_CORONET_PILLAR_NOTE) + !!FlagGet(FLAG_SE_CORONET_CAVE_NOTE);
+    if (FlagGet(FLAG_SE_CORONET_COMPLETED))
+    {
+        SET(e, "SINNOH · CELESTIC TOWN", "Cynthia recorded both accounts at\nthe ruins in Celestic Town.");
+        e->status = JOURNAL_STATUS_DONE;
+    }
+    else if (!FlagGet(FLAG_SE_CORONET_STARTED))
+    {
+        SET(e, "SINNOH · CELESTIC TOWN", "Speak to Cynthia inside the ruins.\nShe has a question about Mt. Coronet.");
+        e->status = JOURNAL_STATUS_DISCOVERED;
+    }
+    else if (!FlagGet(FLAG_SE_CORONET_PILLAR_NOTE) && !FlagGet(FLAG_SE_CORONET_CAVE_NOTE))
+        SET(e, "SINNOH · MT. CORONET", "Read the altar at Spear Pillar and\nthe stones deep in Turnback Cave.\nEither inscription can come first.");
+    else if (!FlagGet(FLAG_SE_CORONET_PILLAR_NOTE))
+        SET(e, "SINNOH · SPEAR PILLAR", "Read the inscription at the altar\non Mt. Coronet.");
+    else if (!FlagGet(FLAG_SE_CORONET_CAVE_NOTE))
+        SET(e, "SINNOH · TURNBACK CAVE", "Read the stones in the deepest room.\nThe cave entrance is at Sendoff Spring.");
+    else
+        SET(e, "SINNOH · CELESTIC TOWN", "Take both inscriptions back to\nCynthia inside the ruins.");
+}
+
+struct JournalLegend
+{
+    u16 species;
+    u16 discoveryFlag;
+    u16 encounterFlag;
+    const u8 *place;
+    const u8 *hint;
+};
+
+#define LEGEND(mon, discovery, encounter, place, hint) \
+    { SPECIES_##mon, discovery, encounter, COMPOUND_STRING(place), COMPOUND_STRING(hint) }
+
+static const struct JournalLegend sJournalLegends[] =
+{
+    LEGEND(GROUDON, FLAG_SYS_GAME_CLEAR, FLAG_DEFEATED_GROUDON, "HOENN · ROUTE 119",
+        "Ask the Weather Institute about\nunusual sunlight to find Terra Cave."),
+    LEGEND(KYOGRE, FLAG_SYS_GAME_CLEAR, FLAG_DEFEATED_KYOGRE, "HOENN · ROUTE 119",
+        "Ask the Weather Institute about\nheavy rain to find Marine Cave."),
+    LEGEND(RAYQUAZA, FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, FLAG_DEFEATED_RAYQUAZA, "HOENN · SKY PILLAR",
+        "Return to the summit of Sky Pillar.\nBring a Mach Bike for the cracked\nfloors on this visit."),
+    LEGEND(MEW, FLAG_ENABLE_SHIP_FARAWAY_ISLAND, FLAG_DEFEATED_MEW, "HOENN · FARAWAY ISLAND",
+        "Bring the Old Sea Map to a ferry\nattendant in Slateport or Lilycove.\nLook in the tall grass on the island."),
+    LEGEND(DEOXYS, FLAG_ENABLE_SHIP_BIRTH_ISLAND, FLAG_BATTLED_DEOXYS, "HOENN · BIRTH ISLAND",
+        "Bring the Aurora Ticket to a ferry\nattendant in Slateport or Lilycove.\nFollow the moving triangle."),
+    LEGEND(LUGIA, FLAG_SE_RECEIVED_SILVER_WING, FLAG_SE_LUGIA_DONE, "JOHTO · WHIRL ISLANDS",
+        "Take Jasmine's Silver Wing into the\nWhirl Islands and find the deepest\nchamber."),
+    LEGEND(HO_OH, FLAG_SE_RECEIVED_RAINBOW_WING, FLAG_SE_HO_OH_DONE, "JOHTO · BELL TOWER",
+        "Take Morty's Rainbow Wing to the\ntop of the Bell Tower in Ecruteak."),
+    LEGEND(ARTICUNO, FLAG_WORLD_MAP_FUCHSIA_CITY, FLAG_FOUGHT_ARTICUNO, "KANTO · SEAFOAM ISLANDS",
+        "Search the lowest floor of the\nSeafoam Islands, west of Route 19."),
+    LEGEND(ZAPDOS, FLAG_WORLD_MAP_CERULEAN_CITY, FLAG_FOUGHT_ZAPDOS, "KANTO · POWER PLANT",
+        "Follow the water on Route 10\nto the Power Plant."),
+    LEGEND(MEWTWO, FLAG_SE_KANTO_CHAMPION, FLAG_FOUGHT_MEWTWO, "KANTO · CERULEAN CAVE",
+        "Surf to the cave northwest of\nCerulean City and explore the\nlowest floor."),
+    LEGEND(TAPU_KOKO, FLAG_SE_ZQ_REPORTED, FLAG_SE_LEG_TAPU_KOKO, "SEVII · KINDLE ROAD",
+        "After Burnet's report, look along\nKindle Road on One Island."),
+    LEGEND(TAPU_FINI, FLAG_SE_ZQ_REPORTED, FLAG_SE_LEG_TAPU_FINI, "SEVII · TREASURE BEACH",
+        "After Burnet's report, look on\nTreasure Beach on One Island."),
+    LEGEND(TAPU_BULU, FLAG_SE_ZQ_REPORTED, FLAG_SE_LEG_TAPU_BULU, "SEVII · BERRY FOREST",
+        "After Burnet's report, explore\nBerry Forest on Three Island."),
+    LEGEND(TAPU_LELE, FLAG_SE_ZQ_REPORTED, FLAG_SE_LEG_TAPU_LELE, "SEVII · MEMORIAL PILLAR",
+        "After Burnet's report, head to\nMemorial Pillar from Five Isle Meadow."),
+    LEGEND(NIHILEGO, FLAG_SE_ZQ_REPORTED, FLAG_SE_LEG_NIHILEGO, "SEVII · CAPE BRINK",
+        "After Burnet's report, search\nCape Brink on Two Island."),
+    LEGEND(DIALGA, FLAG_SE_VISITED_CELESTIC_TOWN_SINNOH, FLAG_SN_DONE_DIALGA, "SINNOH · SPEAR PILLAR",
+        "Climb Mt. Coronet to Spear Pillar.\nLook to the left of the altar."),
+    LEGEND(PALKIA, FLAG_SE_VISITED_CELESTIC_TOWN_SINNOH, FLAG_SN_DONE_PALKIA, "SINNOH · SPEAR PILLAR",
+        "Climb Mt. Coronet to Spear Pillar.\nLook to the right of the altar."),
+    LEGEND(GIRATINA, FLAG_SE_CORONET_STARTED, FLAG_SN_DONE_GIRATINA, "SINNOH · TURNBACK CAVE",
+        "Find Turnback Cave past Sendoff\nSpring. Read the pillars to track your\nprogress through the cave."),
+    LEGEND(ARCEUS, FLAG_SE_SINNOH_LEAGUE_CLEARED, FLAG_SN_DONE_ARCEUS, "SINNOH · HALL OF ORIGIN",
+        "After the Sinnoh League, inspect\nthe altar at Spear Pillar."),
+};
+
+#undef LEGEND
+
+static void BuildLegendaryJournal(struct JournalBuilder *b)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sJournalLegends); i++)
+    {
+        const struct JournalLegend *legend = &sJournalLegends[i];
+        enum NationalDexOrder number = SpeciesToNationalPokedexNum(legend->species);
+        bool32 caught = GetSetPokedexFlag(number, FLAG_GET_CAUGHT);
+        bool32 resolved = FlagGet(legend->encounterFlag);
+        if (!caught && !resolved && !FlagGet(legend->discoveryFlag) && !GetSetPokedexFlag(number, FLAG_GET_SEEN))
+            continue;
+
+        struct JournalEntry *e = Add(b, JOURNAL_SECTION_LEGENDARIES, GetSpeciesName(legend->species));
+        if (e == NULL)
+            return;
+        e->place = legend->place;
+        e->text = legend->hint;
+        if (caught || resolved)
+        {
+            e->status = JOURNAL_STATUS_DONE;
+            e->text = caught ? COMPOUND_STRING("Registered as caught in the Pokédex.")
+                             : COMPOUND_STRING("You finished the encounter.\nCaught data is still missing.");
+        }
+    }
+}
+
 static void Main_Epilogue(struct JournalBuilder *b)
 {
     struct JournalEntry *e;
@@ -446,6 +559,8 @@ u32 SE_Journal_Build(struct JournalEntry *entries, u32 max)
     SE_Journal_BuildSide(&b);
     SE_Journal_BuildHelp(&b);
     SE_Journal_BuildActivities(&b);
+    Side_CoronetInvestigation(&b);
+    BuildLegendaryJournal(&b);
 
     // With nothing left in the main story, the NEXT OBJECTIVE card says so
     for (i = 0; i < b.count; i++)

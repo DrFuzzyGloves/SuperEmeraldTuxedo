@@ -40,6 +40,7 @@ TurnbackCave_GiratinaRoom_EventScript_SNOrb::
 	goto TurnbackCave_GiratinaRoom_EventScript_SNOrb_End
 
 TurnbackCave_GiratinaRoom_EventScript_PtSign1::
+	call_if_set FLAG_SE_CORONET_STARTED, SE_Coronet_ReadCave
 	msgbox TurnbackCave_GiratinaRoom_Text_PtSign1, MSGBOX_SIGN
 	end
 
@@ -50,6 +51,7 @@ TurnbackCave_GiratinaRoom_Text_PtSign1::
 	.string "A place where two worlds overlap…$"
 
 TurnbackCave_GiratinaRoom_EventScript_PtSign2::
+	call_if_set FLAG_SE_CORONET_STARTED, SE_Coronet_ReadCave
 	msgbox TurnbackCave_GiratinaRoom_Text_PtSign2, MSGBOX_SIGN
 	end
 
@@ -60,6 +62,7 @@ TurnbackCave_GiratinaRoom_Text_PtSign2::
 	.string "A place where two worlds overlap…$"
 
 TurnbackCave_GiratinaRoom_EventScript_PtSign3::
+	call_if_set FLAG_SE_CORONET_STARTED, SE_Coronet_ReadCave
 	msgbox TurnbackCave_GiratinaRoom_Text_PtSign3, MSGBOX_SIGN
 	end
 
@@ -78,3 +81,18 @@ TurnbackCave_GiratinaRoom_Text_PtSign4::
 	.string "World…\p"
 	.string "It seems to have closed. The way\n"
 	.string "through is shut tight.$"
+
+
+SE_Coronet_ReadCave:
+	goto_if_set FLAG_SE_CORONET_CAVE_NOTE, Common_EventScript_NopReturn
+	lockall
+	msgbox SE_Coronet_Text_CaveNote, MSGBOX_DEFAULT
+	setflag FLAG_SE_CORONET_CAVE_NOTE
+	releaseall
+	return
+
+SE_Coronet_Text_CaveNote:
+	.string "The third mark lies on the far side.\p"
+	.string "When the two powers are pulled apart,\n"
+	.string "the other side draws closer.\p"
+	.string "{PLAYER} copied the inscription.$"

@@ -2,6 +2,7 @@
 #include "test/test.h"
 #include "event_data.h"
 #include "item.h"
+#include "pokedex.h"
 #include "se_journal.h"
 #include "malloc.h"
 #include "string_util.h"
@@ -155,4 +156,55 @@ TEST("SE journal: Sootopolis advances after Rayquaza returns")
 
     FlagSet(FLAG_BADGE08_GET);
     EXPECT(PlaceIs(FindEntry(hoenn), COMPOUND_STRING("HOENN · EVER GRANDE CITY")));
+}
+
+TEST("SE journal: Cynthia's investigation opens after Looker's case and counts either clue")
+{
+    const u8 *title = COMPOUND_STRING("Echoes of Mt. Coronet");
+
+    FlagSet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
+    EXPECT(FindEntry(title) == NULL);
+
+    VarSet(VAR_SE_GALACTIC_QUEST, 9);
+    EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_DISCOVERED);
+
+    FlagSet(FLAG_SE_CORONET_STARTED);
+    FlagSet(FLAG_SE_CORONET_CAVE_NOTE);
+    EXPECT_EQ(FindEntry(title)->progress, 1);
+    EXPECT(PlaceIs(FindEntry(title), COMPOUND_STRING("SINNOH · SPEAR PILLAR")));
+
+    FlagSet(FLAG_SE_CORONET_PILLAR_NOTE);
+    EXPECT_EQ(FindEntry(title)->progress, 2);
+    EXPECT(PlaceIs(FindEntry(title), COMPOUND_STRING("SINNOH · CELESTIC TOWN")));
+    EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_ACTIVE);
+
+    FlagSet(FLAG_SE_CORONET_COMPLETED);
+    EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_DONE);
+}
+
+TEST("SE journal: legendary hints unlock with progress and recognise captures from existing saves")
+{
+    const u8 *groudon = COMPOUND_STRING("Groudon");
+    const u8 *mew = COMPOUND_STRING("Mew");
+    const u8 *tapu = COMPOUND_STRING("Tapu Koko");
+
+    EXPECT(FindEntry(groudon) == NULL);
+    EXPECT(FindEntry(mew) == NULL);
+    EXPECT(FindEntry(tapu) == NULL);
+
+    FlagSet(FLAG_SYS_GAME_CLEAR);
+    EXPECT_EQ(FindEntry(groudon)->section, JOURNAL_SECTION_LEGENDARIES);
+    EXPECT_EQ(FindEntry(groudon)->status, JOURNAL_STATUS_ACTIVE);
+    EXPECT(FindEntry(mew) == NULL);
+
+    FlagSet(FLAG_DEFEATED_GROUDON);
+    EXPECT_EQ(FindEntry(groudon)->status, JOURNAL_STATUS_DONE);
+    EXPECT(StringCompare(FindEntry(groudon)->text, COMPOUND_STRING("You finished the encounter.\nCaught data is still missing.")) == 0);
+
+    GetSetPokedexFlag(NATIONAL_DEX_MEW, FLAG_SET_CAUGHT);
+    EXPECT_EQ(FindEntry(mew)->status, JOURNAL_STATUS_DONE);
+    EXPECT(StringCompare(FindEntry(mew)->text, COMPOUND_STRING("Registered as caught in the Pokédex.")) == 0);
+
+    FlagSet(FLAG_SE_ZQ_REPORTED);
+    EXPECT_EQ(FindEntry(tapu)->status, JOURNAL_STATUS_ACTIVE);
 }

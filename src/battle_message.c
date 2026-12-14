@@ -3932,8 +3932,8 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         }
         else if (windowId == B_WIN_PP)
         {
-            printerTemplate.x = printerTemplate.currentX = 6;
-            printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, WindowWidthPx(windowId) - 6);
+            printerTemplate.x = printerTemplate.currentX = 4;
+            printerTemplate.fontId = GetFontIdToFit(text, FONT_NORMAL, printerTemplate.letterSpacing, WindowWidthPx(windowId) - 4);
         }
         else if (windowId == B_WIN_PP_REMAINING)
         {

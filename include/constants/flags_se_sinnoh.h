@@ -23,6 +23,12 @@
 #define FLAG_SE_HIDE_LUNAR_WING              0x3219
 #define FLAG_SE_HEARD_NORMAN_EPILOGUE        0x321A
 #define FLAG_SE_LOOKER_OVAL_CHARM_PENDING    0x321B
+// Cynthia's investigation after Looker's last case.
+#define FLAG_SE_CORONET_STARTED              0x321C
+#define FLAG_SE_CORONET_PILLAR_NOTE          0x321D
+#define FLAG_SE_CORONET_CAVE_NOTE            0x321E
+#define FLAG_SE_CORONET_COMPLETED            0x321F
+#define FLAG_SE_HIDE_CORONET_CYNTHIA         0x3233
 // Navel Rock (Mystic Ticket): Solgaleo at the summit, Lunala in the lower chamber. New flags, so saves that
 // already finished the old Ho-Oh/Lugia encounters there still meet both.
 #define FLAG_SE_CAUGHT_SOLGALEO              0x3208
