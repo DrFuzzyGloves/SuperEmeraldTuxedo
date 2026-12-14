@@ -4173,3 +4173,14 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
   - Hall of Origin with all seventeen: the Plates resonate, the three items go to the Items pocket, then the Arceus battle starts as before.
 - Prepared: the counter line with fewer Plates, the empty spot after Arceus is gone, and a full Bag.
 - `make check-se`: 0 problems. Every new line fits 208 px.
+
+## Pass 60: The Dreamer class and the Mysterious Sisters (14 Dec 2026)
+
+- Source:
+  - New trainer class Dreamer (TRAINER_CLASS_DREAMER, prize 4, Dream Ball), with the user's overworld and battle sprites (2x art scaled to native size, 15 colors): OBJ_EVENT_GFX_SE_DREAMER, TRAINER_PIC_SE_DREAMER.
+  - Route 120, east of the bridge: Dreamer Alice (Munna 33, Jigglypuff 33, Chimecho 34), a normal trainer with sight 4.
+  - Mt. Pyre slope, on the way to the summit: the Mysterious Sisters, Hex Maniac Luna (Shuppet, Misdreavus Lv35) and Dreamer Stella (Munna, Spoink Lv35). Talking to either starts a two-trainer double battle; with fewer than two Pokémon able to fight, Stella says so. They do not block the path.
+  - Trainers TRAINER_SE_DREAMER_ALICE 1923, TRAINER_SE_HEX_MANIAC_LUNA 1924, TRAINER_SE_DREAMER_STELLA 1925 (free Johto ids).
+- Played (headless mGBA): Route 120, Alice sees the player, her intro and the battle start. Mt. Pyre, the sisters' lines (the name bar switches between Luna and Stella), the double battle against both, the prize, then their after-battle lines.
+- Prepared: the "two Pokémon" refusal.
+- `make check-se`: 0 problems. Every new line fits 208 px. ROM free space: 116,212 bytes.

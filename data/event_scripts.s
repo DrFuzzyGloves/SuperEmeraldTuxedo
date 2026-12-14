@@ -2346,6 +2346,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/se_hoenn_story.inc" @ Super Emerald
 	.include "data/scripts/se_zinnia.inc" @ Super Emerald
 	.include "data/scripts/se_plates.inc" @ Super Emerald
+	.include "data/scripts/se_dreamers.inc" @ Super Emerald
 	.include "data/scripts/se_battle_tower_sinnoh.inc" @ Super Emerald
 	.include "data/scripts/se_elevators.inc" @ Super Emerald
 	.include "data/scripts/se_ships.inc" @ Super Emerald

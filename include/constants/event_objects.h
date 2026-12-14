@@ -698,6 +698,8 @@ enum
     OBJ_EVENT_GFX_SE_GEETA,
     // Super Emerald: Zinnia (Hoenn, after the League)
     OBJ_EVENT_GFX_SE_ZINNIA,
+    // Super Emerald: Dreamer trainer class
+    OBJ_EVENT_GFX_SE_DREAMER,
     // Super Emerald: Sinnoh end
     NUM_OBJ_EVENT_GFX,
 };
@@ -1144,6 +1146,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SINNOH_AARON                  0x129F
 #define OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_F          0x12A0
 #define OBJ_EVENT_PAL_TAG_SE_ZINNIA                     0x12A1
+#define OBJ_EVENT_PAL_TAG_SE_DREAMER                    0x12A2
 // Super Emerald: Sinnoh end (tags)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

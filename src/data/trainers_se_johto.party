@@ -2442,3 +2442,86 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Claw
 - Earthquake
 - Dragon Dance
+
+=== TRAINER_SE_DREAMER_ALICE ===
+Name: Alice
+Class: Dreamer
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Munna
+Level: 33
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Psybeam
+- Yawn
+- Moonlight
+- Hypnosis
+
+Jigglypuff
+Level: 33
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Sing
+- Disarming Voice
+- Rest
+- Body Slam
+
+Chimecho
+Level: 34
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Extrasensory
+- Heal Bell
+- Yawn
+- Astonish
+
+=== TRAINER_SE_HEX_MANIAC_LUNA ===
+Name: Luna
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Shuppet
+Level: 35
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Shadow Sneak
+- Will-O-Wisp
+- Curse
+- Night Shade
+
+Misdreavus
+Level: 35
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Hex
+- Confuse Ray
+- Psybeam
+- Pain Split
+
+=== TRAINER_SE_DREAMER_STELLA ===
+Name: Stella
+Class: Dreamer
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Munna
+Level: 35
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Psybeam
+- Hypnosis
+- Moonlight
+- Dream Eater
+
+Spoink
+Level: 35
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Psybeam
+- Rest
+- Snore
+- Magic Coat
