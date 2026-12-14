@@ -200,10 +200,28 @@ static void Side_GSBall(struct JournalBuilder *b)
         SET(e, "JOHTO · ILEX FOREST", "You found a strange GS Ball in the\nRuins of Alph. Take it to the old\nshrine in Ilex Forest.");
 }
 
+static void Side_PrimalOrbs(struct JournalBuilder *b)
+{
+    struct JournalEntry *e;
+    bool32 groudon = FlagGet(FLAG_DEFEATED_GROUDON), kyogre = FlagGet(FLAG_DEFEATED_KYOGRE);
+
+    if (!groudon && !kyogre)
+        return;
+    e = Add(b, JOURNAL_SECTION_SIDE, COMPOUND_STRING("The Ancient Orbs"));
+    if ((!groudon || FlagGet(FLAG_SE_RECEIVED_RED_ORB)) && (!kyogre || FlagGet(FLAG_SE_RECEIVED_BLUE_ORB)))
+    {
+        SET(e, "HOENN · MT. PYRE", "The old woman of Mt. Pyre entrusted\nyou with an orb. Its Pokémon returns\nto its true form while holding it.");
+        Done(e);
+    }
+    else
+        SET(e, "HOENN · MT. PYRE", "You faced a super-ancient Pokémon.\nThe old woman at the summit of\nMt. Pyre may want to hear about it.");
+}
+
 void SE_Journal_BuildSide(struct JournalBuilder *b)
 {
     Side_MegaRing(b);
     Side_GSBall(b);
+    Side_PrimalOrbs(b);
     Side_Kukui(b);
     Side_Magnolia(b);
     Side_Geeta(b);

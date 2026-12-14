@@ -40,15 +40,18 @@ MauvilleCity_PokemonCenter_1F_Text_ManOverThereSaysWeirdThings:
 	.string "I doubt I'll forget about him!$"
 
 MauvilleCity_PokemonCenter_1F_Text_MyDataUpdatedFromRecordCorner:
-	.string "When I accessed the RECORD CORNER,\n"
-	.string "the data for what's hot in Dewford\l"
-	.string "got updated.\p"
-	.string "Now that bit of data is the same\n"
-	.string "as my friend's!$"
+	.string "Prof. Birch got a letter from a\n"
+	.string "professor in Sinnoh, far to the north.\p"
+	.string "Prof. Rowan, I think. He studies\n"
+	.string "how Pokémon evolve.\p"
+	.string "Sinnoh is so far away… I wonder\n"
+	.string "what Pokémon live there.$"
 
 MauvilleCity_PokemonCenter_1F_Text_RecordCornerSoundsFun:
-	.string "A RECORD CORNER opened upstairs in\n"
-	.string "the Pokémon CENTER.\p"
-	.string "I don't know what it's about, but it\n"
-	.string "sounds fun. I'll go check it out!$"
+	.string "I came to Hoenn on business from\n"
+	.string "Goldenrod City, in Johto.\p"
+	.string "No ships sail there from Hoenn yet,\n"
+	.string "so I had to take the long way.\p"
+	.string "I hear Slateport's new ferry might\n"
+	.string "sail to Olivine City someday.$"
 

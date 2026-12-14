@@ -195,7 +195,32 @@ MtPyre_Summit_EventScript_OldLadyLegendariesAwake::
 	end
 
 MtPyre_Summit_EventScript_OldLadyAfterOrbsReturned::
+	call_if_set FLAG_DEFEATED_GROUDON, MtPyre_Summit_EventScript_OldLadyTryRedOrb
+	call_if_set FLAG_DEFEATED_KYOGRE, MtPyre_Summit_EventScript_OldLadyTryBlueOrb
 	msgbox MtPyre_Summit_Text_SuperAncientPokemonTaughtUs, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_Summit_EventScript_OldLadyTryRedOrb::
+	goto_if_set FLAG_SE_RECEIVED_RED_ORB, Common_EventScript_NopReturn
+	msgbox MtPyre_Summit_Text_YouMetGroudon, MSGBOX_DEFAULT
+	giveitem ITEM_RED_ORB
+	goto_if_eq VAR_RESULT, FALSE, MtPyre_Summit_EventScript_OrbBagFull
+	setflag FLAG_SE_RECEIVED_RED_ORB
+	msgbox MtPyre_Summit_Text_OrbPrimalPower, MSGBOX_DEFAULT
+	return
+
+MtPyre_Summit_EventScript_OldLadyTryBlueOrb::
+	goto_if_set FLAG_SE_RECEIVED_BLUE_ORB, Common_EventScript_NopReturn
+	msgbox MtPyre_Summit_Text_YouMetKyogre, MSGBOX_DEFAULT
+	giveitem ITEM_BLUE_ORB
+	goto_if_eq VAR_RESULT, FALSE, MtPyre_Summit_EventScript_OrbBagFull
+	setflag FLAG_SE_RECEIVED_BLUE_ORB
+	msgbox MtPyre_Summit_Text_OrbPrimalPower, MSGBOX_DEFAULT
+	return
+
+MtPyre_Summit_EventScript_OrbBagFull::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
 	release
 	end
 
@@ -637,3 +662,21 @@ MtPyre_Summit_Text_HoennTrioTale:
 	.string "Then, its duty done, the green Pokémon\n"
 	.string "flew off into the wild blue yonder…$"
 
+
+MtPyre_Summit_Text_YouMetGroudon:
+	.string "…Oh? I sense it in you, child.\n"
+	.string "You have faced Groudon itself.\p"
+	.string "Then this Red Orb is meant for you.\n"
+	.string "Treat it with respect.$"
+
+MtPyre_Summit_Text_YouMetKyogre:
+	.string "…Oh? I sense it in you, child.\n"
+	.string "You have faced Kyogre itself.\p"
+	.string "Then this Blue Orb is meant for you.\n"
+	.string "Treat it with respect.$"
+
+MtPyre_Summit_Text_OrbPrimalPower:
+	.string "If the super-ancient Pokémon holds\n"
+	.string "its orb, it returns to its true form.\p"
+	.string "The form it had when it shaped\n"
+	.string "the land and the sea…$"

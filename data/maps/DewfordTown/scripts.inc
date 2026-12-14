@@ -628,9 +628,12 @@ DewfordTown_EventScript_PhraseNotTrendyEnough::
 	end
 
 DewfordTown_Text_TinyIslandCommunity:
-	.string "Dewford is a tiny island community.\n"
-	.string "If something gets trendy here,\l"
-	.string "everyone picks up on it right away.$"
+	.string "Dewford is a tiny island community.\p"
+	.string "My grandpa says that long ago, ships\n"
+	.string "from a faraway place called Alola\l"
+	.string "stopped at islands like ours.\p"
+	.string "They sailed on to the Sevii Islands,\n"
+	.string "near Kanto. Some never came back!$"
 
 DewfordTown_Text_TownSign:
 	.string "Dewford Town\n"

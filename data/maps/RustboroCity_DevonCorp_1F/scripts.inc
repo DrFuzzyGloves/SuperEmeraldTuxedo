@@ -103,7 +103,10 @@ RustboroCity_DevonCorp_1F_Text_RobberWasntVeryBright:
 
 RustboroCity_DevonCorp_1F_Text_SoundsLikeStolenGoodsRecovered:
 	.string "It sounds like they've recovered\n"
-	.string "the ripped-off DEVON GOODS.$"
+	.string "the ripped-off DEVON GOODS.\p"
+	.string "Our only real rival is Silph Co., in\n"
+	.string "Kanto. They had their own trouble\l"
+	.string "with thieves, not so long ago.$"
 
 RustboroCity_DevonCorp_1F_Text_OnlyAuthorizedPeopleEnter:
 	.string "I'm sorry, only authorized people\n"

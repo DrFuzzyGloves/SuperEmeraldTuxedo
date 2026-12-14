@@ -1325,8 +1325,12 @@ PetalburgCity_Gym_Text_DadGoingToKeepTraining:
 PetalburgCity_Gym_Text_DadNoAmountOfTrainingIsEnough:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}, how are things going?\p"
 	.string "The world of Pokémon is deep.\p"
-	.string "I honestly think that no amount of\n"
-	.string "training would ever be enough.$"
+	.string "Before we moved to Hoenn, I trained\n"
+	.string "in Olivine City, in Johto.\p"
+	.string "The Trainers there taught me that\n"
+	.string "no amount of training is ever enough.\p"
+	.string "Someday, you'll see Johto for\n"
+	.string "yourself.$"
 
 PetalburgCity_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, champion-\n"

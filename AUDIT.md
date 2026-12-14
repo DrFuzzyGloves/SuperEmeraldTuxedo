@@ -4115,3 +4115,16 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
   - Sinnoh, eight gyms: "Barry, Lucas" before the badge, "Barry, Lucas, {PLAYER}" after.
 - The Johto rival's in-game name is Gold everywhere: his trainer entries (`trainers_se_johto.party`), his lines in New Bark and in the postgame, his mother's line and the house sign. "Oro" was the Spanish name.
 - `make check-se`: 0 problems. The new lines fit 208 px.
+
+## Pass 56: Hoenn hints and the ancient orbs (14 Dec 2026)
+
+- Source (hints of the regions to come; existing NPCs, new lines only):
+  - Norman (Petalburg Gym, after the League rematch talk): he trained in Olivine City before the family moved to Hoenn.
+  - Mauville Pokémon Center: a businessman from Goldenrod talks about the Slateport ferry reaching Olivine someday. A second visitor says Prof. Birch got a letter from Prof. Rowan of Sinnoh.
+  - Dewford Town: the islander's grandpa remembers ships from Alola that sailed on to the Sevii Islands.
+  - Devon Corp. 1F: after the goods are recovered, Silph Co. of Kanto is named as Devon's rival, with its own thieves.
+- Source (Primal Reversion): The Mt. Pyre summit old woman, after the orbs are returned, gives the Red Orb once Groudon has been faced (`FLAG_DEFEATED_GROUDON`) and the Blue Orb once Kyogre has been faced. New flags `FLAG_SE_RECEIVED_RED_ORB` 0x268E and `FLAG_SE_RECEIVED_BLUE_ORB` 0x268F (free slots of the Johto extended block, kept by old saves). A full Bag keeps the orb for the next visit.
+- Journal: New side quest "The Ancient Orbs" (Mt. Pyre). It appears after facing Groudon or Kyogre and is done once every orb owed has been given.
+- Played (headless mGBA): Mt. Pyre summit with both legendaries faced. The old woman gave the Red Orb, then the Blue Orb, then said her usual line. Talking again gives nothing more.
+- Prepared: Primal Reversion itself is the expansion's hold effect (`HOLD_EFFECT_PRIMAL_ORB`), covered by its own battle tests.
+- `make check-se`: 0 problems. Every new line fits 208 px.

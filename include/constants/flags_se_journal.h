@@ -13,5 +13,8 @@
 #define FLAG_SE_JOURNAL_EEVEE_FAN        0x268B // the Celadon Eevee fan asked to see every Eeveelution
 #define FLAG_SE_JOURNAL_WONDER_TRADE     0x268C // talked to a Wonder Pokéfan
 #define FLAG_SE_JOURNAL_TYPE_MASTER      0x268D // met the Type Master of the National Park
+// Hoenn: the Mt. Pyre old woman entrusts the orbs once their Pokémon has been met.
+#define FLAG_SE_RECEIVED_RED_ORB         0x268E
+#define FLAG_SE_RECEIVED_BLUE_ORB        0x268F
 
 #endif // GUARD_CONSTANTS_FLAGS_SE_JOURNAL_H
