@@ -42,6 +42,7 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/metatile_labels.h"
 #include "constants/moves.h"
+#include "constants/region_map_sections.h"
 #include "constants/secret_bases.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
@@ -377,6 +378,46 @@ void SetPlayerSecretBase(void)
 }
 
 // Set the 'open' entrance metatile for any occupied secret base on this map
+mapsec_u16_t GetSecretBaseFlyDestination(struct WarpData *destination)
+{
+    u32 baseId = gSaveBlock1Ptr->secretBases[0].secretBaseId;
+    if (baseId == 0)
+        return MAPSEC_NONE;
+
+    for (u32 mapNum = MAP_NUM(MAP_ROUTE101); mapNum <= MAP_NUM(MAP_ROUTE134); mapNum++)
+    {
+        const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_ROUTE101), mapNum);
+        const struct MapEvents *events = header->events;
+        const struct MapLayout *layout = header->mapLayout;
+        for (u32 i = 0; i < events->bgEventCount; i++)
+        {
+            const struct BgEvent *event = &events->bgEvents[i];
+            if (event->kind != BG_EVENT_SECRET_BASE || event->bgUnion.secretBaseId != baseId)
+                continue;
+
+            s16 y = event->y + 1;
+            // Keep the landing clear of the Secret Power NPC if he is still standing at this tree.
+            if (baseId == SECRET_BASE_TREE1_1 && !FlagGet(FLAG_HIDE_ROUTE_111_SECRET_POWER_MAN))
+                y++;
+
+            if (event->x >= layout->width || y >= layout->height
+             || UNPACK_COLLISION(layout->map[y * layout->width + event->x]))
+                return MAPSEC_NONE;
+
+            *destination = (struct WarpData) {
+                .mapGroup = MAP_GROUP(MAP_ROUTE101),
+                .mapNum = mapNum,
+                .warpId = WARP_ID_NONE,
+                .x = event->x,
+                .y = y,
+            };
+            return header->regionMapSectionId;
+        }
+    }
+
+    return MAPSEC_NONE;
+}
+
 void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events)
 {
     u16 bgId;

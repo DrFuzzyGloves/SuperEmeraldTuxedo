@@ -6,6 +6,7 @@ void CopyCurSecretBaseOwnerName_StrVar1(void);
 void ClearJapaneseSecretBases(struct SecretBase *bases);
 void SetPlayerSecretBaseParty(void);
 u8 *GetSecretBaseMapName(u8 *dest);
+mapsec_u16_t GetSecretBaseFlyDestination(struct WarpData *destination);
 const u8 *GetSecretBaseTrainerLoseText(void);
 void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events);
 void InitSecretBaseAppearance(bool8 hidePC);

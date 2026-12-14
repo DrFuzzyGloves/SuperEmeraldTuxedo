@@ -74,7 +74,8 @@ static EWRAM_DATA struct RegionMap *sRegionMap = NULL;
 static EWRAM_DATA struct {
     void (*callback)(void);
     u16 state;
-    mapsec_u16_t mapSecId;
+    mapsec_u16_t secretBaseMapSec;
+    struct WarpData secretBaseDestination;
     struct RegionMap regionMap;
     u8 tileBuffer[0x1c0];
     u8 nameBuffer[0x26]; // never read
@@ -697,18 +698,6 @@ static const struct SpritePalette sFlyTargetIconsSpritePalette =
 {
     .data = sFlyTargetIcons_Pal,
     .tag = TAG_FLY_ICON
-};
-
-static const mapsec_u16_t sRedOutlineFlyDestinations[][2] =
-{
-    {
-        FLAG_LANDMARK_BATTLE_FRONTIER,
-        MAPSEC_BATTLE_FRONTIER
-    },
-    {
-        -1,
-        MAPSEC_NONE
-    }
 };
 
 static const struct OamData sFlyDestIcon_OamData =
@@ -2560,7 +2549,9 @@ void CB2_OpenFlyMap(void)
         InitRegionMap(&sFlyMap->regionMap, FALSE);
         CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
         CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
-        sFlyMap->mapSecId = sFlyMap->regionMap.mapSecId;
+        sFlyMap->secretBaseMapSec = MAPSEC_NONE;
+        if (GetRegionMapType(gMapHeader.regionMapSectionId) == REGION_MAP_HOENN)
+            sFlyMap->secretBaseMapSec = GetSecretBaseFlyDestination(&sFlyMap->secretBaseDestination);
         StringFill(sFlyMap->nameBuffer, CHAR_SPACE, MAP_NAME_LENGTH);
         sDrawFlyDestTextWindow = TRUE;
         DrawFlyDestTextWindow();
@@ -2625,11 +2616,29 @@ static void SetFlyMapCallback(void callback(void))
     sFlyMap->state = 0;
 }
 
+static bool32 IsSecretBaseFlyDestinationSelected(void)
+{
+    return sFlyMap->secretBaseMapSec != MAPSEC_NONE
+        && sFlyMap->regionMap.mapSecId == sFlyMap->secretBaseMapSec;
+}
+
 static void DrawFlyDestTextWindow(void)
 {
     u16 i;
     bool32 namePrinted;
     const u8 *name;
+
+    if (IsSecretBaseFlyDestinationSelected())
+    {
+        static const u8 sText_SecretBase[] = _("Secret Base");
+        ClearStdWindowAndFrameToTransparent(WIN_MAPSEC_NAME, FALSE);
+        DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME_TALL, FALSE, 101, 13);
+        AddTextPrinterParameterized(WIN_MAPSEC_NAME_TALL, FONT_NORMAL, sFlyMap->regionMap.mapSecName, 0, 1, 0, NULL);
+        AddTextPrinterParameterized(WIN_MAPSEC_NAME_TALL, FONT_NORMAL, sText_SecretBase, GetStringRightAlignXOffset(FONT_NORMAL, sText_SecretBase, 96), 17, 0, NULL);
+        ScheduleBgCopyTilemapToVram(0);
+        sDrawFlyDestTextWindow = TRUE;
+        return;
+    }
 
     if (sFlyMap->regionMap.mapSecType > MAPSECTYPE_NONE && sFlyMap->regionMap.mapSecType < NUM_MAPSEC_TYPES)
     {
@@ -2983,40 +2992,33 @@ static void CreateFlyDestIcons(void)
     }
 }
 
-// Draw a red outline box on the mapsec if its corresponding flag has been set
-// Only used for Battle Frontier, but set up to handle more
+static void CreateRedOutlineFlyDestIcon(mapsec_u16_t mapSecId)
+{
+    s16 x, y;
+    u16 width, height;
+
+    GetMapSecDimensions(mapSecId, &x, &y, &width, &height);
+    x = (x + MAPCURSOR_X_MIN) * 8;
+    y = (y + MAPCURSOR_Y_MIN) * 8;
+    u8 spriteId = CreateSpriteUnchecked(&sFlyDestIconSpriteTemplate, x, y, 10);
+    if (spriteId != MAX_SPRITES)
+    {
+        gSprites[spriteId].oam.size = SPRITE_SIZE(16x16);
+        gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
+        StartSpriteAnim(&gSprites[spriteId], FLYDESTICON_RED_OUTLINE);
+        gSprites[spriteId].sIconMapSec = mapSecId;
+    }
+}
+
 static void TryCreateRedOutlineFlyDestIcons(void)
 {
-    u16 i;
-    s16 x;
-    s16 y;
-    u16 width;
-    u16 height;
-    mapsec_u16_t mapSecId;
-    u8 spriteId;
-
-    // Super Emerald: the Battle Frontier box belongs to the Hoenn map only
     if (GetRegionMapType(gMapHeader.regionMapSectionId) != REGION_MAP_HOENN)
         return;
 
-    for (i = 0; sRedOutlineFlyDestinations[i][1] != MAPSEC_NONE; i++)
-    {
-        if (FlagGet(sRedOutlineFlyDestinations[i][0]))
-        {
-            mapSecId = sRedOutlineFlyDestinations[i][1];
-            GetMapSecDimensions(mapSecId, &x, &y, &width, &height);
-            x = (x + MAPCURSOR_X_MIN) * 8;
-            y = (y + MAPCURSOR_Y_MIN) * 8;
-            spriteId = CreateSpriteUnchecked(&sFlyDestIconSpriteTemplate, x, y, 10);
-            if (spriteId != MAX_SPRITES)
-            {
-                gSprites[spriteId].oam.size = SPRITE_SIZE(16x16);
-                gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
-                StartSpriteAnim(&gSprites[spriteId], FLYDESTICON_RED_OUTLINE);
-                gSprites[spriteId].sIconMapSec = mapSecId;
-            }
-        }
-    }
+    if (FlagGet(FLAG_LANDMARK_BATTLE_FRONTIER))
+        CreateRedOutlineFlyDestIcon(MAPSEC_BATTLE_FRONTIER);
+    if (sFlyMap->secretBaseMapSec != MAPSEC_NONE)
+        CreateRedOutlineFlyDestIcon(sFlyMap->secretBaseMapSec);
 }
 
 // Flickers fly destination icon color (by hiding the fly icon sprite) if the cursor is currently on it
@@ -3079,7 +3081,9 @@ static void CB_HandleFlyMapInput(void)
             DrawFlyDestTextWindow();
             break;
         case MAP_INPUT_A_BUTTON:
-            if (sFlyMap->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY || sFlyMap->regionMap.mapSecType == MAPSECTYPE_BATTLE_FRONTIER)
+            if (IsSecretBaseFlyDestinationSelected()
+             || sFlyMap->regionMap.mapSecType == MAPSECTYPE_CITY_CANFLY
+             || sFlyMap->regionMap.mapSecType == MAPSECTYPE_BATTLE_FRONTIER)
             {
                 m4aSongNumStart(SE_SELECT);
                 sFlyMap->choseFlyLocation = TRUE;
@@ -3109,9 +3113,15 @@ static void CB_ExitFlyMap(void)
             FreeRegionMapIconResources();
             if (sFlyMap->choseFlyLocation)
             {
-                struct RegionMap* tempRegionMap = &sFlyMap->regionMap;
-
-                SetFlyDestination(tempRegionMap);
+                if (IsSecretBaseFlyDestinationSelected())
+                {
+                    const struct WarpData *destination = &sFlyMap->secretBaseDestination;
+                    SetWarpDestination(destination->mapGroup, destination->mapNum, destination->warpId, destination->x, destination->y);
+                }
+                else
+                {
+                    SetFlyDestination(&sFlyMap->regionMap);
+                }
                 ReturnToFieldFromFlyMapSelect();
             }
             else if (gSeFlyMapFromField)
