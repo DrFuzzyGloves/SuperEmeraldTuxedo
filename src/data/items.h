@@ -13638,9 +13638,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("TM93"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Changes to the user's\n"
-            "Tera Type when it\n"
-            "Terastallizes."),
+            "Tera Blast. Its\n"
+            "type becomes the\n"
+            "user's Tera Type."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,

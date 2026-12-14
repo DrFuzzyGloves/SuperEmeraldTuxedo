@@ -4218,3 +4218,21 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
 - Gap found: the journal named only 19 legendary Pokémon, while 72 more wait on the maps (the SE legends added across the regions, the Sinnoh lake trio, Heatran, Regigigas, Cresselia, Darkrai and others, the roaming beasts, Latias and Latios, Solgaleo and Lunala).
 - Source: five counters in the Legendary section, "Legends of Hoenn" (18), "Johto" (25), "Kanto" (15), "Sevii" (21) and "Sinnoh" (29). Each counts the Pokédex catches of the legendaries met on that region's maps; the Galarian birds count by their own catch flags, since they share Kanto's Pokédex numbers. A counter shows from the region's arrival (Hoenn: the Hall of Fame) or from its first catch, and is done when the region is complete. No hints are given, only the number.
 - `test/se_journal.c`: new test for the counters. `make check TESTS="SE journal"`: 12/12 pass.
+
+## Pass 65: Full bug sweep (14 Dec 2026)
+
+Method: the full automated suite first, then static checks over the whole game that catch whole classes of bugs at once, then mGBA runs of the new paths not yet played.
+
+- Full test suite (`make check`, 6,213 tests): 5,790 pass, 3 failed, plus the known and to-do ones. The three failures, now fixed:
+  - TM93's Bag description was 113 px wide on its first line (limit 102). It now reads "Tera Blast. Its / type becomes the / user's Tera Type."
+  - `test/save.c` still had the old sizes of PokemonStorage (Box 15, packed storage that loads older saves) and SaveBlock3 (the graphical start menu's order, validated on load). Both changes were deliberate and keep old saves working; the constants now match, with a note.
+- Static sweeps (no new problems found):
+  - Text widths on every line of every script with the speaker name bar taken into account and {PLAYER}/{RIVAL} at full length: nothing over the 216 px window except two debug-menu lines.
+  - Script labels that run on into text data: none (the eight hits were mart lists and `.align` lines).
+  - Flags with no real value used in conditions: none (every FRLG fallback has a Kanto value).
+  - Duplicate item-ball flags: only the intended `FLAG_SE_DUPLICATE_ITEM_REMOVED` balls.
+  - Trainers with sight whose script does not start a battle: only the Battle Pyramid and a Space Center grunt (vanilla).
+  - New objects on blocked tiles or on top of other objects: none. Objects outside their map belong to the HGSS maps' cross-border views (Route 26, National Park and others), as imported.
+- Played (headless mGBA): Brendan's last battle at Victory Road (female player, Mudkip team): his lines, the battle and the fly-away.
+- Reruns: "Item descriptions", "SaveBlock" and "PokemonStorage" tests pass.
+- `make check-se`: 0 problems. ROM free space: 112,076 bytes.
