@@ -33,7 +33,7 @@ The PokéNav has a **Travel Journal** (JOURNAL in its menu). It opens on your NE
 
 **Johto (Heart & Soul maps)**
 - You arrive in Olivine, the city where your family used to live.
-- Eight Johto Gyms, the rival Oro and the Johto League at Indigo Plateau.
+- Eight Johto Gyms, the rival Gold and the Johto League at Indigo Plateau.
 - Lugia (Silver Wing, from Jasmine) and Ho-Oh (Rainbow Wing, from Morty) once you have all eight badges.
 - After the Johto League, Team Rocket returns. Their trail runs through Johto, Kanto and the Sevii Islands.
 
