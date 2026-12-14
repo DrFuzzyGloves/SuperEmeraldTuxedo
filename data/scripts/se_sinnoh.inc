@@ -1018,7 +1018,8 @@ SE_EventScript_SpearPillarAltar::
 	lockall
 	call_if_set FLAG_SE_CORONET_STARTED, SE_Coronet_ReadPillar
 	goto_if_unset FLAG_SE_SINNOH_LEAGUE_CLEARED, SE_EventScript_SpearPillarAltarSealed
-	goto_if_set FLAG_SN_DONE_ARCEUS, SE_EventScript_SpearPillarAltarQuiet
+	goto_if_set FLAG_SN_DONE_ARCEUS, SE_EventScript_SpearPillarAltarAfterArceus
+SE_EventScript_SpearPillarAltarOpen::
 	msgbox SE_Text_SpearPillarAltarStairs, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SE_EventScript_RuinsEntranceEnd
 	playse SE_M_DETECT
@@ -1028,6 +1029,12 @@ SE_EventScript_SpearPillarAltar::
 	waitstate
 	releaseall
 	end
+
+@ After Arceus: the stairs still appear while the Plates quest is open, so its reward is never lost (AUDIT pass 61)
+SE_EventScript_SpearPillarAltarAfterArceus::
+	goto_if_unset FLAG_SE_PLATES_STARTED, SE_EventScript_SpearPillarAltarQuiet
+	goto_if_set FLAG_SE_PLATES_REWARD, SE_EventScript_SpearPillarAltarQuiet
+	goto SE_EventScript_SpearPillarAltarOpen
 
 SE_Coronet_ReadPillar:
 	goto_if_set FLAG_SE_CORONET_PILLAR_NOTE, Common_EventScript_NopReturn

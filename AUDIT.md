@@ -4184,3 +4184,11 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
 - Played (headless mGBA): Route 120, Alice sees the player, her intro and the battle start. Mt. Pyre, the sisters' lines (the name bar switches between Luna and Stella), the double battle against both, the prize, then their after-battle lines.
 - Prepared: the "two Pokémon" refusal.
 - `make check-se`: 0 problems. Every new line fits 208 px. ROM free space: 116,212 bytes.
+
+## Pass 61: Hall of Origin stays open for the Plates (14 Dec 2026)
+
+- Bug found while explaining pass 59: once Arceus was caught (`FLAG_SN_DONE_ARCEUS`), the Spear Pillar altar only said it was quiet, so a player who caught Arceus before gathering the Plates could never reach the Hall of Origin for the reward.
+- Source: `SE_EventScript_SpearPillarAltar` now still offers the stairway after Arceus while the Plates quest is open (started, reward not yet given). Otherwise it stays quiet as before.
+- Played (headless mGBA): Arceus already caught, all seventeen Plates. The altar offers the stairway, the warp leads to the Hall of Origin, and the spot where Arceus stood makes the Plates resonate and gives the three items.
+- Note: seventeen is the count for the expansion: sixteen Plates plus the Pixie Plate. The Blank Plate of Legends: Arceus (the 18th) does not exist as an item in pokeemerald-expansion.
+- `make check-se`: 0 problems.
