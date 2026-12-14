@@ -20,13 +20,9 @@ SE_J_BlackthornCity_House3_hns_BlackthornCity_MoveDeletersHouse_EventScript_Move
 
 BlackthornCity_MoveRelearnersHouse_Text_ImTheMoveTutor::
 	.string "I'm the move TUTOR.\p"
-	.string "I know all the moves that Pokémon\n"
-	.string "learn--every one of them--and I can\l"
-	.string "teach Pokémon those moves.\p"
-	.string "I can teach a move to a Pokémon\n"
-	.string "of yours if you'd like.\p"
-	.string "I'll do it for a HEART SCALE.\n"
-	.string "I'm collecting those now.$"
+	.string "I teach Egg Moves to Pokémon that\n"
+	.string "can learn them by breeding.\p"
+	.string "One HEART SCALE per move.$"
 
 SE_J_BlackthornCity_House3_hns_BlackthornCity_MoveRelearnersHouse_EventScript_MoveRelearner::
 	lockall

@@ -14,10 +14,9 @@ PastoriaCity_House4_EventScript_SNMoveRelearner::
 PastoriaCity_House4_Text_SNIntro::
 	.string "Everyone calls me the Pokémon Move\n"
 	.string "Maniac. I prefer Move Tutor.\p"
-	.string "I know every move that Pokémon learn\n"
-	.string "while they're leveling up.\p"
-	.string "Bring me a HEART SCALE, and I'll teach\n"
-	.string "your Pokémon a move it has forgotten.$"
+	.string "I can teach your Pokémon an Egg Move\n"
+	.string "it could learn by breeding.\p"
+	.string "Bring me a HEART SCALE for each move.$"
 
 PastoriaCity_House4_EventScript_PtNpc2::
 	lock
