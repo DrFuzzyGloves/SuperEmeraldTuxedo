@@ -5,6 +5,7 @@ HallOfOrigin_sinnoh_MapScripts::
 HallOfOrigin_EventScript_SNARCEUS::
 	lock
 	faceplayer
+	call SE_EventScript_PlatesResonate
 	waitse
 	playmoncry SPECIES_ARCEUS, CRY_MODE_ENCOUNTER
 	delay 40

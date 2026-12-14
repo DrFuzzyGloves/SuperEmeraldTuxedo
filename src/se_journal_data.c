@@ -409,6 +409,32 @@ static void Main_GalacticCase(struct JournalBuilder *b)
     }
 }
 
+u32 SE_CountPlatesOwned(void);
+
+static void Side_Plates(struct JournalBuilder *b)
+{
+    if (!FlagGet(FLAG_SE_PLATES_STARTED))
+        return;
+
+    struct JournalEntry *e = Add(b, JOURNAL_SECTION_SIDE, COMPOUND_STRING("The Seventeen Plates"));
+    if (e == NULL)
+        return;
+
+    e->total = 17;
+    if (FlagGet(FLAG_SE_PLATES_REWARD))
+    {
+        e->progress = 17;
+        SET(e, "SINNOH · HALL OF ORIGIN", "The Plates answered in the Hall of\nOrigin. Tell Cynthia in Celestic\nTown what happened.");
+        e->status = JOURNAL_STATUS_DONE;
+        return;
+    }
+    e->progress = SE_CountPlatesOwned();
+    if (e->progress >= 17)
+        SET(e, "SINNOH · HALL OF ORIGIN", "You have all seventeen Plates. Take\nthem to the Hall of Origin, beyond\nthe altar of Spear Pillar.");
+    else
+        SET(e, "SINNOH · CELESTIC TOWN", "Cynthia asked you to gather all\nseventeen Plates. They are scattered\nall over Sinnoh.");
+}
+
 static void Side_CoronetInvestigation(struct JournalBuilder *b)
 {
     if (!FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED) || !IsGalacticCaseClosed())
@@ -560,6 +586,7 @@ u32 SE_Journal_Build(struct JournalEntry *entries, u32 max)
     SE_Journal_BuildHelp(&b);
     SE_Journal_BuildActivities(&b);
     Side_CoronetInvestigation(&b);
+    Side_Plates(&b);
     BuildLegendaryJournal(&b);
 
     // With nothing left in the main story, the NEXT OBJECTIVE card says so

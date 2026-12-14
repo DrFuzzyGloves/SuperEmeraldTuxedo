@@ -4159,3 +4159,17 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
   - The test screens darken gradually because the day/night tint follows the host clock (evening); not a script effect.
 - Prepared: the path where Rayquaza was already caught (no object; "a roar answered from far away"), the Meteorite skipped when one is in the Bag, and the scientist's epilogue line.
 - `make check-se`: 0 problems. Every new line fits 208 px. ROM free space: 122,900 bytes.
+
+## Pass 59: The Seventeen Plates (14 Dec 2026)
+
+- Source:
+  - Celestic Town ruins: after "Echoes of Mt. Coronet", Cynthia tells the legend of the seventeen Plates and gives the Pixie Plate (the one missing from Sinnoh's maps). Later she counts the player's Plates (`SE_CountPlates`: Bag or held by the party) and, with all seventeen, sends the player to the Hall of Origin.
+  - Hall of Origin: with every Plate, talking to Arceus (before its battle) or to the spot where it stood makes the Plates resonate and gives the Adamant Crystal, Lustrous Globe and Griseous Core (Origin Formes of Dialga, Palkia and Giratina). Arceus stays as before.
+  - Flags `FLAG_SE_PLATES_STARTED` 0x3234 and `FLAG_SE_PLATES_REWARD` 0x3235 (free Sinnoh flags).
+  - Journal: side quest "The Seventeen Plates" with a 0/17 counter.
+  - Cynthia's "Echoes of Mt. Coronet" lines now use the name bar; her old closing line was replaced by the Plates quest.
+- Played (headless mGBA):
+  - Celestic ruins with sixteen Plates: intro, Pixie Plate received, goal; talking again gives "All seventeen Plates!".
+  - Hall of Origin with all seventeen: the Plates resonate, the three items go to the Items pocket, then the Arceus battle starts as before.
+- Prepared: the counter line with fewer Plates, the empty spot after Arceus is gone, and a full Bag.
+- `make check-se`: 0 problems. Every new line fits 208 px.

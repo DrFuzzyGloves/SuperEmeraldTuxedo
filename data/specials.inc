@@ -746,3 +746,4 @@ gSpecials::
 	def_special SinnohHoneyClear
 	def_special SE_ZQ_UpdateKiaweVents
 	def_special SE_ResetContestCondition
+	def_special SE_CountPlates

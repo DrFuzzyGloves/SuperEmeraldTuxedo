@@ -39,12 +39,10 @@ SE_Coronet_CynthiaCave:
 	end
 
 SE_Coronet_CynthiaAfter:
-	msgbox SE_Coronet_Text_CynthiaAfter, MSGBOX_DEFAULT
-	release
-	end
+	goto SE_EventScript_PlatesCynthia
 
 SE_Coronet_Text_CynthiaIntro:
-	.string "Cynthia: Looker has closed his case,\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Cynthia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Looker has closed his case,\n"
 	.string "but Cyrus left us with a question.\p"
 	.string "Why did he choose Spear Pillar?\p"
 	.string "My grandmother noticed the same sign\n"
@@ -55,16 +53,16 @@ SE_Coronet_Text_CynthiaIntro:
 	.string "will help you keep track.$"
 
 SE_Coronet_Text_CynthiaPillar:
-	.string "Cynthia: Look at the altar high up\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Cynthia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Look at the altar high up\n"
 	.string "on Spear Pillar, on Mt. Coronet.$"
 
 SE_Coronet_Text_CynthiaCave:
-	.string "Cynthia: Check the stones in the\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Cynthia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Check the stones in the\n"
 	.string "deepest room of Turnback Cave, near\n"
 	.string "Sendoff Spring.$"
 
 SE_Coronet_Text_CynthiaConclusion:
-	.string "Cynthia: The altar speaks of two\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Cynthia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The altar speaks of two\n"
 	.string "forces holding the world together.\p"
 	.string "The cave remembers a third, on the\n"
 	.string "other side. See the same shape here?\p"
@@ -73,11 +71,6 @@ SE_Coronet_Text_CynthiaConclusion:
 	.string "meant it as a warning.\p"
 	.string "I'll make sure both accounts stay\n"
 	.string "here in Celestic. Thank you.$"
-
-SE_Coronet_Text_CynthiaAfter:
-	.string "Cynthia: My grandmother says people\n"
-	.string "are looking at the painting again.\p"
-	.string "I'm glad we wrote both accounts down.$"
 
 CelesticTown_Ruins_EventScript_SNElder::
 	call CelesticTown_Ruins_EventScript_SNCharm
