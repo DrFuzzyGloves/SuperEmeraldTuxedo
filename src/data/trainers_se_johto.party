@@ -2525,3 +2525,284 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Rest
 - Snore
 - Magic Coat
+
+
+=== TRAINER_SE_DREAMER_LUCY ===
+Name: Lucy
+Class: Dreamer
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Swablu
+Level: 22
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sing
+- Peck
+- Round
+- Fairy Wind
+
+Lunatone
+Level: 22
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hypnosis
+- Confusion
+- Rock Throw
+- Cosmic Power
+
+Kirlia
+Level: 23
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Dream Eater
+- Hypnosis
+- Confusion
+- Draining Kiss
+
+=== TRAINER_SE_DREAMER_IVY ===
+Name: Ivy
+Class: Dreamer
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Hypno
+Level: 52
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hypnosis
+- Dream Eater
+- Psychic
+- Nasty Plot
+
+Togetic
+Level: 53
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Dazzling Gleam
+- Air Slash
+- Yawn
+- Wish
+
+Jumpluff
+Level: 52
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sleep Powder
+- Acrobatics
+- Leech Seed
+- Cotton Spore
+
+Xatu
+Level: 53
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Future Sight
+- Air Slash
+- Psychic
+- Calm Mind
+
+=== TRAINER_SE_DREAMER_CLARA ===
+Name: Clara
+Class: Dreamer
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Noctowl
+Level: 53
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hypnosis
+- Air Slash
+- Extrasensory
+- Moonblast
+
+Misdreavus
+Level: 53
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hex
+- Confuse Ray
+- Psybeam
+- Pain Split
+
+Jynx
+Level: 54
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Lovely Kiss
+- Ice Beam
+- Psychic
+- Dream Eater
+
+=== TRAINER_SE_DREAMER_BELLE ===
+Name: Belle
+Class: Dreamer
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Snorlax
+Level: 55
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Rest
+- Snore
+- Body Slam
+- Yawn
+
+Wigglytuff
+Level: 54
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Sing
+- Hyper Voice
+- Dazzling Gleam
+- Wish
+
+Hypno
+Level: 54
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hypnosis
+- Psychic
+- Dream Eater
+- Nasty Plot
+
+=== TRAINER_SE_DREAMER_SELENE ===
+Name: Selene
+Class: Dreamer
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Clefable
+Level: 55
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Moonblast
+- Moonlight
+- Sing
+- Cosmic Power
+
+Mr. Mime
+Level: 54
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Dazzling Gleam
+- Encore
+- Reflect
+
+Slowbro
+Level: 55
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Yawn
+- Psychic
+- Surf
+- Slack Off
+
+=== TRAINER_SE_DREAMER_MELODY ===
+Name: Melody
+Class: Dreamer
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Hypno
+Level: 57
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hypnosis
+- Psychic
+- Dream Eater
+- Calm Mind
+
+Xatu
+Level: 57
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Future Sight
+- Air Slash
+- Psychic
+- Roost
+
+Slowking
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Yawn
+- Psychic
+- Scald
+- Slack Off
+
+=== TRAINER_SE_DREAMER_NINA ===
+Name: Nina
+Class: Dreamer
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Drifblim
+Level: 71
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Shadow Ball
+- Air Slash
+- Will-O-Wisp
+- Baton Pass
+
+Chimecho
+Level: 71
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Extrasensory
+- Heal Bell
+- Yawn
+- Dazzling Gleam
+
+Clefable
+Level: 71
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Moonblast
+- Moonlight
+- Calm Mind
+- Flamethrower
+
+Togekiss
+Level: 72
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Air Slash
+- Dazzling Gleam
+- Aura Sphere
+- Roost
+
+=== TRAINER_SE_DREAMER_AURORA ===
+Name: Aurora
+Class: Dreamer
+Pic: SE Dreamer
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move / Try To Faint
+
+Mismagius
+Level: 71
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Shadow Ball
+- Mystical Fire
+- Dazzling Gleam
+- Nasty Plot
+
+Bronzong
+Level: 71
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hypnosis
+- Gyro Ball
+- Extrasensory
+- Trick Room
+
+Gardevoir
+Level: 72
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Moonblast
+- Hypnosis
+- Dream Eater

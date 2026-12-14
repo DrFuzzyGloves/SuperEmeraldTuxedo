@@ -4198,3 +4198,16 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
 - `test/se_journal.c`: three new tests. "The Falling Star" goes through its five steps. "The Ancient Orbs" is owed after Groudon or Kyogre and done once each orb owed is given. "The Seventeen Plates" counts Plates in the Bag and one held by a party Pokémon, up to 17 and done.
 - `make check TESTS="SE journal"`: 11/11 pass.
 - Not in the journal on purpose: the rival scenes in Mossdeep and Ever Grande (they stand on the main path), the new hint lines, and the Dreamer trainers (ordinary trainers).
+
+## Pass 63: Dreamers in every region (14 Dec 2026)
+
+- Source: eight more Dreamers (user's request), ordinary trainers (sight 3, looking around) on existing maps, with teams on sleep, dreams and the moon. Levels follow each route's trainers.
+  - Hoenn, Route 114: Lucy (Swablu, Lunatone, Kirlia; Lv22-23), near Meteor Falls.
+  - Johto, Route 34: Ivy (Hypno, Togetic, Jumpluff, Xatu; Lv52-53), where Drowzee appear at night. Route 38: Clara (Noctowl, Misdreavus, Jynx; Lv53-54).
+  - Kanto, Route 11: Belle (Snorlax, Wigglytuff, Hypno; Lv54-55), next to the sleeping Snorlax. Route 3: Selene (Clefable, Mr. Mime, Slowbro; Lv54-55), before Mt. Moon.
+  - Sevii, Three Island's Bond Bridge: Melody (Hypno, Xatu, Slowking; Lv57-58), recalling the Berry Forest Hypno.
+  - Sinnoh, Route 218: Nina (Drifblim, Chimecho, Clefable, Togekiss; Lv71-72), about the Canalave nightmares and Cresselia. Route 210 South: Aurora (Mismagius, Bronzong, Gardevoir; Lv71-72), in the fog.
+  - Trainers TRAINER_SE_DREAMER_LUCY..AURORA, ids 1926-1933 (free Johto ids). Spots picked away from other objects and paths, checked on the collision map.
+- Played (headless mGBA): Route 34, Ivy sees the player, her intro and the battle start.
+- Prepared: the other seven use the same script shape.
+- `make check-se`: 0 problems. Every new line fits 208 px.
