@@ -7,6 +7,8 @@
 #include "malloc.h"
 #include "string_util.h"
 #include "constants/items.h"
+#include "pokemon.h"
+#include "constants/species.h"
 
 // Super Emerald: the PokéNav travel journal shows only what the game has introduced, and
 // follows the events' own flags and vars.
@@ -207,4 +209,61 @@ TEST("SE journal: legendary hints unlock with progress and recognise captures fr
 
     FlagSet(FLAG_SE_ZQ_REPORTED);
     EXPECT_EQ(FindEntry(tapu)->status, JOURNAL_STATUS_ACTIVE);
+}
+
+TEST("SE journal: Zinnia's quest follows Meteor Falls, the Space Center, Sky Pillar and Birth Island")
+{
+    const u8 *title = COMPOUND_STRING("The Falling Star");
+
+    EXPECT(FindEntry(title) == NULL);
+    FlagSet(FLAG_SYS_GAME_CLEAR);
+    EXPECT(PlaceIs(FindEntry(title), COMPOUND_STRING("HOENN · METEOR FALLS")));
+    FlagSet(FLAG_SE_ZINNIA_MET_FALLS);
+    EXPECT(PlaceIs(FindEntry(title), COMPOUND_STRING("HOENN · MOSSDEEP CITY")));
+    FlagSet(FLAG_SE_ZINNIA_SPACE_CENTER);
+    EXPECT(PlaceIs(FindEntry(title), COMPOUND_STRING("HOENN · SKY PILLAR")));
+    FlagSet(FLAG_SE_ZINNIA_SKY_PILLAR);
+    EXPECT(PlaceIs(FindEntry(title), COMPOUND_STRING("HOENN · MOSSDEEP CITY")));
+    EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_ACTIVE);
+    FlagSet(FLAG_SE_ZINNIA_EPILOGUE);
+    EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_DONE);
+}
+
+TEST("SE journal: the ancient orbs are owed once Groudon or Kyogre has been faced")
+{
+    const u8 *title = COMPOUND_STRING("The Ancient Orbs");
+
+    EXPECT(FindEntry(title) == NULL);
+    FlagSet(FLAG_DEFEATED_GROUDON);
+    EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_ACTIVE);
+    FlagSet(FLAG_SE_RECEIVED_RED_ORB);
+    EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_DONE);
+    FlagSet(FLAG_DEFEATED_KYOGRE);
+    EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_ACTIVE);
+    FlagSet(FLAG_SE_RECEIVED_BLUE_ORB);
+    EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_DONE);
+}
+
+TEST("SE journal: the Plates count those in the Bag and held by the party")
+{
+    const u8 *title = COMPOUND_STRING("The Seventeen Plates");
+    u16 item = ITEM_IRON_PLATE;
+    u32 it;
+
+    EXPECT(FindEntry(title) == NULL);
+    FlagSet(FLAG_SE_PLATES_STARTED);
+    EXPECT_EQ(FindEntry(title)->progress, 0);
+    EXPECT_EQ(FindEntry(title)->total, 17);
+    for (it = ITEM_FLAME_PLATE; it <= ITEM_PIXIE_PLATE; it++)
+    {
+        if (it != ITEM_IRON_PLATE)
+            AddBagItem(it, 1);
+    }
+    EXPECT_EQ(FindEntry(title)->progress, 16);
+    CreateMon(&gPlayerParty[0], SPECIES_ARCEUS, 80, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM, &item);
+    EXPECT_EQ(FindEntry(title)->progress, 17);
+    EXPECT(PlaceIs(FindEntry(title), COMPOUND_STRING("SINNOH · HALL OF ORIGIN")));
+    FlagSet(FLAG_SE_PLATES_REWARD);
+    EXPECT_EQ(FindEntry(title)->status, JOURNAL_STATUS_DONE);
 }

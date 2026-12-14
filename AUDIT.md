@@ -4192,3 +4192,9 @@ User's request (block "PWT" of three). The cup decides who you face, the format 
 - Played (headless mGBA): Arceus already caught, all seventeen Plates. The altar offers the stairway, the warp leads to the Hall of Origin, and the spot where Arceus stood makes the Plates resonate and gives the three items.
 - Note: seventeen is the count for the expansion: sixteen Plates plus the Pixie Plate. The Blank Plate of Legends: Arceus (the 18th) does not exist as an item in pokeemerald-expansion.
 - `make check-se`: 0 problems.
+
+## Pass 62: Journal tests for the new quests (14 Dec 2026)
+
+- `test/se_journal.c`: three new tests. "The Falling Star" goes through its five steps. "The Ancient Orbs" is owed after Groudon or Kyogre and done once each orb owed is given. "The Seventeen Plates" counts Plates in the Bag and one held by a party Pokémon, up to 17 and done.
+- `make check TESTS="SE journal"`: 11/11 pass.
+- Not in the journal on purpose: the rival scenes in Mossdeep and Ever Grande (they stand on the main path), the new hint lines, and the Dreamer trainers (ordinary trainers).
