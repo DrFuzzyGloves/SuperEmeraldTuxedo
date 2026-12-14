@@ -74,6 +74,7 @@ The PokéNav has a **Travel Journal** (JOURNAL in its menu). It opens on your NE
 
 **Quality of life**
 - Press **L** on the map for a quick menu: PC boxes, Auto Run, Infinite Repel and, when a party member can use Fly, Fly.
+- The PC has **15 boxes with 30 slots each**. Existing in-game saves open with the first 14 boxes intact and Box 15 empty. Keep a backup of your original save if you plan to use an earlier patch again, as the expanded PC uses a new save format.
 - HMs don't need to be taught: a compatible Pokémon can use any HM you own, from the party menu's FIELD MOVES or by walking up to the obstacle.
 - In a Pokémon's summary, on the skills page, **R** and **L** switch between stats, IVs and EVs.
 - A searchable Pokédex with stats, moves and wild locations is built from the game data by `tools/sfr/se/gen_docs.py` (`docs/se/pokedex.html`).

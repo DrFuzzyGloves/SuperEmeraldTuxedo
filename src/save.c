@@ -51,6 +51,38 @@ static void CopyFromSaveBlock3(u32, struct SaveSector *);
     min(sizeof(structure) - chunkNum * SECTOR_DATA_SIZE, SECTOR_DATA_SIZE) : 0 \
 }
 
+#define LEGACY_BOX_COUNT 14
+// Keep the low byte used when an incremental link save commits its last sector.
+#define PACKED_STORAGE_SIGNATURE 0x08015025
+#define FIRST_STORAGE_SECTOR SECTOR_ID_PKMN_STORAGE_START
+#define STORAGE_SECTOR_COUNT (SECTOR_ID_PKMN_STORAGE_END - FIRST_STORAGE_SECTOR + 1)
+
+// The packed format omits only the per-Pokémon checksum, which is rebuilt
+// from the Pokémon data after the containing flash sectors have been verified.
+struct LegacyPokemonStorage
+{
+    u8 currentBox;
+    struct BoxPokemon boxes[LEGACY_BOX_COUNT][IN_BOX_COUNT];
+    u8 names[LEGACY_BOX_COUNT][BOX_NAME_LENGTH + 1];
+    u8 wallpapers[LEGACY_BOX_COUNT];
+    struct Pokemon fusions[MAX_FUSION_STORAGE];
+};
+
+#define BOX_CHECKSUM_OFFSET offsetof(struct BoxPokemon, checksum)
+#define PACKED_BOX_MON_SIZE (sizeof(struct BoxPokemon) - sizeof(u16))
+
+struct PackedPokemonStorage
+{
+    u8 currentBox;
+    u8 boxes[TOTAL_BOXES_COUNT][IN_BOX_COUNT][PACKED_BOX_MON_SIZE];
+    u8 names[TOTAL_BOXES_COUNT][BOX_NAME_LENGTH + 1];
+    u8 wallpapers[TOTAL_BOXES_COUNT];
+    struct Pokemon fusions[MAX_FUSION_STORAGE];
+};
+
+#define PACKED_STORAGE_SIZE sizeof(struct PackedPokemonStorage)
+#define LEGACY_STORAGE_SIZE sizeof(struct LegacyPokemonStorage)
+
 struct
 {
     u16 offset;
@@ -64,15 +96,15 @@ struct
     SAVEBLOCK_CHUNK(struct SaveBlock1, 2),
     SAVEBLOCK_CHUNK(struct SaveBlock1, 3), // SECTOR_ID_SAVEBLOCK1_END
 
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 0), // SECTOR_ID_PKMN_STORAGE_START
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 1),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 2),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 3),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 4),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 5),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 6),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 7),
-    SAVEBLOCK_CHUNK(struct PokemonStorage, 8), // SECTOR_ID_PKMN_STORAGE_END
+    SAVEBLOCK_CHUNK(struct PackedPokemonStorage, 0), // SECTOR_ID_PKMN_STORAGE_START
+    SAVEBLOCK_CHUNK(struct PackedPokemonStorage, 1),
+    SAVEBLOCK_CHUNK(struct PackedPokemonStorage, 2),
+    SAVEBLOCK_CHUNK(struct PackedPokemonStorage, 3),
+    SAVEBLOCK_CHUNK(struct PackedPokemonStorage, 4),
+    SAVEBLOCK_CHUNK(struct PackedPokemonStorage, 5),
+    SAVEBLOCK_CHUNK(struct PackedPokemonStorage, 6),
+    SAVEBLOCK_CHUNK(struct PackedPokemonStorage, 7),
+    SAVEBLOCK_CHUNK(struct PackedPokemonStorage, 8), // SECTOR_ID_PKMN_STORAGE_END
 };
 
 // These will produce an error if a save struct is larger than the space
@@ -80,7 +112,10 @@ struct
 STATIC_ASSERT(sizeof(struct SaveBlock3) <= SAVE_BLOCK_3_CHUNK_SIZE * NUM_SECTORS_PER_SLOT, SaveBlock3FreeSpace);
 STATIC_ASSERT(sizeof(struct SaveBlock2) <= SECTOR_DATA_SIZE, SaveBlock2FreeSpace);
 STATIC_ASSERT(sizeof(struct SaveBlock1) <= SECTOR_DATA_SIZE * (SECTOR_ID_SAVEBLOCK1_END - SECTOR_ID_SAVEBLOCK1_START + 1), SaveBlock1FreeSpace);
-STATIC_ASSERT(sizeof(struct PokemonStorage) <= SECTOR_DATA_SIZE * (SECTOR_ID_PKMN_STORAGE_END - SECTOR_ID_PKMN_STORAGE_START + 1), PokemonStorageFreeSpace);
+STATIC_ASSERT(PACKED_STORAGE_SIZE <= SECTOR_DATA_SIZE * STORAGE_SECTOR_COUNT, PokemonStorageFreeSpace);
+STATIC_ASSERT(LEGACY_STORAGE_SIZE == 0x8560, LegacyPokemonStorageSize);
+STATIC_ASSERT((PACKED_STORAGE_SIGNATURE & 0xFF) == (SECTOR_SIGNATURE & 0xFF), PackedStorageSignatureByte);
+
 
 COMMON_DATA u16 gLastWrittenSector = 0;
 COMMON_DATA u32 gLastSaveCounter = 0;
@@ -174,39 +209,102 @@ static u8 WriteSaveSectorOrSlot(u16 sectorId, const struct SaveSectorLocation *l
     return status;
 }
 
+struct StorageSectorTransfer
+{
+    u8 *data;
+    u32 start;
+    u32 end;
+    bool32 reading;
+};
+
+// A box entry is allowed to straddle two sectors. Transfer just the bytes
+// belonging to this sector so neither saving nor loading needs a second PC buffer.
+static void TransferStorageRange(const struct StorageSectorTransfer *transfer, u32 offset, void *memory, u32 size)
+{
+    u32 start = max(offset, transfer->start);
+    u32 end = min(offset + size, transfer->end);
+    if (start >= end)
+        return;
+
+    u8 *sector = transfer->data + (start - transfer->start);
+    u8 *bytes = (u8 *)memory + (start - offset);
+    if (transfer->reading)
+        memcpy(bytes, sector, end - start);
+    else
+        memcpy(sector, bytes, end - start);
+}
+
+static void TransferStorageSector(u16 id, struct SaveSector *sector, bool32 reading, bool32 packed)
+{
+    u32 start = (id - FIRST_STORAGE_SECTOR) * SECTOR_DATA_SIZE;
+    struct StorageSectorTransfer transfer = {sector->data, start, start + SECTOR_DATA_SIZE, reading};
+    struct PokemonStorage *storage = gPokemonStoragePtr;
+    TransferStorageRange(&transfer, 0, &storage->currentBox, sizeof(storage->currentBox));
+
+    if (packed)
+    {
+        u32 offset = offsetof(struct PackedPokemonStorage, boxes);
+        for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
+        {
+            for (u32 slot = 0; slot < IN_BOX_COUNT; slot++, offset += PACKED_BOX_MON_SIZE)
+            {
+                u8 *mon = (u8 *)&storage->boxes[box][slot];
+                TransferStorageRange(&transfer, offset, mon, BOX_CHECKSUM_OFFSET);
+                TransferStorageRange(&transfer, offset + BOX_CHECKSUM_OFFSET,
+                    mon + BOX_CHECKSUM_OFFSET + sizeof(u16), PACKED_BOX_MON_SIZE - BOX_CHECKSUM_OFFSET);
+            }
+        }
+        TransferStorageRange(&transfer, offsetof(struct PackedPokemonStorage, names), storage->boxNames, sizeof(storage->boxNames));
+        TransferStorageRange(&transfer, offsetof(struct PackedPokemonStorage, wallpapers), storage->boxWallpapers, sizeof(storage->boxWallpapers));
+        TransferStorageRange(&transfer, offsetof(struct PackedPokemonStorage, fusions), storage->fusions, sizeof(storage->fusions));
+    }
+    else
+    {
+        TransferStorageRange(&transfer, offsetof(struct LegacyPokemonStorage, boxes), storage->boxes, sizeof(((struct LegacyPokemonStorage *)0)->boxes));
+        TransferStorageRange(&transfer, offsetof(struct LegacyPokemonStorage, names), storage->boxNames, sizeof(((struct LegacyPokemonStorage *)0)->names));
+        TransferStorageRange(&transfer, offsetof(struct LegacyPokemonStorage, wallpapers), storage->boxWallpapers, LEGACY_BOX_COUNT);
+        TransferStorageRange(&transfer, offsetof(struct LegacyPokemonStorage, fusions), storage->fusions, sizeof(storage->fusions));
+    }
+}
+
+static void PrepareSlotSector(u16 id, const struct SaveSectorLocation *locations)
+{
+    struct SaveSector *sector = gReadWriteSector;
+    memset(sector, 0, sizeof(*sector));
+    sector->id = id;
+    sector->signature = SECTOR_SIGNATURE;
+    sector->counter = gSaveCounter;
+    if (id >= FIRST_STORAGE_SECTOR)
+    {
+        sector->signature = PACKED_STORAGE_SIGNATURE;
+        TransferStorageSector(id, sector, FALSE, TRUE);
+    }
+    else
+    {
+        memcpy(sector->data, locations[id].data, locations[id].size);
+    }
+    CopyFromSaveBlock3(id, sector);
+    sector->checksum = CalculateChecksum(sector->data, locations[id].size);
+}
+
+static bool32 IsSlotSectorValid(struct SaveSector *sector, const struct SaveSectorLocation *locations)
+{
+    u16 id = sector->id;
+    bool32 packed = sector->signature == PACKED_STORAGE_SIGNATURE;
+    if ((!packed && sector->signature != SECTOR_SIGNATURE) || id >= NUM_SECTORS_PER_SLOT || (packed && id < FIRST_STORAGE_SECTOR))
+        return FALSE;
+
+    u32 size = locations[id].size;
+    if (id >= FIRST_STORAGE_SECTOR && !packed)
+        size = min(SECTOR_DATA_SIZE, LEGACY_STORAGE_SIZE - (id - FIRST_STORAGE_SECTOR) * SECTOR_DATA_SIZE);
+    return sector->checksum == CalculateChecksum(sector->data, size);
+}
+
 static u8 HandleWriteSector(u16 sectorId, const struct SaveSectorLocation *locations)
 {
-    u16 i;
-    u16 sector;
-    u8 *data;
-    u16 size;
-
-    // Adjust sector id for current save slot
-    sector = sectorId + gLastWrittenSector;
-    sector %= NUM_SECTORS_PER_SLOT;
+    u16 sector = (sectorId + gLastWrittenSector) % NUM_SECTORS_PER_SLOT;
     sector += NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
-
-    // Get current save data
-    data = locations[sectorId].data;
-    size = locations[sectorId].size;
-
-    // Clear temp save sector
-    for (i = 0; i < SECTOR_SIZE; i++)
-        ((u8 *)gReadWriteSector)[i] = 0;
-
-    // Set footer data
-    gReadWriteSector->id = sectorId;
-    gReadWriteSector->signature = SECTOR_SIGNATURE;
-    gReadWriteSector->counter = gSaveCounter;
-
-    // Copy current data to temp buffer for writing
-    for (i = 0; i < size; i++)
-        gReadWriteSector->data[i] = data[i];
-
-    CopyFromSaveBlock3(sectorId, gReadWriteSector);
-
-    gReadWriteSector->checksum = CalculateChecksum(data, size);
-
+    PrepareSlotSector(sectorId, locations);
     return TryWriteSector(sector, gReadWriteSector->data);
 }
 
@@ -312,36 +410,10 @@ static u8 HandleReplaceSectorAndVerify(u16 sectorId, const struct SaveSectorLoca
 static u8 HandleReplaceSector(u16 sectorId, const struct SaveSectorLocation *locations)
 {
     u16 i;
-    u16 sector;
-    u8 *data;
-    u16 size;
     u8 status;
-
-    // Adjust sector id for current save slot
-    sector = sectorId + gLastWrittenSector;
-    sector %= NUM_SECTORS_PER_SLOT;
+    u16 sector = (sectorId + gLastWrittenSector) % NUM_SECTORS_PER_SLOT;
     sector += NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
-
-    // Get current save data
-    data = locations[sectorId].data;
-    size = locations[sectorId].size;
-
-    // Clear temp save sector.
-    for (i = 0; i < SECTOR_SIZE; i++)
-        ((u8 *)gReadWriteSector)[i] = 0;
-
-    // Set footer data
-    gReadWriteSector->id = sectorId;
-    gReadWriteSector->signature = SECTOR_SIGNATURE;
-    gReadWriteSector->counter = gSaveCounter;
-
-    // Copy current data to temp buffer for writing
-    for (i = 0; i < size; i++)
-        gReadWriteSector->data[i] = data[i];
-
-    CopyFromSaveBlock3(sectorId, gReadWriteSector);
-
-    gReadWriteSector->checksum = CalculateChecksum(data, size);
+    PrepareSlotSector(sectorId, locations);
 
     // Erase old save data
     EraseFlashSector(sector);
@@ -480,7 +552,8 @@ static u8 TryLoadSaveSlot(u16 sectorId, struct SaveSectorLocation *locations)
     else
     {
         status = GetSaveValidStatus(locations);
-        CopySaveSlotData(FULL_SAVE_SLOT, locations);
+        if (status == SAVE_STATUS_OK || status == SAVE_STATUS_ERROR)
+            CopySaveSlotData(FULL_SAVE_SLOT, locations);
     }
 
     return status;
@@ -489,105 +562,83 @@ static u8 TryLoadSaveSlot(u16 sectorId, struct SaveSectorLocation *locations)
 // sectorId arg is ignored, this always reads the full save slot
 static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
 {
-    u16 i;
-    u16 checksum;
     u16 slotOffset = NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
-    u16 id;
+    bool32 packedStorage = FALSE;
+    struct PokemonStorage *storage = gPokemonStoragePtr;
 
-    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+    for (u32 box = LEGACY_BOX_COUNT; box < TOTAL_BOXES_COUNT; box++)
+        ResetPokemonStorageBox(box);
+
+    for (u32 i = 0; i < NUM_SECTORS_PER_SLOT; i++)
     {
         ReadFlashSector(i + slotOffset, gReadWriteSector);
+        if (!IsSlotSectorValid(gReadWriteSector, locations) || gReadWriteSector->counter != gSaveCounter)
+            continue;
 
-        id = gReadWriteSector->id;
+        u16 id = gReadWriteSector->id;
         if (id == 0)
             gLastWrittenSector = i;
-
-        checksum = CalculateChecksum(gReadWriteSector->data, locations[id].size);
-
-        // Only copy data for sectors whose signature and checksum fields are correct
-        if (gReadWriteSector->signature == SECTOR_SIGNATURE && gReadWriteSector->checksum == checksum)
+        if (id >= FIRST_STORAGE_SECTOR)
         {
-            u16 j;
-            for (j = 0; j < locations[id].size; j++)
-                ((u8 *)locations[id].data)[j] = gReadWriteSector->data[j];
-            CopyToSaveBlock3(id, gReadWriteSector);
+            bool32 packed = gReadWriteSector->signature == PACKED_STORAGE_SIGNATURE;
+            TransferStorageSector(id, gReadWriteSector, TRUE, packed);
+            packedStorage |= packed;
         }
+        else
+        {
+            memcpy(locations[id].data, gReadWriteSector->data, locations[id].size);
+        }
+        CopyToSaveBlock3(id, gReadWriteSector);
+    }
+
+    if (packedStorage)
+    {
+        for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
+            for (u32 slot = 0; slot < IN_BOX_COUNT; slot++)
+                RestoreBoxMonChecksum(&storage->boxes[box][slot]);
     }
 
     return SAVE_STATUS_OK;
 }
 
+static u8 ReadSaveSlotStatus(u32 slot, const struct SaveSectorLocation *locations, u32 *counter)
+{
+    bool32 hasSignature = FALSE;
+    u32 validSectors = 0;
+    u32 packedSectors = 0;
+    for (u32 i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+    {
+        ReadFlashSector(slot * NUM_SECTORS_PER_SLOT + i, gReadWriteSector);
+        if (gReadWriteSector->signature == SECTOR_SIGNATURE || gReadWriteSector->signature == PACKED_STORAGE_SIGNATURE)
+            hasSignature = TRUE;
+        if (!IsSlotSectorValid(gReadWriteSector, locations))
+            continue;
+
+        u32 id = gReadWriteSector->id;
+        if (validSectors == 0)
+            *counter = gReadWriteSector->counter;
+        if (gReadWriteSector->counter != *counter || (validSectors & (1 << id)))
+            return SAVE_STATUS_ERROR;
+
+        validSectors |= 1 << id;
+        if (gReadWriteSector->signature == PACKED_STORAGE_SIGNATURE)
+            packedSectors |= 1 << id;
+    }
+
+    if (!hasSignature)
+        return SAVE_STATUS_EMPTY;
+    if (validSectors != (1 << NUM_SECTORS_PER_SLOT) - 1
+     || (packedSectors != 0 && packedSectors != ((1 << STORAGE_SECTOR_COUNT) - 1) << FIRST_STORAGE_SECTOR))
+        return SAVE_STATUS_ERROR;
+    return SAVE_STATUS_OK;
+}
+
 static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
 {
-    u16 i;
-    u16 checksum;
     u32 saveSlot1Counter = 0;
     u32 saveSlot2Counter = 0;
-    u32 validSectorFlags = 0;
-    bool8 signatureValid = FALSE;
-    u8 saveSlot1Status;
-    u8 saveSlot2Status;
-
-    // Check save slot 1
-    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
-    {
-        ReadFlashSector(i, gReadWriteSector);
-        if (gReadWriteSector->signature == SECTOR_SIGNATURE)
-        {
-            signatureValid = TRUE;
-            checksum = CalculateChecksum(gReadWriteSector->data, locations[gReadWriteSector->id].size);
-            if (gReadWriteSector->checksum == checksum)
-            {
-                saveSlot1Counter = gReadWriteSector->counter;
-                validSectorFlags |= 1 << gReadWriteSector->id;
-            }
-        }
-    }
-
-    if (signatureValid)
-    {
-        if (validSectorFlags == (1 << NUM_SECTORS_PER_SLOT) - 1)
-            saveSlot1Status = SAVE_STATUS_OK;
-        else
-            saveSlot1Status = SAVE_STATUS_ERROR;
-    }
-    else
-    {
-        // No sectors in slot 1 have the correct signature, treat it as empty
-        saveSlot1Status = SAVE_STATUS_EMPTY;
-    }
-
-    validSectorFlags = 0;
-    signatureValid = FALSE;
-
-    // Check save slot 2
-    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
-    {
-        ReadFlashSector(i + NUM_SECTORS_PER_SLOT, gReadWriteSector);
-        if (gReadWriteSector->signature == SECTOR_SIGNATURE)
-        {
-            signatureValid = TRUE;
-            checksum = CalculateChecksum(gReadWriteSector->data, locations[gReadWriteSector->id].size);
-            if (gReadWriteSector->checksum == checksum)
-            {
-                saveSlot2Counter = gReadWriteSector->counter;
-                validSectorFlags |= 1 << gReadWriteSector->id;
-            }
-        }
-    }
-
-    if (signatureValid)
-    {
-        if (validSectorFlags == (1 << NUM_SECTORS_PER_SLOT) - 1)
-            saveSlot2Status = SAVE_STATUS_OK;
-        else
-            saveSlot2Status = SAVE_STATUS_ERROR;
-    }
-    else
-    {
-        // No sectors in slot 2 have the correct signature, treat it as empty.
-        saveSlot2Status = SAVE_STATUS_EMPTY;
-    }
+    u8 saveSlot1Status = ReadSaveSlotStatus(0, locations, &saveSlot1Counter);
+    u8 saveSlot2Status = ReadSaveSlotStatus(1, locations, &saveSlot2Counter);
 
     if (saveSlot1Status == SAVE_STATUS_OK && saveSlot2Status == SAVE_STATUS_OK)
     {
@@ -705,7 +756,7 @@ static void UpdateSaveAddresses(void)
 
     for (; i <= SECTOR_ID_PKMN_STORAGE_END; i++) //setting i to SECTOR_ID_PKMN_STORAGE_START does not match
     {
-        gRamSaveSectorLocations[i].data = (void *)(gPokemonStoragePtr) + sSaveSlotLayout[i].offset;
+        gRamSaveSectorLocations[i].data = NULL; // The PC is packed directly into the sector buffer.
         gRamSaveSectorLocations[i].size = sSaveSlotLayout[i].size;
     }
 }

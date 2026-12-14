@@ -1700,25 +1700,20 @@ static s16 UNUSED StorageSystemGetNextMonIndex(struct BoxPokemon *box, s8 startI
     return -1;
 }
 
+void ResetPokemonStorageBox(u8 boxId)
+{
+    for (u32 slot = 0; slot < IN_BOX_COUNT; slot++)
+        ZeroBoxMonAt(boxId, slot);
+    u8 *dest = StringCopy(GetBoxNamePtr(boxId), gText_Box);
+    ConvertIntToDecimalStringN(dest, boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+    SetBoxWallpaper(boxId, boxId % (MAX_DEFAULT_WALLPAPER + 1));
+}
+
 void ResetPokemonStorageSystem(void)
 {
-    u16 boxId, boxPosition;
-
     SetCurrentBox(0);
-    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
-    {
-        for (boxPosition = 0; boxPosition < IN_BOX_COUNT; boxPosition++)
-            ZeroBoxMonAt(boxId, boxPosition);
-    }
-    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
-    {
-        u8 *dest = StringCopy(GetBoxNamePtr(boxId), gText_Box);
-        ConvertIntToDecimalStringN(dest, boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
-    }
-
-    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
-        SetBoxWallpaper(boxId, boxId % (MAX_DEFAULT_WALLPAPER + 1));
-
+    for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
+        ResetPokemonStorageBox(box);
     ResetWaldaWallpaper();
 }
 

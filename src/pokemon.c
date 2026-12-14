@@ -1372,6 +1372,12 @@ static u16 CalculateBoxMonChecksumReencrypt(struct BoxPokemon *boxMon)
     return checksum;
 }
 
+void RestoreBoxMonChecksum(struct BoxPokemon *boxMon)
+{
+    boxMon->checksum = CalculateBoxMonChecksumDecrypt(boxMon);
+    EncryptBoxMon(boxMon);
+}
+
 void CalculateMonStats(struct Pokemon *mon)
 {
     CalculateMonStatsCont(mon, TRUE);

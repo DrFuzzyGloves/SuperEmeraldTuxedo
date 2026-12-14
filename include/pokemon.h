@@ -760,6 +760,7 @@ extern const struct NatureInfo gNaturesInfo[];
 extern const struct BehaviorOWE gOWESpeciesBehavior[OWE_SPECIES_BEHAVIOR_COUNT];
 
 void ZeroBoxMonData(struct BoxPokemon *boxMon);
+void RestoreBoxMonChecksum(struct BoxPokemon *boxMon);
 void ZeroMonData(struct Pokemon *mon);
 void ZeroPartyMons(struct Pokemon *party);
 void ZeroPlayerPartyMons(void);
