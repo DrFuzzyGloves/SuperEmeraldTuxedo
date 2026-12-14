@@ -1008,6 +1008,18 @@ static u8 GetBattleEnvironmentOverride(void)
     return GetBattleEnvironmentByMapScene(battleScene);
 }
 
+u32 GetBattleIntroSplitY(void)
+{
+    u16 environment = GetBattleEnvironmentOverride();
+    if (environment >= NELEMS(gBattleEnvironmentInfo))
+        environment = BATTLE_ENVIRONMENT_PLAIN;
+
+    // Modern scenery places the entire opponent platform above the player band at y=88.
+    if (GetModernBattleBackdrop(environment) != NULL)
+        return 88;
+    return DISPLAY_HEIGHT / 2;
+}
+
 void BattleInitBgsAndWindows(void)
 {
     ResetBgsAndClearDma3BusyFlags(0);

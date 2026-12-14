@@ -23,6 +23,7 @@ static void BattleIntroNoSlide(u8);
 
 #define tState data[0]
 #define tEnvironment data[1]
+#define tSplitY data[7]
 
 void HandleIntroSlide(u8 environment)
 {
@@ -55,6 +56,20 @@ void HandleIntroSlide(u8 environment)
     gTasks[taskId].data[4] = 0;
     gTasks[taskId].data[5] = 0;
     gTasks[taskId].data[6] = 0;
+    gTasks[taskId].tSplitY = GetBattleIntroSplitY();
+}
+
+static void UpdateBattleIntroScanlines(u8 taskId)
+{
+    u16 *scanlines = gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer];
+    s16 offset = gTasks[taskId].data[2];
+    s16 splitY = gTasks[taskId].tSplitY;
+    s16 y;
+
+    for (y = 0; y < splitY; y++)
+        scanlines[y] = offset;
+    for (; y < DISPLAY_HEIGHT; y++)
+        scanlines[y] = -offset;
 }
 
 static void BattleIntroSlideEnd(u8 taskId)
@@ -121,7 +136,6 @@ static void BattleIntroNoSlide(u8 taskId)
 
 void BattleIntroSlide1(u8 taskId)
 {
-    int i;
     if (B_FAST_INTRO_NO_SLIDE || gTestRunnerHeadless)
         return BattleIntroNoSlide(taskId);
 
@@ -182,12 +196,7 @@ void BattleIntroSlide1(u8 taskId)
         if (gTasks[taskId].data[2])
             gTasks[taskId].data[2] -= 2;
 
-        // Scanline settings have already been set in CB2_InitBattleInternal()
-        for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
-            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = gTasks[taskId].data[2];
-
-        for (; i < DISPLAY_HEIGHT; i++)
-            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = -gTasks[taskId].data[2];
+        UpdateBattleIntroScanlines(taskId);
 
         if (gTasks[taskId].data[2] == 0)
         {
@@ -208,7 +217,6 @@ void BattleIntroSlide1(u8 taskId)
 
 void BattleIntroSlide2(u8 taskId)
 {
-    int i;
     if (B_FAST_INTRO_NO_SLIDE || gTestRunnerHeadless)
         return BattleIntroNoSlide(taskId);
 
@@ -294,12 +302,7 @@ void BattleIntroSlide2(u8 taskId)
         if (gTasks[taskId].data[2])
             gTasks[taskId].data[2] -= 2;
 
-        // Scanline settings have already been set in CB2_InitBattleInternal()
-        for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
-            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = gTasks[taskId].data[2];
-
-        for (; i < DISPLAY_HEIGHT; i++)
-            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = -gTasks[taskId].data[2];
+        UpdateBattleIntroScanlines(taskId);
 
         if (gTasks[taskId].data[2] == 0)
         {
@@ -323,7 +326,6 @@ void BattleIntroSlide2(u8 taskId)
 
 void BattleIntroSlide3(u8 taskId)
 {
-    int i;
     if (B_FAST_INTRO_NO_SLIDE || gTestRunnerHeadless)
         return BattleIntroNoSlide(taskId);
 
@@ -384,12 +386,7 @@ void BattleIntroSlide3(u8 taskId)
         if (gTasks[taskId].data[2])
             gTasks[taskId].data[2] -= 2;
 
-        // Scanline settings have already been set in CB2_InitBattleInternal()
-        for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
-            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = gTasks[taskId].data[2];
-
-        for (; i < DISPLAY_HEIGHT; i++)
-            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = -gTasks[taskId].data[2];
+        UpdateBattleIntroScanlines(taskId);
 
         if (gTasks[taskId].data[2] == 0)
         {
@@ -413,7 +410,6 @@ void BattleIntroSlide3(u8 taskId)
 
 static void BattleIntroSlideLink(u8 taskId)
 {
-    int i;
 
     if (gTasks[taskId].tState > 1 && !gTasks[taskId].data[4])
     {
@@ -466,12 +462,7 @@ static void BattleIntroSlideLink(u8 taskId)
         if (gTasks[taskId].data[2])
             gTasks[taskId].data[2] -= 2;
 
-        // Scanline settings have already been set in CB2_InitBattleInternal()
-        for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
-            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = gTasks[taskId].data[2];
-
-        for (; i < DISPLAY_HEIGHT; i++)
-            gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer][i] = -gTasks[taskId].data[2];
+        UpdateBattleIntroScanlines(taskId);
 
         if (gTasks[taskId].data[2] == 0)
         {

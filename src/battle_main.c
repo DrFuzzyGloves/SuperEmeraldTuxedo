@@ -559,6 +559,13 @@ static void CB2_InitBattleInternal(void)
 
     gBattle_WIN0H = DISPLAY_WIDTH;
 
+    if (!DEBUG_OVERWORLD_MENU || (DEBUG_OVERWORLD_MENU && !gIsDebugBattle))
+        gBattleEnvironment = BattleSetup_GetEnvironmentId();
+    if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
+        gBattleEnvironment = BATTLE_ENVIRONMENT_BUILDING;
+    if (TestRunner_Battle_GetForcedEnvironment())
+        gBattleEnvironment = TestRunner_Battle_GetForcedEnvironment() - 1;
+
     if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && gPartnerTrainerId < TRAINER_PARTNER(PARTNER_NONE))
     {
         gBattle_WIN0V = DISPLAY_HEIGHT - 1;
@@ -571,7 +578,8 @@ static void CB2_InitBattleInternal(void)
         ScanlineEffect_Clear();
         if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
         {
-            for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
+            u32 splitY = GetBattleIntroSplitY();
+            for (i = 0; i < splitY; i++)
             {
                 gScanlineEffectRegBuffers[0][i] = 0xF0;
                 gScanlineEffectRegBuffers[1][i] = 0xF0;
@@ -596,13 +604,6 @@ static void CB2_InitBattleInternal(void)
     gBattle_BG2_Y = 0;
     gBattle_BG3_X = 0;
     gBattle_BG3_Y = 0;
-
-    if (!DEBUG_OVERWORLD_MENU || (DEBUG_OVERWORLD_MENU && !gIsDebugBattle))
-        gBattleEnvironment = BattleSetup_GetEnvironmentId();
-    if (HasAnyBattleFlags(BATTLE_TYPE_RECORDED))
-        gBattleEnvironment = BATTLE_ENVIRONMENT_BUILDING;
-    if (TestRunner_Battle_GetForcedEnvironment())
-        gBattleEnvironment = TestRunner_Battle_GetForcedEnvironment() - 1;
 
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
