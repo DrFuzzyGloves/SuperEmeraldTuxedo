@@ -109,20 +109,6 @@
       "dest_warp_id": "1"
     },
     {
-      "x": 12,
-      "y": 10,
-      "elevation": 3,
-      "dest_map": "MAP_LOST_TOWER_5F_SINNOH",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 12,
-      "y": 12,
-      "elevation": 3,
-      "dest_map": "MAP_LOST_TOWER_5F_SINNOH",
-      "dest_warp_id": "2"
-    },
-    {
       "x": 9,
       "y": 10,
       "elevation": 3,
@@ -137,26 +123,7 @@
       "dest_warp_id": "3"
     }
   ],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 10,
-      "elevation": 3,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "LostTower_4F_EventScript_SEStairs2"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 12,
-      "elevation": 3,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "LostTower_4F_EventScript_SEStairs3"
-    }
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "hidden_item",

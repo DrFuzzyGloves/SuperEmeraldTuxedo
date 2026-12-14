@@ -114,3 +114,45 @@ TEST("SE journal: an old save past a badge is never sent back for a side flag")
     // No letter, no Devon Goods, no Surf: six badges still mean Mt. Pyre comes next
     EXPECT(PlaceIs(FindEntry(COMPOUND_STRING("Hoenn")), COMPOUND_STRING("HOENN · MT. PYRE")));
 }
+
+TEST("SE journal: Slateport points to Dock before the museum")
+{
+    const u8 *hoenn = COMPOUND_STRING("Hoenn");
+    FlagSet(FLAG_DELIVERED_STEVEN_LETTER);
+    FlagSet(FLAG_BADGE02_GET);
+
+    EXPECT(StringCompare(FindEntry(hoenn)->text, COMPOUND_STRING("Sail to Slateport with Mr. Briney.\nTalk to Dock at Stern's Shipyard\nto clear the museum entrance.")) == 0);
+
+    FlagSet(FLAG_DOCK_REJECTED_DEVON_GOODS);
+    EXPECT(StringCompare(FindEntry(hoenn)->text, COMPOUND_STRING("Find Capt. Stern upstairs in the\nOceanic Museum. Bring him the\nDevon Parts.")) == 0);
+
+    FlagSet(FLAG_DELIVERED_DEVON_GOODS);
+    EXPECT(PlaceIs(FindEntry(hoenn), COMPOUND_STRING("HOENN · MAUVILLE CITY")));
+}
+
+TEST("SE journal: Sootopolis advances after Rayquaza returns")
+{
+    const u8 *hoenn = COMPOUND_STRING("Hoenn");
+    FlagSet(FLAG_BADGE07_GET);
+    FlagSet(FLAG_DEFEATED_MAGMA_SPACE_CENTER);
+    FlagSet(FLAG_RECEIVED_HM_DIVE);
+    FlagSet(FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN);
+    VarSet(VAR_SOOTOPOLIS_CITY_STATE, 4);
+    EXPECT(PlaceIs(FindEntry(hoenn), COMPOUND_STRING("HOENN · SKY PILLAR")));
+
+    VarSet(VAR_SOOTOPOLIS_CITY_STATE, 5);
+    VarSet(VAR_SKY_PILLAR_STATE, 1);
+    EXPECT(StringCompare(FindEntry(hoenn)->text, COMPOUND_STRING("Hurry back to Sootopolis City.")) == 0);
+
+    VarSet(VAR_SKY_PILLAR_STATE, 2);
+    EXPECT(StringCompare(FindEntry(hoenn)->text, COMPOUND_STRING("Speak to Archie and Maxie near the\nSootopolis City Gym.")) == 0);
+
+    FlagSet(FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE);
+    EXPECT(StringCompare(FindEntry(hoenn)->text, COMPOUND_STRING("Speak to Wallace outside the Gym.\nHe has Waterfall for you.")) == 0);
+
+    FlagSet(FLAG_RECEIVED_HM_WATERFALL);
+    EXPECT(StringCompare(FindEntry(hoenn)->text, COMPOUND_STRING("Challenge Wallace at the Sootopolis\nCity Gym.")) == 0);
+
+    FlagSet(FLAG_BADGE08_GET);
+    EXPECT(PlaceIs(FindEntry(hoenn), COMPOUND_STRING("HOENN · EVER GRANDE CITY")));
+}

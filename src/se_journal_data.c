@@ -83,7 +83,12 @@ static void Main_Hoenn(struct JournalBuilder *b)
     else if (m < 3 && !FlagGet(FLAG_BADGE02_GET))
         SET(e, "HOENN · DEWFORD TOWN", "Challenge Brawly at the Dewford\nTown Gym.");
     else if (m < 3 && !FlagGet(FLAG_DELIVERED_DEVON_GOODS))
-        SET(e, "HOENN · SLATEPORT CITY", "Take the Devon Goods to Capt. Stern.\nMr. Briney sails to Slateport from\nDewford. Look for Stern at the\nOceanic Museum.");
+    {
+        if (!FlagGet(FLAG_DOCK_REJECTED_DEVON_GOODS))
+            SET(e, "HOENN · SLATEPORT CITY", "Sail to Slateport with Mr. Briney.\nTalk to Dock at Stern's Shipyard\nto clear the museum entrance.");
+        else
+            SET(e, "HOENN · SLATEPORT CITY", "Find Capt. Stern upstairs in the\nOceanic Museum. Bring him the\nDevon Parts.");
+    }
     else if (m < 3 && !FlagGet(FLAG_BADGE03_GET))
         SET(e, "HOENN · MAUVILLE CITY", "Challenge Wattson at the Mauville\nCity Gym. Go north from Slateport\nalong Route 110.");
     else if (m < 4 && !FlagGet(FLAG_MET_ARCHIE_METEOR_FALLS))
@@ -127,13 +132,17 @@ static void Main_Hoenn(struct JournalBuilder *b)
     else if (m < 8 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) == 2)
         SET(e, "HOENN · SOOTOPOLIS CITY", "Find Wallace in the Cave of Origin,\nin Sootopolis City.");
     else if (m < 8 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) == 3)
-        SET(e, "HOENN · SKY PILLAR", "Meet Wallace at Sky Pillar. Surf to\nRoute 131, west of Pacifidlog Town.");
+        SET(e, "HOENN · SKY PILLAR", "Meet Wallace at Sky Pillar. Surf to\nRoute 131, east of Pacifidlog Town.");
     else if (m < 8 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) == 4)
-        SET(e, "HOENN · SKY PILLAR", "Climb to the top of Sky Pillar.\nThe cracked floors need a Mach Bike.");
-    else if (m < 8 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) == 5)
+        SET(e, "HOENN · SKY PILLAR", "Climb to the top of Sky Pillar\nand find Rayquaza.");
+    else if (m < 8 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) == 5 && VarGet(VAR_SKY_PILLAR_STATE) < 2)
         SET(e, "HOENN · SOOTOPOLIS CITY", "Hurry back to Sootopolis City.");
+    else if (m < 8 && !FlagGet(FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE))
+        SET(e, "HOENN · SOOTOPOLIS CITY", "Speak to Archie and Maxie near the\nSootopolis City Gym.");
+    else if (m < 8 && !FlagGet(FLAG_RECEIVED_HM_WATERFALL))
+        SET(e, "HOENN · SOOTOPOLIS CITY", "Speak to Wallace outside the Gym.\nHe has Waterfall for you.");
     else if (m < 8 && !FlagGet(FLAG_BADGE08_GET))
-        SET(e, "HOENN · SOOTOPOLIS CITY", "Challenge Juan at the Sootopolis\nCity Gym.");
+        SET(e, "HOENN · SOOTOPOLIS CITY", "Challenge Wallace at the Sootopolis\nCity Gym.");
     else if (m < 9 && !FlagGet(FLAG_SYS_GAME_CLEAR))
         SET(e, "HOENN · EVER GRANDE CITY", "Challenge the Pokémon League. Surf\nto Ever Grande City on Route 128\nand cross Victory Road.");
     else if (!SeIsShipRouteOpen(SE_PORT_SLATEPORT, SE_PORT_OLIVINE))
@@ -174,7 +183,7 @@ static const struct GymInfo sKantoGyms[] =
     { FLAG_BADGE12_GET, COMPOUND_STRING("KANTO · CELADON CITY"),   COMPOUND_STRING("Challenge Erika at the Celadon City\nGym, west of Saffron.") },
     { FLAG_BADGE10_GET, COMPOUND_STRING("KANTO · CERULEAN CITY"),  COMPOUND_STRING("Challenge Misty at the Cerulean City\nGym, north of Saffron.") },
     { FLAG_BADGE09_GET, COMPOUND_STRING("KANTO · PEWTER CITY"),    COMPOUND_STRING("Challenge Brock at the Pewter City\nGym. Cross Mt. Moon from Route 4.") },
-    { FLAG_BADGE13_GET, COMPOUND_STRING("KANTO · FUCHSIA CITY"),   COMPOUND_STRING("Challenge Koga at the Fuchsia City\nGym, in the south of Kanto.") },
+    { FLAG_BADGE13_GET, COMPOUND_STRING("KANTO · FUCHSIA CITY"),   COMPOUND_STRING("Challenge Janine at the Fuchsia City\nGym, in the south of Kanto.") },
     { FLAG_BADGE15_GET, COMPOUND_STRING("KANTO · CINNABAR ISLAND"), COMPOUND_STRING("Challenge Blaine at the Cinnabar\nIsland Gym. Surf south from Pallet\nTown or Fuchsia City.") },
     { FLAG_BADGE16_GET, COMPOUND_STRING("KANTO · VIRIDIAN CITY"),  COMPOUND_STRING("Challenge the leader of the Viridian\nCity Gym. It opens once you have the\nother seven Kanto badges.") },
 };

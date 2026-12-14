@@ -51,15 +51,3 @@ LostTower_4F_Text_BethBobDefeat::
 
 LostTower_4F_Text_BethBobIntro::
 	.string "Let's battle!$"
-
-@ Super Emerald: these stairs are plain cave floor in the Sinnoh tileset, so their warps never
-@ fired (the upper floors could not be reached by them). A trigger on the stairs warps instead.
-LostTower_4F_EventScript_SEStairs2::
-	warp MAP_LOST_TOWER_5F_SINNOH, 1
-	waitstate
-	end
-
-LostTower_4F_EventScript_SEStairs3::
-	warp MAP_LOST_TOWER_5F_SINNOH, 2
-	waitstate
-	end
