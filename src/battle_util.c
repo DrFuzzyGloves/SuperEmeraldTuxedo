@@ -9663,19 +9663,9 @@ void CopyMonLevelAndBaseStatsToBattleMon(enum BattlerId battler, struct Pokemon 
     gBattleMons[battler].spDefense = GetMonData(mon, MON_DATA_SPDEF);
 }
 
-enum Ability SE_GetBattlerInitialAbility(enum BattlerId battler, enum Species species, u8 abilityNum)
-{
-    if (GetBattlerTrainer(battler) == B_TRAINER_PLAYER
-     && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER
-                         | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_CATCH_TUTORIAL | BATTLE_TYPE_POKEDUDE))
-        return SE_GetAdventureAbility(species, abilityNum);
-    return GetAbilityBySpecies(species, abilityNum);
-}
-
 void CopyMonAbilityAndTypesToBattleMon(enum BattlerId battler, struct Pokemon *mon)
 {
-    gBattleMons[battler].ability = SE_GetBattlerInitialAbility(battler,
-        GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_ABILITY_NUM));
+    gBattleMons[battler].ability = GetMonAbility(mon);
     #if TESTING
     if (gTestRunnerEnabled)
     {

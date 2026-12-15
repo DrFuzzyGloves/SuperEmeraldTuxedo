@@ -57,7 +57,6 @@ PlayersHouse_2F_EventScript_WallClock::
 	msgbox PlayersHouse_2F_Text_ClockIsStopped, MSGBOX_DEFAULT
 	call PlayersHouse_2F_EventScript_SetWallClock
 	delay 30
-	call SE_EventScript_ChooseAbilityChallenge
 	setvar VAR_LITTLEROOT_INTRO_STATE, 6
 	setflag FLAG_SET_WALL_CLOCK
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1
@@ -69,24 +68,6 @@ PlayersHouse_2F_EventScript_WallClock::
 	removeobject VAR_0x8008
 	releaseall
 	end
-
-SE_EventScript_ChooseAbilityChallenge:
-	msgbox SE_Text_KeepStandardAbilities, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Common_EventScript_NopReturn
-	msgbox SE_Text_ConfirmRandomAbilities, MSGBOX_YESNO
-	goto_if_ne VAR_RESULT, YES, Common_EventScript_NopReturn
-	setvar VAR_SE_RANDOM_ABILITIES, 1
-	return
-
-SE_Text_KeepStandardAbilities:
-	.string "Keep standard Abilities?\p"
-	.string "Choose NO to see the optional\n"
-	.string "Random Abilities challenge.$"
-
-SE_Text_ConfirmRandomAbilities:
-	.string "Randomize your team's Abilities\n"
-	.string "in adventure battles?\p"
-	.string "This choice lasts for this save.$"
 
 PlayersHouse_2F_EventScript_MomComesUpstairsMale::
 	setvar VAR_0x8008, LOCALID_PLAYERS_HOUSE_2F_MOM
