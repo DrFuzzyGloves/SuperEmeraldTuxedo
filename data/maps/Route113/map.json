@@ -443,9 +443,7 @@
       "y": 3,
       "elevation": 3,
       "item": "ITEM_ETHER",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_ETHER",
-      "quantity": 1,
-      "underfoot": false
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_ETHER"
     },
     {
       "type": "hidden_item",
@@ -453,9 +451,7 @@
       "y": 5,
       "elevation": 3,
       "item": "ITEM_TM_DOUBLE_TEAM",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM",
-      "quantity": 1,
-      "underfoot": false
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM"
     },
     {
       "type": "hidden_item",
@@ -463,11 +459,8 @@
       "y": 3,
       "elevation": 3,
       "item": "ITEM_NUGGET",
-      "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_NUGGET",
-      "quantity": 1,
-      "underfoot": false
+      "flag": "FLAG_HIDDEN_ITEM_ROUTE_113_NUGGET"
     }
   ],
-  "floor_number": 0,
   "region": "REGION_HOENN"
 }

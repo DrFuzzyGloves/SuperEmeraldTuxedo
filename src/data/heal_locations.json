@@ -5,8 +5,6 @@
       "map": "MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F",
       "x": 4,
       "y": 2,
-      "respawn_map": "MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F",
-      "respawn_npc": "LOCALID_PLAYERS_HOUSE_1F_MOM",
       "respawn_x": 2,
       "respawn_y": 7
     },
@@ -15,8 +13,6 @@
       "map": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F",
       "x": 4,
       "y": 2,
-      "respawn_map": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F",
-      "respawn_npc": "LOCALID_PLAYERS_HOUSE_1F_MOM",
       "respawn_x": 8,
       "respawn_y": 7
     },
@@ -24,81 +20,61 @@
       "id": "HEAL_LOCATION_PETALBURG_CITY",
       "map": "MAP_PETALBURG_CITY",
       "x": 20,
-      "y": 17,
-      "respawn_map": "MAP_PETALBURG_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_PETALBURG_NURSE"
+      "y": 17
     },
     {
       "id": "HEAL_LOCATION_SLATEPORT_CITY",
       "map": "MAP_SLATEPORT_CITY",
       "x": 19,
-      "y": 20,
-      "respawn_map": "MAP_SLATEPORT_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_SLATEPORT_NURSE"
+      "y": 20
     },
     {
       "id": "HEAL_LOCATION_MAUVILLE_CITY",
       "map": "MAP_MAUVILLE_CITY",
       "x": 23,
-      "y": 6,
-      "respawn_map": "MAP_MAUVILLE_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_MAUVILLE_NURSE"
+      "y": 6
     },
     {
       "id": "HEAL_LOCATION_RUSTBORO_CITY",
       "map": "MAP_RUSTBORO_CITY",
       "x": 16,
-      "y": 39,
-      "respawn_map": "MAP_RUSTBORO_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_RUSTBORO_NURSE"
+      "y": 39
     },
     {
       "id": "HEAL_LOCATION_FORTREE_CITY",
       "map": "MAP_FORTREE_CITY",
       "x": 5,
-      "y": 7,
-      "respawn_map": "MAP_FORTREE_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_FORTREE_NURSE"
+      "y": 7
     },
     {
       "id": "HEAL_LOCATION_LILYCOVE_CITY",
       "map": "MAP_LILYCOVE_CITY",
       "x": 24,
-      "y": 15,
-      "respawn_map": "MAP_LILYCOVE_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_LILYCOVE_NURSE"
+      "y": 15
     },
     {
       "id": "HEAL_LOCATION_MOSSDEEP_CITY",
       "map": "MAP_MOSSDEEP_CITY",
       "x": 29,
-      "y": 17,
-      "respawn_map": "MAP_MOSSDEEP_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_MOSSDEEP_NURSE"
+      "y": 17
     },
     {
       "id": "HEAL_LOCATION_SOOTOPOLIS_CITY",
       "map": "MAP_SOOTOPOLIS_CITY",
       "x": 43,
-      "y": 32,
-      "respawn_map": "MAP_SOOTOPOLIS_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_SOOTOPOLIS_NURSE"
+      "y": 32
     },
     {
       "id": "HEAL_LOCATION_EVER_GRANDE_CITY",
       "map": "MAP_EVER_GRANDE_CITY",
       "x": 27,
-      "y": 49,
-      "respawn_map": "MAP_EVER_GRANDE_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_EVER_GRANDE_NURSE"
+      "y": 49
     },
     {
       "id": "HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE",
       "map": "MAP_LITTLEROOT_TOWN",
       "x": 5,
       "y": 9,
-      "respawn_map": "MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F",
-      "respawn_npc": "LOCALID_PLAYERS_HOUSE_1F_MOM",
       "respawn_x": 2,
       "respawn_y": 7
     },
@@ -107,8 +83,6 @@
       "map": "MAP_LITTLEROOT_TOWN",
       "x": 14,
       "y": 9,
-      "respawn_map": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F",
-      "respawn_npc": "LOCALID_PLAYERS_HOUSE_1F_MOM",
       "respawn_x": 8,
       "respawn_y": 7
     },
@@ -116,57 +90,43 @@
       "id": "HEAL_LOCATION_OLDALE_TOWN",
       "map": "MAP_OLDALE_TOWN",
       "x": 6,
-      "y": 17,
-      "respawn_map": "MAP_OLDALE_TOWN_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_OLDALE_NURSE"
+      "y": 17
     },
     {
       "id": "HEAL_LOCATION_DEWFORD_TOWN",
       "map": "MAP_DEWFORD_TOWN",
       "x": 2,
-      "y": 11,
-      "respawn_map": "MAP_DEWFORD_TOWN_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_DEWFORD_NURSE"
+      "y": 11
     },
     {
       "id": "HEAL_LOCATION_LAVARIDGE_TOWN",
       "map": "MAP_LAVARIDGE_TOWN",
       "x": 10,
-      "y": 7,
-      "respawn_map": "MAP_LAVARIDGE_TOWN_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_LAVARIDGE_NURSE"
+      "y": 7
     },
     {
       "id": "HEAL_LOCATION_FALLARBOR_TOWN",
       "map": "MAP_FALLARBOR_TOWN",
       "x": 15,
-      "y": 8,
-      "respawn_map": "MAP_FALLARBOR_TOWN_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_FALLARBOR_NURSE"
+      "y": 8
     },
     {
       "id": "HEAL_LOCATION_VERDANTURF_TOWN",
       "map": "MAP_VERDANTURF_TOWN",
       "x": 17,
-      "y": 5,
-      "respawn_map": "MAP_VERDANTURF_TOWN_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_VERDANTURF_NURSE"
+      "y": 5
     },
     {
       "id": "HEAL_LOCATION_PACIFIDLOG_TOWN",
       "map": "MAP_PACIFIDLOG_TOWN",
       "x": 9,
-      "y": 16,
-      "respawn_map": "MAP_PACIFIDLOG_TOWN_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_PACIFIDLOG_NURSE"
+      "y": 16
     },
     {
       "id": "HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE",
       "map": "MAP_EVER_GRANDE_CITY",
       "x": 18,
       "y": 6,
-      "respawn_map": "MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F",
-      "respawn_npc": "LOCALID_LEAGUE_NURSE",
       "respawn_x": 3,
       "respawn_y": 4
     },
@@ -175,8 +135,6 @@
       "map": "MAP_SOUTHERN_ISLAND_EXTERIOR",
       "x": 15,
       "y": 20,
-      "respawn_map": "MAP_SOUTHERN_ISLAND_EXTERIOR",
-      "respawn_npc": "LOCALID_NONE",
       "respawn_x": 15,
       "respawn_y": 20
     },
@@ -184,17 +142,13 @@
       "id": "HEAL_LOCATION_BATTLE_FRONTIER_OUTSIDE_EAST",
       "map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
       "x": 3,
-      "y": 52,
-      "respawn_map": "MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_FRONTIER_NURSE"
+      "y": 52
     },
     {
       "id": "HEAL_LOCATION_PALLET_TOWN",
       "map": "MAP_PALLET_TOWN",
       "x": 6,
       "y": 8,
-      "respawn_map": "MAP_PALLET_TOWN_PLAYERS_HOUSE_1F",
-      "respawn_npc": "LOCALID_PLAYERS_HOUSE_1F_MOM",
       "respawn_x": 8,
       "respawn_y": 5
     },
@@ -202,73 +156,55 @@
       "id": "HEAL_LOCATION_VIRIDIAN_CITY",
       "map": "MAP_VIRIDIAN_CITY",
       "x": 26,
-      "y": 27,
-      "respawn_map": "MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_VIRIDIAN_NURSE"
+      "y": 27
     },
     {
       "id": "HEAL_LOCATION_PEWTER_CITY",
       "map": "MAP_PEWTER_CITY",
       "x": 17,
-      "y": 26,
-      "respawn_map": "MAP_PEWTER_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_PEWTER_NURSE"
+      "y": 26
     },
     {
       "id": "HEAL_LOCATION_CERULEAN_CITY",
       "map": "MAP_CERULEAN_CITY",
       "x": 22,
-      "y": 20,
-      "respawn_map": "MAP_CERULEAN_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_CERULEAN_NURSE"
+      "y": 20
     },
     {
       "id": "HEAL_LOCATION_LAVENDER_TOWN",
       "map": "MAP_LAVENDER_TOWN",
       "x": 6,
-      "y": 6,
-      "respawn_map": "MAP_LAVENDER_TOWN_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_LAVENDER_NURSE"
+      "y": 6
     },
     {
       "id": "HEAL_LOCATION_VERMILION_CITY",
       "map": "MAP_VERMILION_CITY",
       "x": 15,
-      "y": 7,
-      "respawn_map": "MAP_VERMILION_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_VERMILION_NURSE"
+      "y": 7
     },
     {
       "id": "HEAL_LOCATION_CELADON_CITY",
       "map": "MAP_CELADON_CITY",
       "x": 48,
-      "y": 12,
-      "respawn_map": "MAP_CELADON_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_CELADON_NURSE"
+      "y": 12
     },
     {
       "id": "HEAL_LOCATION_FUCHSIA_CITY",
       "map": "MAP_FUCHSIA_CITY",
       "x": 25,
-      "y": 34,
-      "respawn_map": "MAP_FUCHSIA_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_FUCHSIA_NURSE"
+      "y": 34
     },
     {
       "id": "HEAL_LOCATION_CINNABAR_ISLAND",
       "map": "MAP_CINNABAR_ISLAND",
       "x": 22,
-      "y": 24,
-      "respawn_map": "MAP_CINNABAR_ISLAND_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_CINNABAR_NURSE"
+      "y": 24
     },
     {
       "id": "HEAL_LOCATION_INDIGO_PLATEAU",
       "map": "MAP_INDIGO_PLATEAU_EXTERIOR",
       "x": 15,
       "y": 12,
-      "respawn_map": "MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_INDIGO_LEAGUE_NURSE",
       "respawn_x": 13,
       "respawn_y": 12
     },
@@ -276,33 +212,25 @@
       "id": "HEAL_LOCATION_SAFFRON_CITY",
       "map": "MAP_SAFFRON_CITY",
       "x": 18,
-      "y": 39,
-      "respawn_map": "MAP_SAFFRON_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_SAFFRON_NURSE"
+      "y": 39
     },
     {
       "id": "HEAL_LOCATION_ROUTE4",
       "map": "MAP_ROUTE4",
       "x": 12,
-      "y": 6,
-      "respawn_map": "MAP_ROUTE4_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_ROUTE4_NURSE"
+      "y": 6
     },
     {
       "id": "HEAL_LOCATION_ROUTE10",
       "map": "MAP_ROUTE10",
       "x": 13,
-      "y": 21,
-      "respawn_map": "MAP_ROUTE10_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_ROUTE10_NURSE"
+      "y": 21
     },
     {
       "id": "HEAL_LOCATION_ONE_ISLAND",
       "map": "MAP_ONE_ISLAND",
       "x": 14,
       "y": 6,
-      "respawn_map": "MAP_ONE_ISLAND_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_ONE_ISLAND_NURSE",
       "respawn_x": 5,
       "respawn_y": 4
     },
@@ -310,89 +238,67 @@
       "id": "HEAL_LOCATION_TWO_ISLAND",
       "map": "MAP_TWO_ISLAND",
       "x": 21,
-      "y": 8,
-      "respawn_map": "MAP_TWO_ISLAND_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_TWO_ISLAND_NURSE"
+      "y": 8
     },
     {
       "id": "HEAL_LOCATION_THREE_ISLAND",
       "map": "MAP_THREE_ISLAND",
       "x": 14,
-      "y": 28,
-      "respawn_map": "MAP_THREE_ISLAND_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_THREE_ISLAND_NURSE"
+      "y": 28
     },
     {
       "id": "HEAL_LOCATION_FOUR_ISLAND",
       "map": "MAP_FOUR_ISLAND",
       "x": 18,
-      "y": 21,
-      "respawn_map": "MAP_FOUR_ISLAND_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_FOUR_ISLAND_NURSE"
+      "y": 21
     },
     {
       "id": "HEAL_LOCATION_FIVE_ISLAND",
       "map": "MAP_FIVE_ISLAND",
       "x": 18,
-      "y": 7,
-      "respawn_map": "MAP_FIVE_ISLAND_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_FIVE_ISLAND_NURSE"
+      "y": 7
     },
     {
       "id": "HEAL_LOCATION_SEVEN_ISLAND",
       "map": "MAP_SEVEN_ISLAND",
       "x": 12,
-      "y": 4,
-      "respawn_map": "MAP_SEVEN_ISLAND_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_SEVEN_ISLAND_NURSE"
+      "y": 4
     },
     {
       "id": "HEAL_LOCATION_SIX_ISLAND",
       "map": "MAP_SIX_ISLAND",
       "x": 11,
-      "y": 12,
-      "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+      "y": 12
     },
     {
       "id": "HEAL_LOCATION_NEW_BARK_TOWN_HNS",
       "map": "MAP_NEW_BARK_TOWN_HNS",
       "x": 20,
-      "y": 12,
-      "respawn_map": "MAP_NEW_BARK_TOWN_LAB_HNS",
-      "respawn_npc": "LOCALID_NONE"
+      "y": 12
     },
     {
       "id": "HEAL_LOCATION_CHERRYGROVE_CITY_HNS",
       "map": "MAP_CHERRYGROVE_CITY_HNS",
       "x": 47,
-      "y": 8,
-      "respawn_map": "MAP_CHERRYGROVE_CITY_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 8
     },
     {
       "id": "HEAL_LOCATION_VIOLET_CITY_HNS",
       "map": "MAP_VIOLET_CITY_HNS",
       "x": 39,
-      "y": 46,
-      "respawn_map": "MAP_VIOLET_CITY_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 46
     },
     {
       "id": "HEAL_LOCATION_AZALEA_TOWN_HNS",
       "map": "MAP_AZALEA_TOWN_HNS",
       "x": 31,
-      "y": 16,
-      "respawn_map": "MAP_AZALEA_TOWN_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 16
     },
     {
       "id": "HEAL_LOCATION_GOLDENROD_CITY_HNS",
       "map": "MAP_GOLDENROD_CITY_HNS",
       "x": 28,
       "y": 37,
-      "respawn_map": "MAP_GOLDENROD_CITY_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE",
       "respawn_x": 5,
       "respawn_y": 4
     },
@@ -400,81 +306,61 @@
       "id": "HEAL_LOCATION_ECRUTEAK_CITY_HNS",
       "map": "MAP_ECRUTEAK_CITY_HNS",
       "x": 39,
-      "y": 48,
-      "respawn_map": "MAP_ECRUTEAK_CITY_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 48
     },
     {
       "id": "HEAL_LOCATION_OLIVINE_CITY_HNS",
       "map": "MAP_OLIVINE_CITY_HNS",
       "x": 15,
-      "y": 44,
-      "respawn_map": "MAP_OLIVINE_CITY_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 44
     },
     {
       "id": "HEAL_LOCATION_CIANWOOD_CITY_HNS",
       "map": "MAP_CIANWOOD_CITY_HNS",
       "x": 31,
-      "y": 46,
-      "respawn_map": "MAP_CIANWOOD_POKECENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 46
     },
     {
       "id": "HEAL_LOCATION_MAHOGANY_TOWN_HNS",
       "map": "MAP_MAHOGANYTOWN_HNS",
       "x": 21,
-      "y": 20,
-      "respawn_map": "MAP_MAHOGANY_TOWN_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 20
     },
     {
       "id": "HEAL_LOCATION_BLACKTHORN_CITY_HNS",
       "map": "MAP_BLACKTHORN_CITY_HNS",
       "x": 27,
-      "y": 49,
-      "respawn_map": "MAP_BLACKTHORN_CITY_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 49
     },
     {
       "id": "HEAL_LOCATION_MT_SILVER_HNS",
       "map": "MAP_MT_SILVER_OUTSIDE_HNS",
       "x": 25,
-      "y": 15,
-      "respawn_map": "MAP_MT_SILVER_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 15
     },
     {
       "id": "HEAL_LOCATION_LAKE_OF_RAGE_HNS",
       "map": "MAP_LAKE_OF_RAGE_HNS",
       "x": 31,
-      "y": 43,
-      "respawn_map": "MAP_MAHOGANY_TOWN_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 43
     },
     {
       "id": "HEAL_LOCATION_SAFARI_ZONE_GATE_HNS",
       "map": "MAP_SAFARI_ZONE_GATE_HNS",
       "x": 11,
-      "y": 16,
-      "respawn_map": "MAP_SAFARI_ZONE_GATE_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 16
     },
     {
       "id": "HEAL_LOCATION_ROUTE_32_HNS",
       "map": "MAP_ROUTE32_HNS",
       "x": 25,
-      "y": 85,
-      "respawn_map": "MAP_ROUTE32_POKEMON_CENTER_HNS",
-      "respawn_npc": "LOCALID_NURSE"
+      "y": 85
     },
     {
       "id": "HEAL_LOCATION_ROUTE26NORTH_HNS",
       "map": "MAP_ROUTE26NORTH_HNS",
       "x": 12,
       "y": 6,
-      "respawn_map": "MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_INDIGO_LEAGUE_NURSE",
       "respawn_x": 13,
       "respawn_y": 12
     },
@@ -482,145 +368,109 @@
       "id": "HEAL_LOCATION_SANDGEM_TOWN_SINNOH",
       "map": "MAP_SANDGEM_TOWN_SINNOH",
       "x": 17,
-      "y": 9,
-      "respawn_map": "MAP_SANDGEM_TOWN_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_SANDGEM_NURSE"
+      "y": 9
     },
     {
       "id": "HEAL_LOCATION_JUBILIFE_CITY_SINNOH",
       "map": "MAP_JUBILIFE_CITY_SINNOH",
       "x": 55,
-      "y": 37,
-      "respawn_map": "MAP_JUBILIFE_CITY_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_JUBILIFE_NURSE"
+      "y": 37
     },
     {
       "id": "HEAL_LOCATION_OREBURGH_CITY_SINNOH",
       "map": "MAP_OREBURGH_CITY_SINNOH",
       "x": 51,
-      "y": 23,
-      "respawn_map": "MAP_OREBURGH_CITY_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_OREBURGH_NURSE"
+      "y": 23
     },
     {
       "id": "HEAL_LOCATION_FLOAROMA_TOWN_SINNOH",
       "map": "MAP_FLOAROMA_TOWN_SINNOH",
       "x": 18,
-      "y": 29,
-      "respawn_map": "MAP_FLOAROMA_TOWN_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_FLOAROMA_NURSE"
+      "y": 29
     },
     {
       "id": "HEAL_LOCATION_ETERNA_CITY_SINNOH",
       "map": "MAP_ETERNA_CITY_SINNOH",
       "x": 16,
-      "y": 18,
-      "respawn_map": "MAP_ETERNA_CITY_POKEMON_CENTER_F1_SINNOH",
-      "respawn_npc": "LOCALID_ETERNA_NURSE"
+      "y": 18
     },
     {
       "id": "HEAL_LOCATION_HEARTHOME_CITY_SINNOH",
       "map": "MAP_HEARTHOME_CITY_SINNOH",
       "x": 14,
-      "y": 20,
-      "respawn_map": "MAP_HEARTHOME_CITY_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_HEARTHOME_CITY_NURSE"
+      "y": 20
     },
     {
       "id": "HEAL_LOCATION_SOLACEON_TOWN_SINNOH",
       "map": "MAP_SOLACEON_TOWN_SINNOH",
       "x": 24,
-      "y": 25,
-      "respawn_map": "MAP_SOLACEON_TOWN_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_SOLACEON_TOWN_NURSE"
+      "y": 25
     },
     {
       "id": "HEAL_LOCATION_VEILSTONE_CITY_SINNOH",
       "map": "MAP_VEILSTONE_CITY_SINNOH",
       "x": 41,
-      "y": 37,
-      "respawn_map": "MAP_VEILSTONE_CITY_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_VEILSTONE_CITY_NURSE"
+      "y": 37
     },
     {
       "id": "HEAL_LOCATION_PASTORIA_CITY_SINNOH",
       "map": "MAP_PASTORIA_CITY_SINNOH",
       "x": 26,
-      "y": 15,
-      "respawn_map": "MAP_PASTORIA_CITY_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_PASTORIA_CITY_NURSE"
+      "y": 15
     },
     {
       "id": "HEAL_LOCATION_CELESTIC_TOWN_SINNOH",
       "map": "MAP_CELESTIC_TOWN_SINNOH",
       "x": 27,
-      "y": 28,
-      "respawn_map": "MAP_CELESTIC_TOWN_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_CELESTIC_TOWN_NURSE"
+      "y": 28
     },
     {
       "id": "HEAL_LOCATION_CANALAVE_CITY_SINNOH",
       "map": "MAP_CANALAVE_CITY_SINNOH",
       "x": 28,
-      "y": 27,
-      "respawn_map": "MAP_CANALAVE_CITY_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_CANALAVE_CITY_NURSE"
+      "y": 27
     },
     {
       "id": "HEAL_LOCATION_SNOWPOINT_CITY_SINNOH",
       "map": "MAP_SNOWPOINT_CITY_SINNOH",
       "x": 29,
-      "y": 46,
-      "respawn_map": "MAP_SNOWPOINT_CITY_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_SNOWPOINT_CITY_NURSE"
+      "y": 46
     },
     {
       "id": "HEAL_LOCATION_SUNYSHORE_CITY_SINNOH",
       "map": "MAP_SUNYSHORE_CITY_SINNOH",
       "x": 32,
-      "y": 43,
-      "respawn_map": "MAP_SUNYSHORE_CITY_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_SUNYSHORE_CITY_NURSE"
+      "y": 43
     },
     {
       "id": "HEAL_LOCATION_POKEMON_LEAGUE_SOUTH_POKEMON_CENTER_1F_SINNOH",
       "map": "MAP_POKMON_LEAGUE_SINNOH",
       "x": 11,
-      "y": 59,
-      "respawn_map": "MAP_POKEMON_LEAGUE_SOUTH_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_POKEMON_LEAGUE_SOUTH_POKEMON_CENTER_1F_NURSE"
+      "y": 59
     },
     {
       "id": "HEAL_LOCATION_FIGHT_AREA_SINNOH",
       "map": "MAP_FIGHT_AREA_SINNOH",
       "x": 39,
-      "y": 15,
-      "respawn_map": "MAP_FIGHT_AREA_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_FIGHT_AREA_NURSE"
+      "y": 15
     },
     {
       "id": "HEAL_LOCATION_SURVIVAL_AREA_SINNOH",
       "map": "MAP_SURVIVAL_AREA_SINNOH",
       "x": 17,
-      "y": 19,
-      "respawn_map": "MAP_SURVIVAL_AREA_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_SURVIVAL_AREA_NURSE"
+      "y": 19
     },
     {
       "id": "HEAL_LOCATION_RESORT_AREA_SINNOH",
       "map": "MAP_RESORT_AREA_SINNOH",
       "x": 9,
-      "y": 11,
-      "respawn_map": "MAP_RESORT_AREA_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_RESORT_AREA_NURSE"
+      "y": 11
     },
     {
       "id": "HEAL_LOCATION_POKEMON_LEAGUE_NORTH_SINNOH",
       "map": "MAP_POKMON_LEAGUE_SINNOH",
       "x": 16,
       "y": 14,
-      "respawn_map": "MAP_POKEMON_LEAGUE_NORTH_POKEMON_CENTER_1F_SINNOH",
-      "respawn_npc": "LOCALID_POKEMON_LEAGUE_NORTH_POKEMON_CENTER_1F_LEAGUE_NURSE",
       "respawn_x": 3,
       "respawn_y": 4
     }
