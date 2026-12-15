@@ -1,5 +1,4 @@
 #include "global.h"
-#include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_effect.h"
@@ -18,7 +17,6 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/species.h"
-#include "constants/vars.h"
 
 #define OBJ_EVENT_PAL_TAG_NONE 0x11FF // duplicate of define in event_object_movement.c
 #define PAL_TAG_REFLECTION_OFFSET 0x0800 // reflection tag value is paletteTag + 0x0800
@@ -1218,49 +1216,20 @@ static void UpdateAshFieldEffect_End(struct Sprite *sprite)
 #define sIntervalIdx  data[5]
 #define sPrevX        data[6]
 #define sPrevY        data[7]
-#define SURF_BLOB_MON_GRAPHICS (1 << 12)
-
-static s16 GetSurfRiderOffset(u16 graphicsId)
-{
-    switch (graphicsId & OBJ_EVENT_MON_SPECIES_MASK)
-    {
-    case SPECIES_LAPRAS:   return -4;
-    case SPECIES_SHARPEDO: return 0;
-    case SPECIES_WAILORD:  return -5;
-    default:              return 0;
-    }
-}
 
 u32 FldEff_SurfBlob(void)
 {
-    u8 spriteId = MAX_SPRITES;
-    u16 graphicsId = VarGet(VAR_SE_SURF_MOUNT);
-    enum Species species = graphicsId & OBJ_EVENT_MON_SPECIES_MASK;
-    bool32 useMon = gFieldEffectArguments[2] == gPlayerAvatar.objectEventId
-        && (species == SPECIES_LAPRAS || species == SPECIES_SHARPEDO || species == SPECIES_WAILORD);
+    u8 spriteId;
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    if (useMon)
-        spriteId = TryCreateObjectGraphicsSprite(graphicsId, UpdateSurfBlobFieldEffect, gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
-    if (spriteId == MAX_SPRITES)
-    {
-        useMon = FALSE;
-        spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
-    }
+    spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
-        if (useMon)
-        {
-            sprite->sBitfield |= SURF_BLOB_MON_GRAPHICS;
-            SetSurfBlob_PlayerOffset(spriteId, TRUE, GetSurfRiderOffset(graphicsId));
-        }
-        else
-        {
-            sprite->oam.paletteNum = LoadPlayerFieldEffectPalette();
-        }
+        // Can use either gender's palette, so try to use the one that should be loaded
+        sprite->oam.paletteNum = LoadPlayerFieldEffectPalette();
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;
@@ -1270,22 +1239,9 @@ u32 FldEff_SurfBlob(void)
 }
 
 
-void DestroyPlayerSurfSprite(u8 spriteId)
-{
-    if (spriteId >= MAX_SPRITES)
-        return;
-
-    struct Sprite *sprite = &gSprites[spriteId];
-    if (sprite->sBitfield & SURF_BLOB_MON_GRAPHICS)
-        FieldEffectFreeGraphicsResources(sprite);
-    else
-        DestroySprite(sprite);
-}
-
 void SetSurfBlob_BobState(u8 spriteId, u8 state)
 {
-    if (spriteId < MAX_SPRITES)
-        gSprites[spriteId].sBitfield = (gSprites[spriteId].sBitfield & ~0xF) | (state & 0xF);
+    gSprites[spriteId].sBitfield = (gSprites[spriteId].sBitfield & ~0xF) | (state & 0xF);
 }
 
 void SetSurfBlob_DontSyncAnim(u8 spriteId, bool8 dontSync)
@@ -1323,8 +1279,6 @@ void UpdateSurfBlobFieldEffect(struct Sprite *sprite)
     SynchronizeSurfPosition(playerObj, sprite);
     UpdateBobbingEffect(playerObj, playerSprite, sprite);
     sprite->oam.priority = playerSprite->oam.priority;
-    if (sprite->sBitfield & SURF_BLOB_MON_GRAPHICS)
-        sprite->subpriority = min(playerSprite->subpriority + 1, 255);
 }
 
 static void SynchronizeSurfAnim(struct ObjectEvent *playerObj, struct Sprite *sprite)

@@ -2,7 +2,6 @@
 #include "main.h"
 #include "bike.h"
 #include "event_data.h"
-#include "constants/vars.h"
 #include "event_scripts.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
@@ -1177,7 +1176,6 @@ static void PlayerAvatarTransition_Normal(struct ObjectEvent *objEvent)
     ObjectEventSetGraphicsId(objEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
     ObjectEventTurn(objEvent, objEvent->movementDirection);
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
-    VarSet(VAR_SE_SURF_MOUNT, 0);
 }
 
 static void PlayerAvatarTransition_MachBike(struct ObjectEvent *objEvent)
@@ -2053,8 +2051,7 @@ static void Task_WaitStopSurfing(u8 taskId)
         ObjectEventSetHeldMovement(playerObjEvent, GetFaceDirectionMovementAction(playerObjEvent->facingDirection));
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
-        DestroyPlayerSurfSprite(playerObjEvent->fieldEffectSpriteId);
-        VarSet(VAR_SE_SURF_MOUNT, 0);
+        DestroySprite(&gSprites[playerObjEvent->fieldEffectSpriteId]);
 #ifdef BUGFIX
         // If this is not defined but the player steps into grass from surfing, they will appear over the grass instead of in the grass.
         playerObjEvent->triggerGroundEffectsOnMove = TRUE;
