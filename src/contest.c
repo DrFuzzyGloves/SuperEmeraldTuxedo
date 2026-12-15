@@ -2959,9 +2959,53 @@ void CreateContestMonFromParty(u8 partyIndex)
     gContestMons[gContestPlayerMonIndex].tough = tough;
 }
 
+// The tour uses the normal contest engine. Only the two results are saved.
+static EWRAM_DATA bool8 sLisiaTourContest = FALSE;
+
+void SE_StartLisiaTourContest(void)
+{
+    sLisiaTourContest = TRUE;
+}
+
+void SE_ClearLisiaTourContest(void)
+{
+    sLisiaTourContest = FALSE;
+}
+
+bool32 SE_IsLisiaTourContest(void)
+{
+    return sLisiaTourContest;
+}
+
+void SE_FinishLisiaTourContest(void)
+{
+    if (!sLisiaTourContest)
+        return;
+
+    SE_ClearLisiaTourContest();
+    if (FlagGet(FLAG_SE_HEARTHOME_CONTEST))
+    {
+        if (gContestFinalStandings[gContestPlayerMonIndex] == 0)
+            FlagSet(FLAG_SE_LISIA_TOUR_DONE);
+    }
+    else if (gContestFinalStandings[gContestPlayerMonIndex] < gContestFinalStandings[0])
+    {
+        FlagSet(FLAG_SE_LISIA_TOUR_LILYCOVE);
+    }
+}
+
 void SetContestants(enum ContestCategories contestType, u8 rank)
 {
+    static const u16 lisiaByRank[] =
+    {
+        [CONTEST_RANK_NORMAL] = CONTEST_OPPONENT_SE_LISIA_NORMAL,
+        [CONTEST_RANK_SUPER] = CONTEST_OPPONENT_SE_LISIA_SUPER,
+        [CONTEST_RANK_HYPER] = CONTEST_OPPONENT_SE_LISIA_HYPER,
+        [CONTEST_RANK_MASTER] = CONTEST_OPPONENT_SE_LISIA_MASTER,
+    };
     s32 i;
+    u16 firstRandomContestant = 0;
+    u16 lisia = 0xFFFF;
     u16 opponentsCount = 0;
     u16 opponents[ARRAY_COUNT(gContestOpponents) + 1];
     bool8 allowPostgameContestants = FALSE;
@@ -2969,13 +3013,20 @@ void SetContestants(enum ContestCategories contestType, u8 rank)
 
     TryPutPlayerLast();
 
+    if (sLisiaTourContest && !(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK) && rank < ARRAY_COUNT(lisiaByRank))
+    {
+        lisia = lisiaByRank[rank];
+        gContestMons[0] = gContestOpponents[lisia];
+        firstRandomContestant = 1;
+    }
+
     if (FlagGet(FLAG_SYS_GAME_CLEAR) && !(gLinkContestFlags & LINK_CONTEST_FLAG_IS_LINK))
         allowPostgameContestants = TRUE;
 
     // Find all suitable opponents
     for (i = 0; i < ARRAY_COUNT(gContestOpponents); i++)
     {
-        if (rank == gContestOpponents[i].whichRank)
+        if (i != lisia && rank == gContestOpponents[i].whichRank)
         {
             // Super Emerald: Hearthome's contests only have the stars (leaders, Elite Four, champions
             // and Daisy); Lilycove's have the usual coordinators, plus the stars after the league
@@ -3007,8 +3058,8 @@ void SetContestants(enum ContestCategories contestType, u8 rank)
     }
     opponents[opponentsCount] = 0xFFFF;
 
-    // Choose three random opponents from the list
-    for (i = 0; i < CONTESTANT_COUNT - 1; i++)
+    // Fill the remaining opponent slots from the usual pool.
+    for (i = firstRandomContestant; i < CONTESTANT_COUNT - 1; i++)
     {
         u16 rnd = Random() % opponentsCount;
         s32 j;

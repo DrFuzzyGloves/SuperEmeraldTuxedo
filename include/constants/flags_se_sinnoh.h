@@ -213,6 +213,8 @@
 #define FLAG_SE_SINNOH_TOWER             0x32DA // set while in Sinnoh's Battle Tower: Palmer is the Frontier Brain and warps lead to the Sinnoh maps
 #define FLAG_SE_TOWER_DATA_SINNOH        0x32DC // the Battle Tower records loaded in the save are Sinnoh's (Hoenn's are in VAR_SE_TOWER_DATA)
 #define FLAG_SE_HEARTHOME_CONTEST        0x32DB // set in Hearthome's contest lobby: Sinnoh opponents, return there after the contest
+#define FLAG_SE_LISIA_TOUR_LILYCOVE      0x2665
+#define FLAG_SE_LISIA_TOUR_DONE          0x2666
 
 #define FLAG_SE_EEVEE_FAN_VAPOREON   0x32DD // Celadon Condominiums Eevee fan (Kanto): shown
 #define FLAG_SE_EEVEE_FAN_JOLTEON    0x32DE // Celadon Condominiums Eevee fan (Kanto): shown

@@ -747,3 +747,7 @@ gSpecials::
 	def_special SE_ZQ_UpdateKiaweVents
 	def_special SE_ResetContestCondition
 	def_special SE_CountPlates
+
+	def_special SE_StartLisiaTourContest
+	def_special SE_IsLisiaTourContest
+	def_special SE_FinishLisiaTourContest

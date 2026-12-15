@@ -9,3 +9,40 @@ HearthomeCity_ContestLobby_MapScripts::
 HearthomeCity_ContestLobby_OnTransition:
 	setflag FLAG_SE_HEARTHOME_CONTEST
 	goto SE_ContestLobby_OnTransition
+
+
+SE_LisiaTour_Hearthome::
+	goto_if_set FLAG_SE_LISIA_TOUR_DONE, SE_LisiaTour_LisiaAfter
+	goto_if_unset FLAG_SE_LISIA_TOUR_LILYCOVE, SE_LisiaTour_LisiaBefore
+	lock
+	faceplayer
+	msgbox SE_LisiaTour_Text_LisiaInvite, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, SE_LisiaTour_Enter
+	release
+	end
+
+SE_LisiaTour_LisiaBefore:
+	msgbox SE_LisiaTour_Text_LisiaBefore, MSGBOX_NPC
+	end
+
+SE_LisiaTour_LisiaAfter:
+	msgbox SE_LisiaTour_Text_LisiaAfter, MSGBOX_NPC
+	end
+
+SE_LisiaTour_Text_LisiaBefore:
+	.string "Lisia: Juan's helping me put on a\n"
+	.string "Contest tour. Ask him about the\l"
+	.string "first show in Lilycove City!$"
+
+SE_LisiaTour_Text_LisiaInvite:
+	.string "Lisia: You made it! Altaria and I\n"
+	.string "have been practicing since Lilycove.\p"
+	.string "Take first place in this Cuteness\n"
+	.string "Contest to finish the tour.\p"
+	.string "Ready to go on stage?$"
+
+SE_LisiaTour_Text_LisiaAfter:
+	.string "Lisia: The crowd loved your finale!\n"
+	.string "I'm writing to Juan about it tonight.\p"
+	.string "Come back for a regular Contest.\n"
+	.string "We'd love to share the stage again!$"

@@ -317,6 +317,7 @@ LilycoveCity_ContestLobby_EventScript_ContestReceptionist::
 	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_ContestLobby_EventScript_SetDebug
 	call LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist
 	call LilycoveCity_ContestLobby_EventScript_LeadToContestHall
+SE_ContestLobby_FinishEntry:
 	special SetContestTrainerGfxIds
 	call LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
 	call LilycoveCity_ContestLobby_EventScript_SetContestType
@@ -1078,6 +1079,17 @@ LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily:
 
 @ Super Emerald: Juan left the Sootopolis Gym to Wallace and became a Contest coordinator
 LilycoveCity_ContestLobby_EventScript_Juan::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, SE_LisiaTour_JuanNormal
+	goto_if_set FLAG_SE_LISIA_TOUR_DONE, SE_LisiaTour_JuanAfter
+	goto_if_set FLAG_SE_LISIA_TOUR_LILYCOVE, SE_LisiaTour_JuanHearthome
+	lock
+	faceplayer
+	msgbox SE_LisiaTour_Text_JuanInvite, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, SE_LisiaTour_Enter
+	release
+	end
+
+SE_LisiaTour_JuanNormal:
 	msgbox LilycoveCity_ContestLobby_Text_Juan, MSGBOX_NPC
 	end
 
@@ -1092,3 +1104,45 @@ LilycoveCity_ContestLobby_Text_Juan:
 	.string "a contest is won with beauty.\p"
 	.string "Do show me your Pokémon on the\n"
 	.string "stage someday!$"
+
+
+SE_LisiaTour_JuanHearthome:
+	msgbox SE_LisiaTour_Text_JuanHearthome, MSGBOX_NPC
+	end
+
+SE_LisiaTour_JuanAfter:
+	msgbox SE_LisiaTour_Text_JuanAfter, MSGBOX_NPC
+	end
+
+SE_LisiaTour_Enter:
+	special ClearLinkContestFlags
+	call_if_unset FLAG_RECEIVED_POKEBLOCK_CASE, SE_LisiaTour_GiveCase
+	special SE_StartLisiaTourContest
+	call LilycoveCity_ContestLobby_EventScript_ChooseContestRank
+	goto SE_ContestLobby_FinishEntry
+
+SE_LisiaTour_GiveCase:
+	giveitem ITEM_POKEBLOCK_CASE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_POKEBLOCK_CASE
+	return
+
+SE_LisiaTour_Text_JuanInvite:
+	.string "Juan: Lisia and I are putting\n"
+	.string "together a tour of Contest Halls.\p"
+	.string "Altaria is ready for our first show,\n"
+	.string "a Cuteness Contest here in Lilycove.\p"
+	.string "Place ahead of Lisia and you can\n"
+	.string "join her for the finale in Hearthome.\p"
+	.string "Would you like to enter?$"
+
+SE_LisiaTour_Text_JuanHearthome:
+	.string "Juan: You placed ahead of Lisia!\n"
+	.string "She'll meet you at the Contest Hall\l"
+	.string "in Hearthome City.$"
+
+SE_LisiaTour_Text_JuanAfter:
+	.string "Juan: Word of your performance\n"
+	.string "in Hearthome reached me here.\p"
+	.string "I hope you'll give the audience in\n"
+	.string "Lilycove an encore someday.$"

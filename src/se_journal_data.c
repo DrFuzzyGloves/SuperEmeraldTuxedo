@@ -435,6 +435,31 @@ static void Side_Plates(struct JournalBuilder *b)
         SET(e, "SINNOH · CELESTIC TOWN", "Cynthia asked you to gather all\nseventeen Plates. They are scattered\nall over Sinnoh.");
 }
 
+static void Side_LisiaTour(struct JournalBuilder *b)
+{
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+        return;
+
+    struct JournalEntry *e = Add(b, JOURNAL_SECTION_SIDE, COMPOUND_STRING("Lisia's Contest Tour"));
+    if (e == NULL)
+        return;
+
+    if (FlagGet(FLAG_SE_LISIA_TOUR_DONE))
+    {
+        SET(e, "SINNOH · HEARTHOME CITY", "You won the finale of Lisia's\nCuteness Contest tour.");
+        e->status = JOURNAL_STATUS_DONE;
+    }
+    else if (FlagGet(FLAG_SE_LISIA_TOUR_LILYCOVE))
+    {
+        SET(e, "SINNOH · HEARTHOME CITY", "Speak to Lisia at the Contest Hall\nand win the tour's finale.");
+    }
+    else
+    {
+        SET(e, "HOENN · LILYCOVE CITY", "Ask Juan at the Contest Hall\nand place ahead of Lisia.");
+        e->status = JOURNAL_STATUS_DISCOVERED;
+    }
+}
+
 static void Side_CoronetInvestigation(struct JournalBuilder *b)
 {
     if (!FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED) || !IsGalacticCaseClosed())
@@ -750,6 +775,7 @@ u32 SE_Journal_Build(struct JournalEntry *entries, u32 max)
     SE_Journal_BuildHelp(&b);
     SE_Journal_BuildActivities(&b);
     Side_CoronetInvestigation(&b);
+    Side_LisiaTour(&b);
     Side_Plates(&b);
     BuildLegendCounters(&b);
     BuildLegendaryJournal(&b);

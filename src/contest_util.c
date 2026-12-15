@@ -2657,6 +2657,7 @@ bool8 IsContestWithRSPlayer(void)
 
 void ClearLinkContestFlags(void)
 {
+    SE_ClearLisiaTourContest();
     gLinkContestFlags = 0;
 }
 
