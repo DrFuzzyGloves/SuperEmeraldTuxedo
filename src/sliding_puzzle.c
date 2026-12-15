@@ -108,6 +108,7 @@ static const u16 sCursorTiles_Pal[] = INCGFX_U16("graphics/sliding_puzzle/cursor
 
 #define TAG_CURSOR    244
 #define GFXTAG_TILES  245
+#define PUZZLE_PIECE_BYTES (32 * 32 / 2) // One 32x32 4bpp sprite.
 
 static const struct SpritePalette sSpritePalettes_CursorTiles[] =
 {
@@ -121,7 +122,7 @@ static const struct SpritePalette sSpritePalettes_CursorTiles[] =
 static const struct CompressedSpriteSheet sSpriteSheet_Cursor =
 {
     .data = sCursor_Gfx,
-    .size = 0x400,
+    .size = PUZZLE_PIECE_BYTES,
     .tag = TAG_CURSOR,
 };
 
@@ -137,7 +138,7 @@ static const struct OamData sOamData_Cursor =
     .matrixNum = 0,
     .size = SPRITE_SIZE(32x32),
     .tileNum = 0,
-    .priority = 2,
+    .priority = 1,
     .paletteNum = 0,
     .affineParam = 0,
 };
@@ -401,6 +402,7 @@ enum
 {
     INSTRUCTION_NO_SELECTION,
     INSTRUCTION_PICK_UP,
+    INSTRUCTION_FIXED,
     INSTRUCTION_PLACE,
     INSTRUCTION_SWAP,
     INSTRUCTION_ROTATE,
@@ -409,6 +411,7 @@ enum
 
 static const u8 sText_MoveQuit[]            = _("{DPAD_NONE} Move {B_BUTTON} Quit");
 static const u8 sText_MovePickUpQuit[]      = _("{DPAD_NONE} Move {A_BUTTON} Pick Up {B_BUTTON} Quit");
+static const u8 sText_MoveFixedQuit[]       = _("{DPAD_NONE} Move   Fixed Piece   {B_BUTTON} Quit");
 static const u8 sText_MovePlaceRotateQuit[] = _("{DPAD_NONE} Move {A_BUTTON} Place {L_BUTTON}{R_BUTTON} Rotate {B_BUTTON} Quit");
 static const u8 sText_MoveSwapRotateQuit[]  = _("{DPAD_NONE} Move {A_BUTTON} Swap {L_BUTTON}{R_BUTTON} Rotate {B_BUTTON} Quit");
 static const u8 sText_MoveRotateQuit[]      = _("{DPAD_NONE} Move {L_BUTTON}{R_BUTTON} Rotate {B_BUTTON} Quit");
@@ -418,6 +421,7 @@ static const u8 *const sInstructions[] =
 {
     [INSTRUCTION_NO_SELECTION] = sText_MoveQuit,
     [INSTRUCTION_PICK_UP]      = sText_MovePickUpQuit,
+    [INSTRUCTION_FIXED]        = sText_MoveFixedQuit,
     [INSTRUCTION_PLACE]        = sText_MovePlaceRotateQuit,
     [INSTRUCTION_SWAP]         = sText_MoveSwapRotateQuit,
     [INSTRUCTION_ROTATE]       = sText_MoveRotateQuit,
@@ -566,7 +570,10 @@ static void Task_SlidingPuzzle_HandleInput(u8 taskId)
     }
 
     if (JOY_NEW(B_BUTTON))
+    {
         ExitSlidingPuzzle(taskId);
+        return;
+    }
     else if (JOY_NEW(DPAD_LEFT))
         MoveCursor(-1,  0);
     else if (JOY_NEW(DPAD_RIGHT))
@@ -587,7 +594,7 @@ static void Task_SlidingPuzzle_HandleInput(u8 taskId)
         }
         else
         {
-            DrawInstructionsBar(INSTRUCTION_NO_SELECTION);
+            DrawInstructionsBar(CursorIsOnImmovableTile() ? INSTRUCTION_FIXED : INSTRUCTION_NO_SELECTION);
         }
     }
     else
@@ -610,10 +617,13 @@ static void Task_SlidingPuzzle_HandleInput(u8 taskId)
                 PlaceTile();
         }
 
-        if (JOY_NEW(L_BUTTON))
-            RotateTile(ROTATE_ANTICLOCKWISE);
-        else if (JOY_NEW(R_BUTTON))
-            RotateTile(ROTATE_CLOCKWISE);
+        if (sSlidingPuzzle->heldTile != __)
+        {
+            if (JOY_NEW(L_BUTTON))
+                RotateTile(ROTATE_ANTICLOCKWISE);
+            else if (JOY_NEW(R_BUTTON))
+                RotateTile(ROTATE_CLOCKWISE);
+        }
     }
 }
 
@@ -822,16 +832,24 @@ static bool32 CursorIsOnImmovableTile(void)
     return FALSE;
 }
 
+static void SetTileHeld(u8 spriteId, bool32 held)
+{
+    struct Sprite *sprite = &gSprites[spriteId];
+    sprite->subpriority = held ? 0 : 2;
+    sprite->oam.affineMode = held ? ST_OAM_AFFINE_DOUBLE : ST_OAM_AFFINE_NORMAL;
+    CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
+}
+
 static void SelectTile(void)
 {
     struct Sprite *cursor = &gSprites[sSlidingPuzzle->cursorSpriteId];
 
     u8 tile = sSlidingPuzzle->heldTile;
     if (tile != __)
-        gSprites[tile].subpriority = 2;
+        SetTileHeld(tile, FALSE);
 
     sSlidingPuzzle->heldTile = sSlidingPuzzle->tiles[cursor->sRow][cursor->sCol];
-    gSprites[sSlidingPuzzle->heldTile].subpriority = 0;
+    SetTileHeld(sSlidingPuzzle->heldTile, TRUE);
 
     sSlidingPuzzle->tiles[cursor->sRow][cursor->sCol] = tile;
 
@@ -845,7 +863,7 @@ static void PlaceTile(void)
     struct Sprite *cursor = &gSprites[sSlidingPuzzle->cursorSpriteId];
 
     sSlidingPuzzle->tiles[cursor->sRow][cursor->sCol] = sSlidingPuzzle->heldTile;
-    gSprites[sSlidingPuzzle->heldTile].subpriority = 2;
+    SetTileHeld(sSlidingPuzzle->heldTile, FALSE);
 
     sSlidingPuzzle->heldTile = __;
 
@@ -884,19 +902,26 @@ static void RotateTile(u8 rotDir)
 
 static void CheckForSolution(void)
 {
-    u8 row, col;
-    for (row = 0; row < NUM_SLIDING_PUZZLE_ROWS; row++)
-    {
-        for (col = 0; col < NUM_SLIDING_PUZZLE_COLS; col++)
-        {
-            struct Sprite *tile = &gSprites[sSlidingPuzzle->tiles[row][col]];
-            u8 tileId = sPuzzleLayouts[SLIDING_PUZZLE_SOLVED][row][col];
+    sSlidingPuzzle->solved = FALSE;
+    if (sSlidingPuzzle->heldTile != __)
+        return;
 
-            if (tile->sTileId != tileId || tile->sOrientation != ORIENTATION_0)
+    for (u8 row = 0; row < NUM_SLIDING_PUZZLE_ROWS; row++)
+    {
+        for (u8 col = 0; col < NUM_SLIDING_PUZZLE_COLS; col++)
+        {
+            u8 spriteId = sSlidingPuzzle->tiles[row][col];
+            u8 tileId = sPuzzleLayouts[SLIDING_PUZZLE_SOLVED][row][col];
+            if (spriteId == __)
             {
-                sSlidingPuzzle->solved = FALSE;
-                return;
+                if (tileId != __)
+                    return;
+                continue;
             }
+
+            const struct Sprite *tile = &gSprites[spriteId];
+            if (tile->sTileId != tileId || tile->sOrientation != ORIENTATION_0)
+                return;
         }
     }
 

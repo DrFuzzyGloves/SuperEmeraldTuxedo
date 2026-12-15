@@ -90,6 +90,7 @@ Route39_Text_Miltank::
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Miltank:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Mooo!$"
 
 SE_J_Route39_hns_Route39_EventScript_Item_TM::
+	finditem ITEM_TM60
 	end
 
 Route39_EventScript_Jamie::

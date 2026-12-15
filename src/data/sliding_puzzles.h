@@ -1,14 +1,14 @@
-static const u32 sKabutoPuzzle_Gfx[]     = INCGFX_U32("graphics/sliding_puzzle/puzzles/kabuto/tiles.png", ".4bpp.smol");
-static const u32 sOmanytePuzzle_Gfx[]    = INCGFX_U32("graphics/sliding_puzzle/puzzles/omanyte/tiles.png", ".4bpp.smol");
-static const u32 sAerodactylPuzzle_Gfx[] = INCGFX_U32("graphics/sliding_puzzle/puzzles/aerodactyl/tiles.png", ".4bpp.smol");
-static const u32 sHoOhPuzzle_Gfx[]       = INCGFX_U32("graphics/sliding_puzzle/puzzles/ho_oh/tiles.png", ".4bpp.smol");
+static const u32 sKabutoPuzzle_Gfx[]     = INCGFX_U32("graphics/sliding_puzzle/puzzles/kabuto/tiles.png", ".4bpp.smol", "-mwidth 4 -mheight 4");
+static const u32 sOmanytePuzzle_Gfx[]    = INCGFX_U32("graphics/sliding_puzzle/puzzles/omanyte/tiles.png", ".4bpp.smol", "-mwidth 4 -mheight 4");
+static const u32 sAerodactylPuzzle_Gfx[] = INCGFX_U32("graphics/sliding_puzzle/puzzles/aerodactyl/tiles.png", ".4bpp.smol", "-mwidth 4 -mheight 4");
+static const u32 sHoOhPuzzle_Gfx[]       = INCGFX_U32("graphics/sliding_puzzle/puzzles/ho_oh/tiles.png", ".4bpp.smol", "-mwidth 4 -mheight 4");
 
 static const struct CompressedSpriteSheet sSpriteSheet_Tiles[SLIDING_PUZZLE_COUNT] =
 {
-    [SLIDING_PUZZLE_KABUTO]     = {sKabutoPuzzle_Gfx,     0x400 * 16, GFXTAG_TILES},
-    [SLIDING_PUZZLE_OMANYTE]    = {sOmanytePuzzle_Gfx,    0x400 * 16, GFXTAG_TILES},
-    [SLIDING_PUZZLE_AERODACTYL] = {sAerodactylPuzzle_Gfx, 0x400 * 16, GFXTAG_TILES},
-    [SLIDING_PUZZLE_HO_OH]      = {sHoOhPuzzle_Gfx,       0x400 * 16, GFXTAG_TILES},
+    [SLIDING_PUZZLE_KABUTO]     = {sKabutoPuzzle_Gfx,     PUZZLE_PIECE_BYTES * 16, GFXTAG_TILES},
+    [SLIDING_PUZZLE_OMANYTE]    = {sOmanytePuzzle_Gfx,    PUZZLE_PIECE_BYTES * 16, GFXTAG_TILES},
+    [SLIDING_PUZZLE_AERODACTYL] = {sAerodactylPuzzle_Gfx, PUZZLE_PIECE_BYTES * 16, GFXTAG_TILES},
+    [SLIDING_PUZZLE_HO_OH]      = {sHoOhPuzzle_Gfx,       PUZZLE_PIECE_BYTES * 16, GFXTAG_TILES},
     [SLIDING_PUZZLE_SOLVED]     = {},
 };
 
