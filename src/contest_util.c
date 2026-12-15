@@ -1917,8 +1917,7 @@ void TryEnterContestMon(void)
 {
     u8 eligibility = GetContestEntryEligibility(&gParties[B_TRAINER_PLAYER][gContestMonPartyIndex]);
 
-    // Nonzero eligibility can still be non-eligibile, if mon is fainted or egg
-    if (eligibility)
+    if (eligibility == CAN_ENTER_CONTEST_EQUAL_RANK || eligibility == CAN_ENTER_CONTEST_HIGH_RANK)
     {
         SetContestants(gSpecialVar_ContestCategory, gSpecialVar_ContestRank);
         CalculateRound1Points(gSpecialVar_ContestCategory);

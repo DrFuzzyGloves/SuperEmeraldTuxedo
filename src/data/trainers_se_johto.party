@@ -2445,20 +2445,20 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_SE_DREAMER_ALICE ===
 Name: Alice
-Class: Dreamer
+Class: Fairy Tale Girl
 Pic: SE Dreamer
 Gender: Female
 Music: Female
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Munna
+Mawile
 Level: 33
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
-- Psybeam
-- Yawn
-- Moonlight
-- Hypnosis
+- Fairy Wind
+- Bite
+- Iron Head
+- Sweet Scent
 
 Jigglypuff
 Level: 33
@@ -2503,33 +2503,33 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_SE_DREAMER_STELLA ===
 Name: Stella
-Class: Dreamer
+Class: Fairy Tale Girl
 Pic: SE Dreamer
 Gender: Female
 Music: Female
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Munna
+Azumarill
 Level: 35
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
-- Psybeam
-- Hypnosis
-- Moonlight
-- Dream Eater
+- Play Rough
+- Aqua Tail
+- Aqua Ring
+- Defense Curl
 
-Spoink
+Gardevoir
 Level: 35
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
-- Psybeam
-- Rest
-- Snore
-- Magic Coat
+- Draining Kiss
+- Psychic
+- Wish
+- Calm Mind
 
 
 === TRAINER_SE_DREAMER_LUCY ===
 Name: Lucy
-Class: Dreamer
+Class: Fairy Tale Girl
 Pic: SE Dreamer
 Gender: Female
 Music: Female
@@ -2542,15 +2542,15 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Sing
 - Peck
 - Round
-- Fairy Wind
+- Disarming Voice
 
-Lunatone
+Marill
 Level: 22
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Hypnosis
-- Confusion
-- Rock Throw
-- Cosmic Power
+- Aqua Tail
+- Play Rough
+- Bubble Beam
+- Rollout
 
 Kirlia
 Level: 23
@@ -2562,7 +2562,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_SE_DREAMER_IVY ===
 Name: Ivy
-Class: Dreamer
+Class: Fairy Tale Girl
 Pic: SE Dreamer
 Gender: Female
 Music: Female
@@ -2580,30 +2580,30 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Togetic
 Level: 53
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Dazzling Gleam
-- Air Slash
+- Fairy Wind
+- Air Cutter
 - Yawn
 - Wish
 
-Jumpluff
+Azumarill
 Level: 52
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Sleep Powder
-- Acrobatics
-- Leech Seed
-- Cotton Spore
+- Play Rough
+- Aqua Tail
+- Double-Edge
+- Aqua Ring
 
-Xatu
+Granbull
 Level: 53
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Future Sight
-- Air Slash
-- Psychic
-- Calm Mind
+- Play Rough
+- Crunch
+- Ice Fang
+- Charm
 
 === TRAINER_SE_DREAMER_CLARA ===
 Name: Clara
-Class: Dreamer
+Class: Fairy Tale Girl
 Pic: SE Dreamer
 Gender: Female
 Music: Female
@@ -2616,27 +2616,27 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Hypnosis
 - Air Slash
 - Extrasensory
-- Moonblast
+- Roost
 
-Misdreavus
+Wigglytuff
 Level: 53
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Hex
-- Confuse Ray
-- Psybeam
-- Pain Split
+- Play Rough
+- Hyper Voice
+- Rest
+- Sleep Talk
 
-Jynx
+Togekiss
 Level: 54
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Lovely Kiss
-- Ice Beam
-- Psychic
-- Dream Eater
+- Fairy Wind
+- Air Slash
+- Aura Sphere
+- Yawn
 
 === TRAINER_SE_DREAMER_BELLE ===
 Name: Belle
-Class: Dreamer
+Class: Fairy Tale Girl
 Pic: SE Dreamer
 Gender: Female
 Music: Female
@@ -2656,20 +2656,20 @@ Level: 54
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Sing
 - Hyper Voice
-- Dazzling Gleam
-- Wish
+- Play Rough
+- Charm
 
-Hypno
+Mr. Mime
 Level: 54
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Hypnosis
+- Dazzling Gleam
 - Psychic
-- Dream Eater
-- Nasty Plot
+- Encore
+- Reflect
 
 === TRAINER_SE_DREAMER_SELENE ===
 Name: Selene
-Class: Dreamer
+Class: Fairy Tale Girl
 Pic: SE Dreamer
 Gender: Female
 Music: Female
@@ -2692,50 +2692,50 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Encore
 - Reflect
 
-Slowbro
+Clefairy
 Level: 55
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Yawn
-- Psychic
-- Surf
-- Slack Off
+- Disarming Voice
+- Moonlight
+- Cosmic Power
+- Stored Power
 
 === TRAINER_SE_DREAMER_MELODY ===
 Name: Melody
-Class: Dreamer
+Class: Fairy Tale Girl
 Pic: SE Dreamer
 Gender: Female
 Music: Female
 Double Battle: No
 AI: Check Bad Move / Try To Faint
 
-Hypno
+Ribombee
 Level: 57
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Hypnosis
-- Psychic
-- Dream Eater
-- Calm Mind
+- Pollen Puff
+- Dazzling Gleam
+- Stun Spore
+- Quiver Dance
 
-Xatu
+Shiinotic
 Level: 57
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Future Sight
-- Air Slash
-- Psychic
-- Roost
+- Moonblast
+- Giga Drain
+- Spore
+- Strength Sap
 
-Slowking
+Comfey
 Level: 58
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Yawn
-- Psychic
-- Scald
-- Slack Off
+- Draining Kiss
+- Giga Drain
+- Synthesis
+- Calm Mind
 
 === TRAINER_SE_DREAMER_NINA ===
 Name: Nina
-Class: Dreamer
+Class: Fairy Tale Girl
 Pic: SE Dreamer
 Gender: Female
 Music: Female
@@ -2746,17 +2746,17 @@ Drifblim
 Level: 71
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Shadow Ball
-- Air Slash
+- Air Cutter
 - Will-O-Wisp
 - Baton Pass
 
-Chimecho
+Mr. Mime
 Level: 71
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Extrasensory
-- Heal Bell
-- Yawn
+- Psychic
 - Dazzling Gleam
+- Light Screen
+- Reflect
 
 Clefable
 Level: 71
@@ -2770,13 +2770,13 @@ Togekiss
 Level: 72
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Air Slash
-- Dazzling Gleam
+- Fairy Wind
 - Aura Sphere
 - Roost
 
 === TRAINER_SE_DREAMER_AURORA ===
 Name: Aurora
-Class: Dreamer
+Class: Fairy Tale Girl
 Pic: SE Dreamer
 Gender: Female
 Music: Female
@@ -2788,16 +2788,16 @@ Level: 71
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Shadow Ball
 - Mystical Fire
-- Dazzling Gleam
-- Nasty Plot
+- Power Gem
+- Calm Mind
 
-Bronzong
+Azumarill
 Level: 71
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Hypnosis
-- Gyro Ball
-- Extrasensory
-- Trick Room
+- Play Rough
+- Waterfall
+- Ice Punch
+- Knock Off
 
 Gardevoir
 Level: 72

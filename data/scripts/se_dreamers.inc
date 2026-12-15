@@ -1,6 +1,5 @@
-@ Super Emerald: the Dreamer trainer class (AUDIT pass 60), from the user's sprites. Dreamer Alice on
-@ Route 120, and the Mysterious Sisters (Hex Maniac Luna and Dreamer Stella) on Mt. Pyre's slope, a
-@ two-trainer double battle started by talking to either of them.
+@ Fairy Tale Girl Alice on Route 120 and the Mysterious Sisters on Mt. Pyre.
+@ Talk to either Hex Maniac Luna or Fairy Tale Girl Stella to start their Double Battle.
 
 SE_EventScript_DreamerAlice::
 	trainerbattle_single TRAINER_SE_DREAMER_ALICE, SE_Text_AliceIntro, SE_Text_AliceDefeat
@@ -43,7 +42,8 @@ SE_Text_SistersIntro:
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Luna:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hehehe… The spirits of the\n"
 	.string "mountain told us you would come.\p"
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Stella:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} And I saw you in my dream\n"
-	.string "last night! We are sisters, you see.$"
+	.string "last night! We are the\l"
+	.string "Mysterious Sisters!$"
 
 SE_Text_SistersIntro2:
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Luna:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Shall we see whose dream\n"
@@ -65,7 +65,7 @@ SE_Text_SistersAfter:
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Stella:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Except how you beat us.\n"
 	.string "I'll dream about that tonight!$"
 
-@ More Dreamers across the regions (AUDIT pass 63), themed on sleep, dreams and the moon.
+@ Fairy Tale Girls across the regions, themed on sleep, dreams and the moon.
 
 SE_EventScript_DreamerLucy::
 	trainerbattle_single TRAINER_SE_DREAMER_LUCY, SE_Text_LucyIntro, SE_Text_LucyDefeat
@@ -157,9 +157,9 @@ SE_EventScript_DreamerMelody::
 	end
 
 SE_Text_MelodyIntro:
-	.string "A Hypno once lured a girl into\n"
-	.string "Berry Forest. I dream of it…\p"
-	.string "But my Hypno is a good one!$"
+	.string "At night, Shiinotic light up\n"
+	.string "Berry Forest like lanterns.\p"
+	.string "Mine can light up a battle too!$"
 
 SE_Text_MelodyDefeat:
 	.string "My dream broke into pieces…$"
