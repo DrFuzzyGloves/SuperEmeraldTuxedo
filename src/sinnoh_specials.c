@@ -151,11 +151,15 @@ void SinnohNewsPressPick(void)
         return;
     }
 
-    for (u32 i = 1; i <= HOENN_DEX_COUNT; i++)
+    for (u32 i = 1; i < HOENN_DEX_COUNT; i++)
     {
-        u16 nat = HoennToNationalOrder(i);
-        if (GetSetPokedexFlag(nat, FLAG_GET_SEEN))
-            seen[count++] = NationalPokedexNumToSpecies(nat);
+        enum NationalDexOrder nat = HoennToNationalOrder(i);
+        if (nat == NATIONAL_DEX_NONE || !GetSetPokedexFlag(nat, FLAG_GET_SEEN))
+            continue;
+
+        enum Species candidate = NationalPokedexNumToSpecies(nat);
+        if (candidate != SPECIES_NONE)
+            seen[count++] = candidate;
     }
     if (count == 0)
         species = SPECIES_BIDOOF;
