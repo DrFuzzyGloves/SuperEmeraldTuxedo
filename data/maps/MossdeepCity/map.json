@@ -259,7 +259,6 @@
     },
     {
       "local_id": "LOCALID_SE_MOSSDEEP_RIVAL",
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_VAR_0",
       "x": 21,
       "y": 12,

@@ -619,7 +619,6 @@
       "flag": "FLAG_SE_LEG_XERNEAS"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SE_DREAMER",
       "x": 28,
       "y": 41,
