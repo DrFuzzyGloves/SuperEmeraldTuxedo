@@ -751,3 +751,5 @@ gSpecials::
 	def_special SE_StartLisiaTourContest
 	def_special SE_IsLisiaTourContest
 	def_special SE_FinishLisiaTourContest
+
+	def_special SE_StartSinnohRoamer

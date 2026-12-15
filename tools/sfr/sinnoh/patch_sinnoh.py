@@ -133,7 +133,7 @@ for d in sorted(os.listdir(ours('data/maps'))):
     t = re.sub(r'setwildbattle SPECIES_(\w+), \d+', lambda mm: 'setwildbattle SPECIES_%s, %d' % (mm.group(1), LV[mm.group(1)]) if mm.group(1) in LV else mm.group(0), t)
     if t != s: write(p, t)
 
-# Mesprit and Cresselia roamed in the Sinnoh repo; here they wait in their caves
+# Mesprit and Cresselia start roaming at their original encounters.
 for m, sp, scr in (('LakeVerity_Cavern', 'MESPRIT', 'SE_S_LakeVerity_Cavern_LakeVerity_Cavern_EventScript_SNMESPRIT'),
                    ('FullmoonIsland_Forest', 'CRESSELIA', 'SE_S_FullmoonIsland_Forest_FullmoonIsland_Forest_EventScript_SNCRESSELIA')):
     j = load(m); o = obj(j, 'OBJ_EVENT_GFX_SINNOH_MON_' + sp); o['script'] = 'SE_EventScript_Static' + sp.capitalize(); save(m, j)
@@ -146,6 +146,8 @@ for sp in ('REGICE', 'REGIROCK', 'REGISTEEL', 'REGIGIGAS', 'UXIE', 'AZELF', 'MES
     hide = 'FLAG_SN_HIDE_' + sp
     if hide + ' ' not in flags: continue
     out += ['\tclearflag %s' % hide, '\tcall_if_set %s, SE_EventScript_SinnohHide_%s' % (done, sp)]
+    if sp in ('MESPRIT', 'CRESSELIA'):
+        out.append('\tcall_if_set FLAG_SE_%s_ROAMING, SE_EventScript_SinnohHide_%s' % (sp, sp))
 # the Griseous Orb lies in Giratina's room once Giratina is gone
 out += ['\tsetflag FLAG_SN_HIDE_GRISEOUS',
         '\tcall_if_set FLAG_SN_DONE_GIRATINA, SE_EventScript_SinnohShow_GRISEOUS']
@@ -159,18 +161,7 @@ for sp in ('REGICE', 'REGIROCK', 'REGISTEEL', 'REGIGIGAS', 'UXIE', 'AZELF', 'MES
            'HEATRAN', 'GIRATINA', 'SHAYMIN', 'DIALGA', 'PALKIA', 'DRIFLOON'):
     if 'FLAG_SN_HIDE_%s ' % sp in flags:
         out += ['', 'SE_EventScript_SinnohHide_%s::' % sp, '\tsetflag FLAG_SN_HIDE_%s' % sp, '\treturn']
-for sp in ('MESPRIT', 'CRESSELIA'):
-    out += ['', 'SE_EventScript_Static%s::' % sp.capitalize(), '\tlock', '\tfaceplayer', '\twaitse',
-            '\tplaymoncry SPECIES_%s, CRY_MODE_ENCOUNTER' % sp, '\tdelay 40', '\twaitmoncry',
-            '\tsetwildbattle SPECIES_%s, 65' % sp, '\tsetflag FLAG_SYS_CTRL_OBJ_DELETE',
-            '\tspecial BattleSetup_StartLegendaryBattle', '\twaitstate', '\tclearflag FLAG_SYS_CTRL_OBJ_DELETE',
-            '\tspecialvar VAR_RESULT, GetBattleOutcome',
-            '\tgoto_if_eq VAR_RESULT, B_OUTCOME_RAN, SE_EventScript_Static%sRan' % sp.capitalize(),
-            '\tgoto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SE_EventScript_Static%sRan' % sp.capitalize(),
-            '\tsetflag FLAG_SE_DONE_%s' % sp, '\tsetflag FLAG_SN_HIDE_%s' % sp,
-            '\tgoto Common_EventScript_RemoveStaticPokemon', '',
-            'SE_EventScript_Static%sRan::' % sp.capitalize(), '\tsetvar VAR_0x8004, SPECIES_%s' % sp,
-            '\tgoto Common_EventScript_LegendaryFlewAway']
+out += ['', '.include "data/scripts/se_sinnoh_roamers.inc"']
 write(ours('data/scripts/se_sinnoh_legendaries.inc'), '\n'.join(out) + '\n')
 print('patched')
 

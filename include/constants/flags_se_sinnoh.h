@@ -31,6 +31,8 @@
 #define FLAG_SE_HIDE_CORONET_CYNTHIA         0x3233
 #define FLAG_SE_PLATES_STARTED               0x3234 // Cynthia asked for the 17 Plates (gave the Pixie Plate)
 #define FLAG_SE_PLATES_REWARD                0x3235 // the Plates resonated in the Hall of Origin
+#define FLAG_SE_MESPRIT_ROAMING              0x3236
+#define FLAG_SE_CRESSELIA_ROAMING            0x3237
 // Navel Rock (Mystic Ticket): Solgaleo at the summit, Lunala in the lower chamber. New flags, so saves that
 // already finished the old Ho-Oh/Lugia encounters there still meet both.
 #define FLAG_SE_CAUGHT_SOLGALEO              0x3208

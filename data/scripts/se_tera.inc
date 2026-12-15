@@ -1,6 +1,6 @@
 @ Super Emerald: Terastallization in Johto (AUDIT pass 44)
 @ - Safari Zone gate: Geeta, Paldea's Champion, explains Terastallization, gives the Tera Orb and battles
-@   with a basic team (no whiteout: a loss lets the player try again). Once she is beaten she moves on.
+@   with a basic team (no whiteout: a loss lets the player try again). After her Route 26 rematch, she returns to study Paradox Pokémon.
 @ - Blackthorn City (after the Safari): a talk by the Dragon's Den. Route 26 (after the Safari, before Victory
 @   Road): her stronger team. Her objects: FLAG_SE_TOBJ_* (SE_TERA_IsObjectHidden).
 @ - Safari Zone gate (with the Tera Orb): a researcher changes a Pokémon's Tera Type for 10 Tera Shards
@@ -10,6 +10,7 @@ SE_TERA_EventScript_GeetaSafari::
 	lock
 	faceplayer
 	textcolor NPC_TEXT_COLOR_FEMALE
+	goto_if_set FLAG_SE_TERA_GEETA_REMATCH, SE_TERA_EventScript_ParadoxResearch
 	goto_if_set FLAG_SE_TERA_GEETA_LOST, SE_TERA_EventScript_GeetaAgain
 	checkitem ITEM_TERA_ORB
 	goto_if_eq VAR_RESULT, TRUE, SE_TERA_EventScript_GeetaAskBattle
@@ -78,6 +79,9 @@ SE_TERA_EventScript_GeetaRoute26::
 	trainerbattle_no_intro TRAINER_SE_GEETA_ROUTE26, SE_TERA_Text_GeetaRoute26Defeat
 	setflag FLAG_SE_TERA_GEETA_REMATCH
 	msgbox SE_TERA_Text_GeetaRoute26Won
+	msgbox SE_TERA_Text_ParadoxReturn
+	closemessage
+	removeobject VAR_LAST_TALKED
 	release
 	end
 
@@ -406,3 +410,5 @@ SE_TERA_Text_TypeSteel:
 	.string "Steel$"
 SE_TERA_Text_TypeFairy:
 	.string "Fairy$"
+
+.include "data/scripts/se_paradox_research.inc"

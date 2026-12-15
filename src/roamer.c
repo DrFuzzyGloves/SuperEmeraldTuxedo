@@ -1,7 +1,10 @@
 #include "global.h"
 #include "event_data.h"
 #include "ow_abilities.h"
+#include "overworld.h"
 #include "pokemon.h"
+#include "pokedex.h"
+#include "constants/region_map_sections.h"
 #include "random.h"
 #include "roamer.h"
 #include "regions.h"
@@ -23,7 +26,9 @@ struct Roamer *GetRoamer(u32 index)
 {
     if (index < ROAMER_COUNT_SAVE1)
         return &gSaveBlock1Ptr->roamer[index];
-    return &gSaveBlock1Ptr->roamerExt[index - ROAMER_COUNT_SAVE1];
+    if (index < LEGACY_ROAMER_COUNT)
+        return &gSaveBlock1Ptr->roamerExt[index - ROAMER_COUNT_SAVE1];
+    return &gSaveBlock3Ptr->sinnohRoamers[index - LEGACY_ROAMER_COUNT];
 }
 EWRAM_DATA static u8 sLocationHistory[ROAMER_COUNT][3][2] = {0};
 EWRAM_DATA static u8 sRoamerLocation[ROAMER_COUNT][2] = {0};
@@ -123,10 +128,44 @@ static const u8 sRoamerLocationsJohto[][6] =
     { ___, ___, ___, ___, ___, ___ },
 };
 
+// Early Sinnoh routes with grass encounters, all in the same map group.
+static const u8 sRoamerLocationsSinnoh[][6] =
+{
+    { MAP_NUM(MAP_ROUTE201_SINNOH), MAP_NUM(MAP_ROUTE202_SINNOH), MAP_NUM(MAP_ROUTE203_SINNOH), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE202_SINNOH), MAP_NUM(MAP_ROUTE201_SINNOH), MAP_NUM(MAP_ROUTE203_SINNOH), MAP_NUM(MAP_ROUTE204_SINNOH), ___, ___ },
+    { MAP_NUM(MAP_ROUTE203_SINNOH), MAP_NUM(MAP_ROUTE202_SINNOH), MAP_NUM(MAP_ROUTE204_SINNOH), MAP_NUM(MAP_ROUTE207_SINNOH), ___, ___ },
+    { MAP_NUM(MAP_ROUTE204_SINNOH), MAP_NUM(MAP_ROUTE202_SINNOH), MAP_NUM(MAP_ROUTE203_SINNOH), MAP_NUM(MAP_ROUTE205_SOUTH_SINNOH), ___, ___ },
+    { MAP_NUM(MAP_ROUTE205_SOUTH_SINNOH), MAP_NUM(MAP_ROUTE204_SINNOH), MAP_NUM(MAP_ROUTE203_SINNOH), ___, ___, ___ },
+    { MAP_NUM(MAP_ROUTE207_SINNOH), MAP_NUM(MAP_ROUTE203_SINNOH), MAP_NUM(MAP_ROUTE204_SINNOH), ___, ___, ___ },
+};
+
+static const struct
+{
+    enum Species species;
+    u16 roamingFlag;
+    u16 doneFlag;
+} sSinnohRoamers[SINNOH_ROAMER_COUNT] =
+{
+    { SPECIES_MESPRIT, FLAG_SE_MESPRIT_ROAMING, FLAG_SE_DONE_MESPRIT },
+    { SPECIES_CRESSELIA, FLAG_SE_CRESSELIA_ROAMING, FLAG_SE_DONE_CRESSELIA },
+};
+
+bool32 IsRoamerActive(u32 index)
+{
+    if (index >= LEGACY_ROAMER_COUNT)
+    {
+        u32 slot = index - LEGACY_ROAMER_COUNT;
+        // The extra SaveBlock3 bytes were unused in older saves.
+        return FlagGet(sSinnohRoamers[slot].roamingFlag) && !FlagGet(sSinnohRoamers[slot].doneFlag)
+            && ROAMER(index)->active && ROAMER(index)->species == sSinnohRoamers[slot].species;
+    }
+    return ROAMER(index)->active;
+}
+
 #undef ___
 #define NUM_LOCATIONS_PER_SET (ARRAY_COUNT(sRoamerLocations[0]))
 
-static bool32 IsKantoRoamer(u32 index)
+static bool32 IsJohtoRoamer(u32 index)
 {
     enum Species species = ROAMER(index)->species;
     return species == SPECIES_RAIKOU || species == SPECIES_ENTEI || species == SPECIES_SUICUNE;
@@ -135,17 +174,23 @@ static bool32 IsKantoRoamer(u32 index)
 // Super Emerald: Johto comes before Kanto now, so the beasts roam Johto
 static const u8 (*RoamerTable(u32 index))[6]
 {
-    return IsKantoRoamer(index) ? sRoamerLocationsJohto : sRoamerLocations;
+    if (index >= LEGACY_ROAMER_COUNT)
+        return sRoamerLocationsSinnoh;
+    return IsJohtoRoamer(index) ? sRoamerLocationsJohto : sRoamerLocations;
 }
 
 static u32 RoamerNumSets(u32 index)
 {
-    return IsKantoRoamer(index) ? ARRAY_COUNT(sRoamerLocationsJohto) - 1 : ARRAY_COUNT(sRoamerLocations) - 1;
+    if (index >= LEGACY_ROAMER_COUNT)
+        return ARRAY_COUNT(sRoamerLocationsSinnoh);
+    return IsJohtoRoamer(index) ? ARRAY_COUNT(sRoamerLocationsJohto) - 1 : ARRAY_COUNT(sRoamerLocations) - 1;
 }
 
 static u8 RoamerMapGroup(u32 index)
 {
-    return IsKantoRoamer(index) ? MAP_GROUP(MAP_ROUTE29_HNS) : ROAMER_MAP_GROUP;
+    if (index >= LEGACY_ROAMER_COUNT)
+        return MAP_GROUP(MAP_ROUTE201_SINNOH);
+    return IsJohtoRoamer(index) ? MAP_GROUP(MAP_ROUTE29_HNS) : ROAMER_MAP_GROUP;
 }
 
 void DeactivateAllRoamers(void)
@@ -210,31 +255,55 @@ static void CreateInitialRoamerMon(u8 index, enum Species species, u8 level)
     sRoamerLocation[index][MAP_NUM] = RoamerTable(index)[Random() % RoamerNumSets(index)][0];
 }
 
-static u8 GetFirstInactiveRoamerIndex(void)
-{
-    u32 i;
-
-    for (i = 0; i < ROAMER_COUNT; i++)
-    {
-        if (!ROAMER(i)->active)
-            return i;
-    }
-    return ROAMER_COUNT;
-}
-
 bool8 TryAddRoamer(enum Species species, u8 level)
 {
-    u8 index = GetFirstInactiveRoamerIndex();
-
-    if (index < ROAMER_COUNT)
+    for (u32 index = 0; index < LEGACY_ROAMER_COUNT; index++)
     {
-        // Create the roamer and stop searching
-        CreateInitialRoamerMon(index, species, level);
-        return TRUE;
+        if (!IsRoamerActive(index))
+        {
+            CreateInitialRoamerMon(index, species, level);
+            return TRUE;
+        }
     }
-
-    // Maximum active roamers found: do nothing and let the calling function know
     return FALSE;
+}
+
+void SE_StartSinnohRoamer(void)
+{
+    gSpecialVar_Result = FALSE;
+    for (u32 slot = 0; slot < ARRAY_COUNT(sSinnohRoamers); slot++)
+    {
+        if (sSinnohRoamers[slot].species != gSpecialVar_0x8004)
+            continue;
+        if (FlagGet(sSinnohRoamers[slot].roamingFlag) || FlagGet(sSinnohRoamers[slot].doneFlag))
+            return;
+
+        CreateInitialRoamerMon(LEGACY_ROAMER_COUNT + slot, sSinnohRoamers[slot].species, 65);
+        FlagSet(sSinnohRoamers[slot].roamingFlag);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(sSinnohRoamers[slot].species), FLAG_SET_SEEN);
+        gSpecialVar_Result = TRUE;
+        return;
+    }
+}
+
+void SE_ResolveSinnohRoamerBattle(u32 index, u32 outcome)
+{
+    if (outcome == B_OUTCOME_WON || outcome == B_OUTCOME_CAUGHT || outcome == B_OUTCOME_DREW)
+    {
+        FlagSet(sSinnohRoamers[index - LEGACY_ROAMER_COUNT].doneFlag);
+        SetRoamerInactive(index);
+    }
+}
+
+u16 SE_GetSinnohRoamerMapSection(enum Species species)
+{
+    for (u32 index = LEGACY_ROAMER_COUNT; index < ROAMER_COUNT; index++)
+    {
+        if (GetRoamer(index)->species == species && IsRoamerActive(index)
+         && sRoamerLocation[index][MAP_GRP] == RoamerMapGroup(index))
+            return Overworld_GetMapHeaderByGroupAndId(sRoamerLocation[index][MAP_GRP], sRoamerLocation[index][MAP_NUM])->regionMapSectionId;
+    }
+    return MAPSEC_NONE;
 }
 
 // gSpecialVar_0x8004 here corresponds to the options in the multichoice MULTI_TV_LATI (0 for 'Red', 1 for 'Blue')
@@ -273,7 +342,7 @@ void RoamerMoveToOtherLocationSet(u32 roamerIndex)
 {
     u8 mapNum = 0;
 
-    if (!ROAMER(roamerIndex)->active)
+    if (!IsRoamerActive(roamerIndex))
         return;
 
     sRoamerLocation[roamerIndex][MAP_GRP] = RoamerMapGroup(roamerIndex);
@@ -302,7 +371,7 @@ void RoamerMove(u32 roamerIndex)
     }
     else
     {
-        if (!ROAMER(roamerIndex)->active)
+        if (!IsRoamerActive(roamerIndex))
             return;
 
         while (locSet < RoamerNumSets(roamerIndex))
@@ -329,7 +398,7 @@ void RoamerMove(u32 roamerIndex)
 
 bool8 IsRoamerAt(u32 roamerIndex, u8 mapGroup, u8 mapNum)
 {
-    if (ROAMER(roamerIndex)->active && mapGroup == sRoamerLocation[roamerIndex][MAP_GRP] && mapNum == sRoamerLocation[roamerIndex][MAP_NUM])
+    if (IsRoamerActive(roamerIndex) && mapGroup == sRoamerLocation[roamerIndex][MAP_GRP] && mapNum == sRoamerLocation[roamerIndex][MAP_NUM])
         return TRUE;
     else
         return FALSE;

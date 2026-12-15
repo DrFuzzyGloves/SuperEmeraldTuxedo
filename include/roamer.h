@@ -2,8 +2,12 @@
 #define GUARD_ROAMER_H
 
 struct Roamer *GetRoamer(u32 index);
+bool32 IsRoamerActive(u32 index);
 void DeactivateAllRoamers(void);
 void StartJohtoBeasts(void);
+void SE_StartSinnohRoamer(void);
+void SE_ResolveSinnohRoamerBattle(u32 index, u32 outcome);
+u16 SE_GetSinnohRoamerMapSection(enum Species species);
 void InitRoamer(void);
 void UpdateLocationHistoryForRoamer(void);
 void RoamerMoveToOtherLocationSet(u32 roamerIndex);

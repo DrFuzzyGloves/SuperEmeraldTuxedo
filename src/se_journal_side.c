@@ -2,6 +2,8 @@
 #include "global.h"
 #include "event_data.h"
 #include "item.h"
+#include "region_map.h"
+#include "roamer.h"
 #include "string_util.h"
 #include "se_journal.h"
 #include "constants/items.h"
@@ -239,6 +241,41 @@ static void Side_PrimalOrbs(struct JournalBuilder *b)
         SET(e, "HOENN · MT. PYRE", "You faced a super-ancient Pokémon.\nThe old woman at the summit of\nMt. Pyre may want to hear about it.");
 }
 
+static void Side_ParadoxResearch(struct JournalBuilder *b)
+{
+    if (!FlagGet(FLAG_SE_TERA_GEETA_REMATCH))
+        return;
+
+    struct JournalEntry *e = Add(b, JOURNAL_SECTION_SIDE, COMPOUND_STRING("Geeta's Paradox Research"));
+    if (FlagGet(FLAG_SE_GEETA_PARADOX_IRON_TREADS))
+    {
+        SET(e, "JOHTO · SAFARI ZONE GATE", "You helped Geeta compare Donphan\nwith two different Paradox Pokémon.");
+        Done(e);
+    }
+    else if (FlagGet(FLAG_SE_GEETA_PARADOX_GREAT_TUSK))
+        SET(e, "JOHTO · SAFARI ZONE GATE", "Show Geeta a Great Tusk in your\nparty for the next comparison.");
+    else
+        SET(e, "JOHTO · SAFARI ZONE GATE", "Show Geeta a Donphan in your party.\nShe's back at the Safari Zone gate.");
+}
+
+static void Side_SinnohRoamer(struct JournalBuilder *b, enum Species species, u8 *place, const u8 *title)
+{
+    u16 section = SE_GetSinnohRoamerMapSection(species);
+    if (section == MAPSEC_NONE)
+        return;
+
+    struct JournalEntry *e = Add(b, JOURNAL_SECTION_SIDE, title);
+    if (e == NULL)
+        return;
+
+    GetMapName(place, section, 0);
+    e->place = place;
+    e->text = COMPOUND_STRING("Look for it in the grass on this\nroute. Check again if it moves.");
+}
+
+static EWRAM_DATA u8 sMespritPlace[32];
+static EWRAM_DATA u8 sCresseliaPlace[32];
+
 void SE_Journal_BuildSide(struct JournalBuilder *b)
 {
     Side_MegaRing(b);
@@ -248,6 +285,9 @@ void SE_Journal_BuildSide(struct JournalBuilder *b)
     Side_Kukui(b);
     Side_Magnolia(b);
     Side_Geeta(b);
+    Side_ParadoxResearch(b);
+    Side_SinnohRoamer(b, SPECIES_MESPRIT, sMespritPlace, COMPOUND_STRING("Mesprit on the Move"));
+    Side_SinnohRoamer(b, SPECIES_CRESSELIA, sCresseliaPlace, COMPOUND_STRING("Cresselia on the Move"));
     Side_Wally(b);
     Side_Steven(b);
 }

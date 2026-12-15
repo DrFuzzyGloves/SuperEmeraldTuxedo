@@ -83,9 +83,9 @@ bool32 SE_TERA_IsObjectHidden(u16 flagId)
     switch (flagId)
     {
     case FLAG_SE_TOBJ_GEETA_SAFARI:
-        return FlagGet(FLAG_SE_TERA_GEETA_MET);
+        return FlagGet(FLAG_SE_TERA_GEETA_MET) && !FlagGet(FLAG_SE_TERA_GEETA_REMATCH);
     case FLAG_SE_TOBJ_GEETA_BLACKTHORN:
-        return !FlagGet(FLAG_SE_TERA_GEETA_MET) || FlagGet(FLAG_SE_TERA_GEETA_BLACKTHORN);
+        return !FlagGet(FLAG_SE_TERA_GEETA_MET) || FlagGet(FLAG_SE_TERA_GEETA_BLACKTHORN) || FlagGet(FLAG_SE_TERA_GEETA_REMATCH);
     case FLAG_SE_TOBJ_GEETA_ROUTE26:
         return !FlagGet(FLAG_SE_TERA_GEETA_MET) || FlagGet(FLAG_SE_TERA_GEETA_REMATCH);
     case FLAG_SE_TOBJ_TERA_RESEARCHER:

@@ -15,8 +15,10 @@ SE_EventScript_SinnohLegendaries::
 	call_if_set FLAG_SN_DONE_AZELF, SE_EventScript_SinnohHide_AZELF
 	clearflag FLAG_SN_HIDE_MESPRIT
 	call_if_set FLAG_SE_DONE_MESPRIT, SE_EventScript_SinnohHide_MESPRIT
+	call_if_set FLAG_SE_MESPRIT_ROAMING, SE_EventScript_SinnohHide_MESPRIT
 	clearflag FLAG_SN_HIDE_CRESSELIA
 	call_if_set FLAG_SE_DONE_CRESSELIA, SE_EventScript_SinnohHide_CRESSELIA
+	call_if_set FLAG_SE_CRESSELIA_ROAMING, SE_EventScript_SinnohHide_CRESSELIA
 	clearflag FLAG_SN_HIDE_DARKRAI
 	call_if_set FLAG_SN_DONE_DARKRAI, SE_EventScript_SinnohHide_DARKRAI
 	clearflag FLAG_SN_HIDE_HEATRAN
@@ -107,49 +109,4 @@ SE_EventScript_SinnohHide_DRIFLOON::
 	setflag FLAG_SN_HIDE_DRIFLOON
 	return
 
-SE_EventScript_StaticMesprit::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_MESPRIT, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setwildbattle SPECIES_MESPRIT, 65
-	setflag FLAG_SYS_CTRL_OBJ_DELETE
-	special BattleSetup_StartLegendaryBattle
-	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SE_EventScript_StaticMespritRan
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SE_EventScript_StaticMespritRan
-	setflag FLAG_SE_DONE_MESPRIT
-	setflag FLAG_SN_HIDE_MESPRIT
-	goto Common_EventScript_RemoveStaticPokemon
-
-SE_EventScript_StaticMespritRan::
-	setvar VAR_0x8004, SPECIES_MESPRIT
-	goto Common_EventScript_LegendaryFlewAway
-
-SE_EventScript_StaticCresselia::
-	lock
-	faceplayer
-	waitse
-	playmoncry SPECIES_CRESSELIA, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	setflag FLAG_SE_CRESSELIA_LEFT_LUNAR_WING
-	setwildbattle SPECIES_CRESSELIA, 65
-	setflag FLAG_SYS_CTRL_OBJ_DELETE
-	special BattleSetup_StartLegendaryBattle
-	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SE_EventScript_StaticCresseliaRan
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SE_EventScript_StaticCresseliaRan
-	setflag FLAG_SE_DONE_CRESSELIA
-	setflag FLAG_SN_HIDE_CRESSELIA
-	call FullmoonIsland_Forest_EventScript_SpawnLunarWing
-	goto Common_EventScript_RemoveStaticPokemon
-
-SE_EventScript_StaticCresseliaRan::
-	call FullmoonIsland_Forest_EventScript_SpawnLunarWing
-	setvar VAR_0x8004, SPECIES_CRESSELIA
-	goto Common_EventScript_LegendaryFlewAway
+.include "data/scripts/se_sinnoh_roamers.inc"

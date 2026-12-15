@@ -308,6 +308,25 @@ struct SEFormatRecords
     u8 unused[2];
 };
 
+struct Roamer
+{
+    /*0x00*/ u32 ivs;
+    /*0x04*/ u32 personality;
+    /*0x08*/ enum Species species;
+    /*0x0A*/ u16 hp;
+    /*0x0C*/ u8 level;
+    /*0x0D*/ u8 statusA;
+    /*0x0E*/ u8 cool;
+    /*0x0F*/ u8 beauty;
+    /*0x10*/ u8 cute;
+    /*0x11*/ u8 smart;
+    /*0x12*/ u8 tough;
+    /*0x13*/ bool8 active;
+    /*0x14*/ u8 statusB; // Stores frostbite
+    /*0x15*/ bool8 shiny;
+    /*0x16*/ u8 filler[0x6];
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -341,6 +360,7 @@ struct SaveBlock3
     struct ItemSlot seTMsHMs[SE_BAG_TMHM_COUNT]; // Super Emerald: the TM/HM pocket (was 64 slots in SaveBlock1)
     u8 seTMsHMsMoved;                 // TRUE once the old pocket was moved here
     u8 seStartMenuOrder[15];          // Order of the graphical start menu icons
+    struct Roamer sinnohRoamers[SINNOH_ROAMER_COUNT];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -743,24 +763,6 @@ struct WarpData
 };
 
 
-struct Roamer
-{
-    /*0x00*/ u32 ivs;
-    /*0x04*/ u32 personality;
-    /*0x08*/ enum Species species;
-    /*0x0A*/ u16 hp;
-    /*0x0C*/ u8 level;
-    /*0x0D*/ u8 statusA;
-    /*0x0E*/ u8 cool;
-    /*0x0F*/ u8 beauty;
-    /*0x10*/ u8 cute;
-    /*0x11*/ u8 smart;
-    /*0x12*/ u8 tough;
-    /*0x13*/ bool8 active;
-    /*0x14*/ u8 statusB; // Stores frostbite
-    /*0x15*/ bool8 shiny;
-    /*0x16*/ u8 filler[0x6];
-};
 
 struct RamScriptData
 {
@@ -1267,7 +1269,7 @@ struct SaveBlock1
     // their layout (the new space reads as zero).
     u8 extFlags[EXT_FLAGS_COUNT / 8];
     u16 extVars[EXT_VARS_COUNT];
-    struct Roamer roamerExt[ROAMER_COUNT - ROAMER_COUNT_SAVE1]; // Super Emerald: Johto beasts
+    struct Roamer roamerExt[LEGACY_ROAMER_COUNT - ROAMER_COUNT_SAVE1]; // Super Emerald: Johto beasts
     // Super Emerald: bigger Items and Key Items pockets (the old ones in `bag` move here once)
     struct ItemSlot seItems[SE_BAG_ITEMS_COUNT];
     struct ItemSlot seKeyItems[SE_BAG_KEYITEMS_COUNT];

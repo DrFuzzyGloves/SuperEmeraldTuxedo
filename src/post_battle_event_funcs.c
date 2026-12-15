@@ -20,7 +20,7 @@
 struct SeLegendRespawn
 {
     u16 species;
-    u16 flags[2];
+    u16 flags[3];
 };
 
 static const struct SeLegendRespawn sSeLegendRespawns[] =
@@ -41,8 +41,8 @@ static const struct SeLegendRespawn sSeLegendRespawns[] =
     { SPECIES_REGIGIGAS, { FLAG_SN_DONE_REGIGIGAS,       FLAG_SN_HIDE_REGIGIGAS } },
     { SPECIES_UXIE,      { FLAG_SN_DONE_UXIE,            FLAG_SN_HIDE_UXIE } },
     { SPECIES_AZELF,     { FLAG_SN_DONE_AZELF,           FLAG_SN_HIDE_AZELF } },
-    { SPECIES_MESPRIT,   { FLAG_SE_DONE_MESPRIT,         FLAG_SN_HIDE_MESPRIT } },
-    { SPECIES_CRESSELIA, { FLAG_SE_DONE_CRESSELIA,       FLAG_SN_HIDE_CRESSELIA } },
+    { SPECIES_MESPRIT,   { FLAG_SE_DONE_MESPRIT,         FLAG_SN_HIDE_MESPRIT, FLAG_SE_MESPRIT_ROAMING } },
+    { SPECIES_CRESSELIA, { FLAG_SE_DONE_CRESSELIA,       FLAG_SN_HIDE_CRESSELIA, FLAG_SE_CRESSELIA_ROAMING } },
     { SPECIES_DARKRAI,   { FLAG_SN_DONE_DARKRAI,         FLAG_SN_HIDE_DARKRAI } },
     { SPECIES_HEATRAN,   { FLAG_SN_DONE_HEATRAN,         FLAG_SN_HIDE_HEATRAN } },
     { SPECIES_GIRATINA,  { FLAG_SN_DONE_GIRATINA,        FLAG_SN_HIDE_GIRATINA } },
@@ -64,6 +64,8 @@ void SeRespawnDefeatedLegendaries(void)
             continue;
         FlagClear(legend->flags[0]);
         FlagClear(legend->flags[1]);
+        if (legend->flags[2] != 0)
+            FlagClear(legend->flags[2]);
     }
 }
 
