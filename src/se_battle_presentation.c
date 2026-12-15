@@ -643,8 +643,10 @@ static void LoadMoveCardColors(u8 slot, bool32 selected)
 
     palette[5] = RGB(14, 13, 16);
     palette[6] = selected ? color : RGB((r + 19) / 2, (g + 19) / 2, (b + 21) / 2);
-    palette[7] = selected ? RGB(31, 31, 31) : RGB((r + 28) / 2, (g + 28) / 2, (b + 29) / 2);
-    palette[8] = RGB(11, 10, 14);
+    // The two adjacent edge colors give the selected card a bright rim
+    // with a dark outline, even over yellow or orange type accents.
+    palette[7] = selected ? RGB(31, 26, 7) : RGB(20, 19, 23);
+    palette[8] = selected ? RGB(7, 3, 5) : RGB(11, 10, 14);
     palette[9] = selected ? RGB(28, 27, 29) : RGB(22, 21, 25);
     palette[10] = RGB((r + 12) / 2, (g + 11) / 2, (b + 15) / 2);
     palette[13] = RGB(7, 6, 9);

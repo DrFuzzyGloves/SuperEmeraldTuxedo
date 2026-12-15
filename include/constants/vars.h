@@ -462,6 +462,8 @@
 #define VAR_SN_HONEY_PENDING          0x506C // 21 tree bits over two variables: slathered today
 #define VAR_SN_HONEY_READY            0x506E // 21 tree bits over two variables: ready to check
 #define VAR_SE_QUICK_MENU_ORDER       0x5070 // five quick menu icons, three bits per position
+#define VAR_SE_SURF_MOUNT             0x5071 // graphics ID of the Pokemon used for the current Surf trip
+#define VAR_SE_RANDOM_ABILITIES       0x5072 // 1 = challenge chosen at the first clock setup
 #define VAR_SE_DMAX_TOWER_DATA        0x5064 // 0x5064-0x5068: Sinnoh Battle Tower Dynamax challenge records (swapped with the singles slot)
 
 #define SPECIAL_VARS_START            0x8000

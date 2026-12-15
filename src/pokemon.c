@@ -18,6 +18,7 @@
 #include "daycare.h"
 #include "dexnav.h"
 #include "event_data.h"
+#include "constants/vars.h"
 #include "event_object_movement.h"
 #include "evolution_scene.h"
 #include "field_player_avatar.h"
@@ -3132,6 +3133,34 @@ enum Ability GetAbilityBySpecies(enum Species species, u8 abilityNum)
     }
 
     return gLastUsedAbility;
+}
+
+enum Ability SE_GetAdventureAbility(enum Species species, u8 abilityNum)
+{
+    static const enum Ability pool[] = {
+        ABILITY_ADAPTABILITY, ABILITY_BATTLE_ARMOR, ABILITY_CLEAR_BODY, ABILITY_GUTS,
+        ABILITY_INNER_FOCUS, ABILITY_INSOMNIA, ABILITY_KEEN_EYE, ABILITY_LIMBER,
+        ABILITY_OVERCOAT, ABILITY_QUICK_FEET, ABILITY_SHIELD_DUST, ABILITY_SNIPER,
+        ABILITY_SOUNDPROOF, ABILITY_TINTED_LENS, ABILITY_VITAL_SPIRIT, ABILITY_WHITE_SMOKE,
+    };
+
+    enum Ability original = GetAbilityBySpecies(species, abilityNum);
+    if (original == ABILITY_NONE || original == ABILITY_ILLUSION || original == ABILITY_WONDER_GUARD
+     || VarGet(VAR_SE_RANDOM_ABILITIES) != 1
+     || GetSpeciesFormChanges(species) != NULL)
+        return original;
+
+    // Save-specific and independent of the battle RNG. The stored slot is
+    // untouched, so ordinary ability items and transfers keep their semantics.
+    u32 hash = READ_OTID_FROM_SAVE ^ ((u32)species * 0x9E3779B9u) ^ abilityNum;
+    hash ^= hash >> 16;
+    hash *= 0x85EBCA6Bu;
+    hash ^= hash >> 13;
+    u32 index = hash % ARRAY_COUNT(pool);
+    if (pool[index] == original)
+        index = (index + 1) % ARRAY_COUNT(pool);
+
+    return gLastUsedAbility = pool[index];
 }
 
 enum Ability GetMonAbility(struct Pokemon *mon)

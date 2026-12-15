@@ -2,6 +2,7 @@
 #include "regions.h"
 #include "main.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "battle_anim.h"
 #include "frontier_util.h"
 #include "battle_message.h"
@@ -3580,9 +3581,19 @@ static void PrintMonOTID(void)
     }
 }
 
+static enum Ability GetSummaryAbility(void)
+{
+    const struct PokeSummary *summary = &sMonSummaryScreen->summary;
+    if (!gMain.inBattle)
+        return SE_GetAdventureAbility(summary->species, summary->abilityNum);
+    if (sMonSummaryScreen->mode != SUMMARY_MODE_BXPY)
+        return SE_GetBattlerInitialAbility(B_BATTLER_0, summary->species, summary->abilityNum);
+    return GetAbilityBySpecies(summary->species, summary->abilityNum);
+}
+
 static void PrintMonAbilityName(void)
 {
-    enum Ability ability = GetAbilityBySpecies(sMonSummaryScreen->summary.species, sMonSummaryScreen->summary.abilityNum);
+    enum Ability ability = GetSummaryAbility();
     if (BXPY_ShouldHideEnemyAbility(sMonSummaryScreen->mode))
         PrintTextOnWindow(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), COMPOUND_STRING("???"), 0, 1, 0, 1);
     else
@@ -3591,7 +3602,7 @@ static void PrintMonAbilityName(void)
 
 static void PrintMonAbilityDescription(void)
 {
-    enum Ability ability = GetAbilityBySpecies(sMonSummaryScreen->summary.species, sMonSummaryScreen->summary.abilityNum);
+    enum Ability ability = GetSummaryAbility();
 
     if (BXPY_ShouldHideEnemyAbility(sMonSummaryScreen->mode))
         PrintTextOnWindowToFit(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), COMPOUND_STRING("???"), 0, 17, 0, 0);

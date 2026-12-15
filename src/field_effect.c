@@ -38,6 +38,7 @@
 #include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
 #include "constants/flags.h"
+#include "constants/vars.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -3406,6 +3407,16 @@ static void SurfFieldEffect_JumpOnSurfBlob(struct Task *task)
         ObjectEventSetHeldMovement(objectEvent, GetJumpSpecialMovementAction(objectEvent->movementDirection));
         FollowerNPC_FollowerToWater();
 
+        u16 graphicsId = 0;
+        if ((u16)task->tMonId < PARTY_SIZE)
+        {
+            struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][task->tMonId];
+            enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+            if (species == SPECIES_LAPRAS || species == SPECIES_SHARPEDO || species == SPECIES_WAILORD)
+                graphicsId = GetGraphicsIdForMon(species, IsMonShiny(mon), FALSE);
+        }
+        VarSet(VAR_SE_SURF_MOUNT, graphicsId);
+
         gFieldEffectArguments[0] = task->tDestX;
         gFieldEffectArguments[1] = task->tDestY;
         gFieldEffectArguments[2] = gPlayerAvatar.objectEventId;
@@ -3618,7 +3629,7 @@ static void FlyOutFieldEffect_JumpOnBird(struct Task *task)
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_JUMP_IN_PLACE_LEFT);
         if (task->tAvatarFlags & PLAYER_AVATAR_FLAG_SURFING)
         {
-            DestroySprite(&gSprites[objectEvent->fieldEffectSpriteId]);
+            DestroyPlayerSurfSprite(objectEvent->fieldEffectSpriteId);
         }
         task->tState++;
         task->tTimer = 0;

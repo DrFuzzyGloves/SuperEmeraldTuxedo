@@ -2234,7 +2234,7 @@ static u32 LoadDynamicFollowerPaletteFromGraphicsId(u16 graphicsId, struct Sprit
 }
 
 // Used to create a sprite using a graphicsId associated with object events.
-u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority, u16 paletteTag)
+u8 TryCreateObjectGraphicsSprite(u16 graphicsId, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority)
 {
     struct SpriteTemplate *spriteTemplate;
     const struct SubspriteTable *subspriteTables;
@@ -2243,6 +2243,8 @@ u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Spr
     u8 spriteId;
 
     spriteTemplate = AllocZeroed(sizeof(struct SpriteTemplate));
+    if (spriteTemplate == NULL)
+        return MAX_SPRITES;
     CopyObjectGraphicsInfoToSpriteTemplate(graphicsId, callback, spriteTemplate, &subspriteTables);
 
 
@@ -2258,6 +2260,11 @@ u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Spr
     if (spriteTemplate->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
     {
         u32 paletteNum = LoadDynamicFollowerPaletteFromGraphicsId(graphicsId, spriteTemplate);
+        if (paletteNum >= 16)
+        {
+            Free(spriteTemplate);
+            return MAX_SPRITES;
+        }
         spriteTemplate->paletteTag = GetSpritePaletteTagByPaletteNum(paletteNum);
     }
     else if (spriteTemplate->paletteTag != TAG_NONE)
@@ -2265,8 +2272,15 @@ u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Spr
         LoadObjectEventPalette(spriteTemplate->paletteTag);
     }
 
-    spriteId = CreateSprite(spriteTemplate, x, y, subpriority);
-
+    spriteId = CreateSpriteUnchecked(spriteTemplate, x, y, subpriority);
+    if (spriteId == MAX_SPRITES)
+    {
+        if (spriteTemplate->tileTag != TAG_NONE)
+            FieldEffectFreeTilesIfUnused(GetSpriteTileStartByTag(spriteTemplate->tileTag));
+        u8 paletteNum = IndexOfSpritePaletteTag(spriteTemplate->paletteTag);
+        if (paletteNum < 16)
+            FieldEffectFreePaletteIfUnused(paletteNum);
+    }
     Free(spriteTemplate);
 
     if (spriteId != MAX_SPRITES && subspriteTables != NULL)
@@ -2277,6 +2291,13 @@ u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Spr
         SetSubspriteTables(sprite, subspriteTables);
         sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
     }
+    return spriteId;
+}
+
+u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority, u16 paletteTag)
+{
+    u8 spriteId = TryCreateObjectGraphicsSprite(graphicsId, callback, x, y, subpriority);
+    fatal_assertf(spriteId < MAX_SPRITES, "Out of sprite slots");
     return spriteId;
 }
 
@@ -2468,7 +2489,7 @@ static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32
         paletteNum = IndexOfSpritePaletteTag(species); // Tag is always present
     }
 
-    if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL) // don't want to weather blend in fog
+    if (paletteNum < 16 && gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL)
         UpdateSpritePaletteWithWeather(paletteNum, FALSE);
     return paletteNum;
 }

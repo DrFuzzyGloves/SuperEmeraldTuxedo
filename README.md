@@ -4,6 +4,14 @@ A ROM hack built on [pokeemerald-expansion](https://github.com/rh-hideout/pokeem
 
 Kanto, Johto and the Sevii Islands are set after the events of FireRed / LeafGreen and HeartGold / SoulSilver. Sinnoh is set after Diamond / Pearl / Platinum. The new Rocket and Galactic cases follow up on those events.
 
+## Patch and quick help
+
+Get the latest public BPS from the first post on [Whack a Hack](https://whackahack.com/foro/threads/pokemon-super-emerald-una-aventura-por-hoenn-johto-kanto-archi-sete-y-sinnoh.69435/) or [PokéCommunity](https://www.pokecommunity.com/threads/544663/). If a mirror's PokéNav has no **JOURNAL**, use the linked public patch and follow [the save transfer steps](#updating-your-patch-in-mgba).
+
+**PokéNav → JOURNAL** is just above **SWITCH OFF**. To reach Sinnoh from Kanto, get the **Canalave Ticket** from Prof. Birch in Littleroot after beating the Johto League. Board the ship for **Canalave City** from **Vermilion**, **Olivine** or **Slateport**. You can go as soon as the ticket is yours.
+
+Super Emerald uses official Pokémon species, forms and type matchups, with its own story and regional encounters.
+
 ## Region order
 
 | Step | How to get there | Requirement |
@@ -75,6 +83,8 @@ The PokéNav has a **Travel Journal** (JOURNAL in its menu). It opens on your NE
 **Quality of life**
 - Press **L** on the map for a quick menu: PC boxes, Auto Run, Infinite Repel and, when a party member can use Fly, Fly.
 - The PC has **15 boxes with 30 slots each**. Existing in-game saves open with the first 14 boxes intact and Box 15 empty. Keep a backup of your original save if you plan to use an earlier patch again, as the expanded PC uses a new save format.
+- Surf shows Lapras, Sharpedo or Wailord when that Pokémon carries you. Other species use the standard Surf sprite.
+- **Random Abilities** is an optional new-save challenge offered when you first set the clock. It changes your team's abilities in adventure battles. Enemy teams, field abilities, form-dependent abilities, link battles and facilities use the usual rules.
 - HMs don't need to be taught: a compatible Pokémon can use any HM you own, from the party menu's FIELD MOVES or by walking up to the obstacle.
 - In a Pokémon's summary, on the skills page, **R** and **L** switch between stats, IVs and EVs.
 - A searchable Pokédex with stats, moves and wild locations is built from the game data by `tools/sfr/se/gen_docs.py` (`docs/se/pokedex.html`).
@@ -89,6 +99,10 @@ The PokéNav has a **Travel Journal** (JOURNAL in its menu). It opens on your NE
    If you configured a separate save folder, use that folder.
 4. Open the new ROM and choose **Continue** in the game. Use the in-game save
    across versions. Emulator save states restore the memory of the old build.
+
+## Living Dex and PKForge
+
+The PC has 450 slots. PKForge does not list Super Emerald as a supported game. Super Emerald uses custom packed sectors for its 15 boxes, so generic pokeemerald-expansion support should not be used to write to a Super Emerald save. The [save format notes](docs/se/pkforge.md) describe what a dedicated profile would need before Bank transfers can be tested.
 
 ## Building
 
