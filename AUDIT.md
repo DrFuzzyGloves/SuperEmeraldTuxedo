@@ -4236,3 +4236,12 @@ Method: the full automated suite first, then static checks over the whole game t
 - Played (headless mGBA): Brendan's last battle at Victory Road (female player, Mudkip team): his lines, the battle and the fly-away.
 - Reruns: "Item descriptions", "SaveBlock" and "PokemonStorage" tests pass.
 - `make check-se`: 0 problems. ROM free space: 112,076 bytes.
+
+## Pass 66: Move cards in the summary's type colors (15 Dec 2026)
+
+- Source (`src/se_battle_presentation.c`, `graphics/battle_interface/modern/move.png`), following the user's reference sheet:
+  - The type colors are now the fill colors of the type icons on the Pokémon summary screen, read from `graphics/types/move_types_*.pal`. The move details badge uses them too. Fighting is red, Electric yellow and Ice pale cyan, so similar types no longer share a color.
+  - New card art (88x24): an outline, a white ring and a raised body in the type's color, lighter on top and darker below, with a white name box and a shaded bottom.
+  - The selected card changes as a whole: a flat pastel version of its type with a white name box and an outline in the type's color. Unselected cards stay raised and saturated.
+- Played (headless mGBA): the move menu with Psychic, Fire, Ice and Fighting moves. Each of the four cards selected in turn; the name stays readable and the details badge matches.
+- `make check-se`: 0 problems. ROM free space: 109,724 bytes.

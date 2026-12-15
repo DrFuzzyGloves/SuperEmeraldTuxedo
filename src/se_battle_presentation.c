@@ -611,17 +611,19 @@ static bool32 UseTypeMoveCards(void)
     return SE_UseBattleCommandButtons() && gBattleStruct != NULL && !gBattleStruct->zmove.viewing;
 }
 
+// The fill color of each type's icon on the Pokémon summary screen (graphics/types/move_types_*.pal),
+// so a move card and the type icon of the same type look the same.
 static const u16 sTypeColors[NUMBER_OF_MON_TYPES] = {
-    [TYPE_NORMAL] = RGB(20, 17, 25), [TYPE_FIGHTING] = RGB(28, 12, 6),
-    [TYPE_FLYING] = RGB(19, 20, 30), [TYPE_POISON] = RGB(24, 8, 24),
-    [TYPE_GROUND] = RGB(25, 16, 7), [TYPE_ROCK] = RGB(22, 18, 8),
-    [TYPE_BUG] = RGB(20, 24, 5), [TYPE_GHOST] = RGB(17, 9, 23),
-    [TYPE_STEEL] = RGB(16, 19, 24), [TYPE_FIRE] = RGB(31, 7, 5),
-    [TYPE_WATER] = RGB(6, 18, 30), [TYPE_GRASS] = RGB(9, 25, 8),
-    [TYPE_ELECTRIC] = RGB(30, 25, 5), [TYPE_PSYCHIC] = RGB(31, 10, 19),
-    [TYPE_ICE] = RGB(12, 24, 30), [TYPE_DRAGON] = RGB(15, 11, 29),
-    [TYPE_DARK] = RGB(13, 9, 12), [TYPE_FAIRY] = RGB(30, 16, 24),
-    [TYPE_STELLAR] = RGB(12, 23, 24), [TYPE_MYSTERY] = RGB(13, 12, 17),
+    [TYPE_NORMAL] = RGB(21, 21, 15), [TYPE_FIGHTING] = RGB(24, 6, 5),
+    [TYPE_FLYING] = RGB(21, 18, 30), [TYPE_POISON] = RGB(20, 8, 20),
+    [TYPE_GROUND] = RGB(28, 24, 13), [TYPE_ROCK] = RGB(23, 20, 7),
+    [TYPE_BUG] = RGB(21, 23, 4), [TYPE_GHOST] = RGB(14, 11, 19),
+    [TYPE_STEEL] = RGB(23, 23, 26), [TYPE_FIRE] = RGB(30, 16, 6),
+    [TYPE_WATER] = RGB(13, 18, 30), [TYPE_GRASS] = RGB(15, 25, 10),
+    [TYPE_ELECTRIC] = RGB(31, 26, 6), [TYPE_PSYCHIC] = RGB(31, 11, 17),
+    [TYPE_ICE] = RGB(19, 27, 27), [TYPE_DRAGON] = RGB(14, 7, 31),
+    [TYPE_DARK] = RGB(14, 11, 9), [TYPE_FAIRY] = RGB(27, 16, 23),
+    [TYPE_STELLAR] = RGB(12, 23, 24), [TYPE_MYSTERY] = RGB(13, 20, 18),
 };
 
 void SE_SetBattleMoveTypeBadge(enum Type type)
@@ -640,15 +642,22 @@ static void LoadMoveCardColors(u8 slot, bool32 selected)
     u16 palette[16] = {0};
     u16 color = sTypeColors[sMoveCardTypes[slot]];
     u16 r = color & 31, g = (color >> 5) & 31, b = color >> 10;
+    u16 dark = RGB(r * 11 / 20, g * 11 / 20, b * 11 / 20);
+    u16 mid = RGB(r * 31 / 40, g * 31 / 40, b * 31 / 40);
+    u16 pastel = RGB((r + 31) / 2, (g + 31) / 2, (b + 31) / 2);
 
+    // Card layout in graphics/battle_interface/modern/move.png: 8 outline, 9 white ring, 10 dark rim and
+    // lower band, 6 type color, 7 shade between them, 11 name box border, 14 name box, 12 its shaded
+    // bottom. Unselected cards are raised in the type's color; the selected card turns pastel and flat,
+    // with an outline in the type's color.
     palette[5] = RGB(14, 13, 16);
-    palette[6] = selected ? color : RGB((r + 19) / 2, (g + 19) / 2, (b + 21) / 2);
-    // The two adjacent edge colors give the selected card a bright rim
-    // with a dark outline, even over yellow or orange type accents.
-    palette[7] = selected ? RGB(31, 26, 7) : RGB(20, 19, 23);
-    palette[8] = selected ? RGB(7, 3, 5) : RGB(11, 10, 14);
-    palette[9] = selected ? RGB(28, 27, 29) : RGB(22, 21, 25);
-    palette[10] = RGB((r + 12) / 2, (g + 11) / 2, (b + 15) / 2);
+    palette[6] = selected ? pastel : color;
+    palette[7] = selected ? pastel : mid;
+    palette[8] = selected ? color : RGB(8, 8, 8);
+    palette[9] = RGB(31, 31, 31);
+    palette[10] = selected ? pastel : dark;
+    palette[11] = selected ? RGB(31, 31, 31) : pastel;
+    palette[12] = selected ? RGB(31, 31, 31) : RGB(24, 23, 21);
     palette[13] = RGB(7, 6, 9);
     palette[14] = RGB(31, 31, 31);
     palette[15] = RGB(25, 24, 26);
@@ -702,7 +711,7 @@ bool32 SE_DrawBattleMovePanel(u8 windowId)
             return FALSE;
         BlitBitmapToWindow(windowId, sMoveCard, 0, 0, MOVE_CARD_WIDTH, MOVE_CARD_HEIGHT);
         if (sMoveCardTypes[windowId - B_WIN_MOVE_NAME_1] == TYPE_MYSTERY)
-            FillWindowPixelRect(windowId, 6, 7, 4, MOVE_CARD_WIDTH - 14, 15);
+            FillWindowPixelRect(windowId, 6, 7, 4, MOVE_CARD_WIDTH - 14, 16);
         return TRUE;
     }
 
