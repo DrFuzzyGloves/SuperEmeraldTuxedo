@@ -1128,7 +1128,7 @@ SE_LisiaTour_GiveCase:
 	return
 
 SE_LisiaTour_Text_JuanInvite:
-	.string "Juan: Lisia and I are putting\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Juan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Lisia and I are putting\n"
 	.string "together a tour of Contest Halls.\p"
 	.string "Altaria is ready for our first show,\n"
 	.string "a Cuteness Contest here in Lilycove.\p"
@@ -1137,12 +1137,12 @@ SE_LisiaTour_Text_JuanInvite:
 	.string "Would you like to enter?$"
 
 SE_LisiaTour_Text_JuanHearthome:
-	.string "Juan: You placed ahead of Lisia!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Juan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You placed ahead of Lisia!\n"
 	.string "She'll meet you at the Contest Hall\l"
 	.string "in Hearthome City.$"
 
 SE_LisiaTour_Text_JuanAfter:
-	.string "Juan: Word of your performance\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Juan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Word of your performance\n"
 	.string "in Hearthome reached me here.\p"
 	.string "I hope you'll give the audience in\n"
 	.string "Lilycove an encore someday.$"

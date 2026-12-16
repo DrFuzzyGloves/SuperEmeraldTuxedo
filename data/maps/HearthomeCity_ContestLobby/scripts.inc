@@ -30,19 +30,19 @@ SE_LisiaTour_LisiaAfter:
 	end
 
 SE_LisiaTour_Text_LisiaBefore:
-	.string "Lisia: Juan's helping me put on a\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Lisia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Juan's helping me put on a\n"
 	.string "Contest tour. Ask him about the\l"
 	.string "first show in Lilycove City!$"
 
 SE_LisiaTour_Text_LisiaInvite:
-	.string "Lisia: You made it! Altaria and I\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Lisia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You made it! Altaria and I\n"
 	.string "have been practicing since Lilycove.\p"
 	.string "Take first place in this Cuteness\n"
 	.string "Contest to finish the tour.\p"
 	.string "Ready to go on stage?$"
 
 SE_LisiaTour_Text_LisiaAfter:
-	.string "Lisia: The crowd loved your finale!\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Lisia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The crowd loved your finale!\n"
 	.string "I'm writing to Juan about it tonight.\p"
 	.string "Come back for a regular Contest.\n"
 	.string "We'd love to share the stage again!$"
