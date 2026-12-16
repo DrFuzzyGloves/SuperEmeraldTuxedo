@@ -295,7 +295,8 @@ static bool32 LoadIcon(u8 action, const u32 *gfx, bool32 twoFrames)
 
 static u8 CreateIcon(u8 action, int x, int y, u8 subpriority)
 {
-    u8 id = CreateSprite(&sMenu->templates[action], x, y, subpriority);
+    // Weather and field objects share this pool. Let callers use their fallback if it is full.
+    u8 id = CreateSpriteUnchecked(&sMenu->templates[action], x, y, subpriority);
     if (id != MAX_SPRITES)
         gSprites[id].copyToObjWin = sMenu->flash;
     return id;
