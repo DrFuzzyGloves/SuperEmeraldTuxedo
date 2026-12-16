@@ -83,7 +83,11 @@ SSTidalRooms_EventScript_ProgessCruiseAfterBed::
 	return
 
 SSTidalCorridor_EventScript_Briney::
-	msgbox SSTidalCorridor_Text_BrineyWelcomeAboard, MSGBOX_NPC
+	lock
+	faceplayer
+	call_if_set FLAG_SYS_GAME_CLEAR, SE_EventScript_BrineyOldSeaMap
+	msgbox SSTidalCorridor_Text_BrineyWelcomeAboard, MSGBOX_DEFAULT
+	release
 	end
 
 SSTidalCorridor_EventScript_Peeko::

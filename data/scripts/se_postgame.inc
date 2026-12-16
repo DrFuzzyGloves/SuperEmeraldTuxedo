@@ -534,12 +534,16 @@ SE_EventScript_RivalEonTicket::
 
 SE_EventScript_BrineyOldSeaMap::
 	goto_if_set FLAG_SFR_RECEIVED_OLD_SEA_MAP, Common_EventScript_NopReturn
+	checkitem ITEM_OLD_SEA_MAP
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_BrineyUnlockFarawayIsland
 	msgbox SE_Text_BrineyOldSeaMap, MSGBOX_DEFAULT
 	giveitem ITEM_OLD_SEA_MAP
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
+
+SE_EventScript_BrineyUnlockFarawayIsland:
 	setflag FLAG_SFR_RECEIVED_OLD_SEA_MAP
 	setflag FLAG_ENABLE_SHIP_FARAWAY_ISLAND
-	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
 	return
 
 SE_EventScript_CozmoAuroraTicket::
