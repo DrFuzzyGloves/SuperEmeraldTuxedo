@@ -18,7 +18,7 @@
     {
       "local_id": "LOCALID_CONTEST_LOBBY_RECEPTIONIST",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SINNOH_RECEPTIONIST",
+      "graphics_id": "OBJ_EVENT_GFX_SE_RECEPTIONIST_COUNTER",
       "x": 14,
       "y": 2,
       "elevation": 3,
@@ -33,7 +33,7 @@
     {
       "local_id": "LOCALID_CONTEST_LOBBY_LINK_RECEPTIONIST",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SINNOH_RECEPTIONIST",
+      "graphics_id": "OBJ_EVENT_GFX_SE_RECEPTIONIST_COUNTER",
       "x": 15,
       "y": 2,
       "elevation": 3,

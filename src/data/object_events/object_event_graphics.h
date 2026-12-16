@@ -768,6 +768,7 @@ const u32 gObjectEventPic_SinnohPsychicM[] = INCGFX_U32("graphics/object_events/
 const u32 gObjectEventPic_SinnohRangerF[] = INCGFX_U32("graphics/object_events/pics/people/sinnoh/ranger_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SinnohRangerM[] = INCGFX_U32("graphics/object_events/pics/people/sinnoh/ranger_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SinnohReceptionist[] = INCGFX_U32("graphics/object_events/pics/people/sinnoh/receptionist.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_SEReceptionistCounter[] = INCGFX_U32("graphics/object_events/pics/people/sinnoh/receptionist_counter.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SinnohRichBoy[] = INCGFX_U32("graphics/object_events/pics/people/sinnoh/rich_boy.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SinnohRiley[] = INCGFX_U32("graphics/object_events/pics/people/sinnoh/riley.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SinnohRoark[] = INCGFX_U32("graphics/object_events/pics/people/sinnoh/roark.png", ".4bpp", "-mwidth 2 -mheight 4");

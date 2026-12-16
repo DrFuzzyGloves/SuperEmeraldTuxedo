@@ -610,6 +610,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohPsych
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRangerF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRangerM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohReceptionist;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SEReceptionistCounter;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRichBoy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRiley;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRoark;
@@ -848,6 +849,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SE_GEETA] = &gObjectEventGraphicsInfo_SEGeeta,
     [OBJ_EVENT_GFX_SE_ZINNIA] = &gObjectEventGraphicsInfo_SEZinnia,
     [OBJ_EVENT_GFX_SE_DREAMER] = &gObjectEventGraphicsInfo_SEDreamer,
+    [OBJ_EVENT_GFX_SE_RECEPTIONIST_COUNTER] = &gObjectEventGraphicsInfo_SEReceptionistCounter,
     [OBJ_EVENT_GFX_SE_HONEY_TREE] = &gObjectEventGraphicsInfo_SEHoneyTree,
     // Super Emerald: Sinnoh end
     // Super Emerald: HnS begin

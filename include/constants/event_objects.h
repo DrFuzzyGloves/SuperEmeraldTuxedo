@@ -700,6 +700,7 @@ enum
     OBJ_EVENT_GFX_SE_ZINNIA,
     // Super Emerald: Dreamer trainer class
     OBJ_EVENT_GFX_SE_DREAMER,
+    OBJ_EVENT_GFX_SE_RECEPTIONIST_COUNTER,
     // Super Emerald: Sinnoh end
     NUM_OBJ_EVENT_GFX,
 };

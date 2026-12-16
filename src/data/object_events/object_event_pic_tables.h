@@ -2860,6 +2860,10 @@ static const struct SpriteFrameImage sPicTable_SinnohReceptionist[] = {
     overworld_ascending_frames(gObjectEventPic_SinnohReceptionist, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_SEReceptionistCounter[] = {
+    overworld_ascending_frames(gObjectEventPic_SEReceptionistCounter, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_SinnohRichBoy[] = {
     overworld_ascending_frames(gObjectEventPic_SinnohRichBoy, 2, 4),
 };
