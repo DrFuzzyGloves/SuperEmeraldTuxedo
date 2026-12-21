@@ -104,7 +104,7 @@ The PC has 450 slots. PKForge does not list Super Emerald as a supported game. S
 
 ## Building
 
-Follow [INSTALL.md](INSTALL.md), then run `make`. The ROM is `pokeemerald.gba`.
+Follow [INSTALL.md](INSTALL.md), then run `make`. The ROM is `poketuxedosuper.gba`.
 
 The data generators live in `tools/sfr/` (see each script's header).
 

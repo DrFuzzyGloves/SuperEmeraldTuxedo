@@ -25,8 +25,8 @@ MAKER_CODE  := 01
 REVISION    := 0
 KEEP_TEMPS  ?= 0
 
-# `File name`.gba
-FILE_NAME := poke$(BUILD_NAME)
+# Output ROM is always poketuxedosuper.gba (this hack), not pokeemerald.gba.
+FILE_NAME := poketuxedosuper
 BUILD_DIR := build
 
 # Compares the ROM to a checksum of the original - only makes sense using when non-modern
