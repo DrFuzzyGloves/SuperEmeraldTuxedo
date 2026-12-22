@@ -19,6 +19,7 @@
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
 #include "constants/pokemon.h"
+#include "constants/species.h"
 #include "constants/trainer_types.h"
 
 #define OW_WILD_MAX_REROLLS      16
@@ -119,6 +120,17 @@ static bool8 OwWildHasGraphics(struct Pokemon *mon, bool8 shiny)
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
     bool32 female = GetMonGender(mon) == MON_FEMALE;
     return SpeciesToGraphicsInfo(species, shiny, female) != NULL;
+}
+
+// Missing species data still has a substitute overworld sprite, so graphics
+// alone would let a ?????????? wild onto the map.
+static bool8 OwWildMonCanSpawn(struct Pokemon *mon)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+
+    if (species == SPECIES_NONE || species >= NUM_SPECIES)
+        return FALSE;
+    return IsSpeciesEnabled(species);
 }
 
 static u8 Chebyshev(s8 x, s8 y)
@@ -653,7 +665,7 @@ static bool8 TryRestoreOwWildObject(u8 slot)
         return FALSE;
     if (GetOwWildObject(slot) != NULL)
         return TRUE;
-    if (GetMonData(&s->pending, MON_DATA_SPECIES) == SPECIES_NONE)
+    if (!OwWildMonCanSpawn(&s->pending))
         return FALSE;
     if (IsOutsideView(s->x, s->y))
         return FALSE;
@@ -677,7 +689,7 @@ void OverworldWild_OnReturnToField(void)
             continue;
         if (GetOwWildObject(i) != NULL)
             continue;
-        if (GetMonData(&sOwWildSlots[i].pending, MON_DATA_SPECIES) == SPECIES_NONE
+        if (!OwWildMonCanSpawn(&sOwWildSlots[i].pending)
          || IsOutsideView(sOwWildSlots[i].x, sOwWildSlots[i].y))
             ClearOwWildSlot(i);
     }
@@ -928,7 +940,7 @@ static bool8 StageOwWildSpawnAt(s16 x, s16 y, bool8 surfing, bool8 playCry, u8 s
 {
     if (sOwWildStaged.ready)
         return FALSE;
-    if (GetMonData(&gParties[B_TRAINER_1][0], MON_DATA_SPECIES) == SPECIES_NONE)
+    if (!OwWildMonCanSpawn(&gParties[B_TRAINER_1][0]))
         return FALSE;
 
     sOwWildStaged.ready = TRUE;
@@ -1020,6 +1032,11 @@ static bool8 TrySpawnPendingAt(s16 x, s16 y, bool8 surfing, bool8 playCry)
         return FALSE;
 
     sOwWildSlots[slot].pending = gParties[B_TRAINER_1][0];
+    if (!OwWildMonCanSpawn(&sOwWildSlots[slot].pending))
+    {
+        ClearOwWildSlot(slot);
+        return FALSE;
+    }
 
     if (!IsOwWildTileValid(x, y, surfing, TRUE)
      || !SpawnOwWildObjectAt(slot, x, y, surfing, MOVEMENT_TYPE_FACE_DOWN))
@@ -1132,7 +1149,7 @@ bool8 OverworldWild_TryRevealInFront(bool8 onWater)
 
     slot = 0;
     sOwWildSlots[slot].pending = gParties[B_TRAINER_1][0];
-    if (GetMonData(&sOwWildSlots[slot].pending, MON_DATA_SPECIES) == SPECIES_NONE)
+    if (!OwWildMonCanSpawn(&sOwWildSlots[slot].pending))
         return FALSE;
 
     dir = GetPlayerFacingDirection();

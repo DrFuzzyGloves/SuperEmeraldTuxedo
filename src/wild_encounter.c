@@ -574,6 +574,8 @@ static bool8 TryGenerateFieldWildMon(const struct WildPokemonInfo *wildMonInfo, 
 
             CreateWildMon(roll.species, level);
             ApplyWildStageForm(roll.family);
+            if (!IsSpeciesEnabled(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))
+                return FALSE;
             return TRUE;
         }
 
@@ -644,7 +646,8 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
 
     // Super Emerald: an empty slot (SPECIES_NONE, as in the unused Mt. Silver water
     // tables) gives no encounter instead of a battle with no Pokémon.
-    if (wildMonInfo->wildPokemon[wildMonIndex].species == SPECIES_NONE)
+    if (wildMonInfo->wildPokemon[wildMonIndex].species == SPECIES_NONE
+     || !IsSpeciesEnabled(wildMonInfo->wildPokemon[wildMonIndex].species))
         return FALSE;
 
     level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, area);
@@ -654,6 +657,8 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
         return FALSE;
 
     enum Species dailySpecies = area == WILD_AREA_LAND ? SinnohTrophyGardenOverride() : SPECIES_NONE;
+    if (dailySpecies != SPECIES_NONE && !IsSpeciesEnabled(dailySpecies))
+        dailySpecies = SPECIES_NONE;
     CreateWildMon(dailySpecies != SPECIES_NONE ? dailySpecies : wildMonInfo->wildPokemon[wildMonIndex].species, level);
     return TRUE;
 }
@@ -694,6 +699,12 @@ static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 
     u8 wildMonIndex = ChooseWildMonIndex_Fishing(rod);
     enum Species wildMonSpecies = wildMonInfo->wildPokemon[wildMonIndex].species;
     u8 level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, WILD_AREA_FISHING);
+
+    if (wildMonSpecies == SPECIES_NONE || !IsSpeciesEnabled(wildMonSpecies))
+    {
+        ZeroEnemyPartyMons();
+        return SPECIES_NONE;
+    }
 
     UpdateChainFishingStreak();
     CreateWildMon(wildMonSpecies, level);
@@ -1095,6 +1106,12 @@ void PrepareFishingWildEncounter(u8 rod)
         u8 level = ChooseWildMonLevel(&gWildFeebas, 0, WILD_AREA_FISHING);
 
         species = gWildFeebas.species;
+        if (species == SPECIES_NONE || !IsSpeciesEnabled(species))
+        {
+            ZeroEnemyPartyMons();
+            sFishingWildPrepared = TRUE;
+            return;
+        }
         CreateWildMon(species, level);
     }
     else
@@ -1123,6 +1140,13 @@ void PrepareFishingWildEncounter(u8 rod)
         }
     }
 
+    if (species == SPECIES_NONE || !IsSpeciesEnabled(species))
+    {
+        ZeroEnemyPartyMons();
+        sFishingWildPrepared = TRUE;
+        return;
+    }
+
     IncrementGameStat(GAME_STAT_FISHING_ENCOUNTERS);
     SetPokemonAnglerSpecies(species);
     OverworldWild_TryRevealInFront(TRUE);
@@ -1131,9 +1155,15 @@ void PrepareFishingWildEncounter(u8 rod)
 
 void FishingWildEncounter(u8 rod)
 {
+    enum Species species;
+
     if (!sFishingWildPrepared)
         PrepareFishingWildEncounter(rod);
     sFishingWildPrepared = FALSE;
+
+    species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+    if (species == SPECIES_NONE || !IsSpeciesEnabled(species))
+        return;
 
     if (!OverworldWild_StartRevealedBattle())
         BattleSetup_StartWildBattle();

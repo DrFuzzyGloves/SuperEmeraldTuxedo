@@ -223,10 +223,14 @@ static bool8 FamilyMatchesClimate(const struct WildFamilyInfo *family, const str
     return TRUE;
 }
 
+static bool8 WildSpeciesCanAppear(enum Species species);
+
 static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
     // Gen cap applies to habitat and random; classic/expanded tables ignore this path.
     if (!IsSpeciesAllowedByGenCap(family->spawn))
+        return FALSE;
+    if (!WildSpeciesCanAppear(family->spawn))
         return FALSE;
 
     if (FamilyLegendCaught(family))
@@ -314,22 +318,40 @@ static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *po
     return NULL;
 }
 
+// A compiled-out form still has a species id, but no data. Rolling it writes
+// the ?????????? nickname and the battle sprite falls back to the question mark.
+static bool8 WildSpeciesCanAppear(enum Species species)
+{
+    if (species == SPECIES_NONE || species >= NUM_SPECIES)
+        return FALSE;
+    return IsSpeciesEnabled(species);
+}
+
 static enum Species RollFormList(const struct WildFamilyForm *forms, enum Species fallback)
 {
     u16 roll;
+    enum Species enabledFallback = SPECIES_NONE;
+
+    if (WildSpeciesCanAppear(fallback))
+        enabledFallback = fallback;
 
     if (forms == NULL)
-        return fallback;
+        return enabledFallback;
 
     roll = Random() & WILD_FORM_LAST;
     while (forms->species != SPECIES_NONE)
     {
-        if (roll >= forms->start && roll <= forms->end)
-            return forms->species;
+        if (WildSpeciesCanAppear(forms->species))
+        {
+            if (enabledFallback == SPECIES_NONE)
+                enabledFallback = forms->species;
+            if (roll >= forms->start && roll <= forms->end)
+                return forms->species;
+        }
         forms++;
     }
 
-    return fallback;
+    return enabledFallback;
 }
 
 static bool8 FamilyInMode(const struct WildFamilyInfo *family, const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate)
@@ -381,6 +403,8 @@ static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabita
             return WILD_ZONE_EMPTY;
         out->family = family;
         out->species = RollFormList(family->forms, family->spawn);
+        if (!WildSpeciesCanAppear(out->species))
+            return WILD_ZONE_EMPTY;
         return WILD_ZONE_ROLLED;
     }
 
@@ -400,7 +424,8 @@ static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabita
             {
                 out->family = family;
                 out->species = RollFormList(family->forms, family->spawn);
-                return WILD_ZONE_ROLLED;
+                if (WildSpeciesCanAppear(out->species))
+                    return WILD_ZONE_ROLLED;
             }
         }
 
@@ -454,6 +479,8 @@ void ApplyWildStageForm(const struct WildFamilyInfo *family)
     }
 
     if (formed == current)
+        return;
+    if (!WildSpeciesCanAppear(formed))
         return;
 
     level = GetMonData(mon, MON_DATA_LEVEL);
