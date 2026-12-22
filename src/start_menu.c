@@ -897,6 +897,7 @@ static bool8 SaveCallback(void)
         ClearDialogWindowAndFrameToTransparent(0, TRUE);
         ScriptUnfreezeObjectEvents();
         UnlockPlayerFieldControls();
+        OverworldWild_Unpause();
         SoftResetInBattlePyramid();
         return TRUE;
     }
