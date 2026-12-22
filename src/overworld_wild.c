@@ -700,8 +700,9 @@ void OverworldWild_OnReturnToField(void)
         return;
     }
 
-    if (CountActiveOwWildSlots() != 0)
-        sOwWildPaused = FALSE;
+    // A battle pauses wilds even when it clears the last slot. Leaving that
+    // pause set blocks both the idle timer and grass-step spawns.
+    sOwWildPaused = FALSE;
 }
 
 static bool8 BirchRescueBlocksOwWild(void)
