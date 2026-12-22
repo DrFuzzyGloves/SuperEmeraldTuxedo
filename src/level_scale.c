@@ -1,0 +1,379 @@
+#include "global.h"
+#include "level_scale.h"
+#include "battle.h"
+#include "battle_setup.h"
+#include "boss_roster.h"
+#include "event_data.h"
+#include "pokemon.h"
+#include "random.h"
+#include "regions.h"
+#include "wild_encounter.h"
+#include "constants/enemy_rosters.h"
+#include "constants/flags.h"
+#include "constants/regions.h"
+
+static bool8 sLevelRollSeeded;
+static u32 sLevelRollSeed;
+
+static u8 ClampLevel(s16 level)
+{
+    if (level < 1)
+        return 1;
+    if (level > MAX_LEVEL)
+        return MAX_LEVEL;
+    return (u8)level;
+}
+
+u8 GetCurrentRegionBadgeCount(void)
+{
+    u8 count = 0;
+    u8 i;
+    u16 firstFlag;
+
+    switch (GetCurrentRegion())
+    {
+    case REGION_KANTO:
+        firstFlag = FLAG_BADGE09_GET;
+        break;
+    case REGION_JOHTO:
+        firstFlag = FLAG_JOHTO_BADGE1_GET;
+        break;
+    case REGION_SINNOH:
+        firstFlag = FLAG_SINNOH_BADGE1_GET;
+        break;
+    case REGION_HOENN:
+    default:
+        firstFlag = FLAG_BADGE01_GET;
+        break;
+    }
+
+    for (i = 0; i < 8; i++)
+    {
+        if (FlagGet(firstFlag + i))
+            count++;
+    }
+    return count;
+}
+
+u8 GetBadgeLevelBase(void)
+{
+    return 5 + (6 * GetCurrentRegionBadgeCount());
+}
+
+u8 GetBadgeXpCapBase(void)
+{
+    return 15 + (6 * GetCurrentRegionBadgeCount());
+}
+
+void BeginEncounterLevelRolls(u16 trainerId, bool8 bossFight)
+{
+    sLevelRollSeeded = FALSE;
+    if (bossFight)
+    {
+        if (gSaveBlock2Ptr->diffBossRosters == 1)
+            sLevelRollSeeded = TRUE;
+    }
+    else if (trainerId != 0 && gSaveBlock2Ptr->enemyRosters == ENEMY_ROSTERS_SEEDED)
+    {
+        sLevelRollSeeded = TRUE;
+    }
+
+    if (sLevelRollSeeded)
+    {
+        sLevelRollSeed = ((u32)trainerId * 0x9E3779B1u)
+                       ^ ((u32)gSaveBlock3Ptr->bossResetCount * 0x85EBCA6Bu)
+                       ^ 0xC0FFEE01u;
+    }
+}
+
+static u16 LevelRoll1024(void)
+{
+    if (sLevelRollSeeded)
+    {
+        sLevelRollSeed = (sLevelRollSeed * 1103515245u) + 12345u;
+        return (sLevelRollSeed >> 16) & 1023;
+    }
+    return Random() & 1023;
+}
+
+static u8 ApplyExistingVariance(u8 level)
+{
+    u16 roll;
+    s16 varied = level;
+
+    if (!sLevelRollSeeded)
+        return ApplyEncounterLevelVariance(level);
+
+    roll = LevelRoll1024();
+    if (roll <= 255)
+        varied--;
+    else if (roll >= 767)
+        varied++;
+    return ClampLevel(varied);
+}
+
+static u8 GetHighestPartyLevel(void)
+{
+    u8 highest = 0;
+    u8 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+        {
+            u8 level = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL);
+            if (level > highest)
+                highest = level;
+        }
+    }
+
+    if (highest == 0)
+        return 1;
+    return highest;
+}
+
+void EnsureEnemyLvlScale(void)
+{
+    if (gSaveBlock3Ptr->enemyLvlScaleSet)
+        return;
+    gSaveBlock2Ptr->enemyLvlScale = ENEMY_LVL_WEIGHTED;
+    gSaveBlock3Ptr->enemyLvlScaleSet = TRUE;
+}
+
+static u8 GetScaleBase(void)
+{
+    EnsureEnemyLvlScale();
+    switch (gSaveBlock2Ptr->enemyLvlScale)
+    {
+    case ENEMY_LVL_PARTY_AVG:
+        return GetPlayerTrueAverage();
+    case ENEMY_LVL_BADGES:
+        return GetBadgeLevelBase();
+    case ENEMY_LVL_HIGHEST:
+        return GetHighestPartyLevel();
+    case ENEMY_LVL_WEIGHTED:
+    default:
+        return GetPlayerEffectiveAverage();
+    }
+}
+
+static bool8 IsEliteOrChampion(u8 leaderId)
+{
+    switch (leaderId)
+    {
+    case BOSS_ROSTER_SIDNEY:
+    case BOSS_ROSTER_PHOEBE:
+    case BOSS_ROSTER_GLACIA:
+    case BOSS_ROSTER_DRAKE:
+    case BOSS_ROSTER_WALLACE:
+    case BOSS_ROSTER_LORELEI:
+    case BOSS_ROSTER_BRUNO_KANTO:
+    case BOSS_ROSTER_AGATHA:
+    case BOSS_ROSTER_LANCE_KANTO:
+    case BOSS_ROSTER_CHAMPION_KANTO:
+    case BOSS_ROSTER_AARON:
+    case BOSS_ROSTER_BERTHA:
+    case BOSS_ROSTER_FLINT:
+    case BOSS_ROSTER_LUCIAN:
+    case BOSS_ROSTER_CYNTHIA:
+    case BOSS_ROSTER_WILL:
+    case BOSS_ROSTER_KOGA_JOHTO:
+    case BOSS_ROSTER_BRUNO_JOHTO:
+    case BOSS_ROSTER_KAREN:
+    case BOSS_ROSTER_LANCE_JOHTO:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static enum LevelScaleKind LevelScaleKindForLeader(u8 leaderId)
+{
+    if (leaderId == 0xFF)
+        return LEVEL_SCALE_TRAINER;
+    if (IsEliteOrChampion(leaderId))
+        return LEVEL_SCALE_ELITE;
+    return LEVEL_SCALE_BOSS;
+}
+
+static u8 ScaleHighestLevel(enum LevelScaleKind kind, bool8 isAce)
+{
+    u8 diff = gSaveBlock2Ptr->diffLevel;
+    s16 level = GetHighestPartyLevel();
+
+    if (diff > 7)
+        diff = 7;
+
+    // Casual -5, then +1 per difficulty through Impossible +2.
+    level += (s16)diff - 5;
+    if (level < 2)
+        level = 2;
+
+    if (kind == LEVEL_SCALE_WILD)
+        level -= 3;
+    else if (kind == LEVEL_SCALE_TRAINER)
+        level -= 2;
+    else if (kind == LEVEL_SCALE_BOSS)
+        level += isAce ? 1 : -1;
+    else if (isAce)
+        level += 1;
+
+    return ApplyExistingVariance(ClampLevel(level));
+}
+
+static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
+{
+    static const u8 sWildLower[8] = {20, 20, 20, 20, 20, 20, 20, 20};
+    static const u8 sWildUpper[8] = {20, 20, 20, 20, 20, 20, 20, 20};
+    static const s8 sWildFlat[8] = {-9, -7, -4, -2, 1, 3, 5, 7};
+    static const u8 sTrainerLower[8] = {11, 10, 9, 8, 7, 6, 5, 4};
+    static const u8 sTrainerUpper[8] = {4, 5, 6, 7, 8, 8, 8, 9};
+    static const s8 sTrainerFlat[8] = {-3, -2, -1, 0, 1, 2, 3, 4};
+    static const s8 sTrainerPercent[8] = {-6, -4, -2, 0, 2, 4, 6, 8};
+    static const u8 sBossLower[8] = {13, 12, 11, 10, 9, 8, 7, 6};
+    static const u8 sBossUpper[8] = {6, 7, 8, 9, 10, 11, 12, 13};
+    static const s8 sBossFlat[8] = {-3, -2, -1, 0, 1, 2, 3, 4};
+    static const s8 sBossPercent[8] = {-7, -5, -3, 0, 3, 5, 8, 10};
+    u8 diff = gSaveBlock2Ptr->diffLevel;
+    const u8 *lower = sTrainerLower;
+    const u8 *upper = sTrainerUpper;
+    const s8 *flat = sTrainerFlat;
+    const s8 *percent = sTrainerPercent;
+    u8 minBound;
+    u8 maxBound;
+    s16 target;
+
+    if (diff > 7)
+        diff = 7;
+
+    if (kind == LEVEL_SCALE_WILD)
+    {
+        lower = sWildLower;
+        upper = sWildUpper;
+        flat = sWildFlat;
+        percent = NULL;
+    }
+    else if (kind == LEVEL_SCALE_BOSS || kind == LEVEL_SCALE_ELITE)
+    {
+        lower = sBossLower;
+        upper = sBossUpper;
+        flat = sBossFlat;
+        percent = sBossPercent;
+    }
+
+    minBound = ((u32)base * (100 - lower[diff])) / 100;
+    maxBound = ((u32)base * (100 + upper[diff])) / 100;
+    target = base;
+    if (target < minBound)
+        target = minBound;
+    else if (target > maxBound)
+        target = maxBound;
+
+    target += flat[diff];
+    if (percent != NULL)
+        target += (target * percent[diff]) / 100;
+
+    if (target < minBound)
+        target = minBound;
+    else if (target > maxBound)
+        target = maxBound;
+
+    return ApplyExistingVariance(ClampLevel(target));
+}
+
+u8 ScaleEncounterLevel(enum LevelScaleKind kind, bool8 isAce)
+{
+    EnsureEnemyLvlScale();
+    if (gSaveBlock2Ptr->enemyLvlScale == ENEMY_LVL_HIGHEST)
+        return ScaleHighestLevel(kind, isAce);
+    return ScaleFromBase(kind, GetScaleBase());
+}
+
+static bool8 MovesMatchDefault(struct Pokemon *mon)
+{
+    struct Pokemon copy = *mon;
+    u16 moves[MAX_MON_MOVES];
+    u8 i;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        moves[i] = GetMonData(mon, MON_DATA_MOVE1 + i);
+
+    GiveMonInitialMoveset(&copy);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (moves[i] != GetMonData(&copy, MON_DATA_MOVE1 + i))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void ApplyScaledLevelToMon(struct Pokemon *mon, u8 level, bool8 refreshDefaultMoves)
+{
+    u16 species;
+    u32 exp;
+    u16 maxHP;
+    bool8 refresh = FALSE;
+
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+        return;
+
+    if (refreshDefaultMoves)
+        refresh = MovesMatchDefault(mon);
+
+    species = GetMonData(mon, MON_DATA_SPECIES);
+    SetMonData(mon, MON_DATA_LEVEL, &level);
+    exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+    SetMonData(mon, MON_DATA_EXP, &exp);
+    CalculateMonStats(mon);
+    maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+    SetMonData(mon, MON_DATA_HP, &maxHP);
+
+    if (refresh)
+        GiveMonInitialMoveset(mon);
+}
+
+static u8 LastPartySlot(struct Pokemon *party, u8 count)
+{
+    u8 i;
+    u8 last = 0;
+
+    for (i = 0; i < count; i++)
+    {
+        if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE)
+            last = i;
+    }
+    return last;
+}
+
+void ApplyScaledTrainerParty(struct Pokemon *party, u16 trainerId)
+{
+    u8 leaderId = GetLeaderIdFromTrainerId(trainerId);
+    enum LevelScaleKind kind = LevelScaleKindForLeader(leaderId);
+    u8 aceSlot = LastPartySlot(party, PARTY_SIZE);
+    u8 i;
+
+    BeginEncounterLevelRolls(trainerId, leaderId != 0xFF);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        bool8 isAce = (leaderId != 0xFF && i == aceSlot);
+
+        if (GetMonData(&party[i], MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        ApplyScaledLevelToMon(&party[i], ScaleEncounterLevel(kind, isAce), TRUE);
+    }
+}
+
+void ApplyScaledBossPool(struct Pokemon *pool, u8 poolSize, const bool8 *isAce, u16 trainerId, u8 leaderId)
+{
+    enum LevelScaleKind kind = LevelScaleKindForLeader(leaderId);
+    u8 i;
+
+    BeginEncounterLevelRolls(trainerId, TRUE);
+    for (i = 0; i < poolSize; i++)
+    {
+        if (GetMonData(&pool[i], MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        ApplyScaledLevelToMon(&pool[i], ScaleEncounterLevel(kind, isAce != NULL && isAce[i]), FALSE);
+    }
+}

@@ -116,6 +116,51 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PalletTown_ProfessorOaksLab_EventScript_Pokedex",
       "flag": "FLAG_HIDE_POKEDEX"
+    },
+    {
+      "local_id": "LOCALID_OAKS_LAB_BULBASAUR_BALL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 8,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SE_StartLab_EventScript_BulbasaurBall",
+      "flag": "FLAG_HIDE_OAKS_LAB_START_BALL_BULBASAUR"
+    },
+    {
+      "local_id": "LOCALID_OAKS_LAB_CHARMANDER_BALL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 9,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SE_StartLab_EventScript_CharmanderBall",
+      "flag": "FLAG_HIDE_OAKS_LAB_START_BALL_CHARMANDER"
+    },
+    {
+      "local_id": "LOCALID_OAKS_LAB_SQUIRTLE_BALL",
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 10,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SE_StartLab_EventScript_SquirtleBall",
+      "flag": "FLAG_HIDE_OAKS_LAB_START_BALL_SQUIRTLE"
     }
   ],
   "warp_events": [
@@ -149,6 +194,105 @@
     }
   ],
   "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "2",
+      "script": "SE_StartLab_EventScript_LeaveKanto"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "2",
+      "script": "SE_StartLab_EventScript_LeaveKanto"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "2",
+      "script": "SE_StartLab_EventScript_LeaveKanto"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "0",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "0",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "0",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "1",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "1",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "1",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 1,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "0",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 1,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "1",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
     {
       "type": "trigger",
       "x": 5,

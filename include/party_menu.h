@@ -114,6 +114,7 @@ void CB2_ChooseMonToGiveItem(void);
 void ChooseMonToGiveMailFromMailbox(void);
 void InitChoosePartyForBattle(u8 unused);
 void ClearSelectedPartyOrder(void);
+void Special_ChooseBossRosterParty(void);
 void ChooseMonForTradingBoard(enum PartyMenuType menuType, MainCallback callback);
 void ChooseMonForMoveTutor(void);
 void ChooseMonForWirelessMinigame(void);

@@ -7757,7 +7757,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDawn = {
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_WalkOrderRun,
     .images = sPicTable_SinnohDawn,
     .affineAnims = NULL,
 };
@@ -8080,7 +8080,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLucas = {
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_WalkOrderRun,
     .images = sPicTable_SinnohLucas,
     .affineAnims = NULL,
 };
@@ -9506,7 +9506,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SEKris = {
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_Standard,
+    .anims = sAnimTable_WalkOrderRun,
     .images = sPicTable_SEKris,
     .affineAnims = NULL,
 };
@@ -11145,7 +11145,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldNormal_hns = {
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_16x32,
     .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_BrendanMayNormal,
+    .anims = sAnimTable_WalkOrderRun,
     .images = sPicTable_GoldNormal_hns,
     .affineAnims = NULL,
 };

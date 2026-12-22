@@ -1116,6 +1116,8 @@ void DespawnOWEOnBattleStart(void)
 
 void TryDespawnOWEsCrossingMapConnection(void)
 {
+    if (!WE_OW_ENCOUNTERS)
+        return;
     if (!WE_OWE_DESPAWN_ON_ENTER_TOWN)
         return;
 

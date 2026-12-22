@@ -148,8 +148,8 @@ SHELL := bash -o pipefail
 ASFLAGS := -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym $(GAME_VERSION)=1
 
 INCLUDE_DIRS := include
-INCLUDE_CPP_ARGS := $(INCLUDE_DIRS:%=-iquote %)
-INCLUDE_SCANINC_ARGS := $(INCLUDE_DIRS:%=-I %)
+INCLUDE_CPP_ARGS := $(INCLUDE_DIRS:%=-iquote %) -iquote $(BUILD_DIR)/generated
+INCLUDE_SCANINC_ARGS := $(INCLUDE_DIRS:%=-I %) -I $(BUILD_DIR)/generated
 
 ifeq ($(DEBUG),1)
 O_LEVEL ?= g
@@ -467,7 +467,19 @@ $(C_BUILDDIR)/graphics.o: override CFLAGS += -Wno-missing-braces
 # Dependency rules (for the *.c & *.s sources to .o files)
 # Have to be explicit or else missing files won't be reported.
 $(C_BUILDDIR)/move_relearner.o: $(C_SUBDIR)/move_relearner.c $(DATA_SRC_SUBDIR)/tutor_moves.h
-$(C_BUILDDIR)/pokemon.o: $(C_SUBDIR)/pokemon.c $(DATA_SRC_SUBDIR)/pokemon/teachable_learnsets.h
+$(BUILD_DIR)/generated/rebalanced_species.h: $(wildcard $(DATA_SRC_SUBDIR)/pokemon/species_info/gen_*_families.h) tools/rebalanced_species/generate.py
+	@mkdir -p $(BUILD_DIR)/generated
+	python3 tools/rebalanced_species/generate.py
+
+$(BUILD_DIR)/generated/boss_rosters_build.h: $(DATA_SRC_SUBDIR)/boss_rosters.h tools/boss_rosters/strip_empty.py tools/boss_rosters/pack.py
+	@mkdir -p $(BUILD_DIR)/generated
+	python3 tools/boss_rosters/strip_empty.py
+	python3 tools/boss_rosters/pack.py
+
+$(C_BUILDDIR)/pokemon.o: $(C_SUBDIR)/pokemon.c $(DATA_SRC_SUBDIR)/pokemon/teachable_learnsets.h $(BUILD_DIR)/generated/rebalanced_species.h
+$(C_BUILDDIR)/pokemon.d: $(BUILD_DIR)/generated/rebalanced_species.h
+$(C_BUILDDIR)/boss_roster.o: $(BUILD_DIR)/generated/boss_rosters_build.h
+$(C_BUILDDIR)/boss_roster.d: $(BUILD_DIR)/generated/boss_rosters_build.h
 $(C_SUBDIR)/mining_minigame.c: $(DATA_SRC_SUBDIR)/mining_minigame/enums.h $(DATA_SRC_SUBDIR)/mining_minigame/objects.h $(DATA_SRC_SUBDIR)/mining_minigame/tile_data.h
 
 # As a side effect, they're evaluated immediately instead of when the rule is invoked.

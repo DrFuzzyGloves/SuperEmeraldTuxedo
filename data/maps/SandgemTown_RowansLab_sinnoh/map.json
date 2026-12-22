@@ -67,6 +67,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SE_EventScript_RowanAideB",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ROWANS_LAB_PIPLUP_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 3,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SandgemTown_RowansLab_EventScript_PiplupBall",
+      "flag": "FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_PIPLUP"
+    },
+    {
+      "local_id": "LOCALID_ROWANS_LAB_CHIMCHAR_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 2,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SandgemTown_RowansLab_EventScript_ChimcharBall",
+      "flag": "FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_CHIMCHAR"
+    },
+    {
+      "local_id": "LOCALID_ROWANS_LAB_TURTWIG_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 1,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SandgemTown_RowansLab_EventScript_TurtwigBall",
+      "flag": "FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_TURTWIG"
     }
   ],
   "warp_events": [
@@ -92,6 +134,79 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "2",
+      "script": "SE_StartLab_EventScript_LeaveSinnoh"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "2",
+      "script": "SE_StartLab_EventScript_LeaveSinnoh"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "0",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "0",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "1",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "1",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 1,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "0",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 1,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "1",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    }
+  ],
   "bg_events": []
 }

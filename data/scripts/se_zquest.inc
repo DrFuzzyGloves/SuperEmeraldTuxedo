@@ -24,7 +24,7 @@ SE_ZQ_EventScript_HauArrival::
 	closemessage
 	setvar VAR_SE_ZQ_STATE, 1
 	fadescreen FADE_TO_BLACK
-	warp MAP_ONE_ISLAND_HOUSE2, 0
+	warp MAP_VERMILION_CITY, 23, 32
 	waitstate
 	releaseall
 	end

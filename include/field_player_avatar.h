@@ -42,6 +42,22 @@ void SetSpinStartFacingDir(enum Direction direction);
 void GetXYCoordsOneStepInFrontOfPlayer(s16 *xPtr, s16 *yPtr);
 u16 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender);
 u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender);
+u8 GetPlayerAppearance(void);
+void SetPlayerAppearance(u8 appearance);
+u16 GetPlayerAppearanceGraphicsId(u8 appearance);
+
+enum PlayerAppearance
+{
+    PLAYER_APPEARANCE_DEFAULT,
+    PLAYER_APPEARANCE_RED,
+    PLAYER_APPEARANCE_LEAF,
+    PLAYER_APPEARANCE_GOLD,
+    PLAYER_APPEARANCE_KRIS,
+    PLAYER_APPEARANCE_BRENDAN,
+    PLAYER_APPEARANCE_MAY,
+    PLAYER_APPEARANCE_LUCAS,
+    PLAYER_APPEARANCE_DAWN,
+};
 void SetPlayerAvatarFieldMove(void);
 u16 GetPlayerAvatarGraphicsIdByCurrentState(void);
 void SetPlayerAvatarStateMask(u8 flags);

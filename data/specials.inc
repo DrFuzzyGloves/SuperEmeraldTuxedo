@@ -740,6 +740,9 @@ gSpecials::
 	def_special SE_SetTransferredSpeciesFromBox
 	def_special SE_CanUsePortablePC
 	def_special SE_CanQuickFly
+	def_special SE_IsAutoRunEnabled
+	def_special SE_EnableAutoRun
+	def_special SE_DisableAutoRun
 	def_special SE_QuickFly
 	def_special SeBufferStarterMegaStone
 	def_special SeShipRouteOpen
@@ -753,3 +756,15 @@ gSpecials::
 	def_special SE_FinishLisiaTourContest
 
 	def_special SE_StartSinnohRoamer
+	def_special IsNuzlockeNicknamingActive
+	def_special IsNuzlockeCatchClauseActive
+	def_special GetPlayerStartRegion
+	def_special Special_LegendHunt_HasActive
+	def_special Special_LegendHunt_CurrentRegionReady
+	def_special Special_LegendHunt_BufferActive
+	def_special Special_LegendHunt_Abandon
+	def_special Special_LegendHunt_RollOptions
+	def_special Special_LegendHunt_BufferChoices
+	def_special Special_LegendHunt_Begin
+	def_special Special_LegendHunt_RegisterIan
+	def_special SE_TrySetProfessorRespawn

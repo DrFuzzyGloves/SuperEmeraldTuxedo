@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_record.h"
@@ -1025,6 +1026,9 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
     enum Item item;
+
+    if (Nuzlocke_BlocksHeldItems() && IsOnPlayerSide(itemBattler))
+        return effect;
 
     if (timing == IsOnBerryActivation || timing == IsOnFlingActivation)
         item = gLastUsedItem;

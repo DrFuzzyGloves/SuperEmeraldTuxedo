@@ -2164,6 +2164,11 @@ u8 GetKeypadIconWidth(u8 keypadIconId)
     return sKeypadIcons[keypadIconId].width;
 }
 
+u8 GetKeypadIconHeight(u8 keypadIconId)
+{
+    return sKeypadIcons[keypadIconId].height;
+}
+
 void SetDefaultFontsPointer(void)
 {
     SetFontsPointer(sFontInfos);

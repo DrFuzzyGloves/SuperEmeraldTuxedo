@@ -1156,4 +1156,11 @@ enum
 // '(C)ompressed (E)vent'
 #define COMP_OW_TILE_TAG_BASE 0xCE00
 
+#define OBJ_EVENT_ID_OW_WILD_FIRST         0xF2
+#define OBJ_EVENT_ID_OW_WILD_COUNT         6
+#define OBJ_EVENT_ID_OW_WILD_LAST          (OBJ_EVENT_ID_OW_WILD_FIRST + OBJ_EVENT_ID_OW_WILD_COUNT - 1)
+#define OBJ_EVENT_ID_OW_WILD               OBJ_EVENT_ID_OW_WILD_FIRST
+#define OBJ_EVENT_ID_OW_WILD_2             (OBJ_EVENT_ID_OW_WILD_FIRST + 1)
+#define IsOwWildLocalId(id) ((u8)(id) >= OBJ_EVENT_ID_OW_WILD_FIRST && (u8)(id) <= OBJ_EVENT_ID_OW_WILD_LAST)
+
 #endif  // GUARD_CONSTANTS_EVENT_OBJECTS_H

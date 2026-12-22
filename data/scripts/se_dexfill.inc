@@ -6,13 +6,13 @@ SE_EventScript_Starters_UNOVA::
 	specialvar VAR_RESULT, ScriptHasRoomForThreeMons
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_StarterNoRoom
 	msgbox SE_Text_Starters_UNOVA, MSGBOX_DEFAULT
-	givemon SPECIES_SNIVY, 10
+	givemon SPECIES_SNIVY, 5
 	bufferspeciesname STR_VAR_1, SPECIES_SNIVY
 	call SE_EventScript_StarterReceived
-	givemon SPECIES_TEPIG, 10
+	givemon SPECIES_TEPIG, 5
 	bufferspeciesname STR_VAR_1, SPECIES_TEPIG
 	call SE_EventScript_StarterReceived
-	givemon SPECIES_OSHAWOTT, 10
+	givemon SPECIES_OSHAWOTT, 5
 	bufferspeciesname STR_VAR_1, SPECIES_OSHAWOTT
 	call SE_EventScript_StarterReceived
 	setflag FLAG_SE_GIFT_STARTERS_UNOVA
@@ -34,13 +34,13 @@ SE_EventScript_Starters_KALOS::
 	specialvar VAR_RESULT, ScriptHasRoomForThreeMons
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_StarterNoRoom
 	msgbox SE_Text_Starters_KALOS, MSGBOX_DEFAULT
-	givemon SPECIES_CHESPIN, 10
+	givemon SPECIES_CHESPIN, 5
 	bufferspeciesname STR_VAR_1, SPECIES_CHESPIN
 	call SE_EventScript_StarterReceived
-	givemon SPECIES_FENNEKIN, 10
+	givemon SPECIES_FENNEKIN, 5
 	bufferspeciesname STR_VAR_1, SPECIES_FENNEKIN
 	call SE_EventScript_StarterReceived
-	givemon SPECIES_FROAKIE, 10
+	givemon SPECIES_FROAKIE, 5
 	bufferspeciesname STR_VAR_1, SPECIES_FROAKIE
 	call SE_EventScript_StarterReceived
 	setflag FLAG_SE_GIFT_STARTERS_KALOS
@@ -62,13 +62,13 @@ SE_EventScript_Starters_PALDEA::
 	specialvar VAR_RESULT, ScriptHasRoomForThreeMons
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_StarterNoRoom
 	msgbox SE_Text_Starters_PALDEA, MSGBOX_DEFAULT
-	givemon SPECIES_SPRIGATITO, 10
+	givemon SPECIES_SPRIGATITO, 5
 	bufferspeciesname STR_VAR_1, SPECIES_SPRIGATITO
 	call SE_EventScript_StarterReceived
-	givemon SPECIES_FUECOCO, 10
+	givemon SPECIES_FUECOCO, 5
 	bufferspeciesname STR_VAR_1, SPECIES_FUECOCO
 	call SE_EventScript_StarterReceived
-	givemon SPECIES_QUAXLY, 10
+	givemon SPECIES_QUAXLY, 5
 	bufferspeciesname STR_VAR_1, SPECIES_QUAXLY
 	call SE_EventScript_StarterReceived
 	setflag FLAG_SE_GIFT_STARTERS_PALDEA
@@ -90,13 +90,13 @@ SE_EventScript_Starters_GALAR::
 	specialvar VAR_RESULT, ScriptHasRoomForThreeMons
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_StarterNoRoom
 	msgbox SE_Text_Starters_GALAR, MSGBOX_DEFAULT
-	givemon SPECIES_GROOKEY, 10
+	givemon SPECIES_GROOKEY, 5
 	bufferspeciesname STR_VAR_1, SPECIES_GROOKEY
 	call SE_EventScript_StarterReceived
-	givemon SPECIES_SCORBUNNY, 10
+	givemon SPECIES_SCORBUNNY, 5
 	bufferspeciesname STR_VAR_1, SPECIES_SCORBUNNY
 	call SE_EventScript_StarterReceived
-	givemon SPECIES_SOBBLE, 10
+	givemon SPECIES_SOBBLE, 5
 	bufferspeciesname STR_VAR_1, SPECIES_SOBBLE
 	call SE_EventScript_StarterReceived
 	setflag FLAG_SE_GIFT_STARTERS_GALAR
@@ -118,13 +118,13 @@ SE_EventScript_Starters_ALOLA::
 	specialvar VAR_RESULT, ScriptHasRoomForThreeMons
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_StarterNoRoom
 	msgbox SE_Text_Starters_ALOLA, MSGBOX_DEFAULT
-	givemon SPECIES_ROWLET, 10
+	givemon SPECIES_ROWLET, 5
 	bufferspeciesname STR_VAR_1, SPECIES_ROWLET
 	call SE_EventScript_StarterReceived
-	givemon SPECIES_LITTEN, 10
+	givemon SPECIES_LITTEN, 5
 	bufferspeciesname STR_VAR_1, SPECIES_LITTEN
 	call SE_EventScript_StarterReceived
-	givemon SPECIES_POPPLIO, 10
+	givemon SPECIES_POPPLIO, 5
 	bufferspeciesname STR_VAR_1, SPECIES_POPPLIO
 	call SE_EventScript_StarterReceived
 	setflag FLAG_SE_GIFT_STARTERS_ALOLA

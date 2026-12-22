@@ -62,25 +62,6 @@ ProgrammableWaveData_15::
 ProgrammableWaveData_16::
 	.incbin "sound/programmable_wave_samples/16.pcm"
 
-@ Unused
-    .align 2
-ProgrammableWaveData_17::
-	.incbin "sound/programmable_wave_samples/17.pcm"
-
-@ Unused
-    .align 2
-ProgrammableWaveData_18::
-	.incbin "sound/programmable_wave_samples/18.pcm"
-
-@ Unused
-    .align 2
-ProgrammableWaveData_19::
-	.incbin "sound/programmable_wave_samples/19.pcm"
-
-@ Unused
-    .align 2
-ProgrammableWaveData_20::
-	.incbin "sound/programmable_wave_samples/20.pcm"
 
     .align 2
 ProgrammableWaveData_21::

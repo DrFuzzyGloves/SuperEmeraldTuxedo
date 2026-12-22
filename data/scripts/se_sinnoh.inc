@@ -141,9 +141,11 @@ SE_EventScript_CanalaveToOlivine::
 @ ---------------------------------------------------------------------------
 @ Sandgem Town: Professor Rowan gives a Sinnoh starter
 SE_EventScript_Rowan::
+	goto_if_le VAR_SE_START_LAB_STATE, 2, SE_StartLab_EventScript_ProfessorTalk
 	lock
 	faceplayer
 	goto_if_set FLAG_SE_RECEIVED_SINNOH_STARTER, SE_EventScript_RowanAfter
+	goto_if_unset FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_TURTWIG, SE_EventScript_RowanBalls
 	msgbox SE_Text_RowanIntro, MSGBOX_DEFAULT
 SE_EventScript_RowanChoose::
 	message SE_Text_RowanWhich
@@ -162,7 +164,7 @@ SE_EventScript_RowanChoose::
 SE_EventScript_RowanTurtwig::
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TURTWIG
 	bufferspeciesname STR_VAR_1, SPECIES_TURTWIG
-	givemon SPECIES_TURTWIG, 45, ITEM_EVERSTONE
+	givemon SPECIES_TURTWIG, 5, ITEM_EVERSTONE
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, SE_EventScript_RowanNoRoom
 	setvar VAR_SE_SINNOH_STARTER, 1
 	setvar VAR_SN_STARTER_MON, 0
@@ -171,7 +173,7 @@ SE_EventScript_RowanTurtwig::
 SE_EventScript_RowanChimchar::
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CHIMCHAR
 	bufferspeciesname STR_VAR_1, SPECIES_CHIMCHAR
-	givemon SPECIES_CHIMCHAR, 45, ITEM_EVERSTONE
+	givemon SPECIES_CHIMCHAR, 5, ITEM_EVERSTONE
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, SE_EventScript_RowanNoRoom
 	setvar VAR_SE_SINNOH_STARTER, 2
 	setvar VAR_SN_STARTER_MON, 1
@@ -180,7 +182,7 @@ SE_EventScript_RowanChimchar::
 SE_EventScript_RowanPiplup::
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_PIPLUP
 	bufferspeciesname STR_VAR_1, SPECIES_PIPLUP
-	givemon SPECIES_PIPLUP, 45, ITEM_EVERSTONE
+	givemon SPECIES_PIPLUP, 5, ITEM_EVERSTONE
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, SE_EventScript_RowanNoRoom
 	setvar VAR_SE_SINNOH_STARTER, 3
 	setvar VAR_SN_STARTER_MON, 2
@@ -202,10 +204,14 @@ SE_EventScript_RowanNoRoom::
 	release
 	end
 
-SE_EventScript_RowanAfter::
-	msgbox SE_Text_RowanAfter, MSGBOX_DEFAULT
+SE_EventScript_RowanBalls::
+	msgbox SE_Text_RowanChooseFromBalls, MSGBOX_DEFAULT
 	release
 	end
+
+SE_EventScript_RowanAfter::
+	msgbox SE_Text_RowanAfter, MSGBOX_DEFAULT
+	goto SE_EventScript_ProfessorHealAsk
 
 SE_EventScript_RowanAssistant::
 	msgbox SE_Text_RowanAssistant, MSGBOX_NPC
@@ -244,6 +250,10 @@ SE_Text_RowanAfterGift:
 SE_Text_RowanNoRoom:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Rowan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You have no room for another\n"
 	.string "Pokémon. Make some room first.$"
+
+SE_Text_RowanChooseFromBalls:
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Rowan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Those three POKé BALLS\n"
+	.string "are for you. Choose one.$"
 
 SE_Text_RowanAfter:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Rowan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Pokémon and people grow\n"

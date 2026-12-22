@@ -11,6 +11,10 @@
 #include "fpmath.h"
 #include "metaprogram.h"
 #include "constants/global.h"
+#include "constants/nuzlocke.h"
+#include "constants/gameplay_data.h"
+#include "constants/enemy_rosters.h"
+#include "constants/tuxedo_wild.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
 #include "constants/species.h"
@@ -327,6 +331,26 @@ struct Roamer
     /*0x16*/ u8 filler[0x6];
 };
 
+struct NuzlockeSave
+{
+    u8 faint:2;
+    u8 wipe:2;
+    u8 catchClause:2;
+    u8 dupe:2;
+    u8 graceBallGot:1;
+    u8 staticGift:2;
+    u8 shiny:2;
+    u8 grace:2;
+    u8 nickname:2;
+    u8 resets:2;
+    u8 graceRivalDone:1;
+    u8 graceGymDone:1;
+    u8 starterGot:1;
+    u8 unused:2;
+    u8 caughtCount;
+    u16 caughtMaps[NUZ_CAUGHT_MAP_CAP];
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -361,7 +385,24 @@ struct SaveBlock3
     u8 seTMsHMsMoved;                 // TRUE once the old pocket was moved here
     u8 seStartMenuOrder[15];          // Order of the graphical start menu icons
     struct Roamer sinnohRoamers[SINNOH_ROAMER_COUNT];
+    u8 physSpecSplit:1;
+    u8 gen1To:3;
+    u8 grindMode:2;
+    u8 shinyOdds:2;
+    u8 optionsFollowers:2;
+    u8 optionsVolume:2;
+    u8 followersMigrated:1;
+    u8 gimmickMegaPermanent:1;
+    u8 gimmickTeraRefresh:1;
+    u8 enemyLvlScaleSet:1;
+    u8 bossResetCount;
+    u8 xpShare;
+    u16 bankedPlayerXp;
 }; /* max size 1624 bytes */
+
+// Nuzlocke progress does not fit in SaveBlock3, so it rides in the packed PC sectors
+// freed by hiding the last box.
+extern struct NuzlockeSave gNuzlockeSave;
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
 
@@ -691,10 +732,36 @@ struct SaveBlock2
              u16 optionsBattleStyle:1; // OPTIONS_BATTLE_STYLE_[SHIFT/SET]
              u16 optionsBattleSceneOff:1; // whether battle animations are disabled
              u16 regionMapZoom:1; // whether the map is zoomed in
-             //u16 padding1:4;
-             //u16 padding2;
+             u16 optionsBattleSpeed:1;
+             u16 optionsRunShoes:1;
+             u16 optionsMute:1;
+             u16 optionsFollowersLegacy:1;
     /*0x18*/ struct Pokedex pokedex;
-    /*0x90*/ u8 filler_90[0x8];
+    /*0x90*/ u8 playerRegion;
+             u16 diffShop:3;
+             u16 diffAI:3;
+             u16 diffStatEvolve:1;
+             u16 overworldWild:1;
+             u16 diffLevel:3;
+             u16 isDifficultyLocked:1;
+             u16 diffBossRosters:2;
+             u16 wildEncounter:2;
+             u8 diffClearRank;
+             u8 playerLevelMode:2;
+             u8 playerLevel:6;
+             u16 playerXp;
+             u8 enemyRosters:2;
+             u8 xpRate:2;
+             u8 xpCap:3;
+             u8 preserveOptions:1;
+             u8 gimmickZMoves:1;
+             u8 gimmickMega:1;
+             u8 gimmickDynamax:1;
+             u8 gimmickTera:1;
+             u8 battleItems:2;
+             u8 wildEncounterHi:1;
+             u8 wildWeightsOff:1;
+             u8 enemyLvlScale:2;
     /*0x98*/ struct Time localTimeOffset;
     /*0xA0*/ struct Time lastBerryTreeUpdate;
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD
@@ -712,7 +779,8 @@ struct SaveBlock2
 #endif //FREE_RECORD_MIXING_HALL_RECORDS
     /*0x624*/ u16 contestLinkResults[CONTEST_CATEGORIES_COUNT][CONTESTANT_COUNT];
     /*0x64C*/ struct BattleFrontier frontier;
-}; // sizeof=0xF2C
+    /*0xF2C*/ u8 playerAppearance; // 0 = gender default, otherwise PLAYER_APPEARANCE_*
+}; // sizeof grows by the appearance byte
 
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 
@@ -1147,6 +1215,20 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
+#define LEGEND_HUNT_NONE 0xFF
+#define LEGEND_HUNT_BIT_WORDS 4
+struct LegendHuntSave
+{
+    u32 caught[LEGEND_HUNT_BIT_WORDS];
+    u32 unlocked[LEGEND_HUNT_BIT_WORDS];
+    u16 pressure;
+    u16 zone;
+    u8 rating;
+    u8 active;
+    u8 magic;
+    u8 padding;
+};
+
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -1274,6 +1356,7 @@ struct SaveBlock1
     struct ItemSlot seItems[SE_BAG_ITEMS_COUNT];
     struct ItemSlot seKeyItems[SE_BAG_KEYITEMS_COUNT];
     u8 seItemPocketsMoved;
+    struct LegendHuntSave legendHunt;
     // sizeof: 0x3???
 };
 

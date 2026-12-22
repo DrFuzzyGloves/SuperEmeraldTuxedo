@@ -79,6 +79,7 @@ enum __attribute__((packed)) BattleTrainer
 {
     B_TRAINER_PLAYER,
     B_TRAINER_OPPONENT_A,
+#define B_TRAINER_1 B_TRAINER_OPPONENT_A
     B_TRAINER_PARTNER,
     B_TRAINER_OPPONENT_B,
     MAX_BATTLE_TRAINERS,

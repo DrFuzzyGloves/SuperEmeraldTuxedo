@@ -1,4 +1,5 @@
 #include "global.h"
+#include "legend_hunt.h"
 #include "regions.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -41,6 +42,8 @@
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
+
+static const u8 sText_LegendRanOff[] = _("{B_SCR_NAME_WITH_PREFIX} ran off!\p");
 
 struct BattleWindowText
 {
@@ -908,6 +911,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_S]                                    = COMPOUND_STRING("s"),
     [STRINGID_LOSTSOMEOFITSHP]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lost some of its HP!"),
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
+    [STRINGID_PLAYERGAINEDEXP]                      = COMPOUND_STRING("{B_PLAYER_NAME} gained {B_BUFF3} Exp. Points!\p"),
+    [STRINGID_PLAYERGREWTOLV]                       = COMPOUND_STRING("{B_PLAYER_NAME} grew to Lv. {B_BUFF2}!{WAIT_SE}\p"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =
@@ -2821,7 +2826,10 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         }
         else
         {
-            stringPtr = gBattleStringsTable[stringID];
+            if (stringID == STRINGID_BATTLERFAINTED && LegendHunt_FoeShouldRunOff(gBattlerFainted))
+                stringPtr = sText_LegendRanOff;
+            else
+                stringPtr = gBattleStringsTable[stringID];
         }
         break;
     }

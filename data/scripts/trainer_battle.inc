@@ -176,6 +176,10 @@ EventSnippet_GotoPostBattleScript::
 	gotopostbattlescript
 	return
 
+EventSnippet_BossRosterFormatAsk::
+	call EventScript_BossRosterFormatAsk
+	return
+
 EventSnippet_DoTrainerBattle::
 	dotrainerbattle
 	return

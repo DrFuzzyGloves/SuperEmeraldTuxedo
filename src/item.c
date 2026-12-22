@@ -17,6 +17,9 @@
 #include "battle_pyramid_bag.h"
 #include "graphics.h"
 #include "shop_criteria.h"
+#include "player_level.h"
+#include "player_level_tms.h"
+#include "move.h"
 #include "constants/battle.h"
 #include "constants/items.h"
 #include "constants/moves.h"
@@ -185,6 +188,8 @@ void SetBagItemsPointers(void)
 
 u8 *CopyItemName(enum Item itemId, u8 *dst)
 {
+    if (IsPlayerLevelSystemActive() && IsPlayerLevelTmItem(itemId))
+        return StringCopy(dst, GetMoveName(GetPlayerLevelTmMove(itemId)));
     return StringCopy(dst, GetItemName(itemId));
 }
 
@@ -914,7 +919,10 @@ u32 GetItemHoldEffectParam(enum Item itemId)
 
 const u8 *GetItemDescription(enum Item itemId)
 {
-    return gItemsInfo[SanitizeItemId(itemId)].description;
+    itemId = SanitizeItemId(itemId);
+    if (IsPlayerLevelSystemActive() && IsPlayerLevelTmItem(itemId))
+        return BuildPlayerLevelTmDescription(itemId);
+    return gItemsInfo[itemId].description;
 }
 
 u8 GetItemImportance(enum Item itemId)
@@ -1008,6 +1016,8 @@ u32 GetItemStatus1Mask(enum Item itemId)
 
 u32 GetItemSellPrice(enum Item itemId)
 {
+    if (IsGrindItemFree(itemId))
+        return 0;
     return GetItemPrice(itemId) / ITEM_SELL_FACTOR;
 }
 

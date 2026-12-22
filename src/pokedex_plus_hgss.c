@@ -3897,6 +3897,9 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     StringAppend(gStringVar4, gTypesInfo[evolutions[i].params[j].arg1].name);
                     StringAppend(gStringVar4, COMPOUND_STRING(" move"));
                     break;
+                case IF_HOLD_REGION_ITEM:
+                    StringAppend(gStringVar4, COMPOUND_STRING("region item"));
+                    break;
                 case IF_REGION:
                 case IF_NOT_REGION:
                 {

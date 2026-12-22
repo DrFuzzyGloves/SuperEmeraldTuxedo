@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "se_pwt.h"
 #include "malloc.h"
 #include "apprentice.h"
@@ -44,6 +45,7 @@
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
 #include "pokemon_storage_system.h"
+#include "constants/pokemon.h"
 #include "pokerus.h"
 #include "random.h"
 #include "random_mon_generation.h"
@@ -490,6 +492,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #include "data/object_events/object_event_pic_tables_followers.h"
 
 #include "data/pokemon/species_info.h"
+#include "rebalanced_species.h"
 
 #define PP_UP_SHIFTS(val)           val,        (val) << 2,        (val) << 4,        (val) << 6
 #define PP_UP_SHIFTS_INV(val) (u8)~(val), (u8)~((val) << 2), (u8)~((val) << 4), (u8)~((val) << 6)
@@ -2438,8 +2441,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 }
                 else if (substruct0->teraType == TYPE_NONE) // Tera Type hasn't been modified so we can just use the personality
                 {
-                    const enum Type *types = gSpeciesInfo[substruct0->species].types;
-                    retVal = (boxMon->personality & 0x1) == 0 ? types[0] : types[1];
+                    retVal = (boxMon->personality & 0x1) == 0
+                        ? GetSpeciesType(substruct0->species, 0)
+                        : GetSpeciesType(substruct0->species, 1);
                 }
                 else
                 {
@@ -3242,43 +3246,100 @@ u32 GetSpeciesWeight(enum Species species)
     return gSpeciesInfo[SanitizeSpeciesId(species)].weight;
 }
 
+static bool8 UseRebalancedSpeciesData(void)
+{
+    return gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->diffStatEvolve != 0;
+}
+
+static const struct RebalancedSpeciesInfo *GetRebalancedSpeciesInfo(enum Species species)
+{
+    u16 slot;
+
+    if (!UseRebalancedSpeciesData())
+        return NULL;
+
+    species = SanitizeSpeciesId(species);
+    // SPECIES_EGG equals NUM_SPECIES, so it has no table slot.
+    if (species >= NUM_SPECIES)
+        return NULL;
+
+    // Slot 0 means this species uses the classic SpeciesInfo fields.
+    // Stored values are table index + 1.
+    slot = sRebalancedSpeciesIndex[species];
+    if (slot == 0)
+        return NULL;
+    return &sRebalancedSpeciesInfo[slot - 1];
+}
+
 enum Type GetSpeciesType(enum Species species, u8 slot)
 {
+    const struct RebalancedSpeciesInfo *rebalanced = GetRebalancedSpeciesInfo(species);
+
+    if (rebalanced != NULL)
+        return rebalanced->types[slot];
     return gSpeciesInfo[SanitizeSpeciesId(species)].types[slot];
 }
 
 enum Ability GetSpeciesAbility(enum Species species, u8 slot)
 {
+    const struct RebalancedSpeciesInfo *rebalanced = GetRebalancedSpeciesInfo(species);
+
+    if (rebalanced != NULL)
+        return rebalanced->abilities[slot];
     return gSpeciesInfo[SanitizeSpeciesId(species)].abilities[slot];
 }
 
 u32 GetSpeciesBaseHP(enum Species species)
 {
+    const struct RebalancedSpeciesInfo *rebalanced = GetRebalancedSpeciesInfo(species);
+
+    if (rebalanced != NULL)
+        return rebalanced->baseHP;
     return gSpeciesInfo[SanitizeSpeciesId(species)].baseHP;
 }
 
 u32 GetSpeciesBaseAttack(enum Species species)
 {
+    const struct RebalancedSpeciesInfo *rebalanced = GetRebalancedSpeciesInfo(species);
+
+    if (rebalanced != NULL)
+        return rebalanced->baseAttack;
     return gSpeciesInfo[SanitizeSpeciesId(species)].baseAttack;
 }
 
 u32 GetSpeciesBaseDefense(enum Species species)
 {
+    const struct RebalancedSpeciesInfo *rebalanced = GetRebalancedSpeciesInfo(species);
+
+    if (rebalanced != NULL)
+        return rebalanced->baseDefense;
     return gSpeciesInfo[SanitizeSpeciesId(species)].baseDefense;
 }
 
 u32 GetSpeciesBaseSpAttack(enum Species species)
 {
+    const struct RebalancedSpeciesInfo *rebalanced = GetRebalancedSpeciesInfo(species);
+
+    if (rebalanced != NULL)
+        return rebalanced->baseSpAttack;
     return gSpeciesInfo[SanitizeSpeciesId(species)].baseSpAttack;
 }
 
 u32 GetSpeciesBaseSpDefense(enum Species species)
 {
+    const struct RebalancedSpeciesInfo *rebalanced = GetRebalancedSpeciesInfo(species);
+
+    if (rebalanced != NULL)
+        return rebalanced->baseSpDefense;
     return gSpeciesInfo[SanitizeSpeciesId(species)].baseSpDefense;
 }
 
 u32 GetSpeciesBaseSpeed(enum Species species)
 {
+    const struct RebalancedSpeciesInfo *rebalanced = GetRebalancedSpeciesInfo(species);
+
+    if (rebalanced != NULL)
+        return rebalanced->baseSpeed;
     return gSpeciesInfo[SanitizeSpeciesId(species)].baseSpeed;
 }
 
@@ -3350,7 +3411,16 @@ bool32 SpeciesHasEggMove(enum Species species, enum Move move)
 
 const struct Evolution *GetSpeciesEvolutions(enum Species species)
 {
-    const struct Evolution *evolutions = gSpeciesInfo[SanitizeSpeciesId(species)].evolutions;
+    const struct SpeciesInfo *info = &gSpeciesInfo[SanitizeSpeciesId(species)];
+    const struct Evolution *evolutions = info->evolutions;
+
+    if (UseRebalancedSpeciesData())
+    {
+        const struct RebalancedSpeciesInfo *rebalanced = GetRebalancedSpeciesInfo(species);
+
+        if (rebalanced != NULL && rebalanced->evolutions != NULL)
+            evolutions = rebalanced->evolutions;
+    }
     if (evolutions == NULL)
         return gSpeciesInfo[SPECIES_NONE].evolutions;
     return evolutions;
@@ -4408,6 +4478,10 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             break;
         case IF_NOT_REGION:
             if (GetEvolutionRegion() != params[i].arg1)
+                currentCondition = TRUE;
+            break;
+        case IF_HOLD_REGION_ITEM:
+            if (ItemIsFromRegion(heldItem, params[i].arg1))
                 currentCondition = TRUE;
             break;
         case CONDITIONS_END:
@@ -6791,8 +6865,10 @@ bool32 IsSpeciesForeignRegionalForm(enum Species species, enum Region currentReg
 
 enum Type GetTeraTypeFromPersonality(struct Pokemon *mon)
 {
-    const u8 *types = gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].types;
-    return (GetMonData(mon, MON_DATA_PERSONALITY) & 0x1) == 0 ? types[0] : types[1];
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    return (GetMonData(mon, MON_DATA_PERSONALITY) & 0x1) == 0
+        ? GetSpeciesType(species, 0)
+        : GetSpeciesType(species, 1);
 }
 
 struct Pokemon *GetSavedPlayerPartyMon(u32 index)
@@ -6819,8 +6895,8 @@ void SavePlayerPartyMon(u32 index, struct Pokemon *mon)
 
 bool32 IsSpeciesOfType(enum Species species, enum Type type)
 {
-    if (gSpeciesInfo[species].types[0] == type
-     || gSpeciesInfo[species].types[1] == type)
+    if (GetSpeciesType(species, 0) == type
+     || GetSpeciesType(species, 1) == type)
         return TRUE;
     return FALSE;
 }
@@ -6839,6 +6915,11 @@ u32 GiveScriptedMonToPlayer(struct Pokemon *mon, u8 slot)
 {
     u32 sentToPc;
     u32 i = 0;
+
+    if (Nuzlocke_GiftBlocked())
+        return MON_CANT_GIVE;
+    Nuzlocke_PrepareGiftMon(mon);
+
     if (slot < PARTY_SIZE)
     {
         CopyMon(&gParties[B_TRAINER_PLAYER][slot], mon, sizeof(struct Pokemon));
@@ -6864,6 +6945,7 @@ u32 GiveScriptedMonToPlayer(struct Pokemon *mon, u8 slot)
     }
     if (sentToPc != MON_CANT_GIVE)
     {
+        Nuzlocke_OnGiftGiven();
         HandleSetPokedexFlagFromMon(mon, FLAG_SET_SEEN);
         HandleSetPokedexFlagFromMon(mon, FLAG_SET_CAUGHT);
     }
@@ -7150,4 +7232,56 @@ bool32 IsMonValidForBattle(struct Pokemon *mon)
 {
     enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
     return species != SPECIES_NONE && species != SPECIES_EGG;
+}
+
+void RecalculatePlayerPartyStats(void)
+{
+    u32 i;
+    u32 count = gPartiesCount[B_TRAINER_PLAYER];
+
+    if (count > PARTY_SIZE)
+        count = PARTY_SIZE;
+
+    for (i = 0; i < count; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        if (GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        CalculateMonStats(mon);
+    }
+}
+
+void UnlockAllBoxedPokemon(void)
+{
+    u32 box, pos;
+
+    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+            gPokemonStoragePtr->boxes[box][pos].isResetLocked = FALSE;
+    }
+}
+
+void LockAllBoxedPokemon(void)
+{
+    u32 box, pos;
+
+    for (box = 0; box < PLAYER_BOXES_COUNT; box++)
+    {
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+        {
+            if (gPokemonStoragePtr->boxes[box][pos].hasSpecies)
+                gPokemonStoragePtr->boxes[box][pos].isResetLocked = TRUE;
+        }
+    }
+}
+
+bool8 ItemIsFromRegion(u16 item, u8 region)
+{
+    (void)item;
+    (void)region;
+    return FALSE;
 }

@@ -294,7 +294,7 @@ SFR_EventScript_OakConfirmSinnohStarter::
 	msgbox SFR_Text_OakSoYouWant, MSGBOX_YESNO
 	hidemonpic
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_OakSinnohStarterChoose
-	givemon VAR_0x8004, 45, ITEM_EVERSTONE
+	givemon VAR_0x8004, 5, ITEM_EVERSTONE
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, SFR_EventScript_OakSinnohStarterParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, SFR_EventScript_OakSinnohStarterPC
 	msgbox gText_NoMoreRoomForPokemon, MSGBOX_DEFAULT
@@ -896,7 +896,7 @@ SE_EventScript_OakConfirmKantoStarter::
 	msgbox SFR_Text_OakSoYouWant, MSGBOX_YESNO
 	hidemonpic
 	goto_if_eq VAR_RESULT, NO, SE_EventScript_VermilionOakChoose
-	givemon VAR_0x8004, 45, ITEM_EVERSTONE
+	givemon VAR_0x8004, 5, ITEM_EVERSTONE
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, SE_EventScript_OakKantoStarterParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, SE_EventScript_OakKantoStarterPC
 	msgbox gText_NoMoreRoomForPokemon, MSGBOX_DEFAULT

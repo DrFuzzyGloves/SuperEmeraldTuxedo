@@ -131,7 +131,11 @@ void CreateAbilityPopUp(enum BattlerId battlerId, enum Ability ability, bool32 i
 void DestroyAbilityPopUp(enum BattlerId battlerId);
 bool32 CanThrowLastUsedBall(void);
 void TryHideLastUsedBallAndBattleInfoMenu(void);
+void TryHideLastUsedBall(void);
 void TryRestoreLastUsedBall(void);
+void TryAddStageInfoSprite(void);
+void TryHideStageInfoSprite(void);
+void TryRestoreStageInfoSprite(void);
 void TryAddLastUsedBallItemSprites(void);
 void SwapBallToDisplay(bool32 sameBall);
 void ArrowsChangeColorLastBallCycle(bool32 showArrows);

@@ -1,10 +1,16 @@
 NewBarkTown_Lab_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, NewBarkTown_Lab_hns_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, NewBarkTown_Lab_hns_OnFrame
 	.byte 0
 
 NewBarkTown_Lab_hns_OnTransition:
-	setrespawn HEAL_LOCATION_NEW_BARK_TOWN_HNS
+	call SE_StartLab_EventScript_HideBallsIfPutAway
+	special SE_TrySetProfessorRespawn
 	end
+
+NewBarkTown_Lab_hns_OnFrame:
+	map_script_2 VAR_SE_START_LAB_STATE, 0, SE_StartLab_EventScript_Intro
+	.2byte 0
 
 NewBarkTown_EventScript_Aide1::
 	lock
@@ -22,6 +28,7 @@ NewBarkTown_Lab_Text_ShowTogepi1::
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Elm:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}, you look great!$"
 
 SE_J_NewBarkTown_Lab_hns_NewBarkTown_Lab_EventScript_Elm::
+	goto_if_le VAR_SE_START_LAB_STATE, 2, SE_StartLab_EventScript_ProfessorTalk
 	lock
 	faceplayer
 	goto_if_unset FLAG_SE_JOHTO_LEAGUE_CLEARED, NewBarkTown_Lab_EventScript_ElmTalk
@@ -59,8 +66,7 @@ NewBarkTown_Lab_Text_ElmBirch:
 
 NewBarkTown_Lab_EventScript_ElmTalk::
 	msgbox NewBarkTown_Lab_Text_ShowTogepi1, MSGBOX_DEFAULT
-	release
-	end
+	goto SE_EventScript_ProfessorHealAsk
 
 NewBarkTown_Lab_Text_ElmPass:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Elm:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}! You beat the Johto\n"

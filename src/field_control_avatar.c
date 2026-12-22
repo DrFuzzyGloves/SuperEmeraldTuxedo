@@ -1,5 +1,7 @@
 #include "global.h"
 #include "se_bikes.h"
+#include "legend_hunt.h"
+#include "overworld_wild.h"
 #include "bug_contest.h"
 #include "regions.h"
 #include "battle_setup.h"
@@ -189,9 +191,13 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->tookStep)
     {
         IncrementGameStat(GAME_STAT_STEPS);
+        LegendHunt_OnStep();
         IncrementBirthIslandRockStepCount();
         SE_BikeErrandStep(metatileBehavior);
-        DespawnAllOverworldWildEncounters(OWE_GENERATED, WILD_CHECK_REPEL);
+        if (WE_OW_ENCOUNTERS)
+            DespawnAllOverworldWildEncounters(OWE_GENERATED, WILD_CHECK_REPEL);
+        if (OverworldWild_OnPlayerStep() == TRUE)
+            return TRUE;
         if (FindTaskIdByFunc(Task_FollowerNPCOutOfDoor) == TASK_NONE && TryStartStepBasedScript(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
     }

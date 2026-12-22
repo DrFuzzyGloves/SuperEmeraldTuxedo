@@ -97,6 +97,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LittlerootTown_ProfessorBirchsLab_EventScript_Chikorita",
       "flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA"
+    },
+    {
+      "local_id": "LOCALID_BIRCHS_LAB_TREECKO_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 9,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SE_StartLab_EventScript_TreeckoBall",
+      "flag": "FLAG_HIDE_BIRCH_LAB_START_BALL_TREECKO"
+    },
+    {
+      "local_id": "LOCALID_BIRCHS_LAB_TORCHIC_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 10,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SE_StartLab_EventScript_TorchicBall",
+      "flag": "FLAG_HIDE_BIRCH_LAB_START_BALL_TORCHIC"
+    },
+    {
+      "local_id": "LOCALID_BIRCHS_LAB_MUDKIP_BALL",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 11,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SE_StartLab_EventScript_MudkipBall",
+      "flag": "FLAG_HIDE_BIRCH_LAB_START_BALL_MUDKIP"
     }
   ],
   "warp_events": [
@@ -122,7 +164,80 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "2",
+      "script": "SE_StartLab_EventScript_LeaveHoenn"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "2",
+      "script": "SE_StartLab_EventScript_LeaveHoenn"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "0",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "0",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "1",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "1",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 1,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "0",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 1,
+      "elevation": 0,
+      "var": "VAR_SE_START_LAB_STATE",
+      "var_value": "1",
+      "script": "SE_StartLab_EventScript_BlockExit"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

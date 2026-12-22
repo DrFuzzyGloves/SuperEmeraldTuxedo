@@ -8,6 +8,14 @@ void SE_CountCompletedBattle(void);
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
+#include "constants/battle_setup.h"
+#include "boss_roster.h"
+#include "wild_encounter.h"
+#include "level_scale.h"
+#include "nuzlocke.h"
+#include "enemy_rosters.h"
+#include "legend_hunt.h"
+#include "overworld_wild.h"
 #include "battle_special.h"
 #include "battle_partner.h"
 #include "battle_tower.h"
@@ -267,6 +275,7 @@ static void Task_BattleStart(u8 taskId)
     case 1:
         if (IsBattleTransitionDone() == TRUE)
         {
+            OverworldWild_OnBattleBegin();
             PrepareForFollowerNPCBattle();
             CleanupOverworldWindowsAndTilemaps();
             SetMainCallback2(CB2_InitBattle);
@@ -281,7 +290,10 @@ static void Task_BattleStart(u8 taskId)
 
 static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
 {
-    u8 taskId = CreateTask(Task_BattleStart, 1);
+    u8 taskId;
+
+    Nuzlocke_ResetBattleItemCount();
+    taskId = CreateTask(Task_BattleStart, 1);
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
@@ -407,6 +419,9 @@ void BattleSetup_StartBattlePikeWildBattle(void)
 
 static void DoStandardWildBattle(bool32 isDouble)
 {
+    if (LegendHunt_ClaimWildBattle())
+        return;
+
     LockPlayerFieldControls();
     FreezeObjectEvents();
     StopPlayerAvatar();
@@ -431,6 +446,7 @@ static void DoStandardWildBattle(bool32 isDouble)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(FALSE);
 }
 
 void DoStandardWildBattle_Debug(void)
@@ -464,6 +480,7 @@ void BattleSetup_StartRoamerBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(FALSE);
 }
 
 static void DoSafariBattle(void)
@@ -507,6 +524,7 @@ static void DoBattlePikeWildBattle(void)
 
 static void DoTrainerBattle(void)
 {
+    Nuzlocke_OnTrainerBattle();
     CreateNPCTrainerParty(&gParties[B_TRAINER_OPPONENT_A][0], TRAINER_BATTLE_PARAM.opponentA);
     if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS) && !IsMultiVsOneOpponentBattle())
         CreateNPCTrainerParty(&gParties[B_TRAINER_OPPONENT_B][0], TRAINER_BATTLE_PARAM.opponentB);
@@ -557,6 +575,7 @@ void BattleSetup_StartScriptedWildBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 void BattleSetup_StartScriptedDoubleWildBattle(void)
@@ -569,6 +588,7 @@ void BattleSetup_StartScriptedDoubleWildBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 void StartMarowakBattle(void)
@@ -588,6 +608,7 @@ void StartMarowakBattle(void)
     SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_NICKNAME, gText_Ghost);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 void BattleSetup_StartLatiBattle(void)
@@ -600,6 +621,7 @@ void BattleSetup_StartLatiBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 void BattleSetup_StartLegendaryBattle(void)
@@ -673,6 +695,7 @@ void BattleSetup_StartLegendaryBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(LegendHunt_IsHuntBattle() == FALSE);
 }
 
 void StartGroudonKyogreBattle(void)
@@ -690,6 +713,7 @@ void StartGroudonKyogreBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 void StartRegiBattle(void)
@@ -723,6 +747,7 @@ void StartRegiBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
+    Nuzlocke_NoteWildEncounter(TRUE);
 }
 
 static void DowngradeBadPoison(void)
@@ -740,6 +765,8 @@ static void DowngradeBadPoison(void)
 
 static void CB2_EndWildBattle(void)
 {
+    Nuzlocke_OnBattleEnd(IsPlayerDefeated(gBattleOutcome) == TRUE);
+    LegendHunt_OnBattleEnd();
     SE_CountCompletedBattle(); // Super Emerald: Wonder Trade without a clock
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
@@ -767,6 +794,7 @@ static void CB2_EndWildBattle(void)
 
 static void CB2_EndScriptedWildBattle(void)
 {
+    Nuzlocke_OnBattleEnd(IsPlayerDefeated(gBattleOutcome) == TRUE);
     SE_CountCompletedBattle(); // Super Emerald: Wonder Trade without a clock
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
@@ -922,19 +950,23 @@ static u16 GetSumOfPlayerPartyLevel(u8 numMons)
 static u8 GetSumOfEnemyPartyLevel(u16 opponentId, u8 numMons)
 {
     u8 i;
-    u8 sum;
-    u32 count = numMons;
-    const struct TrainerMon *party;
+    u8 sum = 0;
+    u8 counted = 0;
+    struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
 
-    if (GetTrainerPartySizeFromId(opponentId) < count)
-        count = GetTrainerPartySizeFromId(opponentId);
+    if (opponentId == TRAINER_BATTLE_PARAM.opponentB)
+        party = gParties[B_TRAINER_OPPONENT_B];
 
-    sum = 0;
+    for (i = 0; i < PARTY_SIZE && counted < numMons; i++)
+    {
+        if (GetMonData(&party[i], MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        sum += GetMonData(&party[i], MON_DATA_LEVEL);
+        counted++;
+    }
 
-    party = GetTrainerPartyFromId(opponentId);
-    for (i = 0; i < count && party != NULL; i++)
-        sum += party[i].lvl;
-
+    if (counted == 0)
+        return 1;
     return sum;
 }
 
@@ -1267,6 +1299,7 @@ static void BattleSetup_ConfigureApproachingTrainerBattle(TrainerBattleParameter
         PUSH_IF_SET(EventSnippet_ShowTrainerIntroMsg, battleParams->params.introTextB)
     }
 
+    PUSH(EventSnippet_BossRosterFormatAsk)
     PUSH(EventSnippet_DoTrainerBattle)
     PUSH(EventSnippet_EndTrainerBattle)
     return;
@@ -1309,6 +1342,7 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
     PUSH_IF_SET(EventSnippet_PlayTrainerEncounterMusic, battleParams->params.playMusicA)
     PUSH_IF_SET(EventSnippet_SetTrainerFacingDirection, battleParams->params.facePlayer);
     PUSH_IF_SET(EventSnippet_ShowTrainerIntroMsg, battleParams->params.introTextA)
+    PUSH(EventSnippet_BossRosterFormatAsk)
     PUSH_IF_ELSE(EventSnippet_DoRematchTrainerBattle, EventSnippet_DoTrainerBattle, battleParams->params.isRematch)
     PUSH_IF_ELSE(EventSnippet_GotoPostBattleScript, EventSnippet_EndTrainerBattle, battleParams->params.continueScript)
 
@@ -1460,6 +1494,13 @@ u8 GetRivalBattleFlags(void)
     return TRAINER_BATTLE_PARAM.rivalBattleFlags;
 }
 
+u8 GetTrainerBattleMode(void)
+{
+    if (TRAINER_BATTLE_PARAM.earlyRival)
+        return TRAINER_BATTLE_EARLY_RIVAL;
+    return 0;
+}
+
 bool8 GetTrainerFlag(void)
 {
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
@@ -1560,6 +1601,13 @@ void BattleSetup_StartTrainerBattle(void)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     }
 
+    if (BossRosterChosenBattleFormat() == 1)
+        gBattleTypeFlags &= ~BATTLE_TYPE_DOUBLE;
+    else if (BossRosterChosenBattleFormat() == 2)
+        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+
+    TryTrimPlayerPartyForBossRoster();
+
     sNoOfPossibleTrainerRetScripts = gNoOfApproachingTrainers;
     gNoOfApproachingTrainers = 0;
     sShouldCheckTrainerBScript = FALSE;
@@ -1639,8 +1687,13 @@ static void HandleBattleVariantEndParty(void)
 
 static void CB2_EndTrainerBattle(void)
 {
+    if (!(TRAINER_BATTLE_PARAM.earlyRival && (GetRivalBattleFlags() & RIVAL_BATTLE_HEAL_AFTER)))
+        Nuzlocke_OnBattleEnd(IsPlayerDefeated(gBattleOutcome) == TRUE);
+
     SE_CountCompletedBattle(); // Super Emerald: Wonder Trade without a clock
     HandleBattleVariantEndParty();
+    RestorePartyAfterBossRosterBattle();
+    BossRoster_ClearBattleFormat();
 
     gIsDebugBattle = FALSE;
     if (FollowerNPCIsBattlePartner())
@@ -1701,6 +1754,9 @@ static void CB2_EndTrainerBattle(void)
 
 static void CB2_EndRematchBattle(void)
 {
+    RestorePartyAfterBossRosterBattle();
+    BossRoster_ClearBattleFormat();
+
     if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_SECRET_BASE)
     {
         DowngradeBadPoison();
@@ -1747,7 +1803,12 @@ void BattleSetup_StartRematchBattle(void)
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
     if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+    if (BossRosterChosenBattleFormat() == 1)
+        gBattleTypeFlags &= ~BATTLE_TYPE_DOUBLE;
+    else if (BossRosterChosenBattleFormat() == 2)
+        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
 
+    TryTrimPlayerPartyForBossRoster();
     gMain.savedCallback = CB2_EndRematchBattle;
     DoTrainerBattle();
     ScriptContext_Stop();
@@ -2338,6 +2399,65 @@ static u32 GetSeTrainerLevelBonus(u16 trainerNum)
     return 0;
 }
 
+u8 GetPlayerTrueAverage(void)
+{
+    u32 totalLevel = 0;
+    u8 validMons = 0;
+    u8 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+        {
+            totalLevel += GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL);
+            validMons++;
+        }
+    }
+
+    if (validMons == 0)
+        return 1;
+    return totalLevel / validMons;
+}
+
+u8 GetPlayerEffectiveAverage(void)
+{
+    u32 totalLevel = 0;
+    u8 validMons = 0;
+    u8 highestLevel = 0;
+    u8 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+        {
+            u8 level = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL);
+            totalLevel += level;
+            validMons++;
+            if (level > highestLevel)
+                highestLevel = level;
+        }
+    }
+
+    if (validMons == 0)
+        return 1;
+
+    {
+        u8 averageLevel = totalLevel / validMons;
+        u8 antiCheeseFloor = ((u32)highestLevel * 90) / 100;
+
+        if (averageLevel < antiCheeseFloor)
+            return antiCheeseFloor;
+        return averageLevel;
+    }
+}
+
+void ApplyDynamicTrainerScaling(struct Pokemon *party, u16 trainerId)
+{
+    ApplyScaledTrainerParty(party, trainerId);
+}
+
 void ApplySeTrainerLevelBonus(struct Pokemon *party, u16 trainerNum)
 {
     u32 i, bonus = GetSeTrainerLevelBonus(trainerNum);
@@ -2361,9 +2481,24 @@ void ApplySeTrainerLevelBonus(struct Pokemon *party, u16 trainerNum)
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    u8 partySize;
+
+    if (gSaveBlock2Ptr->diffBossRosters > 0)
+    {
+        u8 leaderId = GetLeaderIdFromTrainerId(trainerNum);
+
+        if (leaderId != 0xFF && BuildDynamicBossParty(leaderId, BOSS_TYPE_NORMAL, trainerNum, party))
+            return;
+    }
+
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        partySize = 0;
+        while (partySize < PARTY_SIZE && GetMonData(&party[partySize], MON_DATA_SPECIES) != SPECIES_NONE)
+            partySize++;
+        TryApplyEnemyRosters(party, trainerNum, partySize);
+        ApplyDynamicTrainerScaling(party, trainerNum);
         ApplySeTrainerLevelBonus(party, trainerNum);
         return;
     }
@@ -2378,6 +2513,11 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (tempTrainer.partySize == 0)
         tempTrainer.partySize = origTrainer->partySize;
     CreateNPCTrainerPartyFromTrainer(party, (const struct Trainer *)(&tempTrainer));
+    partySize = 0;
+    while (partySize < PARTY_SIZE && GetMonData(&party[partySize], MON_DATA_SPECIES) != SPECIES_NONE)
+        partySize++;
+    TryApplyEnemyRosters(party, trainerNum, partySize);
+    ApplyDynamicTrainerScaling(party, trainerNum);
     ApplySeTrainerLevelBonus(party, trainerNum);
 }
 

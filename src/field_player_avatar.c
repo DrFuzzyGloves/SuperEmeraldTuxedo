@@ -917,7 +917,7 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
         PlayerWalkSlow(direction);
     }
     else if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
-     && (((heldKeys & B_BUTTON) != 0) != (FlagGet(FLAG_SE_AUTO_RUN) != 0)) // Super Emerald: with Auto Run, B walks instead
+     && (((heldKeys & B_BUTTON) != 0) != (gSaveBlock2Ptr->optionsRunShoes == OPTIONS_RUN_B_TO_WALK)) // B to walk runs by default
      && FlagGet(FLAG_SYS_B_DASH)
      && IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == 0
      && !FollowerNPCComingThroughDoor()
@@ -1615,9 +1615,109 @@ u16 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
     return sRivalAvatarGfxIds[state][gender];
 }
 
+u8 GetPlayerAppearance(void)
+{
+    u8 appearance = gSaveBlock2Ptr->playerAppearance;
+
+    if (appearance == PLAYER_APPEARANCE_DEFAULT || appearance > PLAYER_APPEARANCE_DAWN)
+        return (gSaveBlock2Ptr->playerGender == FEMALE) ? PLAYER_APPEARANCE_MAY : PLAYER_APPEARANCE_BRENDAN;
+    return appearance;
+}
+
+void SetPlayerAppearance(u8 appearance)
+{
+    if (appearance >= PLAYER_APPEARANCE_RED && appearance <= PLAYER_APPEARANCE_DAWN)
+        gSaveBlock2Ptr->playerAppearance = appearance;
+}
+
+u16 GetPlayerAppearanceGraphicsId(u8 appearance)
+{
+    switch (appearance)
+    {
+    case PLAYER_APPEARANCE_RED:
+        return OBJ_EVENT_GFX_RED_NORMAL;
+    case PLAYER_APPEARANCE_LEAF:
+        return OBJ_EVENT_GFX_GREEN_NORMAL;
+    case PLAYER_APPEARANCE_GOLD:
+        return OBJ_EVENT_GFX_GOLD_NORMAL_HNS;
+    case PLAYER_APPEARANCE_KRIS:
+        return OBJ_EVENT_GFX_SE_KRIS;
+    case PLAYER_APPEARANCE_MAY:
+        return OBJ_EVENT_GFX_MAY_NORMAL;
+    case PLAYER_APPEARANCE_LUCAS:
+        return OBJ_EVENT_GFX_SINNOH_LUCAS;
+    case PLAYER_APPEARANCE_DAWN:
+        return OBJ_EVENT_GFX_SINNOH_DAWN;
+    case PLAYER_APPEARANCE_BRENDAN:
+    default:
+        return OBJ_EVENT_GFX_BRENDAN_NORMAL;
+    }
+}
+
+static u16 GetAppearanceGraphicsIdByState(u8 state, u8 appearance)
+{
+    if (state == PLAYER_AVATAR_STATE_NORMAL)
+        return GetPlayerAppearanceGraphicsId(appearance);
+
+    switch (appearance)
+    {
+    case PLAYER_APPEARANCE_RED:
+        switch (state)
+        {
+        case PLAYER_AVATAR_STATE_MACH_BIKE:
+        case PLAYER_AVATAR_STATE_ACRO_BIKE:
+            return OBJ_EVENT_GFX_RED_BIKE;
+        case PLAYER_AVATAR_STATE_SURFING:
+        case PLAYER_AVATAR_STATE_UNDERWATER:
+            return OBJ_EVENT_GFX_RED_SURF;
+        case PLAYER_AVATAR_STATE_FIELD_MOVE:
+        case PLAYER_AVATAR_STATE_WATERING:
+        case PLAYER_AVATAR_STATE_VSSEEKER:
+            return OBJ_EVENT_GFX_RED_FIELD_MOVE;
+        case PLAYER_AVATAR_STATE_FISHING:
+            return OBJ_EVENT_GFX_RED_FISH;
+        }
+        break;
+    case PLAYER_APPEARANCE_LEAF:
+        switch (state)
+        {
+        case PLAYER_AVATAR_STATE_MACH_BIKE:
+        case PLAYER_AVATAR_STATE_ACRO_BIKE:
+            return OBJ_EVENT_GFX_GREEN_BIKE;
+        case PLAYER_AVATAR_STATE_SURFING:
+        case PLAYER_AVATAR_STATE_UNDERWATER:
+            return OBJ_EVENT_GFX_GREEN_SURF;
+        case PLAYER_AVATAR_STATE_FIELD_MOVE:
+        case PLAYER_AVATAR_STATE_WATERING:
+        case PLAYER_AVATAR_STATE_VSSEEKER:
+            return OBJ_EVENT_GFX_GREEN_FIELD_MOVE;
+        case PLAYER_AVATAR_STATE_FISHING:
+            return OBJ_EVENT_GFX_GREEN_FISH;
+        }
+        break;
+    case PLAYER_APPEARANCE_MAY:
+        return sPlayerAvatarGfxIds[state][FEMALE];
+    case PLAYER_APPEARANCE_BRENDAN:
+        return sPlayerAvatarGfxIds[state][MALE];
+    default:
+        // Gold, Kris, Lucas, and Dawn only have walking sprites.
+        return sPlayerAvatarGfxIds[state][(appearance == PLAYER_APPEARANCE_KRIS || appearance == PLAYER_APPEARANCE_DAWN) ? FEMALE : MALE];
+    }
+
+    return GetPlayerAppearanceGraphicsId(appearance);
+}
+
 u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 {
-    return sPlayerAvatarGfxIds[state][gender];
+    u8 appearance = GetPlayerAppearance();
+    u8 appearanceGender = (appearance == PLAYER_APPEARANCE_LEAF
+                        || appearance == PLAYER_APPEARANCE_KRIS
+                        || appearance == PLAYER_APPEARANCE_MAY
+                        || appearance == PLAYER_APPEARANCE_DAWN) ? FEMALE : MALE;
+
+    if (appearanceGender != gender)
+        return sPlayerAvatarGfxIds[state][gender];
+    return GetAppearanceGraphicsIdByState(state, appearance);
 }
 
 u16 GetFRLGAvatarGraphicsIdByGender(enum Gender gender)
@@ -1654,6 +1754,8 @@ enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     case OBJ_EVENT_GFX_GREEN_FISH:
     case OBJ_EVENT_GFX_GREEN_VS_SEEKER:
     case OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE:
+    case OBJ_EVENT_GFX_SE_KRIS:
+    case OBJ_EVENT_GFX_SINNOH_DAWN:
         return FEMALE;
     default:
         return MALE;
@@ -1702,27 +1804,43 @@ void SetPlayerAvatarStateMask(u8 flags)
 
 static u8 GetPlayerAvatarStateTransitionByGraphicsId(u16 graphicsId, u8 gender)
 {
-    u8 i;
+    u8 state;
 
-    for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
+    for (state = 0; state < PLAYER_AVATAR_STATE_FISHING; state++)
     {
-        if (sPlayerAvatarGfxToStateFlag[gender][i].graphicsId == graphicsId)
-            return sPlayerAvatarGfxToStateFlag[gender][i].playerFlag;
+        if (GetPlayerAvatarGraphicsIdByStateIdAndGender(state, gender) == graphicsId)
+        {
+            switch (state)
+            {
+            case PLAYER_AVATAR_STATE_MACH_BIKE:
+                return PLAYER_AVATAR_FLAG_MACH_BIKE;
+            case PLAYER_AVATAR_STATE_ACRO_BIKE:
+                return PLAYER_AVATAR_FLAG_ACRO_BIKE;
+            case PLAYER_AVATAR_STATE_SURFING:
+                return PLAYER_AVATAR_FLAG_SURFING;
+            case PLAYER_AVATAR_STATE_UNDERWATER:
+                return PLAYER_AVATAR_FLAG_UNDERWATER;
+            default:
+                return PLAYER_AVATAR_FLAG_ON_FOOT;
+            }
+        }
     }
     return PLAYER_AVATAR_FLAG_ON_FOOT;
 }
 
 u16 GetPlayerAvatarGraphicsIdByCurrentState(void)
 {
-    u8 i;
     u8 flags = gPlayerAvatar.flags;
 
-    for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
-    {
-        if (sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i].playerFlag & flags)
-            return sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i].graphicsId;
-    }
-    return 0;
+    if (flags & PLAYER_AVATAR_FLAG_UNDERWATER)
+        return GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_UNDERWATER);
+    if (flags & PLAYER_AVATAR_FLAG_SURFING)
+        return GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING);
+    if (flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
+        return GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE);
+    if (flags & PLAYER_AVATAR_FLAG_MACH_BIKE)
+        return GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_MACH_BIKE);
+    return GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL);
 }
 
 void SetPlayerAvatarExtraStateTransition(u16 graphicsId, u8 transitionFlag)

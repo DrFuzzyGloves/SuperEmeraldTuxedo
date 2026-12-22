@@ -3,39 +3,113 @@
 #include "event_data.h"
 #include "caps.h"
 #include "pokemon.h"
+#include "constants/flags.h"
+#include "level_scale.h"
 
-
-u32 GetCurrentLevelCap(void)
+// - GGGG7 - Next uncleared gym/champion ace level (from boss roster aces).
+static const u32 sGymAceLevelCapMap[][2] =
 {
-    static const u32 sLevelCapFlagMap[][2] =
-    {
-        {FLAG_BADGE01_GET, 15},
-        {FLAG_BADGE02_GET, 19},
-        {FLAG_BADGE03_GET, 24},
-        {FLAG_BADGE04_GET, 29},
-        {FLAG_BADGE05_GET, 31},
-        {FLAG_BADGE06_GET, 33},
-        {FLAG_BADGE07_GET, 42},
-        {FLAG_BADGE08_GET, 46},
-        {FLAG_IS_CHAMPION, 58},
-    };
+    {FLAG_BADGE01_GET, 15}, // Roxanne
+    {FLAG_BADGE02_GET, 19}, // Brawly
+    {FLAG_BADGE03_GET, 24}, // Wattson
+    {FLAG_BADGE04_GET, 29}, // Flannery
+    {FLAG_BADGE05_GET, 31}, // Norman
+    {FLAG_BADGE06_GET, 33}, // Winona
+    {FLAG_BADGE07_GET, 42}, // Tate & Liza
+    {FLAG_BADGE08_GET, 46}, // Juan
+    {FLAG_IS_CHAMPION, 58}, // Wallace
+};
 
+// Classic unused; Rookie…Expert = +3…-2 vs ace.
+static const s8 sXpCapOffsets[] =
+{
+    [OPTIONS_XP_CAP_CLASSIC]     = 0,
+    [OPTIONS_XP_CAP_ROOKIE]      = 4,
+    [OPTIONS_XP_CAP_NOVICE]      = 3,
+    [OPTIONS_XP_CAP_AVERAGE]     = 2,
+    [OPTIONS_XP_CAP_EXPERIENCED] = 1,
+    [OPTIONS_XP_CAP_VETERAN]     = 0,
+    [OPTIONS_XP_CAP_EXPERT]      = -1,
+};
+
+bool32 IsCustomXpCapActive(void)
+{
+    return gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->xpCap != OPTIONS_XP_CAP_CLASSIC;
+}
+
+static u32 GetGymAceLevelCapBase(void)
+{
     u32 i;
 
-    if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
+    for (i = 0; i < ARRAY_COUNT(sGymAceLevelCapMap); i++)
     {
-        for (i = 0; i < ARRAY_COUNT(sLevelCapFlagMap); i++)
-        {
-            if (!FlagGet(sLevelCapFlagMap[i][0]))
-                return sLevelCapFlagMap[i][1];
-        }
-    }
-    else if (B_LEVEL_CAP_TYPE == LEVEL_CAP_VARIABLE)
-    {
-        return VarGet(B_LEVEL_CAP_VARIABLE);
+        if (!FlagGet(sGymAceLevelCapMap[i][0]))
+            return sGymAceLevelCapMap[i][1];
     }
 
     return MAX_LEVEL;
+}
+
+u32 GetCurrentLevelCap(void)
+{
+    u32 i;
+    u32 base;
+    s32 cap;
+    u8 mode;
+
+    // Stock expansion path when our setting is Classic / unset.
+    if (!IsCustomXpCapActive())
+    {
+        static const u32 sLevelCapFlagMap[][2] =
+        {
+            {FLAG_BADGE01_GET, 15},
+            {FLAG_BADGE02_GET, 19},
+            {FLAG_BADGE03_GET, 24},
+            {FLAG_BADGE04_GET, 29},
+            {FLAG_BADGE05_GET, 31},
+            {FLAG_BADGE06_GET, 33},
+            {FLAG_BADGE07_GET, 42},
+            {FLAG_BADGE08_GET, 46},
+            {FLAG_IS_CHAMPION, 58},
+        };
+
+        if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
+        {
+            for (i = 0; i < ARRAY_COUNT(sLevelCapFlagMap); i++)
+            {
+                if (!FlagGet(sLevelCapFlagMap[i][0]))
+                    return sLevelCapFlagMap[i][1];
+            }
+        }
+        else if (B_LEVEL_CAP_TYPE == LEVEL_CAP_VARIABLE)
+        {
+            return VarGet(B_LEVEL_CAP_VARIABLE);
+        }
+
+        return MAX_LEVEL;
+    }
+
+    // Custom XP Cap: badge base plus 10, then the setting offset.
+    mode = gSaveBlock2Ptr->xpCap;
+    base = GetBadgeXpCapBase();
+    if (base >= MAX_LEVEL)
+        return MAX_LEVEL;
+
+    cap = (s32)base + sXpCapOffsets[mode];
+    if (cap < 1)
+        cap = 1;
+    if (cap > MAX_LEVEL)
+        cap = MAX_LEVEL;
+    return (u32)cap;
+}
+
+// Obedience uses max(badge floor, this). Classic still tracks the next gym ace
+// so early catches around the upcoming gym don't disobey under Gen8 metLevel rules.
+u32 GetObedienceLevelCap(void)
+{
+    if (IsCustomXpCapActive())
+        return GetCurrentLevelCap();
+    return GetGymAceLevelCapBase();
 }
 
 u32 GetSoftLevelCapExpValue(u32 level, u32 expValue)
@@ -45,6 +119,14 @@ u32 GetSoftLevelCapExpValue(u32 level, u32 expValue)
 
     u32 levelDifference;
     u32 currentLevelCap = GetCurrentLevelCap();
+
+    // - GGGG7 - Hard stop at the cap while the Options XP Cap is on.
+    if (IsCustomXpCapActive())
+    {
+        if (level >= currentLevelCap)
+            return 0;
+        return expValue;
+    }
 
     if (B_EXP_CAP_TYPE == EXP_CAP_NONE)
         return expValue;
@@ -80,6 +162,27 @@ u32 GetSoftLevelCapExpValue(u32 level, u32 expValue)
     {
        return expValue;
     }
+}
+
+void ApplyHardXpCapToReward(struct Pokemon *mon, s32 *expAmount)
+{
+    enum GrowthRate growthRate;
+    u32 currentExp;
+    u32 levelCap;
+
+    if (expAmount == NULL || *expAmount == 0)
+        return;
+    if (!IsCustomXpCapActive() && B_EXP_CAP_TYPE != EXP_CAP_HARD)
+        return;
+
+    growthRate = gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate;
+    currentExp = GetMonData(mon, MON_DATA_EXP);
+    levelCap = GetCurrentLevelCap();
+
+    if (GetMonData(mon, MON_DATA_LEVEL) >= levelCap)
+        *expAmount = 0;
+    else if (gExperienceTables[growthRate][levelCap] < currentExp + *expAmount)
+        *expAmount = gExperienceTables[growthRate][levelCap] - currentExp;
 }
 
 u32 GetCurrentEVCap(void)

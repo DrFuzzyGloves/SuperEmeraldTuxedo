@@ -155,8 +155,8 @@ gControlsGuide_Text_LRButtons::
 	.string "press the L or R Button.$"
 
 gOakSpeech_Text_AskPlayerGender::
-	.string "Now tell me. Are you a boy?\n"
-	.string "Or are you a girl?$"
+	.string "Now tell me.\n"
+	.string "What do you look like?$"
 
 gPikachuIntro_Text_Page1::
 	.string "In the world which you are about to\n"
@@ -236,8 +236,4 @@ gOakSpeech_Text_RememberRivalsName::
 	.string "His name is {RIVAL}!\p$"
 
 gOakSpeech_Text_LetsGo::
-	.string "{PLAYER}!\p"
-	.string "Your very own Pokémon legend is\n"
-	.string "about to unfold!\p"
-	.string "A world of dreams and adventures\n"
-	.string "with Pokémon awaits! Let's go!$"
+	.string "Your journey awaits!$"

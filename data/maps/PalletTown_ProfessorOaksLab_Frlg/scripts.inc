@@ -12,6 +12,8 @@ PalletTown_ProfessorOaksLab_Frlg_MapScripts::
 	.byte 0
 
 PalletTown_ProfessorOaksLab_OnTransition::
+	special SE_TrySetProfessorRespawn
+	call SE_StartLab_EventScript_HideBallsIfPutAway
 	setflag FLAG_VISITED_OAKS_LAB
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1, PalletTown_ProfessorOaksLab_EventScript_ReadyOakForStarterScene
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 7, PalletTown_ProfessorOaksLab_EventScript_ReadyOakForNationalDexScene
@@ -47,6 +49,7 @@ PalletTown_ProfessorOaksLab_EventScript_ReadyPlayerForStarterScene::
 	end
 
 PalletTown_ProfessorOaksLab_OnFrame::
+	map_script_2 VAR_SE_START_LAB_STATE, 0, SE_StartLab_EventScript_Intro
 	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1, PalletTown_ProfessorOaksLab_ChooseStarterScene
 	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 7, PalletTown_ProfessorOaksLab_EventScript_EnterForNationalDexScene
 	.2byte 0
@@ -565,6 +568,7 @@ PalletTown_ProfessorOaksLab_EventScript_RivalChoseStarter::
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_ProfOak::
+	goto_if_le VAR_SE_START_LAB_STATE, 2, SE_StartLab_EventScript_ProfessorTalk
 	lock
 	faceplayer
 	call_if_set FLAG_SE_KANTO_CHAMPION, SFR_EventScript_OakAfterHoenn @ Super Emerald: after the Kanto League rematch
@@ -577,6 +581,7 @@ PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	goto_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1, PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4, PalletTown_ProfessorOaksLab_EventScript_OakBattleMonForItToGrow
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_OakCanReachNextTownWithMon
+	goto_if_ge VAR_SE_START_LAB_STATE, 3, SE_EventScript_ProfessorHealAsk
 	msgbox PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose
 	release
 	end

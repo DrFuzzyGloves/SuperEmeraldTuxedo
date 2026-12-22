@@ -17,8 +17,6 @@ enum WildPokemonArea {
 
 struct WildPokemon
 {
-    u8 minLevel;
-    u8 maxLevel;
     enum Species species;
 };
 
@@ -46,6 +44,16 @@ struct WildPokemonHeader
 
 
 extern const struct WildPokemonHeader gWildMonHeaders[];
+
+u8 GetWildEncounterMode(void);
+void SetWildEncounterMode(u8 mode);
+const struct WildPokemonHeader *GetWildMonHeaders(void);
+bool8 WildEncounterUsesZones(void);
+bool8 WildEncounterIgnoresHabitat(void);
+bool8 WildEncounterWeightsOff(void);
+bool8 TryPrepareIdleOwWildEncounter(bool8 *outSurfing);
+bool8 TryPrepareOwWildEncounterArea(bool8 water, bool8 *outSurfing);
+u8 ApplyEncounterLevelVariance(u8 level);
 extern const struct WildPokemonHeader gBattlePikeWildMonHeaders[];
 extern const struct WildPokemonHeader gBattlePyramidWildMonHeaders[];
 extern const struct WildPokemon gWildFeebas;
@@ -53,10 +61,21 @@ extern bool8 gIsFishingEncounter;
 extern bool8 gIsSurfingEncounter;
 extern u8 gChainFishingDexNavStreak;
 
+struct WildFamilyInfo;
+struct WildZoneRoll
+{
+    const struct WildFamilyInfo *family;
+    enum Species species;
+};
+u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZoneRoll *out);
+void ApplyWildStageForm(const struct WildFamilyInfo *family);
+bool8 TryGetZoneEncounterRate(enum WildPokemonArea area, u8 *encounterRate);
+
 u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area);
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior);
 bool8 SweetScentWildEncounter(void);
 bool8 DoesCurrentMapHaveFishingMons(void);
+void PrepareFishingWildEncounter(u8 rod);
 void FishingWildEncounter(u8 rod);
 u16 GetLocalWildMon(bool8 *isWaterMon);
 u16 GetLocalWaterMon(void);

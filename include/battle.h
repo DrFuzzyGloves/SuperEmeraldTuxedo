@@ -693,6 +693,8 @@ struct BattleStruct
     struct ZMoveData zmove;
     struct DynamaxData dynamax;
     struct BattleGimmickData gimmick;
+    u16 opponentMonCanTera:6;
+    u16 opponentMonCanDynamax:6;
     const u8 *trainerSlideMsg;
     enum Ability tracedAbility[MAX_BATTLERS_COUNT];
     struct Illusion illusion[MAX_BATTLERS_COUNT];
@@ -706,9 +708,12 @@ struct BattleStruct
     u8 ballSwapped:1; // Used for the last used ball feature
     u8 effectsBeforeUsingMoveDone:1; // Mega Evo and Focus Punch/Shell Trap effects.
     u8 throwingPokeBall:1;
+    u8 catchTargetLastBall:1; // TRUE = last-used-ball path awaiting catch target
+    u8 catchingBattler; // OW doubles catch target; MAX_BATTLERS_COUNT when unset
     u8 ballSpriteIds[2];    // item gfx, window gfx
     u8 moveInfoSpriteId; // move info, window gfx
     u8 battleStatusHintSpriteId; // battle status hint, window gfx
+    u8 stageInfoSpriteId; // SEL STAGE INFO prompt
     // When using a move which hits multiple opponents which is then bounced by a target, we need to make sure, the move hits both opponents, the one with bounce, and the one without.
     enum Species beatUpSpecies[PARTY_SIZE]; // Species for Gen5+ Beat Up, otherwise party indexes
     u8 beatUpSlot:3;

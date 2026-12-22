@@ -1,4 +1,6 @@
 #include "global.h"
+#include "nuzlocke.h"
+#include "caps.h"
 #include "assertf.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -5750,6 +5752,12 @@ enum Obedience GetAttackerObedienceForAction(void)
     if (FlagGet(FLAG_BADGE07_GET)) // Mind Badge
         obedienceLevel = 80;
 
+    {
+        u32 levelCap = GetObedienceLevelCap();
+        if (levelCap > obedienceLevel)
+            obedienceLevel = levelCap;
+    }
+
     if (B_OBEDIENCE_MECHANICS >= GEN_8
      && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
         levelReferenced = gBattleMons[gBattlerAttacker].metLevel;
@@ -9186,7 +9194,8 @@ enum DamageCategory GetBattleMoveCategory(enum Move move)
     if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
         return DAMAGE_CATEGORY_STATUS;
 
-    if (B_PHYSICAL_SPECIAL_SPLIT < GEN_4)
+    if (B_PHYSICAL_SPECIAL_SPLIT < GEN_4
+     || (gSaveBlock3Ptr != NULL && gSaveBlock3Ptr->physSpecSplit == PHYS_SPEC_OFF))
     {
         if (inBattle)
             return gTypesInfo[GetBattleMoveType(move)].damageCategory;
@@ -11385,6 +11394,7 @@ void SetValuesOnFaint(enum BattlerId battler)
 
     if (IsOnPlayerSide(battler))
     {
+        Nuzlocke_OnPlayerFaint(battler);
         gHitMarker |= HITMARKER_PLAYER_FAINTED;
         if (gBattleResults.playerFaintCounter < 255)
             gBattleResults.playerFaintCounter++;

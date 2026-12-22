@@ -8,7 +8,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RATICATE
-Level: 48
 
 === TRAINER_DON_HNS ===
 Name: Don
@@ -20,10 +19,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_LEDIAN
-Level: 47
 
 SPECIES_ARIADOS
-Level: 47
 
 === TRAINER_MIKEY_HNS ===
 Name: Mikey
@@ -35,10 +32,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_NOCTOWL
-Level: 47
 
 SPECIES_FURRET
-Level: 48
 
 === TRAINER_WADE_HNS ===
 Name: Wade
@@ -50,10 +45,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_BEEDRILL
-Level: 48
 
 SPECIES_FORRETRESS
-Level: 48
 
 === TRAINER_ALBERT_HNS ===
 Name: Albert
@@ -65,10 +58,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_FURRET
-Level: 49
 
 SPECIES_CROBAT
-Level: 49
 
 === TRAINER_LIZ_HNS ===
 Name: Liz
@@ -80,7 +71,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_NIDOQUEEN
-Level: 49
 
 === TRAINER_ROLAND_HNS ===
 Name: Roland
@@ -92,7 +82,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_NIDOKING
-Level: 49
 
 === TRAINER_RALPH_HNS ===
 Name: Ralph
@@ -104,7 +93,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SEAKING
-Level: 49
 
 === TRAINER_HENRY_HNS ===
 Name: Henry
@@ -116,10 +104,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_AZUMARILL
-Level: 49
 
 SPECIES_POLIWRATH
-Level: 49
 
 === TRAINER_JUSTIN_HNS ===
 Name: Justin
@@ -131,7 +117,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_TENTACRUEL
-Level: 49
 
 === TRAINER_GORDON_HNS ===
 Name: Gordon
@@ -143,7 +128,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_QUAGSIRE
-Level: 50
 
 === TRAINER_PETER_HNS ===
 Name: Peter
@@ -155,10 +139,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_FEAROW
-Level: 49
 
 SPECIES_XATU
-Level: 49
 
 === TRAINER_ANTHONY_HNS ===
 Name: Anthony
@@ -170,10 +152,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GOLEM
-Level: 50
 
 SPECIES_MACHAMP
-Level: 50
 
 === TRAINER_SAMUEL_HNS ===
 Name: Samuel
@@ -185,13 +165,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_URSALUNA
-Level: 50
 
 SPECIES_SANDSLASH
-Level: 50
 
 SPECIES_FEAROW
-Level: 50
 
 === TRAINER_BRANDON_HNS ===
 Name: Brandon
@@ -203,7 +180,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GRANBULL
-Level: 51
 
 === TRAINER_TODD_HNS ===
 Name: Todd
@@ -215,7 +191,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_AZUMARILL
-Level: 51
 
 === TRAINER_IAN_HNS ===
 Name: Ian
@@ -227,10 +202,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ANNIHILAPE
-Level: 50
 
 SPECIES_DUGTRIO
-Level: 51
 
 === TRAINER_JENN_HNS ===
 Name: Jenn
@@ -242,10 +215,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_STARMIE
-Level: 54
 
 SPECIES_STARMIE
-Level: 54
 
 === TRAINER_IRENE_HNS ===
 Name: Irene
@@ -257,10 +228,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SEAKING
-Level: 53
 
 SPECIES_SEAKING
-Level: 54
 
 === TRAINER_KATE_HNS ===
 Name: Kate
@@ -272,10 +241,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CLOYSTER
-Level: 54
 
 SPECIES_CLOYSTER
-Level: 55
 
 === TRAINER_KEITH_HNS ===
 Name: Keith
@@ -287,7 +254,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ARCANINE
-Level: 51
 
 === TRAINER_GINA_HNS ===
 Name: Gina
@@ -299,10 +265,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_JUMPLUFF
-Level: 51
 
 SPECIES_VENUSAUR
-Level: 51
 
 === TRAINER_KIM_HNS ===
 Name: Kim
@@ -314,7 +278,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_NINETALES
-Level: 52
 
 === TRAINER_BRYAN_HNS ===
 Name: Bryan
@@ -326,13 +289,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_PIDGEOT
-Level: 51
 
 SPECIES_PIDGEOT
-Level: 52
 
 SPECIES_FEAROW
-Level: 52
 
 === TRAINER_BROOKE_HNS ===
 Name: Brooke
@@ -344,7 +304,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RAICHU
-Level: 52
 
 === TRAINER_ELLIOT_HNS ===
 Name: Elliot
@@ -356,10 +315,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SANDSLASH
-Level: 51
 
 SPECIES_AZUMARILL
-Level: 51
 
 === TRAINER_IVAN_HNS ===
 Name: Ivan
@@ -371,10 +328,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_JOLTEON
-Level: 51
 
 SPECIES_DUGTRIO
-Level: 51
 
 === TRAINER_WALT_HNS ===
 Name: Walt
@@ -386,10 +341,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MAGMORTAR
-Level: 51
 
 SPECIES_MAGMORTAR
-Level: 51
 
 === TRAINER_IRWIN_HNS ===
 Name: Irwin
@@ -401,13 +354,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ELECTRODE
-Level: 51
 
 SPECIES_FORRETRESS
-Level: 51
 
 SPECIES_ELECTRODE
-Level: 51
 
 === TRAINER_DIRK_HNS ===
 Name: Dirk
@@ -419,10 +369,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ARCANINE
-Level: 51
 
 SPECIES_HOUNDOOM
-Level: 51
 
 === TRAINER_ARNIE_HNS ===
 Name: Arnie
@@ -434,10 +382,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_YANMEGA
-Level: 52
 
 SPECIES_VENOMOTH
-Level: 52
 
 === TRAINER_MARK_HNS ===
 Name: Mark
@@ -449,13 +395,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ALAKAZAM
-Level: 51
 
 SPECIES_ALAKAZAM
-Level: 51
 
 SPECIES_ALAKAZAM
-Level: 51
 
 === TRAINER_ALAN_HNS ===
 Name: Alan
@@ -467,10 +410,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_TANGROWTH
-Level: 53
 
 SPECIES_ARCANINE
-Level: 53
 
 === TRAINER_ANN_AND_ANNE_HNS ===
 Name: Ann&Anne
@@ -482,10 +423,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 SPECIES_CLEFABLE
-Level: 52
 
 SPECIES_FURRET
-Level: 52
 
 === TRAINER_GREG_HNS ===
 Name: Greg
@@ -497,7 +436,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_WYRDEER
-Level: 53
 
 === TRAINER_HARRY_HNS ===
 Name: Harry
@@ -509,7 +447,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_QUAGSIRE
-Level: 54
 
 === TRAINER_DANA_HNS ===
 Name: Dana
@@ -521,10 +458,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_AMPHAROS
-Level: 52
 
 SPECIES_GOLDUCK
-Level: 53
 
 === TRAINER_OLIVIA_HNS ===
 Name: Olivia
@@ -536,7 +471,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CORSOLA
-Level: 53
 
 === TRAINER_TOBY_HNS ===
 Name: Toby
@@ -548,10 +482,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DODRIO
-Level: 53
 
 SPECIES_DODRIO
-Level: 53
 
 === TRAINER_CHAD_HNS ===
 Name: Chad
@@ -563,10 +495,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MR_MIME
-Level: 53
 
 SPECIES_MAGNEZONE
-Level: 53
 
 === TRAINER_VALERIE_HNS ===
 Name: Valerie
@@ -578,10 +508,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_JUMPLUFF
-Level: 53
 
 SPECIES_MILTANK
-Level: 53
 
 === TRAINER_NORMAN_HNS ===
 Name: Norman
@@ -593,10 +521,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SLOWBRO
-Level: 53
 
 SPECIES_SLOWBRO
-Level: 54
 
 === TRAINER_RUTH_HNS ===
 Name: Ruth
@@ -608,7 +534,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RAICHU
-Level: 54
 
 === TRAINER_DEREK_HNS ===
 Name: Derek
@@ -620,10 +545,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RAICHU
-Level: 53
 
 SPECIES_RAPIDASH
-Level: 53
 
 === TRAINER_EUGENE_HNS ===
 Name: Eugene
@@ -635,10 +558,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_POLIWRATH
-Level: 53
 
 SPECIES_TAUROS
-Level: 53
 
 === TRAINER_JAMIE_HNS ===
 Name: Jaime
@@ -650,7 +571,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_UMBREON
-Level: 53
 
 === TRAINER_ELAINE_HNS ===
 Name: Elaine
@@ -662,7 +582,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_STARMIE
-Level: 54
 
 === TRAINER_SIMON_HNS ===
 Name: Simon
@@ -674,10 +593,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_TENTACRUEL
-Level: 54
 
 SPECIES_TENTACRUEL
-Level: 54
 
 === TRAINER_PAULA_HNS ===
 Name: Paula
@@ -689,10 +606,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_STARMIE
-Level: 54
 
 SPECIES_CLOYSTER
-Level: 54
 
 === TRAINER_RANDALL_HNS ===
 Name: Randall
@@ -704,10 +619,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CLOYSTER
-Level: 54
 
 SPECIES_BLASTOISE
-Level: 54
 
 === TRAINER_BERKE_HNS ===
 Name: Berke
@@ -719,7 +632,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_QWILFISH
-Level: 55
 
 === TRAINER_CHARLIE_HNS ===
 Name: Charlie
@@ -731,10 +643,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CLOYSTER
-Level: 54
 
 SPECIES_TENTACRUEL
-Level: 54
 
 === TRAINER_DENISE_HNS ===
 Name: Denise
@@ -746,7 +656,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_LAPRAS
-Level: 55
 
 === TRAINER_KARA_HNS ===
 Name: Kara
@@ -758,10 +667,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_KINGDRA
-Level: 54
 
 SPECIES_STARMIE
-Level: 54
 
 === TRAINER_KAYLEE_HNS ===
 Name: Kaylee
@@ -773,13 +680,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SEAKING
-Level: 54
 
 SPECIES_LANTURN
-Level: 54
 
 SPECIES_QUAGSIRE
-Level: 54
 
 === TRAINER_GEORGE_HNS ===
 Name: George
@@ -791,13 +695,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_TENTACRUEL
-Level: 54
 
 SPECIES_OCTILLERY
-Level: 54
 
 SPECIES_STARMIE
-Level: 54
 
 === TRAINER_KIRK_HNS ===
 Name: Kirk
@@ -809,10 +710,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GYARADOS
-Level: 54
 
 SPECIES_GYARADOS
-Level: 54
 
 === TRAINER_SUSIE_HNS ===
 Name: Susie
@@ -824,10 +723,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GOLDUCK
-Level: 55
 
 SPECIES_SEAKING
-Level: 54
 
 === TRAINER_MATHEW_HNS ===
 Name: Mathew
@@ -839,10 +736,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_KINGLER
-Level: 54
 
 SPECIES_QWILFISH
-Level: 54
 
 === TRAINER_WENDY_HNS ===
 Name: Wendy
@@ -854,10 +749,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_KINGDRA
-Level: 54
 
 SPECIES_KINGDRA
-Level: 55
 
 === TRAINER_SHANE_HNS ===
 Name: Shane
@@ -869,10 +762,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_NIDOKING
-Level: 54
 
 SPECIES_NIDOKING
-Level: 54
 
 === TRAINER_BENJAMIN_HNS ===
 Name: Benjamin
@@ -884,10 +775,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GOLEM
-Level: 54
 
 SPECIES_DUGTRIO
-Level: 54
 
 === TRAINER_SPENCER_HNS ===
 Name: Spencer
@@ -899,10 +788,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SANDSLASH
-Level: 54
 
 SPECIES_CROBAT
-Level: 54
 
 === TRAINER_TIFFANY_HNS ===
 Name: Tiffany
@@ -914,10 +801,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CLEFABLE
-Level: 53
 
 SPECIES_WIGGLYTUFF
-Level: 54
 
 === TRAINER_BEN_HNS ===
 Name: Ben
@@ -929,10 +814,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SLOWBRO
-Level: 54
 
 SPECIES_BLASTOISE
-Level: 54
 
 === TRAINER_MARVIN_HNS ===
 Name: Marvin
@@ -944,10 +827,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GYARADOS
-Level: 54
 
 SPECIES_GYARADOS
-Level: 54
 
 === TRAINER_RON_HNS ===
 Name: Ron
@@ -959,10 +840,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_NIDOKING
-Level: 54
 
 SPECIES_CHARIZARD
-Level: 54
 
 === TRAINER_BRENT_HNS ===
 Name: Brent
@@ -974,10 +853,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_LICKILICKY
-Level: 54
 
 SPECIES_VENUSAUR
-Level: 54
 
 === TRAINER_PHIL_HNS ===
 Name: Phil
@@ -989,13 +866,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_XATU
-Level: 58
 
 SPECIES_ALAKAZAM
-Level: 58
 
 SPECIES_FARIGIRAF
-Level: 58
 
 === TRAINER_EDGAR_HNS ===
 Name: Edgar
@@ -1007,13 +881,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_OCTILLERY
-Level: 58
 
 SPECIES_GYARADOS
-Level: 58
 
 SPECIES_SEAKING
-Level: 58
 
 === TRAINER_WILTON_HNS ===
 Name: Wilton
@@ -1025,13 +896,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_QWILFISH
-Level: 58
 
 SPECIES_OCTILLERY
-Level: 58
 
 SPECIES_SEAKING
-Level: 58
 
 === TRAINER_ZACH_HNS ===
 Name: Zach
@@ -1043,13 +911,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RHYPERIOR
-Level: 59
 
 SPECIES_TYRANITAR
-Level: 58
 
 SPECIES_HERACROSS
-Level: 58
 
 === TRAINER_ALLEN_HNS ===
 Name: Allen
@@ -1061,10 +926,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CHARIZARD
-Level: 57
 
 SPECIES_ELECTIVIRE
-Level: 58
 
 === TRAINER_CYBIL_HNS ===
 Name: Cybil
@@ -1076,13 +939,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_BUTTERFREE
-Level: 59
 
 SPECIES_BELLOSSOM
-Level: 58
 
 SPECIES_QUAGSIRE
-Level: 58
 
 === TRAINER_VANCE_HNS ===
 Name: Vance
@@ -1094,16 +954,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_PIDGEOT
-Level: 58
 
 SPECIES_HONCHKROW
-Level: 58
 
 SPECIES_XATU
-Level: 58
 
 SPECIES_SKARMORY
-Level: 58
 
 === TRAINER_ERIK_HNS ===
 Name: Erik
@@ -1115,13 +971,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MACHAMP
-Level: 58
 
 SPECIES_GOLEM
-Level: 58
 
 SPECIES_KANGASKHAN
-Level: 58
 
 === TRAINER_RYAN_HNS ===
 Name: Ryan
@@ -1133,13 +986,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_PIDGEOT
-Level: 58
 
 SPECIES_ELECTIVIRE
-Level: 58
 
 SPECIES_MAGMORTAR
-Level: 58
 
 === TRAINER_MICHAEL_HNS ===
 Name: Michael
@@ -1151,13 +1001,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RHYPERIOR
-Level: 58
 
 SPECIES_DONPHAN
-Level: 58
 
 SPECIES_GOLEM
-Level: 58
 
 === TRAINER_KELLY_HNS ===
 Name: Kelly
@@ -1169,16 +1016,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_TOGEKISS
-Level: 58
 
 SPECIES_AMPHAROS
-Level: 58
 
 SPECIES_TANGROWTH
-Level: 58
 
 SPECIES_BLASTOISE
-Level: 58
 
 === TRAINER_KENJI_HNS ===
 Name: Kenji
@@ -1190,16 +1033,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_STEELIX
-Level: 57
 
 SPECIES_MACHAMP
-Level: 58
 
 SPECIES_STEELIX
-Level: 57
 
 SPECIES_HITMONLEE
-Level: 58
 
 === TRAINER_TIMOTHY_HNS ===
 Name: Timothy
@@ -1211,16 +1050,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DUGTRIO
-Level: 58
 
 SPECIES_GLISCOR
-Level: 59
 
 SPECIES_GOLEM
-Level: 58
 
 SPECIES_DUGTRIO
-Level: 58
 
 === TRAINER_PARRY_HNS ===
 Name: Parry
@@ -1232,13 +1067,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MAMOSWINE
-Level: 60
 
 SPECIES_DUGTRIO
-Level: 60
 
 SPECIES_STEELIX
-Level: 61
 
 === TRAINER_QUENTIN_HNS ===
 Name: Quentin
@@ -1250,16 +1082,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_FEAROW
-Level: 58
 
 SPECIES_ANNIHILAPE
-Level: 58
 
 SPECIES_TAUROS
-Level: 58
 
 SPECIES_RAICHU
-Level: 58
 
 === TRAINER_TED_HNS ===
 Name: Ted
@@ -1271,13 +1099,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_URSALUNA
-Level: 59
 
 SPECIES_ANNIHILAPE
-Level: 59
 
 SPECIES_NIDOKING
-Level: 59
 
 === TRAINER_ERIN_HNS ===
 Name: Erin
@@ -1289,16 +1114,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RAPIDASH
-Level: 59
 
 SPECIES_NIDOQUEEN
-Level: 58
 
 SPECIES_RAICHU
-Level: 58
 
 SPECIES_RAPIDASH
-Level: 59
 
 === TRAINER_BAILEY_HNS ===
 Name: Bailey
@@ -1310,19 +1131,14 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GOLEM
-Level: 59
 
 SPECIES_GOLEM
-Level: 59
 
 SPECIES_GOLEM
-Level: 59
 
 SPECIES_GOLEM
-Level: 59
 
 SPECIES_GOLEM
-Level: 59
 
 === TRAINER_DEVIN_HNS ===
 Name: Devin
@@ -1334,13 +1150,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DUDUNSPARCE_TWO_SEGMENT
-Level: 54
 
 SPECIES_DUDUNSPARCE_TWO_SEGMENT
-Level: 54
 
 SPECIES_DUDUNSPARCE
-Level: 55
 
 === TRAINER_GRANT_HNS ===
 Name: Grant
@@ -1352,10 +1165,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_JUMPLUFF
-Level: 54
 
 SPECIES_AZUMARILL
-Level: 54
 
 === TRAINER_THOM_AND_KAE_HNS ===
 Name: Thom & Kae
@@ -1367,10 +1178,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 SPECIES_ELECTIVIRE
-Level: 54
 
 SPECIES_MAGMORTAR
-Level: 54
 
 === TRAINER_DUFF_AND_EDA_HNS ===
 Name: Duff & Eda
@@ -1382,10 +1191,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 SPECIES_STEELIX
-Level: 54
 
 SPECIES_CLOYSTER
-Level: 54
 
 === TRAINER_RICHARD_HNS ===
 Name: Richard
@@ -1397,13 +1204,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ESPEON
-Level: 60
 
 SPECIES_MR_MIME
-Level: 60
 
 SPECIES_SLOWKING
-Level: 60
 
 === TRAINER_JAKE_HNS ===
 Name: Jake
@@ -1415,19 +1219,14 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CLOYSTER
-Level: 60
 
 SPECIES_PIDGEOT
-Level: 61
 
 SPECIES_ALAKAZAM
-Level: 60
 
 SPECIES_ARCANINE
-Level: 60
 
 SPECIES_JOLTEON
-Level: 60
 
 === TRAINER_JOYCE_HNS ===
 Name: Joyce
@@ -1439,19 +1238,14 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_BLASTOISE
-Level: 60
 
 SPECIES_RAICHU
-Level: 61
 
 SPECIES_TAUROS
-Level: 60
 
 SPECIES_RHYPERIOR
-Level: 60
 
 SPECIES_JUMPLUFF
-Level: 60
 
 === TRAINER_GAVEN_HNS ===
 Name: Gaven
@@ -1463,19 +1257,14 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VICTREEBEL
-Level: 62
 
 SPECIES_KINGLER
-Level: 62
 
 SPECIES_FLAREON
-Level: 62
 
 SPECIES_DONPHAN
-Level: 62
 
 SPECIES_DRAGONITE
-Level: 62
 
 === TRAINER_BETH_HNS ===
 Name: Beth
@@ -1487,19 +1276,14 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RAPIDASH
-Level: 60
 
 SPECIES_AMPHAROS
-Level: 60
 
 SPECIES_MILTANK
-Level: 60
 
 SPECIES_LANTURN
-Level: 60
 
 SPECIES_GENGAR
-Level: 60
 
 === TRAINER_MEGAN_HNS ===
 Name: Megan
@@ -1511,16 +1295,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_TANGROWTH
-Level: 60
 
 SPECIES_VENUSAUR
-Level: 60
 
 SPECIES_VICTREEBEL
-Level: 60
 
 SPECIES_BELLOSSOM
-Level: 60
 
 === TRAINER_BRIAN_HNS ===
 Name: Brian
@@ -1532,16 +1312,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SANDSLASH
-Level: 60
 
 SPECIES_SCIZOR
-Level: 60
 
 SPECIES_WEAVILE
-Level: 60
 
 SPECIES_URSALUNA
-Level: 60
 
 === TRAINER_JOSE_HNS ===
 Name: Jose
@@ -1553,16 +1329,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_FEAROW
-Level: 60
 
 SPECIES_FARFETCHD
-Level: 60
 
 SPECIES_PIDGEOT
-Level: 60
 
 SPECIES_DODRIO
-Level: 60
 
 === TRAINER_BLAKE_HNS ===
 Name: Blake
@@ -1574,16 +1346,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MAGNEZONE
-Level: 60
 
 SPECIES_QUAGSIRE
-Level: 60
 
 SPECIES_EXEGGUTOR
-Level: 60
 
 SPECIES_MAMOSWINE
-Level: 60
 
 === TRAINER_GILBERT_HNS ===
 Name: Gilbert
@@ -1595,13 +1363,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_XATU
-Level: 60
 
 SPECIES_EXEGGUTOR
-Level: 60
 
 SPECIES_FARIGIRAF
-Level: 60
 
 === TRAINER_REENA_HNS ===
 Name: Reena
@@ -1613,19 +1378,14 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_STARMIE
-Level: 60
 
 SPECIES_NIDOQUEEN
-Level: 60
 
 SPECIES_VILEPLUME
-Level: 60
 
 SPECIES_ELECTRODE
-Level: 60
 
 SPECIES_STARMIE
-Level: 60
 
 === TRAINER_SCOTT_HNS ===
 Name: Scott
@@ -1637,16 +1397,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_QWILFISH
-Level: 60
 
 SPECIES_SEAKING
-Level: 60
 
 SPECIES_GYARADOS
-Level: 60
 
 SPECIES_QUAGSIRE
-Level: 60
 
 === TRAINER_ABE_HNS ===
 Name: Abe
@@ -1658,7 +1414,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_FEAROW
-Level: 49
 
 === TRAINER_ROD_HNS ===
 Name: Rod
@@ -1670,10 +1425,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_PIDGEOT
-Level: 49
 
 SPECIES_XATU
-Level: 49
 
 === TRAINER_AMY_AND_MAY_HNS ===
 Name: Amy&May
@@ -1685,10 +1438,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 SPECIES_LEDIAN
-Level: 50
 
 SPECIES_ARIADOS
-Level: 50
 
 === TRAINER_BENNY_HNS ===
 Name: Benny
@@ -1700,10 +1451,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_BEEDRILL
-Level: 49
 
 SPECIES_BEEDRILL
-Level: 50
 
 === TRAINER_JOSH_HNS ===
 Name: Josh
@@ -1715,7 +1464,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_YANMEGA
-Level: 50
 
 === TRAINER_AL_HNS ===
 Name: Al
@@ -1727,10 +1475,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_BUTTERFREE
-Level: 49
 
 SPECIES_BUTTERFREE
-Level: 50
 
 === TRAINER_ISSAC_HNS ===
 Name: Issac
@@ -1742,7 +1488,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_LICKILICKY
-Level: 51
 
 === TRAINER_TERU_HNS ===
 Name: Teru
@@ -1754,13 +1499,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ELECTRODE
-Level: 51
 
 SPECIES_MAGNEZONE
-Level: 51
 
 SPECIES_PORYGON_Z
-Level: 51
 
 === TRAINER_ERIC_HNS ===
 Name: Eric
@@ -1772,10 +1514,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MUK
-Level: 51
 
 SPECIES_MAROWAK
-Level: 51
 
 === TRAINER_DONALD_HNS ===
 Name: Donald
@@ -1787,10 +1527,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SLOWBRO
-Level: 51
 
 SPECIES_SLOWBRO
-Level: 51
 
 === TRAINER_GRUNT_11_HNS ===
 Name: Grunt
@@ -1802,10 +1540,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CROBAT
-Level: 58
 
 SPECIES_WEEZING
-Level: 58
 
 === TRAINER_GRUNT_20_HNS ===
 Name: Grunt
@@ -1817,10 +1553,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CROBAT
-Level: 58
 
 SPECIES_ARBOK
-Level: 58
 
 === TRAINER_GRUNT_10_HNS ===
 Name: Grunt
@@ -1832,10 +1566,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CROBAT
-Level: 58
 
 SPECIES_MUK
-Level: 58
 
 === TRAINER_DUNCAN_HNS ===
 Name: Duncan
@@ -1847,10 +1579,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DELIBIRD
-Level: 57
 
 SPECIES_MAGMORTAR
-Level: 57
 
 === TRAINER_EDDIE_HNS ===
 Name: Eddie
@@ -1862,10 +1592,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ARCANINE
-Level: 57
 
 SPECIES_WEEZING
-Level: 57
 
 === TRAINER_GRUNT_27_HNS ===
 Name: Grunt
@@ -1877,16 +1605,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VILEPLUME
-Level: 57
 
 SPECIES_PINSIR
-Level: 57
 
 SPECIES_ARBOK
-Level: 57
 
 SPECIES_HONCHKROW
-Level: 58
 
 === TRAINER_GRUNT_12_HNS ===
 Name: Grunt
@@ -1898,13 +1622,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_WEEZING
-Level: 57
 
 SPECIES_GLISCOR
-Level: 58
 
 SPECIES_HYPNO
-Level: 57
 
 === TRAINER_GRUNT_19_HNS ===
 Name: Grunt
@@ -1916,7 +1637,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_WEEZING
-Level: 58
 
 === TRAINER_ETO_3_HNS ===
 Name: Eto
@@ -1928,19 +1648,14 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_POLIWRATH
-Level: 58
 
 SPECIES_MAGMORTAR
-Level: 58
 
 SPECIES_JYNX
-Level: 58
 
 SPECIES_ELECTIVIRE
-Level: 58
 
 SPECIES_RHYPERIOR
-Level: 58
 
 === TRAINER_CARRIE_HNS ===
 Name: Carrie
@@ -1952,7 +1667,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_COMFEY
-Level: 52
 
 === TRAINER_VICTORIA_HNS ===
 Name: Victoria
@@ -1964,10 +1678,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DACHSBUN
-Level: 51
 
 SPECIES_ALCREMIE
-Level: 52
 
 === TRAINER_SAMANTHA_HNS ===
 Name: Samantha
@@ -1979,7 +1691,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_FLOETTE
-Level: 52
 
 === TRAINER_BRIDGET_HNS ===
 Name: Bridget
@@ -1991,10 +1702,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SNUBBULL
-Level: 51
 
 SPECIES_SPRITZEE
-Level: 51
 
 === TRAINER_GRUNT_3_HNS ===
 Name: Grunt
@@ -2006,10 +1715,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_WEEZING
-Level: 57
 
 SPECIES_MUK
-Level: 57
 
 === TRAINER_GRUNT_5_HNS ===
 Name: Grunt
@@ -2021,10 +1728,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GLISCOR
-Level: 57
 
 SPECIES_HYPNO
-Level: 57
 
 === TRAINER_GRUNT_26_HNS ===
 Name: Grunt
@@ -2036,10 +1741,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ARBOK
-Level: 57
 
 SPECIES_VILEPLUME
-Level: 57
 
 === TRAINER_GRUNT_4_HNS ===
 Name: Grunt
@@ -2051,13 +1754,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_AMBIPOM
-Level: 57
 
 SPECIES_WEEZING
-Level: 57
 
 SPECIES_AMBIPOM
-Level: 57
 
 === TRAINER_MARC_HNS ===
 Name: Marc
@@ -2069,7 +1769,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_OMASTAR
-Level: 58
 
 === TRAINER_GRUNT_6_HNS ===
 Name: Grunt
@@ -2081,13 +1780,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_AMBIPOM
-Level: 57
 
 SPECIES_HONCHKROW
-Level: 57
 
 SPECIES_FORRETRESS
-Level: 57
 
 === TRAINER_GRUNT_7_HNS ===
 Name: Grunt
@@ -2099,10 +1795,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MUK
-Level: 57
 
 SPECIES_VENOMOTH
-Level: 57
 
 === TRAINER_GRUNT_8_HNS ===
 Name: Grunt
@@ -2114,10 +1808,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_TAUROS
-Level: 57
 
 SPECIES_SLOWBRO
-Level: 57
 
 === TRAINER_RICH_HNS ===
 Name: Rich
@@ -2129,7 +1821,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_PORYGON_Z
-Level: 59
 
 === TRAINER_GRUNT_9_HNS ===
 Name: Grunt
@@ -2141,13 +1832,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_EXEGGUTOR
-Level: 57
 
 SPECIES_ELECTRODE
-Level: 57
 
 SPECIES_ELECTIVIRE
-Level: 57
 
 === TRAINER_GRUNT_28_HNS ===
 Name: Grunt
@@ -2159,16 +1847,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ARBOK
-Level: 58
 
 SPECIES_VILEPLUME
-Level: 57
 
 SPECIES_ARIADOS
-Level: 58
 
 SPECIES_VILEPLUME
-Level: 58
 
 === TRAINER_PROTON_2_HNS ===
 Name: Proton
@@ -2181,7 +1865,6 @@ AI: Basic Trainer
 Items: Full Restore / Full Restore
 
 SPECIES_MUK
-Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Wave
 - Mud Bomb
@@ -2189,7 +1872,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Minimize
 
 SPECIES_NIDOQUEEN
-Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Cross Poison
 - Double Kick
@@ -2197,7 +1879,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Body Slam
 
 SPECIES_WEEZING
-Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 - Self Destruct
@@ -2205,7 +1886,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Gyro Ball
 
 SPECIES_NIDOKING
-Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Cross Poison
 - Double Kick
@@ -2213,7 +1893,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thrash
 
 SPECIES_RHYPERIOR
-Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Drill Run
@@ -2231,7 +1910,6 @@ AI: Basic Trainer
 Items: Full Restore / Full Restore
 
 SPECIES_ARBOK
-Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Screech
 - Crunch
@@ -2239,7 +1917,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Poison Fang
 
 SPECIES_PERSIAN
-Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bite
 - Screech
@@ -2247,7 +1924,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Slash
 
 SPECIES_VILEPLUME
-Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sleep Powder
 - Sludge Bomb
@@ -2255,7 +1931,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Giga Drain
 
 SPECIES_GYARADOS
-Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Strength
 - Twister
@@ -2263,7 +1938,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 
 SPECIES_HONCHKROW
-Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Pursuit
 - Toxic
@@ -2280,13 +1954,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GENGAR
-Level: 53
 
 SPECIES_GENGAR
-Level: 53
 
 SPECIES_HONCHKROW
-Level: 53
 
 === TRAINER_MARTHA_HNS ===
 Name: Martha
@@ -2298,10 +1969,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GENGAR
-Level: 53
 
 SPECIES_HOUNDOOM
-Level: 53
 
 === TRAINER_PING_HNS ===
 Name: Ping
@@ -2313,7 +1982,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MISMAGIUS
-Level: 53
 
 === TRAINER_GRACE_HNS ===
 Name: Grace
@@ -2325,10 +1993,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GENGAR
-Level: 53
 
 SPECIES_HONCHKROW
-Level: 53
 
 === TRAINER_HUEY_HNS ===
 Name: Huey
@@ -2340,10 +2006,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_POLIWRATH
-Level: 53
 
 SPECIES_MACHAMP
-Level: 53
 
 === TRAINER_ALFRED_HNS ===
 Name: Alfred
@@ -2355,7 +2019,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_NOCTOWL
-Level: 53
 
 === TRAINER_TERRELL_HNS ===
 Name: Terrell
@@ -2367,7 +2030,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_POLIWRATH
-Level: 54
 
 === TRAINER_THEO_HNS ===
 Name: Theo
@@ -2379,7 +2041,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_HONCHKROW
-Level: 54
 
 === TRAINER_PRESTON_HNS ===
 Name: Preston
@@ -2391,10 +2052,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ARCANINE
-Level: 53
 
 SPECIES_NINETALES
-Level: 53
 
 === TRAINER_KENT_HNS ===
 Name: Kent
@@ -2406,10 +2065,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CLOYSTER
-Level: 54
 
 SPECIES_LANTURN
-Level: 54
 
 === TRAINER_CONNIE_HNS ===
 Name: Connie
@@ -2421,10 +2078,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RAPIDASH
-Level: 53
 
 SPECIES_VICTREEBEL
-Level: 53
 
 === TRAINER_DENIS_HNS ===
 Name: Denis
@@ -2436,10 +2091,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_PIDGEOT
-Level: 54
 
 SPECIES_FEAROW
-Level: 54
 
 === TRAINER_ERNEST_HNS ===
 Name: Ernest
@@ -2451,13 +2104,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MACHAMP
-Level: 53
 
 SPECIES_POLIWRATH
-Level: 54
 
 SPECIES_QUAGSIRE
-Level: 54
 
 === TRAINER_NOB_HNS ===
 Name: Nob
@@ -2469,10 +2119,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MACHAMP
-Level: 55
 
 SPECIES_MACHAMP
-Level: 55
 
 === TRAINER_YOSHI_HNS ===
 Name: Yoshi
@@ -2484,7 +2132,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_HITMONLEE
-Level: 55
 
 === TRAINER_LAO_HNS ===
 Name: Lao
@@ -2496,7 +2143,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_HITMONCHAN
-Level: 55
 
 === TRAINER_LUNG_HNS ===
 Name: Lung
@@ -2508,13 +2154,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ANNIHILAPE
-Level: 55
 
 SPECIES_MACHAMP
-Level: 55
 
 SPECIES_ANNIHILAPE
-Level: 55
 
 === TRAINER_CLARISSA_HNS ===
 Name: Clarissa
@@ -2526,7 +2169,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DEWGONG
-Level: 56
 
 === TRAINER_BRAD_HNS ===
 Name: Brad
@@ -2538,10 +2180,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MAMOSWINE
-Level: 56
 
 SPECIES_WEAVILE
-Level: 56
 
 === TRAINER_RONALD_HNS ===
 Name: Ronald
@@ -2553,10 +2193,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DEWGONG
-Level: 55
 
 SPECIES_DELIBIRD
-Level: 56
 
 === TRAINER_DOUGLAS_HNS ===
 Name: Douglas
@@ -2568,13 +2206,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CLOYSTER
-Level: 55
 
 SPECIES_DEWGONG
-Level: 55
 
 SPECIES_CLOYSTER
-Level: 56
 
 === TRAINER_ROXANNE_HNS ===
 Name: Roxanne
@@ -2586,7 +2221,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_JYNX
-Level: 56
 
 === TRAINER_MIKE_HNS ===
 Name: Mike
@@ -2598,13 +2232,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GYARADOS
-Level: 60
 
 SPECIES_DRAGONITE
-Level: 60
 
 SPECIES_VAPOREON
-Level: 60
 
 === TRAINER_PAUL_HNS ===
 Name: Paul
@@ -2616,16 +2247,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DRAGONITE
-Level: 57
 
 SPECIES_DRAGONITE
-Level: 59
 
 SPECIES_DRAGONITE
-Level: 59
 
 SPECIES_DRAGONITE
-Level: 59
 
 === TRAINER_LOLA_HNS ===
 Name: Lola
@@ -2637,16 +2264,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DRAGONITE
-Level: 59
 
 SPECIES_MANTINE
-Level: 60
 
 SPECIES_LANTURN
-Level: 59
 
 SPECIES_DRAGONITE
-Level: 60
 
 === TRAINER_FRAN_HNS ===
 Name: Fran
@@ -2658,13 +2281,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_KINGDRA
-Level: 59
 
 SPECIES_GYARADOS
-Level: 59
 
 SPECIES_DRAGONITE
-Level: 59
 
 === TRAINER_CODY_HNS ===
 Name: Cody
@@ -2676,16 +2296,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_KINGDRA
-Level: 60
 
 SPECIES_DRAGONITE
-Level: 59
 
 SPECIES_GOLDUCK
-Level: 60
 
 SPECIES_DRAGONITE
-Level: 60
 
 === TRAINER_CHOW_HNS ===
 Name: Chow
@@ -2697,13 +2313,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VICTREEBEL
-Level: 47
 
 SPECIES_SUNFLORA
-Level: 47
 
 SPECIES_VICTREEBEL
-Level: 47
 
 === TRAINER_EDMOND_HNS ===
 Name: Edmond
@@ -2715,13 +2328,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VICTREEBEL
-Level: 47
 
 SPECIES_VICTREEBEL
-Level: 47
 
 SPECIES_VICTREEBEL
-Level: 47
 
 === TRAINER_NICO_HNS ===
 Name: Nico
@@ -2733,13 +2343,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VICTREEBEL
-Level: 47
 
 SPECIES_JUMPLUFF
-Level: 48
 
 SPECIES_VICTREEBEL
-Level: 47
 
 === TRAINER_NEAL_HNS ===
 Name: Neal
@@ -2751,7 +2358,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VICTREEBEL
-Level: 48
 
 === TRAINER_JIN_HNS ===
 Name: Jin
@@ -2763,7 +2369,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VICTREEBEL
-Level: 48
 
 === TRAINER_TROY_HNS ===
 Name: Troy
@@ -2775,10 +2380,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_JUMPLUFF
-Level: 49
 
 SPECIES_VICTREEBEL
-Level: 49
 
 === TRAINER_NATHAN_HNS ===
 Name: Nathan
@@ -2790,7 +2393,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_FARIGIRAF
-Level: 54
 
 === TRAINER_STAN_HNS ===
 Name: Stan
@@ -2802,7 +2404,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MUK
-Level: 53
 
 === TRAINER_DANIEL_HNS ===
 Name: Daniel
@@ -2814,7 +2415,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_STEELIX
-Level: 50
 
 === TRAINER_RUSSELL_HNS ===
 Name: Russell
@@ -2826,10 +2426,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GOLEM
-Level: 49
 
 SPECIES_MAROWAK
-Level: 49
 
 === TRAINER_BILL_HNS ===
 Name: Bill
@@ -2841,7 +2439,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ARCANINE
-Level: 50
 
 === TRAINER_LARRY_HNS ===
 Name: Larry
@@ -2853,7 +2450,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_PUPITAR
-Level: 50
 
 === TRAINER_RAY_HNS ===
 Name: Ray
@@ -2865,7 +2461,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_NINETALES
-Level: 49
 
 === TRAINER_PHILLIP_HNS ===
 Name: Phillip
@@ -2877,13 +2472,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GOLEM
-Level: 54
 
 SPECIES_GOLEM
-Level: 54
 
 SPECIES_GOLEM
-Level: 54
 
 === TRAINER_LEONARD_HNS ===
 Name: Leonard
@@ -2895,10 +2487,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GOLEM
-Level: 54
 
 SPECIES_MACHAMP
-Level: 54
 
 === TRAINER_CALVIN_HNS ===
 Name: Calvin
@@ -2910,7 +2500,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_KANGASKHAN
-Level: 54
 
 === TRAINER_ANDREW_HNS ===
 Name: Andrew
@@ -2922,10 +2511,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MAROWAK
-Level: 54
 
 SPECIES_MAROWAK
-Level: 54
 
 === TRAINER_NICK_HNS ===
 Name: Nick
@@ -2937,13 +2524,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CHARIZARD
-Level: 54
 
 SPECIES_BLASTOISE
-Level: 54
 
 SPECIES_VENUSAUR
-Level: 54
 
 === TRAINER_GWEN_HNS ===
 Name: Gwen
@@ -2955,16 +2539,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_JOLTEON
-Level: 54
 
 SPECIES_FLAREON
-Level: 54
 
 SPECIES_VAPOREON
-Level: 54
 
 SPECIES_JOLTEON
-Level: 54
 
 === TRAINER_EMMA_HNS ===
 Name: Emma
@@ -2976,7 +2556,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_POLIWRATH
-Level: 55
 
 === TRAINER_GRUNT_21_HNS ===
 Name: Grunt
@@ -2988,10 +2567,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RATICATE
-Level: 49
 
 SPECIES_RATICATE
-Level: 50
 
 === TRAINER_GRUNT_22_HNS ===
 Name: Grunt
@@ -3003,10 +2580,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RATICATE
-Level: 49
 
 SPECIES_CROBAT
-Level: 49
 
 === TRAINER_ETO_HNS ===
 Name: Eto
@@ -3018,13 +2593,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ELECTIVIRE
-Level: 50
 
 SPECIES_MAGMORTAR
-Level: 50
 
 SPECIES_JYNX
-Level: 50
 
 === TRAINER_WAYNE_HNS ===
 Name: Wayne
@@ -3036,10 +2608,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_PARASECT
-Level: 51
 
 SPECIES_VILEPLUME
-Level: 51
 
 === TRAINER_BEVERLY_HNS ===
 Name: Beverly
@@ -3051,7 +2621,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GRANBULL
-Level: 53
 
 === TRAINER_JACK_HNS ===
 Name: Jack
@@ -3063,10 +2632,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SUNFLORA
-Level: 51
 
 SPECIES_ELECTRODE
-Level: 52
 
 === TRAINER_KRISE_HNS ===
 Name: Krise
@@ -3078,10 +2645,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_JUMPLUFF
-Level: 52
 
 SPECIES_MAROWAK
-Level: 51
 
 === TRAINER_WILLIAM_HNS ===
 Name: William
@@ -3093,7 +2658,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RAICHU
-Level: 51
 
 === TRAINER_NARD_HNS ===
 Name: Nard
@@ -3105,7 +2669,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CHARIZARD
-Level: 53
 
 === TRAINER_RICHARDO_HNS ===
 Name: Richardo
@@ -3117,10 +2680,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_WEEZING
-Level: 53
 
 SPECIES_ARCANINE
-Level: 52
 
 === TRAINER_MARKUS_HNS ===
 Name: Markus
@@ -3132,7 +2693,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SLOWBRO
-Level: 52
 
 === TRAINER_MILLER_HNS ===
 Name: Miller
@@ -3144,10 +2704,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_NIDOKING
-Level: 53
 
 SPECIES_NIDOQUEEN
-Level: 53
 
 === TRAINER_HUGH_HNS ===
 Name: Hugh
@@ -3159,7 +2717,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_KINGDRA
-Level: 59
 
 === TRAINER_ANDRE_HNS ===
 Name: Andre
@@ -3171,7 +2728,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GYARADOS
-Level: 55
 
 === TRAINER_RAYMOND_HNS ===
 Name: Raymond
@@ -3183,7 +2739,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VAPOREON
-Level: 55
 
 === TRAINER_LOIS_HNS ===
 Name: Lois
@@ -3195,10 +2750,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_JUMPLUFF
-Level: 55
 
 SPECIES_NINETALES
-Level: 55
 
 === TRAINER_AARON_HNS ===
 Name: Aaron
@@ -3210,13 +2763,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VENUSAUR
-Level: 55
 
 SPECIES_CHARIZARD
-Level: 55
 
 SPECIES_BLASTOISE
-Level: 55
 
 === TRAINER_DARIN_HNS ===
 Name: Darin
@@ -3228,16 +2778,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DRAGONITE
-Level: 60
 
 SPECIES_DRAGONITE
-Level: 60
 
 SPECIES_DRAGONITE
-Level: 60
 
 SPECIES_DRAGONITE
-Level: 60
 
 === TRAINER_LEA_AND_PIA_HNS ===
 Name: Lea&Pia
@@ -3249,16 +2795,12 @@ Double Battle: Yes
 AI: Check Bad Move
 
 SPECIES_DRAGONITE
-Level: 59
 
 SPECIES_GYARADOS
-Level: 60
 
 SPECIES_DRAGONITE
-Level: 59
 
 SPECIES_GYARADOS
-Level: 60
 
 === TRAINER_CARA_HNS ===
 Name: Cara
@@ -3270,13 +2812,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_KINGDRA
-Level: 59
 
 SPECIES_KINGDRA
-Level: 59
 
 SPECIES_GYARADOS
-Level: 60
 
 === TRAINER_JED_HNS ===
 Name: Jed
@@ -3288,10 +2827,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MAGNEZONE
-Level: 55
 
 SPECIES_PORYGON_Z
-Level: 55
 
 === TRAINER_GRUNT_13_HNS ===
 Name: Grunt
@@ -3303,7 +2840,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_KANGASKHAN
-Level: 55
 
 === TRAINER_GRUNT_14_HNS ===
 Name: Grunt
@@ -3315,7 +2851,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CROBAT
-Level: 55
 
 === TRAINER_GRUNT_15_HNS ===
 Name: Grunt
@@ -3327,13 +2862,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RATICATE
-Level: 54
 
 SPECIES_MUK
-Level: 55
 
 SPECIES_CROBAT
-Level: 54
 
 === TRAINER_GRUNT_16_HNS ===
 Name: Grunt
@@ -3345,7 +2877,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VENOMOTH
-Level: 56
 
 === TRAINER_GRUNT_29_HNS ===
 Name: Grunt
@@ -3357,10 +2888,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ARBOK
-Level: 55
 
 SPECIES_WEAVILE
-Level: 55
 
 === TRAINER_ETO_2_HNS ===
 Name: Eto
@@ -3372,16 +2901,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_JYNX
-Level: 55
 
 SPECIES_POLIWRATH
-Level: 55
 
 SPECIES_MAGMORTAR
-Level: 55
 
 SPECIES_ELECTIVIRE
-Level: 55
 
 === TRAINER_MITCH_HNS ===
 Name: Mitch
@@ -3393,7 +2918,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ELECTRODE
-Level: 55
 
 === TRAINER_ROSS_HNS ===
 Name: Ross
@@ -3405,10 +2929,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_WEEZING
-Level: 55
 
 SPECIES_RAICHU
-Level: 55
 
 === TRAINER_JEFF_HNS ===
 Name: Jeff
@@ -3420,10 +2942,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_RATICATE
-Level: 64
 
 SPECIES_FURRET
-Level: 64
 
 === TRAINER_WAI_HNS ===
 Name: Wai
@@ -3435,13 +2955,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MACHAMP
-Level: 63
 
 SPECIES_MACHAMP
-Level: 64
 
 SPECIES_MACHAMP
-Level: 64
 
 === TRAINER_NATE_HNS ===
 Name: Nate
@@ -3453,10 +2970,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_LEDIAN
-Level: 64
 
 SPECIES_EXEGGUTOR
-Level: 64
 
 === TRAINER_SHIRLEY_HNS ===
 Name: Shirley
@@ -3468,10 +2983,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_WIGGLYTUFF
-Level: 64
 
 SPECIES_WIGGLYTUFF
-Level: 65
 
 === TRAINER_RICKY_HNS ===
 Name: Ricky
@@ -3483,10 +2996,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_AMBIPOM
-Level: 64
 
 SPECIES_DITTO
-Level: 64
 
 === TRAINER_DEBRA_HNS ===
 Name: Debra
@@ -3498,7 +3009,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SEAKING
-Level: 64
 
 === TRAINER_KENNETH_HNS ===
 Name: Kenneth
@@ -3510,16 +3020,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MACHAMP
-Level: 64
 
 SPECIES_MACHAMP
-Level: 64
 
 SPECIES_POLIWRATH
-Level: 64
 
 SPECIES_MACHAMP
-Level: 64
 
 === TRAINER_JONAH_HNS ===
 Name: Jonah
@@ -3531,16 +3037,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_CLOYSTER
-Level: 63
 
 SPECIES_OCTILLERY
-Level: 64
 
 SPECIES_OCTILLERY
-Level: 63
 
 SPECIES_CLOYSTER
-Level: 64
 
 === TRAINER_FRITZ_HNS ===
 Name: Fritz
@@ -3552,13 +3054,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MR_MIME
-Level: 63
 
 SPECIES_MAGMORTAR
-Level: 63
 
 SPECIES_MACHAMP
-Level: 63
 
 === TRAINER_GARRETT_HNS ===
 Name: Garrett
@@ -3570,7 +3069,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_KINGLER
-Level: 65
 
 === TRAINER_STANLY_HNS ===
 Name: Stanly
@@ -3582,13 +3080,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_QWILFISH
-Level: 63
 
 SPECIES_MACHAMP
-Level: 63
 
 SPECIES_GOLDUCK
-Level: 63
 
 === TRAINER_EDWARD_HNS ===
 Name: Edward
@@ -3600,7 +3095,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_PERSIAN
-Level: 65
 
 === TRAINER_COREY_HNS ===
 Name: Corey
@@ -3612,16 +3106,12 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_WEEZING
-Level: 63
 
 SPECIES_MAGMORTAR
-Level: 64
 
 SPECIES_WEEZING
-Level: 63
 
 SPECIES_WEEZING
-Level: 64
 
 === TRAINER_NOLAND_HNS ===
 Name: Noland
@@ -3633,10 +3123,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_SANDSLASH
-Level: 63
 
 SPECIES_GOLEM
-Level: 63
 
 === TRAINER_ETHAN_HNS ===
 Name: Ethan
@@ -3648,10 +3136,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_GENGAR
-Level: 64
 
 SPECIES_RHYPERIOR
-Level: 64
 
 === TRAINER_CAROL_HNS ===
 Name: Carol
@@ -3663,13 +3149,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ELECTRODE
-Level: 64
 
 SPECIES_STARMIE
-Level: 64
 
 SPECIES_NINETALES
-Level: 64
 
 === TRAINER_SEAN_HNS ===
 Name: Sean
@@ -3681,13 +3164,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_FLAREON
-Level: 64
 
 SPECIES_TANGROWTH
-Level: 64
 
 SPECIES_TAUROS
-Level: 64
 
 === TRAINER_LYLE_HNS ===
 Name: Lyle
@@ -3699,13 +3179,10 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_WEEZING
-Level: 63
 
 SPECIES_FLAREON
-Level: 63
 
 SPECIES_NINETALES
-Level: 63
 
 === TRAINER_KEN_HNS ===
 Name: Ken
@@ -3717,10 +3194,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ARIADOS
-Level: 64
 
 SPECIES_PINSIR
-Level: 64
 
 === TRAINER_MEG_AND_PEG_HNS ===
 Name: Meg&Peg
@@ -3732,10 +3207,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 SPECIES_URSALUNA
-Level: 63
 
 SPECIES_DONPHAN
-Level: 63
 
 === TRAINER_COLIN_HNS ===
 Name: Colin
@@ -3747,7 +3220,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_DELIBIRD
-Level: 63
 
 === TRAINER_CASSIE_HNS ===
 Name: Cassie
@@ -3759,10 +3231,8 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_VILEPLUME
-Level: 64
 
 SPECIES_JYNX
-Level: 64
 
 === TRAINER_CLYDE_HNS ===
 Name: Clyde
@@ -3774,4 +3244,3 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_ELECTIVIRE
-Level: 64

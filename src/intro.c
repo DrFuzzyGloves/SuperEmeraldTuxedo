@@ -1027,6 +1027,8 @@ void MainCB2_Intro(void)
     UpdatePaletteFade();
     if (gMain.newKeys != 0 && !gPaletteFade.active)
         SetMainCallback2(MainCB2_EndIntro);
+    else if (gIntroFrameCounter >= 360 && !gPaletteFade.active)
+        SetMainCallback2(MainCB2_EndIntro);
     else if (gIntroFrameCounter != -1)
         gIntroFrameCounter++;
 }
@@ -1149,6 +1151,7 @@ void CB2_InitCopyrightScreenAfterBootup(void)
         if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
             Sav2_ClearSetDefault();
         SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
+        ApplyOptionsSoundLive();
         InitHeap(gHeap, HEAP_SIZE);
     }
 }

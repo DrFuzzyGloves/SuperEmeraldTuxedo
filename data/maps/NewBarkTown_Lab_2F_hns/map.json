@@ -2,15 +2,15 @@
   "id": "MAP_NEW_BARK_TOWN_LAB_2F_HNS",
   "name": "NewBarkTown_Lab_2F_hns",
   "layout": "LAYOUT_NEW_BARK_TOWN_LAB_2F_HNS",
-  "music": "MUS_HG_ELM_LAB",
+  "music": "MUS_DUMMY",
   "region_map_section": "MAPSEC_NEW_BARK_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_NONE",
   "allow_cycling": false,
   "allow_escaping": false,
-  "allow_running": true,
-  "show_map_name": false,
+  "allow_running": false,
+  "show_map_name": true,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
@@ -26,7 +26,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "LittlerootTown_ProfessorBirchsLab_2f_EventScript_LegendResearcher",
       "flag": "0"
     }
   ],
@@ -40,6 +40,23 @@
     }
   ],
   "coord_events": [],
-  "bg_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LittlerootTown_ProfessorBirchsLab_2f_EventScript_ResetMachine"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LittlerootTown_ProfessorBirchsLab_2f_EventScript_PC"
+    }
+  ],
   "region": "REGION_KANTO"
 }

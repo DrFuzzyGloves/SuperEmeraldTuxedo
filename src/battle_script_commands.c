@@ -1,4 +1,9 @@
 #include "global.h"
+#include "nuzlocke.h"
+#include "player_level.h"
+#include "overworld_wild.h"
+#include "battle_main.h"
+#include "battle_script_commands.h"
 #include "regions.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
@@ -1666,6 +1671,129 @@ static enum BattlerId GetBattlerFromPlayerPartyId(enum PartySlot partyId)
     return MAX_BATTLERS_COUNT;
 }
 
+static u8 GetXpShareMode(void)
+{
+    u8 mode = gSaveBlock3Ptr->xpShare;
+
+    if (mode > OPTIONS_XP_SHARE_LOWEST)
+        return OPTIONS_XP_SHARE_OFF;
+    return mode;
+}
+
+static bool32 IsPlayerXpShareSlot(u8 monId)
+{
+    if (monId >= PARTY_SIZE)
+        return FALSE;
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && monId >= PARTY_SIZE / 2)
+        return FALSE;
+    return IsMonValidAndAliveForBattle(&gParties[B_TRAINER_PLAYER][monId]);
+}
+
+static u8 CountLivingXpShareMembers(void)
+{
+    u8 i;
+    u8 count = 0;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (IsPlayerXpShareSlot(i))
+            count++;
+    }
+    return count;
+}
+
+static bool32 IsActiveXpShareMember(u8 monId)
+{
+    if (!IsPlayerXpShareSlot(monId))
+        return FALSE;
+    if (gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)] == monId)
+        return TRUE;
+    if (IsDoubleBattle() && gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)] == monId)
+        return TRUE;
+    return FALSE;
+}
+
+static u32 GetXpRemainingToNextLevel(u8 monId)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][monId];
+    u8 level = GetMonData(mon, MON_DATA_LEVEL);
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 exp;
+
+    if (level >= MAX_LEVEL)
+        return 0;
+
+    exp = GetMonData(mon, MON_DATA_EXP);
+    return gExperienceTables[gSpeciesInfo[species].growthRate][level + 1] - exp;
+}
+
+static u8 FindLowestXpShareMember(void)
+{
+    u8 i;
+    u8 best = PARTY_SIZE;
+    u8 bestLevel = MAX_LEVEL;
+    u32 bestRemain = 0;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u8 level;
+        u32 remain;
+
+        if (!IsPlayerXpShareSlot(i))
+            continue;
+
+        level = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL);
+        remain = GetXpRemainingToNextLevel(i);
+        if (best == PARTY_SIZE
+         || level < bestLevel
+         || (level == bestLevel && remain > bestRemain))
+        {
+            best = i;
+            bestLevel = level;
+            bestRemain = remain;
+        }
+    }
+    return best;
+}
+
+static u8 GetXpSharePercent(u8 monId, u32 sentInBits)
+{
+    u8 mode = GetXpShareMode();
+    u8 living = CountLivingXpShareMembers();
+    u8 lowest;
+    bool32 active;
+
+    if (mode == OPTIONS_XP_SHARE_OFF || !IsPlayerXpShareSlot(monId))
+        return 0;
+    if (living <= 1)
+        return 100;
+
+    if (mode == OPTIONS_XP_SHARE_ON)
+        return 50 - (5 * (living - 2));
+
+    active = IsActiveXpShareMember(monId);
+    if (mode == OPTIONS_XP_SHARE_WEIGHTED)
+    {
+        if (active || ((1u << monId) & sentInBits))
+            return 50;
+        switch (living)
+        {
+        case 2: return 50;
+        case 3: return 30;
+        case 4: return 20;
+        case 5: return 15;
+        default: return 10;
+        }
+    }
+
+    lowest = FindLowestXpShareMember();
+    if (active && monId == lowest)
+        return 100;
+    if (active || monId == lowest)
+        return 50;
+    return 0;
+}
+
 static void Cmd_getexp(void)
 {
     CMD_ARGS(u8 battler);
@@ -1739,15 +1867,43 @@ static void Cmd_getexp(void)
                 gBattleStruct->expGettersOrder[orderId] = PARTY_SLOT_NONE;
 
             calculatedExp = gSpeciesInfo[faintedSpecies].expYield * gBattleMons[gBattlerFainted].level;
-            if (GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
-                calculatedExp /= 5;
-            else
-                calculatedExp /= 7;
+            {
+                u8 xpRate = gSaveBlock2Ptr->xpRate;
+                bool8 customXpScale = (xpRate == OPTIONS_XP_RATE_SMOOTH || xpRate == OPTIONS_XP_RATE_STEEP);
 
-            if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_7 && IsTrainerBattle())
-                calculatedExp = (calculatedExp * 150) / 100;
+                if (!customXpScale)
+                {
+                    if (GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
+                        calculatedExp /= 5;
+                    else
+                        calculatedExp /= 7;
+                }
 
-            if (GetConfig(B_SPLIT_EXP) < GEN_6)
+                if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_7 && IsTrainerBattle())
+                {
+                    if (customXpScale)
+                        calculatedExp = (calculatedExp * 120) / 100;
+                    else
+                        calculatedExp = (calculatedExp * 150) / 100;
+                }
+            }
+
+            if (GetXpShareMode() != OPTIONS_XP_SHARE_OFF)
+            {
+                orderId = 0;
+                *exp = calculatedExp;
+                gBattleStruct->expShareExpValue = calculatedExp;
+                for (enum PartySlot partyMon = PARTY_SLOT_0; partyMon < PARTY_SIZE; partyMon++)
+                {
+                    if (GetXpSharePercent(partyMon, sentInBits) > 0)
+                        gBattleStruct->expGettersOrder[orderId++] = partyMon;
+                }
+                if (orderId == 0)
+                    gBattleStruct->expGettersOrder[0] = PARTY_SLOT_NONE;
+                else if (orderId < PARTY_SIZE)
+                    gBattleStruct->expGettersOrder[orderId] = PARTY_SLOT_NONE;
+            }
+            else if (GetConfig(B_SPLIT_EXP) < GEN_6)
             {
                 if (viaExpShare) // at least one mon is getting exp via exp share
                 {
@@ -1784,10 +1940,24 @@ static void Cmd_getexp(void)
     case 2: // set exp value to the poke in expgetter_id and print message
         if (gBattleControllerExecFlags == 0)
         {
-            bool32 wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
-            holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_PLAYER][*expMonId]);
+            bool32 shareOn = GetXpShareMode() != OPTIONS_XP_SHARE_OFF;
+            u8 sharePercent = 0;
+            bool32 wasSentOut;
 
-            if ((holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled())
+            if (*expMonId >= PARTY_SIZE)
+            {
+                gBattleScripting.getexpState = 6;
+                gBattleStruct->battlerExpReward = 0;
+                break;
+            }
+
+            wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
+            holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_PLAYER][*expMonId]);
+            if (shareOn)
+                sharePercent = GetXpSharePercent(*expMonId, gBattleStruct->expSentInMons);
+
+            if ((shareOn && sharePercent == 0)
+             || (!shareOn && (holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled()))
              || GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
             {
                 gBattleScripting.getexpState = 5;
@@ -1816,30 +1986,30 @@ static void Cmd_getexp(void)
 
                 if (IsMonValidAndAliveForBattle(&gParties[B_TRAINER_PLAYER][*expMonId]))
                 {
-                    if (wasSentOut)
-                        gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gParties[B_TRAINER_PLAYER][*expMonId].level, gBattleStruct->expValue);
-                    else
-                        gBattleStruct->battlerExpReward = 0;
-
-                    if ((holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
-                        && (B_SPLIT_EXP < GEN_6 || gBattleStruct->battlerExpReward == 0)) // only give exp share bonus in later gens if the mon wasn't sent out
+                    if (shareOn)
                     {
-                        gBattleStruct->battlerExpReward += GetSoftLevelCapExpValue(gParties[B_TRAINER_PLAYER][*expMonId].level, gBattleStruct->expShareExpValue);
+                        u32 sharedBase = (gBattleStruct->expValue * sharePercent) / 100;
+
+                        if (sharedBase == 0)
+                            sharedBase = 1;
+                        gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gParties[B_TRAINER_PLAYER][*expMonId].level, sharedBase);
+                    }
+                    else
+                    {
+                        if (wasSentOut)
+                            gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gParties[B_TRAINER_PLAYER][*expMonId].level, gBattleStruct->expValue);
+                        else
+                            gBattleStruct->battlerExpReward = 0;
+
+                        if ((holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
+                            && (GetConfig(B_SPLIT_EXP) < GEN_6 || gBattleStruct->battlerExpReward == 0))
+                        {
+                            gBattleStruct->battlerExpReward += GetSoftLevelCapExpValue(gParties[B_TRAINER_PLAYER][*expMonId].level, gBattleStruct->expShareExpValue);
+                        }
                     }
 
                     ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
-
-                    if (B_EXP_CAP_TYPE == EXP_CAP_HARD && gBattleStruct->battlerExpReward != 0)
-                    {
-                        enum GrowthRate growthRate = gSpeciesInfo[GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_SPECIES)].growthRate;
-                        u32 currentExp = GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_EXP);
-                        u32 levelCap = GetCurrentLevelCap();
-
-                        if (GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_LEVEL) >= levelCap)
-                            gBattleStruct->battlerExpReward = 0;
-                        else if (gExperienceTables[growthRate][levelCap] < currentExp + gBattleStruct->battlerExpReward)
-                            gBattleStruct->battlerExpReward = gExperienceTables[growthRate][levelCap] - currentExp;
-                    }
+                    ApplyHardXpCapToReward(&gParties[B_TRAINER_PLAYER][*expMonId], &gBattleStruct->battlerExpReward);
 
                     if (IsTradedMon(&gParties[B_TRAINER_PLAYER][*expMonId]))
                     {
@@ -1855,11 +2025,11 @@ static void Cmd_getexp(void)
                     PREPARE_STRING_BUFFER(gBattleTextBuff2, stringId);
                     PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, gBattleStruct->battlerExpReward);
 
-                    if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
+                    if (wasSentOut || (!shareOn && holdEffect == HOLD_EFFECT_EXP_SHARE) || (shareOn && IsActiveXpShareMember(*expMonId)))
                     {
                         PrepareStringBattle(STRINGID_PKMNGAINEDEXP, 0);
                     }
-                    else if (IsGen6ExpShareEnabled() && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
+                    else if ((shareOn || IsGen6ExpShareEnabled()) && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
                     {
                         gLastUsedItem = ITEM_EXP_SHARE;
                         PrepareStringBattle(STRINGID_TEAMGAINEDEXP, 0);
@@ -3573,10 +3743,18 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
     }
     else
     {
-        const struct TrainerMon *party = GetTrainerPartyFromId(trainerId);
-        if (party == NULL)
+        struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
+        u8 i;
+
+        if (trainerId == TRAINER_BATTLE_PARAM.opponentB)
+            party = gParties[B_TRAINER_OPPONENT_B];
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE)
+                lastMonLevel = GetMonData(&party[i], MON_DATA_LEVEL);
+        }
+        if (lastMonLevel == 0)
             return 20;
-        lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
         trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
 
         if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
@@ -5459,6 +5637,14 @@ static void Cmd_snatchsetbattlers(void)
 
 u8 GetCatchingBattler(void)
 {
+    u8 chosen = gBattleStruct->catchingBattler;
+
+    // OW doubles catch: use the battler selected in the battle UI when valid.
+    if (chosen < MAX_BATTLERS_COUNT
+     && !IsOnPlayerSide(chosen)
+     && IsBattlerAlive(chosen))
+        return chosen;
+
     if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
         return GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     else
@@ -5500,6 +5686,14 @@ static void FinalizeCapture(void)
     {
         u32 friendship = (B_FRIEND_BALL_MODIFIER >= GEN_8 ? 150 : 200);
         SetMonData(caughtMon, MON_DATA_FRIENDSHIP, &friendship);
+    }
+
+    {
+        enum Species catchSpecies = GetMonData(caughtMon, MON_DATA_SPECIES);
+        u16 catchXp = GetPlayerXpForCatch(catchSpecies);
+        if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(catchSpecies), FLAG_GET_CAUGHT))
+            catchXp += PLAYER_XP_NEW_DEX;
+        AwardPlayerXp(catchXp);
     }
 }
 
@@ -5925,6 +6119,17 @@ static void Cmd_handleballthrow(void)
     }
     else
     {
+        if (Nuzlocke_BlockCurrentCatch())
+        {
+            if (!gHasFetchedBall)
+                gLastUsedBall = gLastUsedItem;
+            gBattleCommunication[MULTISTRING_CHOOSER] = 0;
+            BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, 0);
+            MarkBattlerForControllerExec(gBattlerAttacker);
+            gBattlescriptCurrInstr = BattleScript_ShakeBallThrow;
+            return;
+        }
+        Nuzlocke_OnBallThrown();
         SetBallThrowShakes();
     }
 }
@@ -6027,7 +6232,20 @@ static void Cmd_givecaughtmon(void)
                 break;
         }
 
-        if (GiveCapturedMonToPlayer(caughtMon) != MON_GIVEN_TO_PARTY
+        u32 giveResult = GiveCapturedMonToPlayer(caughtMon);
+        if (giveResult == MON_GIVEN_TO_PARTY && Nuzlocke_ShouldSendCatchToBox(caughtMon))
+        {
+            if (emptySlot < PARTY_SIZE
+             && CopyMonToPC(&gParties[B_TRAINER_PLAYER][emptySlot]) != MON_CANT_GIVE)
+            {
+                ZeroMonData(&gParties[B_TRAINER_PLAYER][emptySlot]);
+                if (gPartiesCount[B_TRAINER_PLAYER] > 0)
+                    gPartiesCount[B_TRAINER_PLAYER]--;
+                giveResult = MON_GIVEN_TO_PC;
+            }
+        }
+
+        if (giveResult != MON_GIVEN_TO_PARTY
          && gBattleCommunication[MULTISTRING_CHOOSER] != B_MSG_SWAPPED_INTO_PARTY)
         {
             if (!ShouldShowBoxWasFullMessage())
@@ -6226,6 +6444,19 @@ static void Cmd_trygivecaughtmonnick(void)
         // caughtMonNick used to stay all zeros (no terminator), and the "POKéMON Today" TV show
         // then copied it until the next 0xFF in memory, wiping the start of SaveBlock2
         // (player name, trainer ID, options and encryption key).
+        if (Nuzlocke_NicknameIsRandom())
+        {
+            Nuzlocke_ApplyRandomNickname(GetBattlerMon(gBattlerTarget));
+            GetMonData(GetBattlerMon(gBattlerTarget), MON_DATA_NICKNAME, gBattleResults.caughtMonNick);
+            gBattleCommunication[MULTIUSE_STATE] = 4;
+            break;
+        }
+        if (Nuzlocke_NicknameIsForced())
+        {
+            BeginFastPaletteFade(3);
+            gBattleCommunication[MULTIUSE_STATE] = 2;
+            break;
+        }
         GetMonData(GetBattlerMon(gBattlerTarget), MON_DATA_NICKNAME, gBattleResults.caughtMonNick);
         HandleBattleWindow(YESNOBOX_X_Y, 0);
         BattlePutTextOnWindow(gText_BattleYesNoChoice, B_WIN_YESNO);
@@ -7053,30 +7284,130 @@ enum PartySlot GetFirstFaintedPartyIndex(enum BattlerId battler)
 
 void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, enum BattlerId faintedBattler)
 {
+    u8 xpRate = gSaveBlock2Ptr->xpRate;
     enum HoldEffect holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_PLAYER][expGetterMonId]);
 
-    if (IsTradedMon(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
-        *expAmount = (*expAmount * 150) / 100;
-    if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
-        *expAmount = (*expAmount * 150) / 100;
-    if (GetConfig(B_UNEVOLVED_EXP_MULTIPLIER) >= GEN_6 && IsMonPastEvolutionLevel(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
-        *expAmount = (*expAmount * 4915) / 4096;
-    if (GetConfig(B_AFFECTION_MECHANICS) == TRUE && GetMonAffectionHearts(&gParties[B_TRAINER_PLAYER][expGetterMonId]) >= AFFECTION_FOUR_HEARTS)
-        *expAmount = (*expAmount * 4915) / 4096;
-    if (CheckBagHasItem(ITEM_EXP_CHARM, 1)) //is also for other exp boosting Powers if/when implemented
-        *expAmount = (*expAmount * 150) / 100;
-    if (GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
+    if (xpRate == OPTIONS_XP_RATE_CLASSIC || xpRate == OPTIONS_XP_RATE_FLAT)
     {
-        // Note: There is an edge case where if a Pokémon receives a large amount of exp, it wouldn't be properly calculated
-        //       because of multiplying by scaling factor(the value would simply be larger than an u32 can hold). Hence u64 is needed.
-        u64 value = *expAmount;
-        u8 faintedLevel = gBattleMons[faintedBattler].level;
-        u8 expGetterLevel = GetMonData(&gParties[B_TRAINER_PLAYER][expGetterMonId], MON_DATA_LEVEL);
+        if (IsTradedMon(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
+            *expAmount = (*expAmount * 150) / 100;
+        if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
+            *expAmount = (*expAmount * 150) / 100;
+        if (GetConfig(B_UNEVOLVED_EXP_MULTIPLIER) >= GEN_6 && IsMonPastEvolutionLevel(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
+            *expAmount = (*expAmount * 4915) / 4096;
+        if (GetConfig(B_AFFECTION_MECHANICS) == TRUE && GetMonAffectionHearts(&gParties[B_TRAINER_PLAYER][expGetterMonId]) >= AFFECTION_FOUR_HEARTS)
+            *expAmount = (*expAmount * 4915) / 4096;
+        if (CheckBagHasItem(ITEM_EXP_CHARM, 1))
+            *expAmount = (*expAmount * 150) / 100;
 
-        value *= sExperienceScalingFactors[(faintedLevel * 2) + 10];
-        value /= sExperienceScalingFactors[faintedLevel + expGetterLevel + 10];
+        if (xpRate == OPTIONS_XP_RATE_CLASSIC
+         && GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
+        {
+            u64 value = *expAmount;
+            u8 faintedLevel = gBattleMons[faintedBattler].level;
+            u8 expGetterLevel = GetMonData(&gParties[B_TRAINER_PLAYER][expGetterMonId], MON_DATA_LEVEL);
 
-        *expAmount = value + 1;
+            value *= sExperienceScalingFactors[(faintedLevel * 2) + 10];
+            value /= sExperienceScalingFactors[faintedLevel + expGetterLevel + 10];
+            *expAmount = value + 1;
+        }
+
+        if (*expAmount < 1)
+            *expAmount = 1;
+        return;
+    }
+
+    {
+        u32 modifierPool = 100;
+
+        if (IsTradedMon(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
+            modifierPool += 30;
+        if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
+            modifierPool += 30;
+        if (GetConfig(B_UNEVOLVED_EXP_MULTIPLIER) >= GEN_6 && IsMonPastEvolutionLevel(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
+            modifierPool += 20;
+        if (GetConfig(B_AFFECTION_MECHANICS) == TRUE && GetMonAffectionHearts(&gParties[B_TRAINER_PLAYER][expGetterMonId]) >= AFFECTION_FOUR_HEARTS)
+            modifierPool += 20;
+        if (CheckBagHasItem(ITEM_EXP_CHARM, 1))
+            modifierPool += 30;
+
+        *expAmount = (*expAmount * modifierPool) / 100;
+    }
+
+    {
+        s64 value = *expAmount;
+        s64 baseNormalizedExp;
+        s64 levelNpc;
+        s64 levelPlayer;
+        s64 bluntedPlayer;
+        s64 smoothK;
+        s64 bluntPct;
+        s64 maxAllowedExp;
+        s64 softLevelCap;
+        s64 xpToNext;
+        s64 pctHundredths;
+        s64 variance;
+        enum Species species;
+        enum GrowthRate growthRate;
+
+        value = value / 7;
+        baseNormalizedExp = value;
+
+        levelNpc = gBattleMons[faintedBattler].level;
+        levelPlayer = GetMonData(&gParties[B_TRAINER_PLAYER][expGetterMonId], MON_DATA_LEVEL);
+
+        if (xpRate == OPTIONS_XP_RATE_STEEP)
+        {
+            smoothK = 15;
+            bluntPct = 145;
+        }
+        else
+        {
+            smoothK = 38;
+            bluntPct = 115;
+        }
+
+        bluntedPlayer = (levelPlayer * bluntPct) / 100;
+        if (bluntedPlayer < 1)
+            bluntedPlayer = 1;
+
+        value = (value * ((smoothK * levelNpc) + (bluntedPlayer * (levelNpc - levelPlayer)))) / (smoothK * bluntedPlayer);
+
+        if (value < 1)
+            value = 1;
+
+        maxAllowedExp = baseNormalizedExp * 3;
+        if (value > maxAllowedExp)
+            value = maxAllowedExp;
+
+        if (levelPlayer < MAX_LEVEL)
+        {
+            species = GetMonData(&gParties[B_TRAINER_PLAYER][expGetterMonId], MON_DATA_SPECIES);
+            growthRate = gSpeciesInfo[species].growthRate;
+            xpToNext = (s64)gExperienceTables[growthRate][levelPlayer + 1]
+                     - (s64)gExperienceTables[growthRate][levelPlayer];
+            if (xpToNext < 1)
+                xpToNext = 1;
+
+            if (xpRate == OPTIONS_XP_RATE_STEEP)
+                pctHundredths = 60 + 30 * (levelNpc - levelPlayer);
+            else
+                pctHundredths = 60 + 15 * (levelNpc - levelPlayer);
+            if (pctHundredths < 0)
+                pctHundredths = 0;
+
+            variance = 9500 + (Random() & 1023);
+            softLevelCap = (xpToNext * pctHundredths * variance) / (100 * 10000);
+            if (softLevelCap < 1)
+                softLevelCap = 1;
+            if (value > softLevelCap)
+                value = softLevelCap;
+        }
+
+        if (value < 1)
+            value = 1;
+
+        *expAmount = (s32)value;
     }
 }
 
@@ -9245,4 +9576,92 @@ void BS_TryDoMoveEffectsBeforeMoves(void)
     }
 
     gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_JumpIfNoPlayerXpAwarded(void)
+{
+    NATIVE_ARGS(const u8 *jumpInstr);
+    u16 awarded = GetLastAwardedPlayerXp();
+
+    if (awarded == 0)
+    {
+        gBattlescriptCurrInstr = cmd->jumpInstr;
+    }
+    else
+    {
+        PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, awarded);
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    }
+}
+
+void BS_JumpIfNoPlayerLevelUp(void)
+{
+    NATIVE_ARGS(const u8 *jumpInstr);
+
+    if (!DidPlayerLevelUpFromLastXp())
+    {
+        gBattlescriptCurrInstr = cmd->jumpInstr;
+    }
+    else
+    {
+        PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff2, 2, GetPlayerLevel());
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    }
+}
+
+void BS_TryContinueAfterCatch(void)
+{
+    NATIVE_ARGS(const u8 *continueInstr);
+    enum BattlerId caught = GetCatchingBattler();
+    enum BattlerId partner = GetPartnerBattler(caught);
+    u16 zero = 0;
+
+    switch (gBattleCommunication[MULTIUSE_STATE])
+    {
+    case 0:
+        if (!(OverworldWild_IsEnabled()
+           && IsWildDoubleBattle()
+           && partner < gBattlersCount
+           && IsBattlerAlive(partner)))
+        {
+            gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
+            gBattleStruct->catchTargetLastBall = FALSE;
+            gBattlescriptCurrInstr = cmd->nextInstr;
+            return;
+        }
+
+        gBattleMons[caught].hp = 0;
+        gBattleMons[caught].status1 = 0;
+        memset(&gBattleMons[caught].volatiles, 0, sizeof(gBattleMons[caught].volatiles));
+        SetMonData(GetBattlerMon(caught), MON_DATA_HP, &zero);
+        gAbsentBattlerFlags |= 1u << caught;
+        gHitMarker &= ~(HITMARKER_FAINTED(caught));
+        gBattleStruct->givenExpMons[GetBattlerSide(caught)] |= 1u << gBattlerPartyIndexes[caught];
+        gBattleStruct->battlerState[caught].notOnField = TRUE;
+        gBattleScripting.monCaught = FALSE;
+        gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
+        gBattleStruct->catchTargetLastBall = FALSE;
+        gBattleStruct->throwingPokeBall = FALSE;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gBattleCommunication[MULTIUSE_STATE] = 1;
+        break;
+    case 1:
+        if (!gPaletteFade.active)
+        {
+            FreeAllWindowBuffers();
+            ReshowBattleScreenAfterMenu();
+            gBattleCommunication[MULTIUSE_STATE] = 2;
+        }
+        break;
+    case 2:
+        if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
+        {
+            gBattleResources->battleScriptsStack->size = 0;
+            gBattleResources->battleCallbackStack->size = 0;
+            gBattleScripting.getexpState = 0;
+            gBattleCommunication[MULTIUSE_STATE] = 0;
+            gBattlescriptCurrInstr = cmd->continueInstr;
+        }
+        break;
+    }
 }

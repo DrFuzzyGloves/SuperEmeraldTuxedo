@@ -171,13 +171,6 @@ static const u8 sDoorAnimTiles_DeptStoreElevator[] = INCGFX_U8("graphics/door_an
 static const u8 sDoorAnimTiles_CableClubFrlg[] = INCGFX_U8("graphics/door_anims/cable_club_frlg.png", ".4bpp");
 static const u8 sDoorAnimTiles_HideoutElevator[] = INCGFX_U8("graphics/door_anims/hideout_elevator.png", ".4bpp");
 static const u8 sDoorAnimTiles_SilphCoElevator[] = INCGFX_U8("graphics/door_anims/silph_co_elevator.png", ".4bpp");
-static const u8 sDoorAnimTiles_Sevii123[] = INCGFX_U8("graphics/door_anims/sevii_123.png", ".4bpp");
-static const u8 sDoorAnimTiles_JoyfulGameCorner[] = INCGFX_U8("graphics/door_anims/joyful_game_corner.png", ".4bpp");
-static const u8 sDoorAnimTiles_OneIslandPokeCenter[] = INCGFX_U8("graphics/door_anims/one_island_poke_center.png", ".4bpp");
-static const u8 sDoorAnimTiles_Sevii45[] = INCGFX_U8("graphics/door_anims/sevii_45.png", ".4bpp");
-static const u8 sDoorAnimTiles_FourIslandDayCare[] = INCGFX_U8("graphics/door_anims/four_island_day_care.png", ".4bpp");
-static const u8 sDoorAnimTiles_RocketWarehouse[] = INCGFX_U8("graphics/door_anims/rocket_warehouse.png", ".4bpp");
-static const u8 sDoorAnimTiles_Sevii67[] = INCGFX_U8("graphics/door_anims/sevii_67.png", ".4bpp");
 static const u8 sDoorAnimTiles_Teleporter[] = INCGFX_U8("graphics/door_anims/teleporter.png", ".4bpp");
 static const u8 sDoorAnimTiles_TrainerTowerLobbyElevator[] = INCGFX_U8("graphics/door_anims/trainer_tower_lobby_elevator.png", ".4bpp");
 static const u8 sDoorAnimTiles_TrainerTowerRoofElevator[] = INCGFX_U8("graphics/door_anims/trainer_tower_roof_elevator.png", ".4bpp");
@@ -330,13 +323,6 @@ static const u8 sDoorAnimPalettes_DeptStoreElevator[] = {8, 8, 8, 8, 8, 8, 8, 8}
 static const u8 sDoorAnimPalettes_CableClubFrlg[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_HideoutElevator[] = {12, 12, 2, 2, 2, 2, 2, 2};
 static const u8 sDoorAnimPalettes_SilphCoElevator[] = {8, 8, 2, 2, 2, 2, 2, 2};
-static const u8 sDoorAnimPalettes_Sevii123[] = {5, 5, 5, 5, 5, 5, 5, 5};
-static const u8 sDoorAnimPalettes_JoyfulGameCorner[] = {3, 3, 3, 3, 3, 3, 3, 3};
-static const u8 sDoorAnimPalettes_OneIslandPokeCenter[] = {3, 3, 3, 3, 3, 3, 3, 3};
-static const u8 sDoorAnimPalettes_Sevii45[] = {5, 5, 5, 5, 5, 5, 5, 5};
-static const u8 sDoorAnimPalettes_FourIslandDayCare[] = {3, 3, 3, 3, 3, 3, 3, 3};
-static const u8 sDoorAnimPalettes_RocketWarehouse[] = {10, 10, 10, 10, 10, 10, 10, 10};
-static const u8 sDoorAnimPalettes_Sevii67[] = {5, 5, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_Teleporter[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_TrainerTowerLobbyElevator[] = {8, 8, 2, 2, 2, 2, 2, 2};
 static const u8 sDoorAnimPalettes_TrainerTowerRoofElevator[] = {11, 11, 2, 2, 2, 2, 2, 2};
@@ -896,62 +882,6 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x1,
         .tiles = sDoorAnimTiles_CinnabarLab,
         .palettes = sDoorAnimPalettes_CinnabarLab
-    },
-    {
-        .metatileNum = METATILE_SeviiIslands123_Door,
-        .tileset = &gTileset_SeviiIslands123,
-        .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x1,
-        .tiles = sDoorAnimTiles_Sevii123,
-        .palettes = sDoorAnimPalettes_Sevii123
-    },
-    {
-        .metatileNum = METATILE_SeviiIslands123_GameCornerDoor,
-        .tileset = &gTileset_SeviiIslands123,
-        .sound = DOOR_SOUND_SLIDING,
-        .size = DOOR_SIZE_1x1,
-        .tiles = sDoorAnimTiles_JoyfulGameCorner,
-        .palettes = sDoorAnimPalettes_JoyfulGameCorner
-    },
-    {
-        .metatileNum = METATILE_SeviiIslands123_PokeCenterDoor,
-        .tileset = &gTileset_SeviiIslands123,
-        .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x1,
-        .tiles = sDoorAnimTiles_OneIslandPokeCenter,
-        .palettes = sDoorAnimPalettes_OneIslandPokeCenter
-    },
-    {
-        .metatileNum = METATILE_SeviiIslands45_Door,
-        .tileset = &gTileset_SeviiIslands45,
-        .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x1,
-        .tiles = sDoorAnimTiles_Sevii45,
-        .palettes = sDoorAnimPalettes_Sevii45
-    },
-    {
-        .metatileNum = METATILE_SeviiIslands45_DayCareDoor,
-        .tileset = &gTileset_SeviiIslands45,
-        .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x1,
-        .tiles = sDoorAnimTiles_FourIslandDayCare,
-        .palettes = sDoorAnimPalettes_FourIslandDayCare
-    },
-    {
-        .metatileNum = METATILE_SeviiIslands45_RocketWarehouseDoor_Unlocked,
-        .tileset = &gTileset_SeviiIslands45,
-        .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x1,
-        .tiles = sDoorAnimTiles_RocketWarehouse,
-        .palettes = sDoorAnimPalettes_RocketWarehouse
-    },
-    {
-        .metatileNum = METATILE_SeviiIslands67_Door,
-        .tileset = &gTileset_SeviiIslands67,
-        .sound = DOOR_SOUND_NORMAL,
-        .size = DOOR_SIZE_1x1,
-        .tiles = sDoorAnimTiles_Sevii67,
-        .palettes = sDoorAnimPalettes_Sevii67
     },
     {
         .metatileNum = METATILE_DepartmentStore_ElevatorDoor,

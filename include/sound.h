@@ -45,5 +45,8 @@ bool8 IsSEPlaying(void);
 bool8 IsBGMPlaying(void);
 bool8 IsSpecialSEPlaying(void);
 void Task_DuckBGMForPokemonCry(u8 taskId);
+void ApplyOptionsMute(void);
+void ApplyOptionsVolume(void);
+void ApplyOptionsSoundLive(void);
 
 #endif // GUARD_SOUND_H

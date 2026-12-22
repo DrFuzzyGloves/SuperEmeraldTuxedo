@@ -35,6 +35,7 @@
 #include "constants/songs.h"
 #include "constants/items.h"
 #include "caps.h"
+#include "stagebox.h"
 
 #define HEALTHBOX_BG_INDEX 2
 
@@ -208,7 +209,6 @@ static void SpriteCB_LastUsedBall(struct Sprite *);
 static void SpriteCB_LastUsedBallWin(struct Sprite *);
 static void SpriteCB_MoveInfoWin(struct Sprite *sprite);
 static void SpriteCB_BattleStatusHint(struct Sprite *sprite);
-static bool32 ShouldUseDoublesBattleStatusHintPosition(void);
 
 static const struct OamData sOamData_64x32 =
 {
@@ -705,6 +705,7 @@ u8 CreateBattlerHealthboxSprites(enum BattlerId battler)
     gBattleStruct->ballSpriteIds[1] = MAX_SPRITES;
     gBattleStruct->moveInfoSpriteId = MAX_SPRITES;
     gBattleStruct->battleStatusHintSpriteId = MAX_SPRITES;
+    gBattleStruct->stageInfoSpriteId = MAX_SPRITES;
 
     return healthboxLeftSpriteId;
 }
@@ -2504,6 +2505,7 @@ enum
     TAG_ABILITY_POP_UP_PLAYER2,
     TAG_ABILITY_POP_UP_OPPONENT2,
     TAG_LAST_BALL_WINDOW,
+    TAG_STAGE_INFO,
 };
 
 static const u32 sAbilityPopUpGfx[] = INCGFX_U32("graphics/battle_interface/ability_pop_up.png", ".4bpp", "-mwidth 8 -mheight 4");
@@ -2986,18 +2988,61 @@ static const struct SpriteSheet sSpriteSheet_MoveInfoWindow =
     sMoveInfoWindowGfx, sizeof(sMoveInfoWindowGfx), MOVE_INFO_WINDOW_TAG
 };
 
+static const u32 sStageInfoGfx[] = INCBIN_U32("graphics/battle_interface/stage_info.4bpp");
+static const u16 sStageInfoPal[] = INCBIN_U16("graphics/battle_interface/stage_info.gbapal");
+
+static const struct SpriteSheet sSpriteSheet_StageInfo =
+{
+    sStageInfoGfx, sizeof(sStageInfoGfx), TAG_STAGE_INFO
+};
+
+static const struct SpritePalette sSpritePalette_StageInfo =
+{
+    sStageInfoPal, TAG_STAGE_INFO
+};
+
+static const struct OamData sOamData_StageInfo =
+{
+    .y = 0,
+    .affineMode = 0,
+    .objMode = 0,
+    .mosaic = 0,
+    .bpp = 0,
+    .shape = SPRITE_SHAPE(32x32),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x32),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static void SpriteCB_StageInfo(struct Sprite *sprite);
+
+static const struct SpriteTemplate sSpriteTemplate_StageInfo =
+{
+    .tileTag = TAG_STAGE_INFO,
+    .paletteTag = TAG_STAGE_INFO,
+    .oam = &sOamData_StageInfo,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_StageInfo
+};
+
 #define LAST_USED_BALL_X_F    14
 #define LAST_USED_BALL_X_0    -14
-#define LAST_USED_BALL_Y      (IsDoubleBattle() ? 78 : 68)
-#define LAST_USED_BALL_Y_BNC  (IsDoubleBattle() ? 76 : 66)
+#define LAST_USED_BALL_Y      (IsDoubleBattle() ? 81 : 71) // +3 from original layouts
+#define LAST_USED_BALL_Y_BNC  (IsDoubleBattle() ? 79 : 69)
 
 #define LAST_BALL_WIN_X_F       (LAST_USED_BALL_X_F - 0)
 #define LAST_BALL_WIN_X_0       (LAST_USED_BALL_X_0 - 0)
 #define LAST_USED_WIN_Y         (LAST_USED_BALL_Y - 8)
-#define BATTLE_SPRITE_HINT_X_F  LAST_BALL_WIN_X_F
+#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 36) // final singles nudge
+#define BATTLE_SPRITE_HINT_X_F  (LAST_BALL_WIN_X_F + 32)
 #define BATTLE_SPRITE_HINT_X_0  LAST_BALL_WIN_X_0
-#define BATTLE_SPRITE_HINT_Y_SINGLE 92
-#define BATTLE_SPRITE_HINT_Y_DOUBLE 102
+#define BATTLE_SPRITE_HINT_Y    STAGE_INFO_Y
 
 #define sHide  data[0]
 #define sTimer  data[1]
@@ -3015,22 +3060,14 @@ bool32 CanThrowLastUsedBall(void)
         return FALSE;
     if (HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_FRONTIER))
         return FALSE;
+    // No ball throws while the stagebox overlay is up.
+    if (AreBattleStageboxesVisible())
+        return FALSE;
     if (!CheckBagHasItem(gBallToDisplay, 1))
         return FALSE;
     if (IsVictoryCatch())
         return FALSE;
     return TRUE;
-}
-
-static bool32 ShouldUseDoublesBattleStatusHintPosition(void)
-{
-    if (IsDoubleBattle())
-        return TRUE;
-
-    if (B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A)
-        return FALSE;
-
-    return CanThrowLastUsedBall();
 }
 
 void TryAddLastUsedBallItemSprites(void)
@@ -3142,10 +3179,9 @@ void TryToAddBattleStatusHint(void)
 
     if (gBattleStruct->battleStatusHintSpriteId == MAX_SPRITES)
     {
-        s16 y = ShouldUseDoublesBattleStatusHintPosition() ? BATTLE_SPRITE_HINT_Y_DOUBLE : BATTLE_SPRITE_HINT_Y_SINGLE;
         gBattleStruct->battleStatusHintSpriteId = CreateSprite(&sSpriteTemplate_BattleStatusHint,
                                                                BATTLE_SPRITE_HINT_X_0,
-                                                               y,
+                                                               BATTLE_SPRITE_HINT_Y,
                                                                6);
         gSprites[gBattleStruct->battleStatusHintSpriteId].sHide = FALSE;
     }
@@ -3169,6 +3205,48 @@ static void DestroyBattleStatusHintGfx(struct Sprite *sprite)
         FreeSpritePaletteByTag(TAG_ABILITY_POP_UP);
     DestroySprite(sprite);
     gBattleStruct->battleStatusHintSpriteId = MAX_SPRITES;
+}
+
+static void DestroyStageInfoGfx(struct Sprite *sprite)
+{
+    FreeSpriteTilesByTag(TAG_STAGE_INFO);
+    FreeSpritePaletteByTag(TAG_STAGE_INFO);
+    DestroySprite(sprite);
+    gBattleStruct->stageInfoSpriteId = MAX_SPRITES;
+}
+
+void TryAddStageInfoSprite(void)
+{
+    if (gBattleStruct->stageInfoSpriteId != MAX_SPRITES)
+        return;
+
+    if (GetSpriteTileStartByTag(TAG_STAGE_INFO) == 0xFFFF)
+        LoadSpriteSheet(&sSpriteSheet_StageInfo);
+    if (IndexOfSpritePaletteTag(TAG_STAGE_INFO) == 0xFF)
+        LoadSpritePalette(&sSpritePalette_StageInfo);
+
+    gBattleStruct->stageInfoSpriteId = CreateSprite(&sSpriteTemplate_StageInfo,
+                                                    LAST_BALL_WIN_X_0,
+                                                    STAGE_INFO_Y,
+                                                    6);
+    if (gBattleStruct->stageInfoSpriteId == MAX_SPRITES)
+        return;
+
+    gSprites[gBattleStruct->stageInfoSpriteId].sHide = FALSE;
+}
+
+void TryHideStageInfoSprite(void)
+{
+    if (gBattleStruct->stageInfoSpriteId != MAX_SPRITES)
+        gSprites[gBattleStruct->stageInfoSpriteId].sHide = TRUE;
+}
+
+void TryRestoreStageInfoSprite(void)
+{
+    if (gBattleStruct->stageInfoSpriteId != MAX_SPRITES)
+        gSprites[gBattleStruct->stageInfoSpriteId].sHide = FALSE;
+    else
+        TryAddStageInfoSprite();
 }
 
 static void SpriteCB_LastUsedBallWin(struct Sprite *sprite)
@@ -3242,6 +3320,23 @@ static void SpriteCB_BattleStatusHint(struct Sprite *sprite)
     }
 }
 
+static void SpriteCB_StageInfo(struct Sprite *sprite)
+{
+    if (sprite->sHide)
+    {
+        if (sprite->x != LAST_BALL_WIN_X_0)
+            sprite->x--;
+
+        if (sprite->x == LAST_BALL_WIN_X_0)
+            DestroyStageInfoGfx(sprite);
+    }
+    else
+    {
+        if (sprite->x != LAST_BALL_WIN_X_F)
+            sprite->x++;
+    }
+}
+
 static void TryHideOrRestoreLastUsedBall(u8 caseId)
 {
     if (B_LAST_USED_BALL == FALSE)
@@ -3278,28 +3373,36 @@ static void TryHideBattleInfoMenu()
 
 void TryHideLastUsedBallAndBattleInfoMenu(void)
 {
-    if (B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A)
-        return;
+    if (!(B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A))
+    {
+        if (B_LAST_USED_BALL == TRUE)
+            TryHideOrRestoreLastUsedBall(0);
 
-    if (B_LAST_USED_BALL == TRUE)
-        TryHideOrRestoreLastUsedBall(0);
+        if (B_INFO_ENABLED == TRUE)
+            TryHideBattleInfoMenu();
+    }
 
-    if (B_INFO_ENABLED == TRUE)
-        TryHideBattleInfoMenu();
+    // Stage info is independent of last-ball availability.
+    TryHideStageInfoSprite();
+}
+
+void TryHideLastUsedBall(void)
+{
+    TryHideLastUsedBallAndBattleInfoMenu();
 }
 
 void TryRestoreLastUsedBall(void)
 {
-    if (B_LAST_USED_BALL == FALSE)
-        return;
+    if (B_LAST_USED_BALL == TRUE
+     && !(B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A))
+    {
+        if (gBattleStruct->ballSpriteIds[0] != MAX_SPRITES)
+            TryHideOrRestoreLastUsedBall(1);
+        else
+            TryAddLastUsedBallItemSprites();
+    }
 
-    if (B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A)
-        return;
-
-    if (gBattleStruct->ballSpriteIds[0] != MAX_SPRITES)
-        TryHideOrRestoreLastUsedBall(1);
-    else
-        TryAddLastUsedBallItemSprites();
+    TryRestoreStageInfoSprite();
 }
 
 static void SpriteCB_LastUsedBallBounce(struct Sprite *sprite)

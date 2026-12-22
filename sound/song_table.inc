@@ -31,19 +31,19 @@ gSongTable::
 	song se_boo, MUSIC_PLAYER_SE1, 1
 	song se_ball, MUSIC_PLAYER_SE1, 1
 	song se_contest_place, MUSIC_PLAYER_SE2, 2
-	song se_a, MUSIC_PLAYER_SE1, 1
-	song se_i, MUSIC_PLAYER_SE1, 1
-	song se_u, MUSIC_PLAYER_SE1, 1
-	song se_e, MUSIC_PLAYER_SE1, 1
-	song se_o, MUSIC_PLAYER_SE1, 1
-	song se_n, MUSIC_PLAYER_SE1, 1
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_a (unused in Super Emerald)
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_i (unused in Super Emerald)
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_u (unused in Super Emerald)
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_e (unused in Super Emerald)
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_o (unused in Super Emerald)
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_n (unused in Super Emerald)
 	song se_success, MUSIC_PLAYER_SE1, 1
 	song se_failure, MUSIC_PLAYER_SE1, 1
 	song se_exp, MUSIC_PLAYER_SE1, 1
 	song se_bike_hop, MUSIC_PLAYER_SE1, 1
 	song se_switch, MUSIC_PLAYER_SE1, 1
 	song se_click, MUSIC_PLAYER_SE1, 1
-	song se_fu_zaku, MUSIC_PLAYER_SE1, 1
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_fu_zaku (unused in Super Emerald)
 	song se_contest_condition_lose, MUSIC_PLAYER_SE1, 1
 	song se_lavaridge_fall_warp, MUSIC_PLAYER_SE1, 1
 	song se_ice_stairs, MUSIC_PLAYER_SE1, 1
@@ -60,7 +60,7 @@ gSongTable::
 	song se_truck_unload, MUSIC_PLAYER_SE2, 2
 	song se_truck_door, MUSIC_PLAYER_SE1, 1
 	song se_berry_blender, MUSIC_PLAYER_SE2, 2
-	song se_card, MUSIC_PLAYER_SE1, 1
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_card (unused in Super Emerald)
 	song se_save, MUSIC_PLAYER_SE1, 1
 	song se_ball_bounce_1, MUSIC_PLAYER_SE1, 1
 	song se_ball_bounce_2, MUSIC_PLAYER_SE1, 1
@@ -254,18 +254,18 @@ gSongTable::
 	song se_m_stat_decrease, MUSIC_PLAYER_SE1, 1
 	song se_m_haze, MUSIC_PLAYER_SE1, 1
 	song se_m_hyper_beam2, MUSIC_PLAYER_SE1, 1
-	song se_rg_door, MUSIC_PLAYER_SE1, 1
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_rg_door (unused in Super Emerald)
 	song se_rg_card_flip, MUSIC_PLAYER_SE1, 1
 	song se_rg_card_flipping, MUSIC_PLAYER_SE1, 1
 	song se_rg_card_open, MUSIC_PLAYER_SE1, 1
 	song se_rg_bag_cursor, MUSIC_PLAYER_SE1, 1
 	song se_rg_bag_pocket, MUSIC_PLAYER_SE1, 1
 	song se_rg_ball_click, MUSIC_PLAYER_SE1, 1
-	song se_rg_shop, MUSIC_PLAYER_SE1, 1
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_rg_shop (unused in Super Emerald)
 	song se_ship, MUSIC_PLAYER_SE1, 1 @ Retired S.S. Anne horn slot
-	song se_rg_help_open, MUSIC_PLAYER_SE1, 1
-	song se_rg_help_close, MUSIC_PLAYER_SE1, 1
-	song se_rg_help_error, MUSIC_PLAYER_SE1, 1
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_rg_help_open (unused in Super Emerald)
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_rg_help_close (unused in Super Emerald)
+	song dummy_song_header, MUSIC_PLAYER_SE1, 1 @ se_rg_help_error (unused in Super Emerald)
 	song se_rg_deoxys_move, MUSIC_PLAYER_SE1, 1
 	song se_rg_poke_jump_success, MUSIC_PLAYER_SE1, 1
 	song se_rg_poke_jump_failure, MUSIC_PLAYER_SE1, 1
@@ -363,7 +363,7 @@ gSongTable::
 	song mus_victory_gym_leader, MUSIC_PLAYER_BGM, 0
 	song mus_victory_league, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_c_comm_center (unused in Super Emerald)
-	song mus_gsc_pewter, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_gsc_pewter (unused in Super Emerald)
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_c_vs_legend_beast (unused in Super Emerald)
 	song mus_route101, MUSIC_PLAYER_BGM, 0
 	song mus_route110, MUSIC_PLAYER_BGM, 0
@@ -541,7 +541,7 @@ gSongTable::
 	song mus_rg_photo, MUSIC_PLAYER_SE2, 2
 	song mus_rg_game_freak, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_rg_caught (unused in Super Emerald)
-	song mus_rg_new_game_instruct, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_rg_new_game_instruct (unused in Super Emerald)
 	song mus_rg_new_game_intro, MUSIC_PLAYER_BGM, 0
 	song mus_rg_new_game_exit, MUSIC_PLAYER_BGM, 0
 	song mus_rg_poke_jump, MUSIC_PLAYER_BGM, 0
@@ -552,17 +552,17 @@ gSongTable::
 	song mus_rg_sevii_cave, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_rg_teachy_tv_show (unused in Super Emerald)
 	song mus_rg_sevii_route, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_dungeon, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_123, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_45, MUSIC_PLAYER_BGM, 0
-	song mus_rg_sevii_67, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_rg_sevii_dungeon (unused in Super Emerald)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_rg_sevii_123 (unused in Super Emerald)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_rg_sevii_45 (unused in Super Emerald)
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_rg_sevii_67 (unused in Super Emerald)
 	song mus_rg_poke_flute, MUSIC_PLAYER_SE2, 2
 	song mus_rg_vs_deoxys, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_rg_vs_mewtwo (unused in Super Emerald)
 	song mus_rg_vs_legend, MUSIC_PLAYER_BGM, 0
 	song mus_rg_encounter_gym_leader, MUSIC_PLAYER_BGM, 0
 	song mus_rg_encounter_deoxys, MUSIC_PLAYER_BGM, 0
-	song mus_rg_trainer_tower, MUSIC_PLAYER_BGM, 0
+	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_rg_trainer_tower (unused in Super Emerald)
 	song mus_rg_slow_pallet, MUSIC_PLAYER_BGM, 0
 	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ mus_rg_teachy_tv_menu (unused in Super Emerald)
 @ Super Emerald: HnS begin

@@ -88,7 +88,7 @@ TrainerTower_EventScript_EndEnterFloor:
 
 @ Never reached
 TrainerTower_EventScript_WarpToLobby::
-	warp MAP_TRAINER_TOWER_LOBBY, 9, 7
+	warp MAP_VERMILION_CITY, 23, 32
 	waitstate
 
 
@@ -211,7 +211,7 @@ TrainerTower_EventScript_SetFloorCleared:
 TrainerTower_EventScript_WarpToLobbyLost::
 	special HealPlayerParty
 	ttower_setlost
-	warp MAP_TRAINER_TOWER_LOBBY, 9, 7
+	warp MAP_VERMILION_CITY, 23, 32
 	waitstate
 
 

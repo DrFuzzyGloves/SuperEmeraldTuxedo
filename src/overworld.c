@@ -1,4 +1,6 @@
 #include "global.h"
+#include "nuzlocke.h"
+#include "overworld_wild.h"
 #include "bug_contest.h"
 #include "regions.h"
 #include "overworld.h"
@@ -397,13 +399,29 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
+    u8 action = Nuzlocke_BeginWhiteout();
+
     FlagClear(FLAG_SE_DYNAMAX_BATTLE); // Super Emerald: Dynamax is allowed per battle only
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetEliteFourEnd);
     else
         RunScriptImmediately(EventScript_WhiteOut);
-    HealPlayerParty();
+    if (action == NUZ_WO_NORMAL)
+        HealPlayerParty();
+
+    if (action == NUZ_WO_TITLE)
+    {
+        Nuzlocke_SoftReset();
+        return;
+    }
+    if (action == NUZ_WO_DESK || action == NUZ_WO_PROMPT)
+    {
+        Nuzlocke_ResetToSchoolDesk();
+        return;
+    }
+
     Overworld_ResetStateAfterWhiteOut();
+    SE_PrepareWhiteoutForCurrentRegion();
     SetWarpDestinationToLastHealLocation();
     if (GetSafariZoneFlag())
     {
@@ -746,6 +764,7 @@ static void SetPlayerCoordsFromWarp(void)
 
 void WarpIntoMap(void)
 {
+    OverworldWild_Clear();
     ApplyCurrentWarp();
     LoadCurrentMapData();
     SetPlayerCoordsFromWarp();
@@ -878,9 +897,72 @@ void SetLastHealLocationWarp(u8 healLocationId)
     {
         u16 var = SE_GetHealVarForRegion(SE_GetHealLocationRegion(healLocationId));
         SetWarpData(&gSaveBlock1Ptr->lastHealLocation, healLocation->mapGroup, healLocation->mapNum, WARP_ID_NONE, healLocation->x, healLocation->y);
-        if (var != 0)
+        // Professor labs are a whiteout fallback, not a visited Pokémon Center.
+        if (var != 0 && !IsProfessorHealLocation(healLocationId))
             VarSet(var, healLocationId);
     }
+}
+
+static u32 SE_GetProfessorHealLocationId(enum Region region)
+{
+    switch (region)
+    {
+    case REGION_KANTO:  return HEAL_LOCATION_PALLET_TOWN_OAK_LAB;
+    case REGION_JOHTO:  return HEAL_LOCATION_NEW_BARK_TOWN_HNS;
+    case REGION_SINNOH: return HEAL_LOCATION_SANDGEM_TOWN_ROWAN_LAB;
+    case REGION_HOENN:  return HEAL_LOCATION_LITTLEROOT_TOWN_BIRCH_LAB;
+    default:            return HEAL_LOCATION_NONE;
+    }
+}
+
+static bool32 SE_RegionHasPokemonCenterHeal(void)
+{
+    enum Region region = GetCurrentRegion();
+    u16 var = SE_GetHealVarForRegion(region);
+    u32 id;
+
+    if (var == 0)
+        return FALSE;
+    id = VarGet(var);
+    return id != HEAL_LOCATION_NONE
+        && id < NUM_HEAL_LOCATIONS
+        && !IsProfessorHealLocation(id)
+        && SE_GetHealLocationRegion(id) == region;
+}
+
+void SE_SetStartProfessorHeal(void)
+{
+    u32 id = SE_GetProfessorHealLocationId(gSaveBlock2Ptr->playerRegion);
+
+    if (id != HEAL_LOCATION_NONE)
+        SetLastHealLocationWarp(id);
+}
+
+void SE_TrySetProfessorRespawn(void)
+{
+    u32 id;
+
+    if (SE_RegionHasPokemonCenterHeal())
+        return;
+    id = SE_GetProfessorHealLocationId(GetCurrentRegion());
+    if (id != HEAL_LOCATION_NONE)
+        SetLastHealLocationWarp(id);
+}
+
+void SE_PrepareWhiteoutForCurrentRegion(void)
+{
+    u32 id;
+
+    if (SE_RegionHasPokemonCenterHeal())
+    {
+        id = VarGet(SE_GetHealVarForRegion(GetCurrentRegion()));
+        SetLastHealLocationWarp(id);
+        return;
+    }
+
+    id = SE_GetProfessorHealLocationId(GetCurrentRegion());
+    if (id != HEAL_LOCATION_NONE)
+        SetLastHealLocationWarp(id);
 }
 
 void UpdateEscapeWarp(s16 x, s16 y)
@@ -993,6 +1075,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER)
         TransitionMapMusic();
 
+    OverworldWild_Clear();
     ApplyCurrentWarp();
     LoadCurrentMapData();
     LoadObjEventTemplatesFromHeader();
@@ -1099,6 +1182,7 @@ static void LoadMapFromWarp(bool32 a1)
         UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
         InitSecretBaseAppearance(TRUE);
     }
+    Nuzlocke_OnMapLoad();
     SetMinimumOWESpawnTimer();
 }
 
@@ -1782,6 +1866,7 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
             PlayerStep(inputStruct.dpadDirection, newKeys, heldKeys);
         }
     }
+    OverworldWild_Update();
     // If stop running but keep holding B -> fix follower frame.
     if (PlayerHasFollowerNPC() && (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ON_FOOT) && IsPlayerStandingStill())
         ObjectEventSetHeldMovement(&gObjectEvents[GetFollowerNPCObjectId()], GetFaceDirectionAnimNum(gObjectEvents[GetFollowerNPCObjectId()].facingDirection));
@@ -2065,10 +2150,7 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (FALSE /* Super Emerald: was IS_FRLG */)
-        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
-    else
-        gFieldCallback = ExecuteTruckSequence;
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();
@@ -2438,13 +2520,6 @@ bool32 SE_RefreshSavedMapObjects(void)
 
     switch (map)
     {
-    case MAP_MT_EMBER_EXTERIOR:
-    case MAP_MT_EMBER_SUMMIT:
-    case MAP_SIX_ISLAND_RUIN_VALLEY:
-    case MAP_TWO_ISLAND_CAPE_BRINK:
-    case MAP_FIVE_ISLAND:
-    case MAP_FIVE_ISLAND_LOST_CAVE_ROOM4:
-    case MAP_THREE_ISLAND_BOND_BRIDGE:
     case MAP_CELADON_CITY_RESTAURANT:
     case MAP_VEILSTONE_CITY_DEPARTMENT_STORE_1F_SINNOH:
     case MAP_HEARTHOME_CITY_SINNOH:
@@ -3001,6 +3076,7 @@ static void InitObjectEventsLocal(void)
 
     gTotalCameraPixelOffsetX = 0;
     gTotalCameraPixelOffsetY = 0;
+    OverworldWild_Clear();
     ResetObjectEvents();
     GetCameraFocusCoords(&x, &y);
     player = GetInitialPlayerAvatarState();
@@ -3016,6 +3092,7 @@ static void InitObjectEventsLocal(void)
 static void InitObjectEventsReturnToField(void)
 {
     SpawnObjectEventsOnReturnToField(0, 0);
+    OverworldWild_OnReturnToField();
     if (sSpawnRefreshedSavedObjects)
     {
         sSpawnRefreshedSavedObjects = FALSE;

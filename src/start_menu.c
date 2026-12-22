@@ -38,6 +38,7 @@
 #include "sound.h"
 #include "start_menu.h"
 #include "unbound_start_menu.h"
+#include "overworld_wild.h"
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
@@ -598,6 +599,7 @@ void ShowStartMenu(void)
         PlayerFreeze();
         StopPlayerAvatar();
     }
+    OverworldWild_Pause();
     CreateStartMenuTask(Task_ShowStartMenu);
     LockPlayerFieldControls();
 }
@@ -1499,6 +1501,7 @@ static void HideStartMenuWindow(void)
     }
     ScriptUnfreezeObjectEvents();
     UnlockPlayerFieldControls();
+    OverworldWild_Unpause();
 }
 
 void HideStartMenu(void)

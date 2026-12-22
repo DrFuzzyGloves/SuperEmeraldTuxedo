@@ -2249,3 +2249,42 @@ u32 CountFreePaletteSlots(void)
 
     return count;
 }
+
+u16 CountFreeSpriteTiles(void)
+{
+    u16 i;
+    u16 free = 0;
+
+    for (i = gReservedSpriteTileCount; i < TOTAL_OBJ_TILE_COUNT; i++)
+    {
+        if (!SPRITE_TILE_IS_ALLOCATED(i))
+            free++;
+    }
+    return free;
+}
+
+u32 CountFreeSpritePalettes(void)
+{
+    u32 i;
+    u32 free = 0;
+
+    for (i = gReservedSpritePaletteCount; i < 16; i++)
+    {
+        if (sSpritePaletteTags[i] == TAG_NONE)
+            free++;
+    }
+    return free;
+}
+
+u32 CountFreeSprites(void)
+{
+    u32 i;
+    u32 free = 0;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (!gSprites[i].inUse)
+            free++;
+    }
+    return free;
+}

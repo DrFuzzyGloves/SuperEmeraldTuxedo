@@ -1,4 +1,7 @@
 #include "global.h"
+#include "level_scale.h"
+#include "legend_hunt.h"
+#include "player_level.h"
 #include "clock.h"
 #include "new_game.h"
 #include "random.h"
@@ -17,6 +20,8 @@
 #include "dewford_trend.h"
 #include "berry.h"
 #include "rtc.h"
+#include "siirtc.h"
+#include "constants/flags.h"
 #include "easy_chat.h"
 #include "event_data.h"
 #include "money.h"
@@ -26,6 +31,7 @@
 #include "coins.h"
 #include "text.h"
 #include "overworld.h"
+#include "regions.h"
 #include "mail.h"
 #include "battle_records.h"
 #include "item.h"
@@ -38,6 +44,8 @@
 #include "main.h"
 #include "contest.h"
 #include "item_menu.h"
+#include "constants/regions.h"
+#include "new_game_survey.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_jump.h"
 #include "decoration_inventory.h"
@@ -55,12 +63,62 @@
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
+extern const u8 EventScript_SE_SetupStartLab[];
 
 static void ClearFrontierRecord(void);
 static void WarpToTruck(void);
 static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
+
+static EWRAM_DATA u8 sResetStartRegion;
+static EWRAM_DATA bool8 sResetPlusRun;
+static EWRAM_DATA u8 sRegionTravelLabReturn;
+
+void Special_SetResetStartHoenn(void)
+{
+    sResetStartRegion = REGION_HOENN;
+}
+
+void Special_SetResetStartKanto(void)
+{
+    sResetStartRegion = REGION_KANTO;
+}
+
+void Special_SetResetStartCurrentRegion(void)
+{
+    sResetStartRegion = GetCurrentRegion();
+}
+
+void Special_MarkResetStandardRun(void)
+{
+    sResetPlusRun = FALSE;
+}
+
+void Special_GetResetStartRegion(void)
+{
+    gSpecialVar_Result = sResetStartRegion;
+}
+
+void Special_ClearRegionTravelLabReturn(void)
+{
+    sRegionTravelLabReturn = REGION_NONE;
+}
+
+void Special_TakeRegionTravelLabReturn(void)
+{
+    gSpecialVar_Result = sRegionTravelLabReturn;
+    sRegionTravelLabReturn = REGION_NONE;
+}
+
+void SyncClockToSystemTime(void)
+{
+    struct SiiRtcInfo rtc;
+
+    RtcGetDateTime(&rtc);
+    RtcInitLocalTimeOffset(ConvertBcdToBinary(rtc.hour), ConvertBcdToBinary(rtc.minute));
+    FlagSet(FLAG_SYS_CLOCK_SET);
+}
 
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
 EWRAM_DATA bool8 gEnableContestDebugging = FALSE;
@@ -106,6 +164,16 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
+    gSaveBlock2Ptr->optionsBattleSpeed = OPTIONS_BATTLE_SPEED_CLASSIC;
+    gSaveBlock2Ptr->optionsRunShoes = OPTIONS_RUN_B_TO_WALK;
+    gSaveBlock2Ptr->optionsFollowersLegacy = 0;
+    gSaveBlock2Ptr->playerLevelMode = OPTIONS_PLAYER_LEVEL_NORMAL;
+    gSaveBlock2Ptr->playerLevel = 1;
+    gSaveBlock2Ptr->playerXp = 0;
+    gSaveBlock2Ptr->xpRate = OPTIONS_XP_RATE_SMOOTH;
+    gSaveBlock2Ptr->xpCap = OPTIONS_XP_CAP_CLASSIC;
+    gSaveBlock2Ptr->battleItems = NUZ_ITEMS_CLASSIC;
+    gSaveBlock2Ptr->wildWeightsOff = FALSE;
 }
 
 static void ClearPokedexFlags(void)
@@ -133,12 +201,41 @@ static void ClearFrontierRecord(void)
     gSaveBlock2Ptr->frontier.opponentNames[1][0] = EOS;
 }
 
+static EWRAM_DATA u8 sChosenStartRegion;
+
+void SetChosenStartRegion(u8 region)
+{
+    if (region == REGION_KANTO || region == REGION_JOHTO || region == REGION_HOENN || region == REGION_SINNOH)
+        sChosenStartRegion = region;
+    else
+        sChosenStartRegion = REGION_HOENN;
+}
+
 static void WarpToTruck(void)
 {
-    if (FALSE /* Super Emerald: was IS_FRLG */)
-        SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
-    else
-        SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
+    u16 map;
+
+    if (sChosenStartRegion != REGION_KANTO
+     && sChosenStartRegion != REGION_JOHTO
+     && sChosenStartRegion != REGION_SINNOH)
+        sChosenStartRegion = REGION_HOENN;
+
+    switch (sChosenStartRegion)
+    {
+    case REGION_KANTO:
+        map = MAP_PALLET_TOWN_PROFESSOR_OAKS_LAB;
+        break;
+    case REGION_JOHTO:
+        map = MAP_NEW_BARK_TOWN_LAB_HNS;
+        break;
+    case REGION_SINNOH:
+        map = MAP_SANDGEM_TOWN_ROWANS_LAB_SINNOH;
+        break;
+    default:
+        map = MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB;
+        break;
+    }
+    SetWarpDestination(MAP_GROUP(map), MAP_NUM(map), WARP_ID_NONE, 6, 12);
     WarpIntoMap();
 }
 
@@ -212,12 +309,10 @@ void NewGameInitData(void)
     // Super Fire Red: both regions start with their map flags set
     RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
     RunScriptImmediately(EventScript_ResetAllMapFlags);
-    // Super Emerald: Kanto's rival, now Viridian Gym Leader, is always BLUE. (The old FRLG code
-    // copied the rival name into a local buffer first; on a new save that name is not terminated
-    // and overflowed the stack, resetting the game after Birch's intro.)
+    // Rival name is assigned here because NewGameInitData runs after Oak's speech.
     {
-        static const u8 sText_Blue[] = _("BLUE");
-        StringCopy(gSaveBlock1Ptr->rivalName, sText_Blue);
+        static const u8 sText_Gary[] = _("GARY");
+        StringCopy(gSaveBlock1Ptr->rivalName, sText_Gary);
     }
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
@@ -234,6 +329,215 @@ void NewGameInitData(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+    if (sChosenStartRegion != REGION_KANTO
+     && sChosenStartRegion != REGION_JOHTO
+     && sChosenStartRegion != REGION_SINNOH)
+        sChosenStartRegion = REGION_HOENN;
+    gSaveBlock2Ptr->playerRegion = sChosenStartRegion;
+    SE_SetStartProfessorHeal();
+    gSaveBlock2Ptr->diffShop = 0;
+    gSaveBlock2Ptr->diffAI = 3;
+    gSaveBlock2Ptr->diffLevel = 3;
+    gSaveBlock2Ptr->enemyLvlScale = ENEMY_LVL_WEIGHTED;
+    gSaveBlock3Ptr->enemyLvlScaleSet = TRUE;
+    gSaveBlock2Ptr->diffBossRosters = 1;
+    gSaveBlock2Ptr->enemyRosters = ENEMY_ROSTERS_SEEDED;
+    gSaveBlock2Ptr->diffStatEvolve = 1;
+    gSaveBlock2Ptr->isDifficultyLocked = FALSE;
+    gSaveBlock2Ptr->wildEncounter = WILD_ENCOUNTER_HABITAT & 3;
+    gSaveBlock2Ptr->wildEncounterHi = WILD_ENCOUNTER_HABITAT >> 2;
+    gSaveBlock2Ptr->overworldWild = OPTIONS_OW_WILD_ON;
+    gSaveBlock2Ptr->playerLevelMode = OPTIONS_PLAYER_LEVEL_NORMAL;
+    gSaveBlock2Ptr->playerLevel = 1;
+    gSaveBlock2Ptr->playerXp = 0;
+    gSaveBlock2Ptr->xpRate = OPTIONS_XP_RATE_SMOOTH;
+    gSaveBlock2Ptr->xpCap = OPTIONS_XP_CAP_CLASSIC;
+    gSaveBlock2Ptr->battleItems = NUZ_ITEMS_CLASSIC;
+    gSaveBlock3Ptr->physSpecSplit = PHYS_SPEC_ON;
+    gSaveBlock3Ptr->gen1To = GEN1_TO_9;
+    gSaveBlock3Ptr->grindMode = OPTIONS_GRIND_CLASSIC;
+    gSaveBlock3Ptr->shinyOdds = OPTIONS_SHINY_CLASSIC;
+    gSaveBlock3Ptr->xpShare = OPTIONS_XP_SHARE_ON;
+    gSaveBlock3Ptr->optionsFollowers = OPTIONS_FOLLOWERS_SMART;
+    gSaveBlock3Ptr->optionsVolume = OPTIONS_VOLUME_100;
+    gSaveBlock3Ptr->followersMigrated = TRUE;
+    gSaveBlock3Ptr->bossResetCount = 0;
+    memset(&gNuzlockeSave, 0, sizeof(gNuzlockeSave));
+    LegendHunt_OnStoryReset();
+
+    FlagSet(FLAG_SYS_POKEDEX_GET);
+    EnableNationalPokedex();
+    FlagSet(FLAG_SYS_POKENAV_GET);
+    FlagSet(FLAG_RECEIVED_POKENAV);
+    FlagSet(FLAG_SYS_B_DASH);
+    FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
+    if (gSaveBlock2Ptr->optionsRunShoes == OPTIONS_RUN_B_TO_WALK)
+        FlagSet(FLAG_SE_AUTO_RUN);
+    else
+        FlagClear(FLAG_SE_AUTO_RUN);
+
+    ApplyStagedNewGameSurvey();
+    ApplyBattleStyleFromAiDifficulty();
+    RunScriptImmediately(EventScript_SE_SetupStartLab);
+}
+
+void GetPlayerStartRegion(void)
+{
+    gSpecialVar_Result = gSaveBlock2Ptr->playerRegion;
+}
+
+void Special_MarkResetPlusRun(void)
+{
+    sResetPlusRun = TRUE;
+    BankPlayerXpForReset();
+}
+
+void SyncDifficultyToSaveBlock(void)
+{
+    u16 difficultyChoice = VarGet(VAR_0x8004);
+    u8 shopVal;
+
+    if (gSaveBlock2Ptr->preserveOptions)
+    {
+        gSaveBlock2Ptr->preserveOptions = FALSE;
+        return;
+    }
+
+    gSaveBlock2Ptr->diffAI = difficultyChoice;
+    gSaveBlock2Ptr->diffLevel = difficultyChoice;
+    ApplyBattleStyleFromAiDifficulty();
+
+    switch (difficultyChoice)
+    {
+    case 1: shopVal = 1; break;
+    case 2: shopVal = 2; break;
+    case 3: shopVal = 0; break;
+    case 4: shopVal = 3; break;
+    case 5: shopVal = 4; break;
+    case 6: shopVal = 6; break;
+    default: shopVal = 0; break;
+    }
+    gSaveBlock2Ptr->diffShop = shopVal;
+
+    if (difficultyChoice == 0)
+        gSaveBlock2Ptr->diffBossRosters = 0;
+    else if (difficultyChoice >= 1 && difficultyChoice <= 3)
+        gSaveBlock2Ptr->diffBossRosters = 1;
+    else if (difficultyChoice >= 4)
+        gSaveBlock2Ptr->diffBossRosters = 2;
+
+    gSaveBlock2Ptr->isDifficultyLocked = FlagGet(FLAG_DIFF_LOCKED);
+}
+
+void ResetPlusInitData(void)
+{
+    bool8 keepPokemonGet = FlagGet(FLAG_SYS_POKEMON_GET);
+
+    InitEventData();
+    ClearTVShowData();
+    ResetGabbyAndTy();
+    ClearSecretBases();
+    ClearBerryTrees();
+    ResetLinkContestBoolean();
+    DeactivateAllRoamers();
+    ClearPokeblocks();
+    ClearDecorationInventories();
+    InitDewfordTrend();
+    ResetFanClub();
+    ResetLotteryCorner();
+    RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
+    RunScriptImmediately(EventScript_ResetAllMapFlags);
+    gSaveBlock2Ptr->playerRegion = sResetStartRegion;
+    SE_SetStartProfessorHeal();
+    RunScriptImmediately(EventScript_SE_SetupStartLab);
+    InitMatchCallCounters();
+    ClearMysteryGift();
+    ResetItemFlags();
+    ResetDexNav();
+    ClearFollowerNPCData();
+
+    FlagSet(FLAG_SYS_POKEDEX_GET);
+    EnableNationalPokedex();
+    if (keepPokemonGet)
+        FlagSet(FLAG_SYS_POKEMON_GET);
+    FlagSet(FLAG_SYS_POKENAV_GET);
+    FlagSet(FLAG_RECEIVED_POKENAV);
+    FlagSet(FLAG_SYS_B_DASH);
+    FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
+    if (gSaveBlock2Ptr->optionsRunShoes == OPTIONS_RUN_B_TO_WALK)
+        FlagSet(FLAG_SE_AUTO_RUN);
+    else
+        FlagClear(FLAG_SE_AUTO_RUN);
+    FlagSet(FLAG_SET_WALL_CLOCK);
+    SyncClockToSystemTime();
+    ApplyBattleStyleFromAiDifficulty();
+
+    BankPlayerXpForReset();
+    if (sResetPlusRun)
+        FlagSet(FLAG_RESET_PLUS_RUN);
+
+    if (sResetStartRegion == REGION_KANTO)
+    {
+        FlagSet(FLAG_KANTO_LATER_VISIT);
+        VarSet(VAR_MAP_SCENE_PALLET_TOWN_OAK, 1);
+        VarSet(VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 0);
+        LegendHunt_OnStoryReset();
+        sResetPlusRun = FALSE;
+        return;
+    }
+
+    if (sResetStartRegion == REGION_JOHTO || sResetStartRegion == REGION_SINNOH)
+    {
+        LegendHunt_OnStoryReset();
+        sResetPlusRun = FALSE;
+        return;
+    }
+
+    FlagSet(FLAG_HOENN_SECOND_PASS);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL);
+    FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE);
+    FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH);
+    FlagSet(FLAG_HIDE_ROUTE_101_BIRCH);
+    FlagSet(FLAG_HIDE_ROUTE_101_ZIGZAGOON);
+    FlagSet(FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG);
+    FlagSet(FLAG_RESCUED_BIRCH);
+    VarSet(VAR_LITTLEROOT_INTRO_STATE, 7);
+    VarSet(VAR_LITTLEROOT_TOWN_STATE, 0);
+    VarSet(VAR_ROUTE101_STATE, 3);
+    VarSet(VAR_LITTLEROOT_HOUSES_STATE_MAY, 2);
+    VarSet(VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2);
+    if (gSaveBlock2Ptr->playerGender == MALE)
+    {
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM);
+    }
+    else
+    {
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING);
+        FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM);
+    }
+
+    LegendHunt_OnStoryReset();
+    sResetPlusRun = FALSE;
+    ApplyStagedNewGameSurvey();
+    ApplyBattleStyleFromAiDifficulty();
+}
+
+void ApplyBattleStyleFromAiDifficulty(void)
+{
+    if (gSaveBlock2Ptr->diffAI >= 3)
+        gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;
+    else
+        gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
 }
 
 static void ResetMiniGamesRecords(void)

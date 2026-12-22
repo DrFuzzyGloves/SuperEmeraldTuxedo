@@ -3451,4 +3451,7 @@ extern const u16 gBattleIcons_Pal2[];
 extern const u32 gGhostFrontPic[];
 extern const u16 gGhostPalette[];
 
+extern const u32 gPlayerSkills_Gfx[];
+extern const u16 gPlayerSkills_Pal[];
+
 #endif //GUARD_GRAPHICS_H

@@ -340,7 +340,7 @@ static bool32 DrawIcons(void)
     FillWindowPixelBuffer(sMenu->windows[USM_LABEL], PIXEL_FILL(11));
     u8 action = sMenu->actions[sMenu->selected];
     const u8 *label = sIcons[action].label;
-    if (action == USM_QUICK_ACTION(SE_QUICK_MENU_RUN) && FlagGet(FLAG_SE_AUTO_RUN))
+    if (action == USM_QUICK_ACTION(SE_QUICK_MENU_RUN) && gSaveBlock2Ptr->optionsRunShoes == OPTIONS_RUN_B_TO_WALK)
         label = COMPOUND_STRING("Run: On");
     else if (action == USM_QUICK_ACTION(SE_QUICK_MENU_REPEL) && FlagGet(FLAG_SE_INFINITE_REPEL))
         label = COMPOUND_STRING("Repel: On");

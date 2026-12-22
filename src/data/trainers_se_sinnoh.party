@@ -9,7 +9,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_AERODACTYL
-Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 - MOVE_AERIAL_ACE
@@ -17,7 +16,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAGON_CLAW
 
 SPECIES_PROBOPASS
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTH_POWER
 - MOVE_STEALTH_ROCK
@@ -25,7 +23,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_GOLEM
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 - MOVE_EARTHQUAKE
@@ -33,7 +30,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLAMETHROWER
 
 SPECIES_RAMPARDOS
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_HEAD_SMASH
 - MOVE_ZEN_HEADBUTT
@@ -41,7 +37,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 
 SPECIES_ARCANINE_HISUI
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLARE_BLITZ
 - MOVE_STONE_EDGE
@@ -49,7 +44,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CRUNCH
 
 SPECIES_TYRANITAR @ ITEM_SITRUS_BERRY
-Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 - MOVE_CRUNCH
@@ -67,7 +61,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_JUMPLUFF
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SILVER_WIND
 - MOVE_TOXIC
@@ -75,7 +68,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BOUNCE
 
 SPECIES_CHERRIM
-Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SOLAR_BEAM
 - MOVE_TOXIC
@@ -83,7 +75,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_LEECH_SEED
 
 SPECIES_BELLOSSOM
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_GIGA_DRAIN
@@ -91,7 +82,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SUNNY_DAY
 
 SPECIES_TORTERRA
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_WOOD_HAMMER
 - MOVE_CRUNCH
@@ -99,7 +89,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_LILLIGANT_HISUI
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_VICTORY_DANCE
 - MOVE_AXE_KICK
@@ -107,7 +96,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAIN_PUNCH
 
 SPECIES_ROSERADE @ ITEM_SITRUS_BERRY
-Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SHADOW_BALL
 - MOVE_LEAF_STORM
@@ -125,7 +113,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_HITMONTOP
-Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_TRIPLE_KICK
 - MOVE_AERIAL_ACE
@@ -133,7 +120,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FAKE_OUT
 
 SPECIES_MEDICHAM
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FIRE_PUNCH
 - MOVE_ICE_PUNCH
@@ -141,7 +127,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_HIGH_JUMP_KICK
 
 SPECIES_BRELOOM
-Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 - MOVE_SPORE
@@ -149,7 +134,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SEED_BOMB
 
 SPECIES_MACHAMP
-Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CROSS_CHOP
 - MOVE_ROCK_CLIMB
@@ -157,7 +141,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_SNEASLER
-Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DIRE_CLAW
 - MOVE_CLOSE_COMBAT
@@ -165,7 +148,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SWORDS_DANCE
 
 SPECIES_LUCARIO
-Level: 77
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_CLOSE_COMBAT
@@ -183,7 +165,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_SHARPEDO
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AQUA_JET
 - MOVE_NIGHT_SLASH
@@ -191,7 +172,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ENDURE
 
 SPECIES_QUAGSIRE
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 - MOVE_STONE_EDGE
@@ -199,7 +179,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SURF
 
 SPECIES_GYARADOS
-Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AQUA_TAIL
 - MOVE_AVALANCHE
@@ -207,7 +186,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_GIGA_IMPACT
 
 SPECIES_FLOATZEL
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BRINE
 - MOVE_ICE_FANG
@@ -215,7 +193,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AQUA_JET
 
 SPECIES_BASCULEGION_M
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_WAVE_CRASH
 - MOVE_SHADOW_BALL
@@ -223,7 +200,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CRUNCH
 
 SPECIES_LUDICOLO @ ITEM_SITRUS_BERRY
-Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SURF
 - MOVE_ICE_BEAM
@@ -241,7 +217,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_BANETTE
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SHADOW_CLAW
 - MOVE_FEINT_ATTACK
@@ -249,7 +224,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_WILL_O_WISP
 
 SPECIES_DRIFBLIM
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_OMINOUS_WIND
 - MOVE_PSYCHIC
@@ -257,7 +231,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BATON_PASS
 
 SPECIES_DUSKNOIR
-Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ROCK_SLIDE
 - MOVE_SHADOW_PUNCH
@@ -265,7 +238,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_PROTECT
 
 SPECIES_MISMAGIUS
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SHADOW_BALL
 - MOVE_PSYCHIC
@@ -273,7 +245,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_THUNDERBOLT
 
 SPECIES_ZOROARK_HISUI
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BITTER_MALICE
 - MOVE_SHADOW_BALL
@@ -281,7 +252,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_NASTY_PLOT
 
 SPECIES_GENGAR @ ITEM_SITRUS_BERRY
-Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SHADOW_BALL
 - MOVE_PSYCHIC
@@ -299,7 +269,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_SKARMORY
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_NIGHT_SLASH
 - MOVE_DRILL_PECK
@@ -307,7 +276,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STEALTH_ROCK
 
 SPECIES_STEELIX
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_GYRO_BALL
 - MOVE_ICE_FANG
@@ -315,7 +283,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SANDSTORM
 
 SPECIES_MAGNEZONE
-Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLASH_CANNON
 - MOVE_THUNDERBOLT
@@ -323,7 +290,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_THUNDER_WAVE
 
 SPECIES_BASTIODON
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_METAL_BURST
 - MOVE_ANCIENT_POWER
@@ -331,7 +297,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_REST
 
 SPECIES_GOODRA_HISUI
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAGON_PULSE
 - MOVE_FLASH_CANNON
@@ -339,7 +304,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FIRE_BLAST
 
 SPECIES_AGGRON @ ITEM_SITRUS_BERRY
-Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_METAL_BURST
 - MOVE_STONE_EDGE
@@ -357,7 +321,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_WEAVILE
-Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AVALANCHE
 - MOVE_SLASH
@@ -365,7 +328,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_TAUNT
 
 SPECIES_MAMOSWINE
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AVALANCHE
 - MOVE_ANCIENT_POWER
@@ -373,7 +335,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_HAIL
 
 SPECIES_ABOMASNOW
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AVALANCHE
 - MOVE_WOOD_HAMMER
@@ -381,7 +342,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_INGRAIN
 
 SPECIES_FROSLASS
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BLIZZARD
 - MOVE_CONFUSE_RAY
@@ -389,7 +349,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_HAIL
 
 SPECIES_AVALUGG_HISUI
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_MOUNTAIN_GALE
 - MOVE_STONE_EDGE
@@ -397,7 +356,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CRUNCH
 
 SPECIES_GLACEON @ ITEM_SITRUS_BERRY
-Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BLIZZARD
 - MOVE_MIRROR_COAT
@@ -415,7 +373,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_JOLTEON
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_PIN_MISSILE
 - MOVE_CHARGE_BEAM
@@ -423,7 +380,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_RAICHU
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CHARGE_BEAM
 - MOVE_BRICK_BREAK
@@ -431,7 +387,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_LIGHT_SCREEN
 
 SPECIES_LUXRAY
-Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ICE_FANG
 - MOVE_THUNDER_FANG
@@ -439,7 +394,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FIRE_FANG
 
 SPECIES_LANTURN
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DISCHARGE
 - MOVE_SIGNAL_BEAM
@@ -447,7 +401,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ICE_BEAM
 
 SPECIES_ELECTRODE_HISUI
-Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CHLOROBLAST
 - MOVE_THUNDERBOLT
@@ -455,7 +408,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_TAUNT
 
 SPECIES_ELECTIVIRE @ ITEM_SITRUS_BERRY
-Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_THUNDER_PUNCH
 - MOVE_FIRE_PUNCH
@@ -473,7 +425,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_YANMEGA
-Level: 77
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AIR_SLASH
 - MOVE_BUG_BUZZ
@@ -481,7 +432,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_SCIZOR
-Level: 77
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_IRON_HEAD
 - MOVE_X_SCISSOR
@@ -489,7 +439,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_VESPIQUEN
-Level: 78
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ATTACK_ORDER
 - MOVE_DEFEND_ORDER
@@ -497,7 +446,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_POWER_GEM
 
 SPECIES_HERACROSS
-Level: 79
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_MEGAHORN
 - MOVE_CLOSE_COMBAT
@@ -505,7 +453,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_KLEAVOR
-Level: 79
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_AXE
 - MOVE_X_SCISSOR
@@ -513,7 +460,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SWORDS_DANCE
 
 SPECIES_DRAPION @ ITEM_SITRUS_BERRY
-Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_X_SCISSOR
 - MOVE_CROSS_POISON
@@ -531,7 +477,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_WHISCASH
-Level: 78
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTH_POWER
 - MOVE_AQUA_TAIL
@@ -539,7 +484,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SANDSTORM
 
 SPECIES_GLISCOR
-Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 - MOVE_ICE_FANG
@@ -547,7 +491,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_THUNDER_FANG
 
 SPECIES_HIPPOWDON
-Level: 79
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 - MOVE_STONE_EDGE
@@ -555,7 +498,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_YAWN
 
 SPECIES_GOLEM
-Level: 79
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 - MOVE_FIRE_PUNCH
@@ -563,7 +505,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SANDSTORM
 
 SPECIES_URSALUNA
-Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_HEADLONG_RUSH
 - MOVE_FACADE
@@ -571,7 +512,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ROCK_SLIDE
 
 SPECIES_RHYPERIOR @ ITEM_SITRUS_BERRY
-Level: 82
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 - MOVE_ROCK_WRECKER
@@ -589,7 +529,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_HOUNDOOM
-Level: 79
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLAMETHROWER
 - MOVE_SLUDGE_BOMB
@@ -597,7 +536,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SUNNY_DAY
 
 SPECIES_FLAREON
-Level: 82
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_OVERHEAT
 - MOVE_GIGA_IMPACT
@@ -605,7 +543,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_WILL_O_WISP
 
 SPECIES_RAPIDASH
-Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLARE_BLITZ
 - MOVE_SOLAR_BEAM
@@ -613,7 +550,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SUNNY_DAY
 
 SPECIES_INFERNAPE
-Level: 82
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLARE_BLITZ
 - MOVE_THUNDER_PUNCH
@@ -621,7 +557,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 
 SPECIES_TYPHLOSION_HISUI
-Level: 82
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_INFERNAL_PARADE
 - MOVE_FLAMETHROWER
@@ -629,7 +564,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FOCUS_BLAST
 
 SPECIES_MAGMORTAR @ ITEM_SITRUS_BERRY
-Level: 83
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLAMETHROWER
 - MOVE_THUNDERBOLT
@@ -647,7 +581,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_MR_MIME
-Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_PSYCHIC
 - MOVE_THUNDERBOLT
@@ -655,7 +588,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_LIGHT_SCREEN
 
 SPECIES_ESPEON
-Level: 82
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_PSYCHIC
 - MOVE_SHADOW_BALL
@@ -663,7 +595,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SIGNAL_BEAM
 
 SPECIES_BRONZONG
-Level: 81
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_PSYCHIC
 - MOVE_GYRO_BALL
@@ -671,7 +602,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CALM_MIND
 
 SPECIES_ALAKAZAM
-Level: 83
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_PSYCHIC
 - MOVE_ENERGY_BALL
@@ -679,7 +609,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_RECOVER
 
 SPECIES_BRAVIARY_HISUI
-Level: 83
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ESPER_WING
 - MOVE_HURRICANE
@@ -687,7 +616,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_HEAT_WAVE
 
 SPECIES_GALLADE @ ITEM_SITRUS_BERRY
-Level: 85
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_PSYCHO_CUT
@@ -705,7 +633,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_SPIRITOMB
-Level: 83
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DARK_PULSE
 - MOVE_PSYCHIC
@@ -713,7 +640,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SHADOW_BALL
 
 SPECIES_ROSERADE
-Level: 83
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ENERGY_BALL
 - MOVE_SLUDGE_BOMB
@@ -721,7 +647,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EXTRASENSORY
 
 SPECIES_TOGEKISS
-Level: 85
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AIR_SLASH
 - MOVE_AURA_SPHERE
@@ -729,7 +654,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SHOCK_WAVE
 
 SPECIES_LUCARIO
-Level: 85
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AURA_SPHERE
 - MOVE_EXTREME_SPEED
@@ -737,7 +661,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_MILOTIC
-Level: 83
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SURF
 - MOVE_ICE_BEAM
@@ -745,7 +668,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAGON_PULSE
 
 SPECIES_GARCHOMP @ ITEM_SITRUS_BERRY
-Level: 86
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAGON_RUSH
 - MOVE_EARTHQUAKE
@@ -763,7 +685,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor
-Level: 67
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -773,7 +694,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Quick Attack
 
 Luxray
-Level: 68
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -783,7 +703,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fire Fang
 
 Infernape @ Sitrus Berry
-Level: 69
 Ability: Blaze
 Naive Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -803,7 +722,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor
-Level: 67
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -813,7 +731,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Quick Attack
 
 Luxray
-Level: 68
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -823,7 +740,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fire Fang
 
 Empoleon @ Sitrus Berry
-Level: 69
 Ability: Torrent
 Modest Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -843,7 +759,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor
-Level: 67
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -853,7 +768,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Quick Attack
 
 Luxray
-Level: 68
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -863,7 +777,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fire Fang
 
 Torterra @ Sitrus Berry
-Level: 69
 Ability: Overgrow
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -883,7 +796,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor @ Sharp Beak
-Level: 67
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -893,7 +805,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Quick Attack
 
 Luxray @ Magnet
-Level: 68
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -903,7 +814,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fire Fang
 
 Roserade @ Black Sludge
-Level: 68
 Ability: Natural Cure
 Modest Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -913,7 +823,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Sleep Powder
 
 Gastrodon @ Leftovers
-Level: 69
 Ability: Storm Drain
 Calm Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -923,7 +832,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Recover
 
 Infernape @ Sitrus Berry
-Level: 71
 Ability: Blaze
 Naive Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -943,7 +851,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor @ Sharp Beak
-Level: 67
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -953,7 +860,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Quick Attack
 
 Luxray @ Magnet
-Level: 68
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -963,7 +869,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fire Fang
 
 Roserade @ Black Sludge
-Level: 68
 Ability: Natural Cure
 Modest Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -973,7 +878,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Sleep Powder
 
 Gastrodon @ Leftovers
-Level: 69
 Ability: Storm Drain
 Calm Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -983,7 +887,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Recover
 
 Empoleon @ Sitrus Berry
-Level: 71
 Ability: Torrent
 Modest Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1003,7 +906,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor @ Sharp Beak
-Level: 67
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1013,7 +915,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Quick Attack
 
 Luxray @ Magnet
-Level: 68
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1023,7 +924,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fire Fang
 
 Floatzel @ Mystic Water
-Level: 68
 Ability: Swift Swim
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1033,7 +933,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Aqua Jet
 
 Gastrodon @ Leftovers
-Level: 69
 Ability: Storm Drain
 Calm Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1043,7 +942,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Recover
 
 Torterra @ Sitrus Berry
-Level: 71
 Ability: Overgrow
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1063,7 +961,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor @ Sharp Beak
-Level: 75
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1073,7 +970,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Quick Attack
 
 Luxray @ Magnet
-Level: 76
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1083,7 +979,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fire Fang
 
 Roserade @ Black Sludge
-Level: 76
 Ability: Natural Cure
 Modest Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1093,7 +988,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Sleep Powder
 
 Gastrodon @ Leftovers
-Level: 77
 Ability: Storm Drain
 Calm Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1103,7 +997,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Recover
 
 Lucario @ Expert Belt
-Level: 77
 Ability: Inner Focus
 Modest Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1113,7 +1006,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Vacuum Wave
 
 Infernape @ Sitrus Berry
-Level: 79
 Ability: Blaze
 Naive Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1133,7 +1025,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor @ Sharp Beak
-Level: 75
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1143,7 +1034,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Quick Attack
 
 Luxray @ Magnet
-Level: 76
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1153,7 +1043,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fire Fang
 
 Roserade @ Black Sludge
-Level: 76
 Ability: Natural Cure
 Modest Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1163,7 +1052,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Sleep Powder
 
 Gastrodon @ Leftovers
-Level: 77
 Ability: Storm Drain
 Calm Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1173,7 +1061,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Recover
 
 Lucario @ Expert Belt
-Level: 77
 Ability: Inner Focus
 Modest Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1183,7 +1070,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Vacuum Wave
 
 Empoleon @ Sitrus Berry
-Level: 79
 Ability: Torrent
 Modest Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1203,7 +1089,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor @ Sharp Beak
-Level: 75
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1213,7 +1098,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Quick Attack
 
 Luxray @ Magnet
-Level: 76
 Ability: Intimidate
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1223,7 +1107,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Fire Fang
 
 Floatzel @ Mystic Water
-Level: 76
 Ability: Swift Swim
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1233,7 +1116,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Aqua Jet
 
 Gastrodon @ Leftovers
-Level: 77
 Ability: Storm Drain
 Calm Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1243,7 +1125,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Recover
 
 Lucario @ Expert Belt
-Level: 77
 Ability: Inner Focus
 Modest Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1253,7 +1134,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Vacuum Wave
 
 Torterra @ Sitrus Berry
-Level: 79
 Ability: Overgrow
 Adamant Nature
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
@@ -1273,15 +1153,12 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_CRUSTLE
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_CRADILY
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_ARCANINE_HISUI
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLARE_BLITZ
 - MOVE_STONE_EDGE
@@ -1289,7 +1166,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CRUNCH
 
 SPECIES_GOLEM
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 - MOVE_EARTHQUAKE
@@ -1297,7 +1173,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLAMETHROWER
 
 SPECIES_RAMPARDOS
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_HEAD_SMASH
 - MOVE_ZEN_HEADBUTT
@@ -1305,7 +1180,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 
 SPECIES_TYRANITAR @ ITEM_SITRUS_BERRY
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 - MOVE_CRUNCH
@@ -1323,11 +1197,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_SIMISAGE
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_LILLIGANT_HISUI
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_VICTORY_DANCE
 - MOVE_AXE_KICK
@@ -1335,19 +1207,15 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAIN_PUNCH
 
 SPECIES_LEAVANNY
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_FERROTHORN
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_SAWSBUCK_SPRING
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_ROSERADE @ ITEM_SITRUS_BERRY
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SHADOW_BALL
 - MOVE_LEAF_STORM
@@ -1365,11 +1233,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_PANGORO
-Level: 91
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_SNEASLER
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DIRE_CLAW
 - MOVE_CLOSE_COMBAT
@@ -1377,11 +1243,9 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SWORDS_DANCE
 
 SPECIES_HERACROSS
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_BRELOOM
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 - MOVE_SPORE
@@ -1389,7 +1253,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SEED_BOMB
 
 SPECIES_MACHAMP
-Level: 91
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CROSS_CHOP
 - MOVE_ROCK_CLIMB
@@ -1397,7 +1260,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_LUCARIO
-Level: 93
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_CLOSE_COMBAT
@@ -1415,11 +1277,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_CARRACOSTA
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_BASCULEGION_M
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_WAVE_CRASH
 - MOVE_SHADOW_BALL
@@ -1427,7 +1287,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CRUNCH
 
 SPECIES_QUAGSIRE
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 - MOVE_STONE_EDGE
@@ -1435,7 +1294,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SURF
 
 SPECIES_GYARADOS
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AQUA_TAIL
 - MOVE_AVALANCHE
@@ -1443,7 +1301,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_GIGA_IMPACT
 
 SPECIES_FLOATZEL
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BRINE
 - MOVE_ICE_FANG
@@ -1451,7 +1308,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AQUA_JET
 
 SPECIES_LUDICOLO @ ITEM_SITRUS_BERRY
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SURF
 - MOVE_ICE_BEAM
@@ -1469,11 +1325,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_CHANDELURE
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_ZOROARK_HISUI
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BITTER_MALICE
 - MOVE_SHADOW_BALL
@@ -1481,19 +1335,15 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_NASTY_PLOT
 
 SPECIES_POLTEAGEIST_PHONY
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_HOUNDSTONE
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_BASCULEGION_M
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_GENGAR @ ITEM_SITRUS_BERRY
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SHADOW_BALL
 - MOVE_PSYCHIC
@@ -1511,11 +1361,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_KLEFKI
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_GOODRA_HISUI
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAGON_PULSE
 - MOVE_FLASH_CANNON
@@ -1523,7 +1371,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FIRE_BLAST
 
 SPECIES_STEELIX
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_GYRO_BALL
 - MOVE_ICE_FANG
@@ -1531,7 +1378,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SANDSTORM
 
 SPECIES_MAGNEZONE
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLASH_CANNON
 - MOVE_THUNDERBOLT
@@ -1539,7 +1385,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_THUNDER_WAVE
 
 SPECIES_BASTIODON
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_METAL_BURST
 - MOVE_ANCIENT_POWER
@@ -1547,7 +1392,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_REST
 
 SPECIES_AGGRON @ ITEM_SITRUS_BERRY
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_METAL_BURST
 - MOVE_STONE_EDGE
@@ -1565,11 +1409,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_ARCTOVISH
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_WEAVILE
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AVALANCHE
 - MOVE_SLASH
@@ -1577,7 +1419,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_TAUNT
 
 SPECIES_AVALUGG_HISUI
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_MOUNTAIN_GALE
 - MOVE_STONE_EDGE
@@ -1585,7 +1426,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CRUNCH
 
 SPECIES_ABOMASNOW
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AVALANCHE
 - MOVE_WOOD_HAMMER
@@ -1593,7 +1433,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_INGRAIN
 
 SPECIES_FROSLASS
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BLIZZARD
 - MOVE_CONFUSE_RAY
@@ -1601,7 +1440,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_HAIL
 
 SPECIES_GLACEON @ ITEM_SITRUS_BERRY
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_BLIZZARD
 - MOVE_MIRROR_COAT
@@ -1619,11 +1457,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_AMPHAROS
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_ELECTRODE_HISUI
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CHLOROBLAST
 - MOVE_THUNDERBOLT
@@ -1631,11 +1467,9 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_TAUNT
 
 SPECIES_VIKAVOLT
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_LUXRAY
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ICE_FANG
 - MOVE_THUNDER_FANG
@@ -1643,7 +1477,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FIRE_FANG
 
 SPECIES_LANTURN
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DISCHARGE
 - MOVE_SIGNAL_BEAM
@@ -1651,7 +1484,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ICE_BEAM
 
 SPECIES_ELECTIVIRE @ ITEM_SITRUS_BERRY
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_THUNDER_PUNCH
 - MOVE_FIRE_PUNCH
@@ -1669,11 +1501,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_DURANT
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_KLEAVOR
-Level: 86
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_AXE
 - MOVE_X_SCISSOR
@@ -1681,15 +1511,12 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SWORDS_DANCE
 
 SPECIES_VIKAVOLT
-Level: 86
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_SHUCKLE
-Level: 87
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_HERACROSS
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_MEGAHORN
 - MOVE_CLOSE_COMBAT
@@ -1697,7 +1524,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_DRAPION @ ITEM_SITRUS_BERRY
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_X_SCISSOR
 - MOVE_CROSS_POISON
@@ -1715,11 +1541,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_NIDOQUEEN
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_URSALUNA
-Level: 87
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_HEADLONG_RUSH
 - MOVE_FACADE
@@ -1727,15 +1551,12 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ROCK_SLIDE
 
 SPECIES_MAMOSWINE
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_GOLURK
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_GOLEM
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 - MOVE_FIRE_PUNCH
@@ -1743,7 +1564,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SANDSTORM
 
 SPECIES_RHYPERIOR @ ITEM_SITRUS_BERRY
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 - MOVE_ROCK_WRECKER
@@ -1761,11 +1581,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_SCOVILLAIN
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_TYPHLOSION_HISUI
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_INFERNAL_PARADE
 - MOVE_FLAMETHROWER
@@ -1773,19 +1591,15 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FOCUS_BLAST
 
 SPECIES_HEATMOR
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_ARMAROUGE
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_TORKOAL
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_MAGMORTAR @ ITEM_SITRUS_BERRY
-Level: 94
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_FLAMETHROWER
 - MOVE_THUNDERBOLT
@@ -1803,11 +1617,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_INDEEDEE_M
-Level: 94
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_BRAVIARY_HISUI
-Level: 90
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_ESPER_WING
 - MOVE_HURRICANE
@@ -1815,11 +1627,9 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_HEAT_WAVE
 
 SPECIES_HATTERENE
-Level: 92
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_BRONZONG
-Level: 91
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_PSYCHIC
 - MOVE_GYRO_BALL
@@ -1827,7 +1637,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_CALM_MIND
 
 SPECIES_ALAKAZAM
-Level: 93
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_PSYCHIC
 - MOVE_ENERGY_BALL
@@ -1835,7 +1644,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_RECOVER
 
 SPECIES_GALLADE @ ITEM_SITRUS_BERRY
-Level: 96
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_PSYCHO_CUT
@@ -1853,23 +1661,18 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_COFAGRIGUS
-Level: 94
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_TREVENANT
-Level: 94
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_TORKOAL
-Level: 96
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_CRABOMINABLE
-Level: 96
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 SPECIES_MILOTIC
-Level: 94
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_SURF
 - MOVE_ICE_BEAM
@@ -1877,7 +1680,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_AQUA_RING
 
 SPECIES_GARCHOMP @ ITEM_SITRUS_BERRY
-Level: 98
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAGON_RUSH
 - MOVE_EARTHQUAKE
@@ -1895,7 +1697,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor @ Choice Band
-Level: 90
 Ability: Reckless
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1905,7 +1706,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Quick Attack
 
 Luxray @ Life Orb
-Level: 90
 Ability: Intimidate
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1915,7 +1715,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Play Rough
 
 Roserade @ Focus Sash
-Level: 90
 Ability: Technician
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1925,7 +1724,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Spikes
 
 Gastrodon @ Leftovers
-Level: 91
 Ability: Storm Drain
 Bold Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1935,7 +1733,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 
 Lucario @ Life Orb
-Level: 92
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aura Sphere
@@ -1944,7 +1741,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Nasty Plot
 
 Infernape @ Life Orb
-Level: 94
 Ability: Iron Fist
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1964,7 +1760,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor @ Choice Band
-Level: 90
 Ability: Reckless
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1974,7 +1769,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Quick Attack
 
 Luxray @ Life Orb
-Level: 90
 Ability: Intimidate
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1984,7 +1778,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Play Rough
 
 Roserade @ Focus Sash
-Level: 90
 Ability: Technician
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1994,7 +1787,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Spikes
 
 Gastrodon @ Leftovers
-Level: 91
 Ability: Storm Drain
 Bold Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2004,7 +1796,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 
 Lucario @ Life Orb
-Level: 92
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aura Sphere
@@ -2013,7 +1804,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Nasty Plot
 
 Empoleon @ Leftovers
-Level: 94
 Ability: Competitive
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2033,7 +1823,6 @@ Double Battle: No
 AI: SE Boss
 
 Staraptor @ Choice Band
-Level: 90
 Ability: Reckless
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2043,7 +1832,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Quick Attack
 
 Luxray @ Life Orb
-Level: 90
 Ability: Intimidate
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2053,7 +1841,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Play Rough
 
 Floatzel @ Choice Band
-Level: 90
 Ability: Water Veil
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2063,7 +1850,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Crunch
 
 Gastrodon @ Leftovers
-Level: 91
 Ability: Storm Drain
 Bold Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2073,7 +1859,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 
 Lucario @ Life Orb
-Level: 92
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aura Sphere
@@ -2082,7 +1867,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Nasty Plot
 
 Torterra @ Leftovers
-Level: 94
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Wood Hammer
@@ -2101,7 +1885,6 @@ Double Battle: No
 AI: SE Boss
 
 Altaria @ Leftovers
-Level: 65
 Ability: Natural Cure
 Calm Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2111,7 +1894,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 
 Delcatty @ Sitrus Berry
-Level: 64
 Ability: Normalize
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2121,7 +1903,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fake Out
 
 Roserade @ Black Sludge
-Level: 65
 Ability: Natural Cure
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2131,7 +1912,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Extrasensory
 
 Magnezone @ Choice Specs
-Level: 66
 Ability: Magnet Pull
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2141,7 +1921,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Tri Attack
 
 Gallade @ Galladite
-Level: 68
 Ability: Sharpness
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2161,7 +1940,6 @@ Double Battle: No
 AI: SE Boss
 
 Altaria @ Leftovers
-Level: 88
 Ability: Natural Cure
 Calm Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2171,7 +1949,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 
 Delcatty @ Sitrus Berry
-Level: 88
 Ability: Normalize
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2181,7 +1958,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fake Out
 
 Roserade @ Black Sludge
-Level: 89
 Ability: Natural Cure
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2191,7 +1967,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Extrasensory
 
 Magnezone @ Choice Specs
-Level: 89
 Ability: Magnet Pull
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2201,7 +1976,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Tri Attack
 
 Gardevoir @ Choice Scarf
-Level: 89
 Ability: Trace
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2211,7 +1985,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Focus Blast
 
 Gallade @ Galladite
-Level: 91
 Ability: Sharpness
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2231,7 +2004,6 @@ Double Battle: No
 AI: SE Boss
 
 Skarmory @ Leftovers
-Level: 90
 Ability: Sturdy
 Impish Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2241,7 +2013,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Roost
 
 Claydol @ Light Clay
-Level: 90
 Ability: Levitate
 Bold Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2251,7 +2022,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Light Screen
 
 Aggron @ Shuca Berry
-Level: 90
 Ability: Rock Head
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2261,7 +2031,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Punch
 
 Cradily @ Leftovers
-Level: 90
 Ability: Storm Drain
 Calm Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2271,7 +2040,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Recover
 
 Armaldo @ Life Orb
-Level: 91
 Ability: Battle Armor
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2281,7 +2049,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aqua Jet
 
 Metagross @ Metagrossite
-Level: 92
 Ability: Clear Body
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2301,7 +2068,6 @@ Double Battle: No
 AI: SE Boss
 
 Bronzong @ Leftovers
-Level: 88
 Ability: Levitate
 Relaxed Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2311,7 +2077,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hypnosis
 
 Golbat @ Eviolite
-Level: 88
 Ability: Inner Focus
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2321,7 +2086,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - U-turn
 
 Mismagius @ Life Orb
-Level: 89
 Ability: Levitate
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2331,7 +2095,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Nasty Plot
 
 Purugly @ Silk Scarf
-Level: 90
 Ability: Thick Fat
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2351,7 +2114,6 @@ Double Battle: No
 AI: SE Boss
 
 Bronzong @ Leftovers
-Level: 89
 Ability: Levitate
 Relaxed Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2361,7 +2123,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hypnosis
 
 Golbat @ Eviolite
-Level: 89
 Ability: Inner Focus
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2371,7 +2132,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - U-turn
 
 Toxicroak @ Life Orb
-Level: 90
 Ability: Dry Skin
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2381,7 +2141,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Punch
 
 Skuntank @ Black Sludge
-Level: 91
 Ability: Aftermath
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2401,7 +2160,6 @@ Double Battle: No
 AI: SE Boss
 
 Bronzong @ Leftovers
-Level: 90
 Ability: Levitate
 Relaxed Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2411,7 +2169,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hypnosis
 
 Kadabra @ Eviolite
-Level: 90
 Ability: Magic Guard
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2421,7 +2178,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Calm Mind
 
 Crobat @ Black Sludge
-Level: 91
 Ability: Inner Focus
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2431,7 +2187,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Taunt
 
 Toxicroak @ Life Orb
-Level: 92
 Ability: Dry Skin
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2451,7 +2206,6 @@ Double Battle: No
 AI: SE Boss
 
 Rotom-Heat @ Leftovers
-Level: 92
 Ability: Levitate
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2461,7 +2215,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Volt Switch
 
 Magnezone @ Choice Specs
-Level: 92
 Ability: Magnet Pull
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2471,7 +2224,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Tri Attack
 
 Porygon-Z @ Life Orb
-Level: 93
 Ability: Adaptability
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2481,7 +2233,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Nasty Plot
 
 Electivire @ Expert Belt
-Level: 93
 Ability: Motor Drive
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2491,7 +2242,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 
 Bronzong @ Leftovers
-Level: 94
 Ability: Heatproof
 Relaxed Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2510,7 +2260,6 @@ Double Battle: No
 AI: Basic Trainer
 
 Rhyperior
-Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SE_ETERNA_GRUNT_1 ===
@@ -2523,15 +2272,12 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Skuntank
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Toxicroak
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Bronzong
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_SE_ETERNA_GRUNT_2 ===
@@ -2544,15 +2290,12 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint
 
 Purugly
-Level: 88
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Golbat
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Glameow
-Level: 89
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_SE_ETERNA_SCIENTIST ===
@@ -2566,7 +2309,6 @@ Double Battle: No
 AI: SE Boss
 
 Magnezone @ Leftovers
-Level: 90
 Ability: Magnet Pull
 Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2576,7 +2318,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 
 Porygon-Z @ Choice Specs
-Level: 90
 Ability: Adaptability
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2586,7 +2327,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 
 Bronzong @ Leftovers
-Level: 91
 Ability: Levitate
 Relaxed Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2596,7 +2336,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Trick Room
 
 Rotom-Wash @ Sitrus Berry
-Level: 91
 Ability: Levitate
 Bold Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2616,7 +2355,6 @@ Double Battle: No
 AI: SE Boss
 
 Houndoom @ Life Orb
-Level: 92
 Ability: Flash Fire
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2626,7 +2364,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Nasty Plot
 
 Honchkrow @ Life Orb
-Level: 93
 Ability: Moxie
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2636,7 +2373,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Heat Wave
 
 Crobat @ Black Sludge
-Level: 93
 Ability: Inner Focus
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2646,7 +2382,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Super Fang
 
 Weavile @ Focus Sash
-Level: 94
 Ability: Pressure
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2656,7 +2391,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Low Kick
 
 Porygon-Z @ Choice Specs
-Level: 95
 Ability: Adaptability
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2666,7 +2400,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 
 Gyarados @ Gyaradosite
-Level: 96
 Ability: Intimidate
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2687,7 +2420,6 @@ AI: Smart Trainer
 Mugshot: Purple
 
 Dubwool
-Level: 84
 Ability: Fluffy
 - Double-Edge
 - Zen Headbutt
@@ -2695,7 +2427,6 @@ Ability: Fluffy
 - Body Press
 
 Corviknight
-Level: 84
 Ability: Mirror Armor
 - Brave Bird
 - Iron Head
@@ -2703,7 +2434,6 @@ Ability: Mirror Armor
 - Roost
 
 Trevenant
-Level: 84
 Ability: Natural Cure
 - Wood Hammer
 - Shadow Claw
@@ -2711,7 +2441,6 @@ Ability: Natural Cure
 - Will-O-Wisp
 
 Pincurchin
-Level: 84
 Ability: Electric Surge
 - Zing Zap
 - Spike Cannon
@@ -2719,7 +2448,6 @@ Ability: Electric Surge
 - Recover
 
 Snorlax
-Level: 85
 Ability: Thick Fat
 - Body Slam
 - Heavy Slam
@@ -2727,7 +2455,6 @@ Ability: Thick Fat
 - Curse
 
 Rillaboom
-Level: 86
 Ability: Grassy Surge
 Dynamax Level: 10
 - Wood Hammer
@@ -2747,7 +2474,6 @@ AI: SE Boss
 Mugshot: Yellow
 
 Aegislash @ Weakness Policy
-Level: 92
 Ability: Stance Change
 Nature: Quiet
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2757,7 +2483,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - King's Shield
 
 Dragapult @ Choice Specs
-Level: 92
 Ability: Infiltrator
 Nature: Timid
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2767,7 +2492,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - U-turn
 
 Haxorus @ Life Orb
-Level: 92
 Ability: Mold Breaker
 Nature: Jolly
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2777,7 +2501,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Poison Jab
 
 Seismitoad @ Leftovers
-Level: 93
 Ability: Water Absorb
 Nature: Relaxed
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2787,7 +2510,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Stealth Rock
 
 Mr. Rime @ Light Clay
-Level: 92
 Ability: Screen Cleaner
 Nature: Timid
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2797,7 +2519,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Light Screen
 
 Charizard @ Life Orb
-Level: 95
 Ability: Solar Power
 Nature: Timid
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe

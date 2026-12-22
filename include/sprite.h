@@ -348,5 +348,8 @@ u32 *GetSrcPtrFromSprite(struct Sprite *sprite);
 u32 GetSpriteWidth(struct Sprite *sprite);
 u32 GetSpriteHeight(struct Sprite *sprite);
 u32 CountFreePaletteSlots(void);
+u32 CountFreeSprites(void);
+u32 CountFreeSpritePalettes(void);
+u16 CountFreeSpriteTiles(void);
 
 #endif //GUARD_SPRITE_H

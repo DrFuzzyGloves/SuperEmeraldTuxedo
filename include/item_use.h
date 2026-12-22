@@ -57,9 +57,12 @@ enum {
     BALL_THROW_UNABLE_SEMI_INVULNERABLE,
     BALL_THROW_ABLE,
     BALL_THROW_UNABLE_DISABLED_FLAG,
+    BALL_THROW_UNABLE_STORY_LEGEND,
+    BALL_THROW_UNABLE_NUZLOCKE,
 };
 
 bool32 CanThrowBall(void);
+bool32 IsOwDoubleCatchTargetNeeded(void); // OW on + wild double + both foes alive
 bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon);
 
 enum ItemTMHMOrEvolutionStone

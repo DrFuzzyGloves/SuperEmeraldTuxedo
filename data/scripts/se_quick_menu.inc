@@ -2,7 +2,8 @@
 SE_EventScript_QuickMenu::
 	lockall
 	dynmultipush SE_Text_QuickMenuPC, SE_QUICK_MENU_PC
-	goto_if_set FLAG_SE_AUTO_RUN, SE_EventScript_QuickMenuRunOn
+	special SE_IsAutoRunEnabled
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_QuickMenuRunOn
 	dynmultipush SE_Text_QuickMenuRunOff, SE_QUICK_MENU_RUN
 	goto SE_EventScript_QuickMenuRepel
 SE_EventScript_QuickMenuRunOn::
@@ -47,14 +48,15 @@ SE_EventScript_QuickMenuNoPC::
 	end
 
 SE_EventScript_QuickMenuToggleRun::
-	goto_if_set FLAG_SE_AUTO_RUN, SE_EventScript_QuickMenuRunDisable
+	special SE_IsAutoRunEnabled
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_QuickMenuRunDisable
 	goto_if_unset FLAG_SYS_B_DASH, SE_EventScript_QuickMenuNoShoes
-	setflag FLAG_SE_AUTO_RUN
+	special SE_EnableAutoRun
 	msgbox SE_Text_QuickMenuRunEnabled, MSGBOX_DEFAULT
 	releaseall
 	end
 SE_EventScript_QuickMenuRunDisable::
-	clearflag FLAG_SE_AUTO_RUN
+	special SE_DisableAutoRun
 	msgbox SE_Text_QuickMenuRunDisabled, MSGBOX_DEFAULT
 	releaseall
 	end

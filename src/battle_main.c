@@ -1,4 +1,7 @@
 #include "global.h"
+#include "player_level.h"
+#include "legend_hunt.h"
+#include "overworld_wild.h"
 #include "regions.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -67,6 +70,7 @@
 #include "tv.h"
 #include "util.h"
 #include "wild_encounter.h"
+#include "nuzlocke.h"
 #include "window.h"
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
@@ -3890,6 +3894,7 @@ static void HandleTurnActionSelectionState(void)
                         gBattleCommunication[battler] = STATE_WAIT_ACTION_CONFIRMED_STANDBY;
                     }
                     else if (IsWildDoubleBattle()
+                             && !OverworldWild_IsEnabled()
                              && position == B_POSITION_PLAYER_RIGHT
                              && (gBattleStruct->throwingPokeBall || gChosenActionByBattler[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)] == B_ACTION_RUN)
                              && gChosenActionByBattler[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)] != B_ACTION_NOTHING_FAINTED)
@@ -4213,7 +4218,8 @@ static void HandleTurnActionSelectionState(void)
                     else
                     {
                         gLastUsedItem = (gBattleResources->bufferB[battler][1] | (gBattleResources->bufferB[battler][2] << 8));
-                        if (GetItemPocket(gLastUsedItem) == POCKET_POKE_BALLS)
+                        if (GetItemPocket(gLastUsedItem) == POCKET_POKE_BALLS
+                         && !(OverworldWild_IsEnabled() && IsWildDoubleBattle()))
                             gBattleStruct->throwingPokeBall = TRUE;
                         gBattleCommunication[battler]++;
                     }
@@ -4236,7 +4242,8 @@ static void HandleTurnActionSelectionState(void)
                     gBattleCommunication[battler]++;
                     break;
                 case B_ACTION_THROW_BALL:
-                    gBattleStruct->throwingPokeBall = TRUE;
+                    if (!(OverworldWild_IsEnabled() && IsWildDoubleBattle()))
+                        gBattleStruct->throwingPokeBall = TRUE;
                     gBattleCommunication[battler]++;
                     break;
                 case B_ACTION_SAFARI_POKEBLOCK:
@@ -4348,6 +4355,7 @@ static void HandleTurnActionSelectionState(void)
 
         if (IsWildDoubleBattle()
             && gBattleStruct->throwingPokeBall
+            && !OverworldWild_IsEnabled()
             && gChosenActionByBattler[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)] != B_ACTION_NOTHING_FAINTED)
         {
             // if we choose to throw a ball with our second mon, skip the action of the first
@@ -5133,7 +5141,50 @@ static void HandleEndTurn_BattleWon(void)
     else if (IsTrainerBattle() && !HasAnyBattleFlags(BATTLE_TYPE_LINK))
     {
         BattleStopLowHpSound();
-        gBattlescriptCurrInstr = BattleScript_LocalTrainerBattleWon;
+        {
+            u16 awardedXp;
+
+            switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
+            {
+            case TRAINER_CLASS_ELITE_FOUR:
+            case TRAINER_CLASS_ELITE_FOUR_FRLG:
+                awardedXp = AwardPlayerXp(PLAYER_XP_WIN_ELITE);
+                break;
+            case TRAINER_CLASS_CHAMPION:
+            case TRAINER_CLASS_CHAMPION_FRLG:
+                awardedXp = AwardPlayerXp(PLAYER_XP_WIN_CHAMP);
+                break;
+            case TRAINER_CLASS_TEAM_AQUA:
+            case TRAINER_CLASS_TEAM_MAGMA:
+            case TRAINER_CLASS_AQUA_ADMIN:
+            case TRAINER_CLASS_AQUA_LEADER:
+            case TRAINER_CLASS_MAGMA_ADMIN:
+            case TRAINER_CLASS_MAGMA_LEADER:
+                awardedXp = AwardPlayerXp(PLAYER_XP_WIN_TEAM);
+                break;
+            case TRAINER_CLASS_LEADER:
+            case TRAINER_CLASS_LEADER_FRLG:
+                awardedXp = AwardPlayerXp(PLAYER_XP_WIN_GYM);
+                break;
+            case TRAINER_CLASS_RIVAL:
+            case TRAINER_CLASS_RIVAL_EARLY_FRLG:
+            case TRAINER_CLASS_RIVAL_LATE_FRLG:
+                awardedXp = AwardPlayerXp(PLAYER_XP_WIN_RIVAL);
+                break;
+            default:
+                awardedXp = AwardPlayerXp(PLAYER_XP_WIN_TRAINER);
+                break;
+            }
+
+            // After mon EXP lines, show "{Player} gained X Exp. Points!"
+            if (awardedXp > 0)
+            {
+                PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, awardedXp);
+                gBattlescriptCurrInstr = BattleScript_PlayerGainedXpThenTrainerWon;
+            }
+            else
+                gBattlescriptCurrInstr = BattleScript_LocalTrainerBattleWon;
+        }
 
         if (GetCurrentRegion() == REGION_JOHTO) // Super Emerald: HGSS victory themes
         {
@@ -5175,7 +5226,15 @@ static void HandleEndTurn_BattleWon(void)
     }
     else
     {
-        gBattlescriptCurrInstr = BattleScript_PayDayMoneyAndPickUpItems;
+        u16 awardedXp = AwardPlayerXp(PLAYER_XP_WIN_WILD);
+
+        if (awardedXp > 0)
+        {
+            PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, awardedXp);
+            gBattlescriptCurrInstr = BattleScript_PlayerGainedXpThenWildWon;
+        }
+        else
+            gBattlescriptCurrInstr = BattleScript_PayDayMoneyAndPickUpItems;
     }
 
     gBattleMainFunc = HandleEndTurn_FinishBattle;
@@ -5282,6 +5341,7 @@ static void HandleEndTurn_FinishBattle(void)
 {
     if (gCurrentActionFuncId == B_ACTION_TRY_FINISH || gCurrentActionFuncId == B_ACTION_FINISHED)
     {
+        LegendHunt_OnBattleEnd();
         if (!HasAnyBattleFlags(BATTLE_TYPE_LINK
                                   | BATTLE_TYPE_RECORDED_LINK
                                   | BATTLE_TYPE_FIRST_BATTLE
@@ -5382,6 +5442,7 @@ static void FreeResetData_ReturnToOvOrDoEvolutions(void)
 {
     if (!gPaletteFade.active)
     {
+        Nuzlocke_SyncFaintedBattlerHp();
         memset(&gBattleMons, 0, sizeof(struct BattlePokemon) * MAX_BATTLERS_COUNT);
         gIsFishingEncounter = FALSE;
         gIsSurfingEncounter = FALSE;

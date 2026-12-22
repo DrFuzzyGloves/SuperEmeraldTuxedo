@@ -161,7 +161,6 @@
 .include "sound/voicegroups/rg_pallet.inc"
 .include "sound/voicegroups/rg_oak_lab.inc"
 .include "sound/voicegroups/rg_oak.inc"
-.include "sound/voicegroups/rg_ss_anne.inc"
 .include "sound/voicegroups/rg_surf.inc"
 .include "sound/voicegroups/rg_poke_tower.inc"
 .include "sound/voicegroups/rg_silph.inc"
@@ -183,8 +182,6 @@
 .include "sound/voicegroups/rg_encounter_deoxys.inc"
 .include "sound/voicegroups/rg_vs_deoxys.inc"
 .include "sound/voicegroups/rg_sevii_route.inc"
-.include "sound/voicegroups/rg_sevii_45.inc"
-.include "sound/voicegroups/rg_sevii_67.inc"
 @ Super Emerald: HnS begin
 .include "sound/voicegroups/voicegroup216.inc"
 .include "sound/voicegroups/voicegroup219.inc"

@@ -132,9 +132,7 @@ class WildEncounterAssembler:
         self.WriteLine("{")
         for mon in mons:
             species = mon["species"]
-            min_level = 2 if "min_level" not in mon else mon["min_level"]
-            max_level = 100 if "max_level" not in mon else mon["max_level"]
-            self.WriteLine(f"{{ {min_level}, {max_level}, {species} }},", 1)
+            self.WriteLine(f"{{ {species} }},", 1)
 
         self.WriteLine("};")
         self.WriteLine()

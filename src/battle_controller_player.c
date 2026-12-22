@@ -1,4 +1,5 @@
 #include "global.h"
+#include "stagebox.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_arena.h"
@@ -18,6 +19,7 @@
 #include "data.h"
 #include "item.h"
 #include "item_menu.h"
+#include "item_use.h"
 #include "link.h"
 #include "main.h"
 #include "m4a.h"
@@ -90,6 +92,8 @@ static void TryMoveSelectionDisplayMoveDescription(enum BattlerId battler);
 static void MoveSelectionDisplayMoveDescription(enum BattlerId battler);
 static void WaitForMonSelection(enum BattlerId battler);
 static void CompleteWhenChoseItem(enum BattlerId battler);
+static void BeginChooseCatchTarget(enum BattlerId battler, bool32 fromLastBall);
+static void HandleInputChooseCatchTarget(enum BattlerId battler);
 static void Task_LaunchLvlUpAnim(u8);
 static void Task_PrepareToGiveExpWithExpBar(u8);
 static void Task_SetControllerToWaitForString(u8);
@@ -252,7 +256,8 @@ static void HandleInputChooseAction(enum BattlerId battler)
         gPlayerDpadHoldFrames = 0;
 
     if (B_LAST_USED_BALL == TRUE && B_LAST_USED_BALL_CYCLE == TRUE
-    && !(B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A))
+    && !(B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A)
+    && !AreBattleStageboxesVisible())
     {
         if (!gLastUsedBallMenuPresent)
         {
@@ -303,8 +308,15 @@ static void HandleInputChooseAction(enum BattlerId battler)
                 PlaySE(SE_SELECT);
                 ArrowsChangeColorLastBallCycle(FALSE);
                 TryHideLastUsedBallAndBattleInfoMenu();
-                BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
-                BtlController_Complete(battler);
+                if (IsOwDoubleCatchTargetNeeded())
+                {
+                    BeginChooseCatchTarget(battler, TRUE);
+                }
+                else
+                {
+                    BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
+                    BtlController_Complete(battler);
+                }
             }
             return;
         }
@@ -325,7 +337,18 @@ static void HandleInputChooseAction(enum BattlerId battler)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
+
+        if (AreBattleStageboxesVisible()
+         && gActionSelectionCursor[battler] == 1
+         && !IsTrainerBattle())
+        {
+            HideBattleStageboxes();
+            TryRestoreLastUsedBall();
+            return;
+        }
+
         TryHideLastUsedBallAndBattleInfoMenu();
+        HideBattleStageboxes();
 
         switch (gActionSelectionCursor[battler])
         {
@@ -415,18 +438,33 @@ static void HandleInputChooseAction(enum BattlerId battler)
     {
         SwapHpBarsWithHpText();
     }
-    else if (DEBUG_BATTLE_MENU == TRUE && JOY_NEW(SELECT_BUTTON))
+    else if (JOY_NEW(SELECT_BUTTON))
     {
-        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_DEBUG, 0);
-        BtlController_Complete(battler);
+        if (DEBUG_BATTLE_MENU == TRUE && JOY_HELD(L_BUTTON))
+        {
+            HideBattleStageboxes();
+            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_DEBUG, 0);
+            BtlController_Complete(battler);
+        }
+        else
+        {
+            PlaySE(SE_SELECT);
+            ToggleBattleStageboxes();
+        }
     }
     else if (B_LAST_USED_BALL == TRUE && B_LAST_USED_BALL_CYCLE == FALSE
+             && !AreBattleStageboxesVisible()
              && JOY_NEW(B_LAST_USED_BALL_BUTTON) && CanThrowLastUsedBall())
     {
         PlaySE(SE_SELECT);
         TryHideLastUsedBallAndBattleInfoMenu();
-        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
-        BtlController_Complete(battler);
+        if (IsOwDoubleCatchTargetNeeded())
+            BeginChooseCatchTarget(battler, TRUE);
+        else
+        {
+            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
+            BtlController_Complete(battler);
+        }
     }
 }
 
@@ -1656,10 +1694,104 @@ static void OpenBagAndChooseItem(enum BattlerId battler)
     }
 }
 
+static void BeginChooseCatchTarget(enum BattlerId battler, bool32 fromLastBall)
+{
+    enum BattlerId left = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    enum BattlerId right = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
+
+    gBattleStruct->catchTargetLastBall = fromLastBall;
+    gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
+    if (!fromLastBall)
+        gBattleStruct->chosenItem[battler] = gSpecialVar_ItemId;
+
+    gMultiUsePlayerCursor = IsBattlerAlive(left) ? left : right;
+    gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
+    DoBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX, 15, 1);
+    gBattlerControllerFuncs[battler] = HandleInputChooseCatchTarget;
+}
+
+static void HandleInputChooseCatchTarget(enum BattlerId battler)
+{
+    enum BattlerId left = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    enum BattlerId right = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
+
+    DoBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX, 15, 1);
+    if (left != gMultiUsePlayerCursor)
+        EndBounceEffect(left, BOUNCE_HEALTHBOX);
+    if (right != gMultiUsePlayerCursor)
+        EndBounceEffect(right, BOUNCE_HEALTHBOX);
+
+    if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
+        EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
+        gBattleStruct->catchingBattler = gMultiUsePlayerCursor;
+
+        if (gBattleStruct->catchTargetLastBall)
+        {
+            gBattleStruct->catchTargetLastBall = FALSE;
+            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
+        }
+        else
+        {
+            BtlController_EmitOneReturnValue(battler, B_COMM_TO_ENGINE, gBattleStruct->chosenItem[battler]);
+        }
+        BtlController_Complete(battler);
+    }
+    else if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
+        EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
+        gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
+
+        if (gBattleStruct->catchTargetLastBall)
+        {
+            // Cancelled last-ball throw — stay on action select (never emitted yet).
+            gBattleStruct->catchTargetLastBall = FALSE;
+            gBattlerControllerFuncs[battler] = HandleInputChooseAction;
+            TryRestoreLastUsedBall();
+            TryToAddBattleStatusHint();
+        }
+        else
+        {
+            // Ball was already removed in the bag; restore it and cancel item use.
+            if (GetItemPocket(gBattleStruct->chosenItem[battler]) == POCKET_POKE_BALLS)
+                AddBagItem(gBattleStruct->chosenItem[battler], 1);
+            gBattleStruct->chosenItem[battler] = ITEM_NONE;
+            BtlController_EmitOneReturnValue(battler, B_COMM_TO_ENGINE, ITEM_NONE);
+            BtlController_Complete(battler);
+        }
+    }
+    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT | DPAD_UP | DPAD_DOWN))
+    {
+        enum BattlerId next = (gMultiUsePlayerCursor == left) ? right : left;
+
+        if (IsBattlerAlive(next))
+        {
+            PlaySE(SE_SELECT);
+            gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
+            EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
+            gMultiUsePlayerCursor = next;
+            gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
+            DoBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX, 15, 1);
+        }
+    }
+}
+
 static void CompleteWhenChoseItem(enum BattlerId battler)
 {
     if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
     {
+        if (gSpecialVar_ItemId != ITEM_NONE
+         && GetItemPocket(gSpecialVar_ItemId) == POCKET_POKE_BALLS
+         && IsOwDoubleCatchTargetNeeded())
+        {
+            BeginChooseCatchTarget(battler, FALSE);
+            return;
+        }
+
         BtlController_EmitOneReturnValue(battler, B_COMM_TO_ENGINE, gSpecialVar_ItemId);
         BtlController_Complete(battler);
     }

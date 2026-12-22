@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "se_pwt.h"
 #include "malloc.h"
 #include "battle.h"
@@ -54,6 +55,10 @@
 #include "pokemon_jump.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
+#include "free_train_screen.h"
+#include "player_level.h"
+#include "player_level_tms.h"
+#include "constants/gameplay_data.h"
 #include "pokerus.h"
 #include "region_map.h"
 #include "reshow_battle_screen.h"
@@ -113,6 +118,7 @@ enum {
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
     MENU_HM_LIST,
+    MENU_FREE_TRAIN,
     MENU_FIELD_MOVES
 };
 
@@ -221,6 +227,8 @@ EWRAM_DATA MainCallback gPostMenuFieldCallback = NULL;
 static EWRAM_DATA u16 *sSlot1TilemapBuffer = 0; // for switching party slots
 static EWRAM_DATA u16 *sSlot2TilemapBuffer = 0; //
 EWRAM_DATA u8 gSelectedOrderFromParty[PARTY_SIZE] = {0};
+static EWRAM_DATA bool8 sResetPlusPartySelect;
+static EWRAM_DATA bool8 sBossRosterPartySelect;
 static EWRAM_DATA enum Item sPartyMenuItemId = 0;
 EWRAM_DATA u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2] = {0}; // bits 0-3 are the current pos of Slot 1, 4-7 are Slot 2, and so on
 static EWRAM_DATA u8 sInitialLevel = 0;
@@ -296,6 +304,7 @@ static u8 GetPartyBoxPaletteFlags(u8, u8);
 static bool8 PartyBoxPal_ParnterOrDisqualifiedInArena(u8);
 static enum PartySlot GetPartyIdFromBattleSlot(enum PartyBattleOrder);
 static void Task_ClosePartyMenuAndSetCB2(u8);
+static void Task_ClosePartyMenu(u8);
 static void UpdatePartyToFieldOrder(void);
 static void MoveCursorToConfirm(void);
 static void HandleChooseMonCancel(u8, s8 *);
@@ -432,6 +441,7 @@ static bool8 ReturnGiveItemToBagOrPC(enum Item);
 static void Task_DisplayGaveMailFromBagMessage(u8);
 static void Task_HandleSwitchItemsFromBagYesNoInput(u8);
 static void Task_ValidateChosenParty(u8);
+static void Task_ValidateBossRosterParty(u8);
 static bool8 GetBattleEntryEligibility(struct Pokemon *);
 static bool8 HasPartySlotAlreadyBeenSelected(u8);
 static u8 GetBattleEntryLevelCap(void);
@@ -462,6 +472,7 @@ static void CursorCb_Switch(u8);
 static void CursorCb_Cancel1(u8);
 static void CursorCb_Item(u8);
 static void CursorCb_HmList(u8);
+static void CursorCb_FreeTrain(u8);
 static void CursorCb_Give(u8);
 static void CursorCb_TakeItem(u8);
 static void CursorCb_MoveItem(u8);
@@ -1709,8 +1720,9 @@ static void HandleChooseMonCancel(u8 taskId, s8 *slotPtr)
         PlaySE(SE_SELECT);
         if (DisplayCancelChooseMonYesNo(taskId) != TRUE)
         {
-            if (!MenuHelpers_IsLinkActive())
+            if (!MenuHelpers_IsLinkActive() || sResetPlusPartySelect || sBossRosterPartySelect)
                 gSpecialVar_0x8004 = PARTY_SIZE + 1;
+            sBossRosterPartySelect = FALSE;
             gPartyMenuUseExitCallback = FALSE;
             *slotPtr = PARTY_SIZE + 1;
             Task_ClosePartyMenu(taskId);
@@ -1754,6 +1766,9 @@ static void Task_HandleCancelChooseMonYesNoInput(u8 taskId)
     case 0:
         gPartyMenuUseExitCallback = FALSE;
         gPartyMenu.slotId = PARTY_SIZE + 1;
+        if (sResetPlusPartySelect || sBossRosterPartySelect)
+            gSpecialVar_0x8004 = PARTY_SIZE + 1;
+        sBossRosterPartySelect = FALSE;
         ClearSelectedPartyOrder();
         Task_ClosePartyMenu(taskId);
         break;
@@ -3018,6 +3033,10 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     sPartyMenuInternal->numActions = 0;
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
 
+    if (gSaveBlock3Ptr->grindMode == OPTIONS_GRIND_FREE_TRAIN
+     && !GetMonData(&mons[slotId], MON_DATA_IS_EGG))
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_FREE_TRAIN);
+
     // All field moves, learned or usable HMs, are grouped under FIELD MOVES.
     if (CountPartyMonFieldMoves(&mons[slotId], NULL) != 0)
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_HM_LIST);
@@ -3173,6 +3192,27 @@ static void Task_HandleSelectionMenuInput(u8 taskId)
             break;
         }
     }
+}
+
+static void CB2_ReturnToPartyMenuFromFreeTrain(void);
+static void CB2_ShowFreeTrainScreen(void);
+
+static void CursorCb_FreeTrain(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    sPartyMenuInternal->exitCallback = CB2_ShowFreeTrainScreen;
+    Task_ClosePartyMenu(taskId);
+}
+
+static void CB2_ShowFreeTrainScreen(void)
+{
+    ShowFreeTrainScreen(gParties[B_TRAINER_PLAYER], gPartyMenu.slotId, CB2_ReturnToPartyMenuFromFreeTrain);
+}
+
+static void CB2_ReturnToPartyMenuFromFreeTrain(void)
+{
+    gPaletteFade.bufferTransferDisabled = TRUE;
+    InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_DO_WHAT_WITH_MON, Task_TryCreateSelectionWindow, gPartyMenu.exitCallback);
 }
 
 static void CursorCb_Summary(u8 taskId)
@@ -3547,11 +3587,24 @@ static void CB2_SelectBagItemToGive(void)
         GoToBattlePyramidBagMenu(PYRAMIDBAG_LOC_PARTY, CB2_GiveHoldItem);
 }
 
+static void Task_HeldItemsBanned(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        DisplayPartyMenuMessage(gText_NuzlockeNoGiveHeldItem, TRUE);
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+    }
+}
+
 static void CB2_GiveHoldItem(void)
 {
     if (gSpecialVar_ItemId == ITEM_NONE)
     {
         InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_NONE, Task_TryCreateSelectionWindow, gPartyMenu.exitCallback);
+    }
+    else if (Nuzlocke_BlocksGiveHeldItem())
+    {
+        InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_NONE, Task_HeldItemsBanned, gPartyMenu.exitCallback);
     }
     else
     {
@@ -5603,7 +5656,14 @@ void ItemUseCB_PPUp(u8 taskId, TaskFunc task)
 
 enum Move ItemIdToBattleMoveId(enum Item item)
 {
-    return (GetItemPocket(item) == POCKET_TM_HM) ? GetItemTMHMMoveId(item) : MOVE_NONE;
+    if (GetItemPocket(item) != POCKET_TM_HM)
+        return MOVE_NONE;
+
+    // Player Level uses the Gen 9 SV TM list; Classic keeps FOREACH_TM.
+    if (IsPlayerLevelSystemActive() && IsPlayerLevelTmItem(item))
+        return GetPlayerLevelTmMove(item);
+
+    return GetItemTMHMMoveId(item);
 }
 
 bool8 MonKnowsMove(struct Pokemon *mon, enum Move move)
@@ -7400,6 +7460,23 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
 {
     enum Species species;
 
+    if (sResetPlusPartySelect)
+    {
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE
+         || GetMonData(mon, MON_DATA_IS_EGG))
+            return FALSE;
+        return TRUE;
+    }
+
+    if (sBossRosterPartySelect)
+    {
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE
+         || GetMonData(mon, MON_DATA_IS_EGG)
+         || GetMonData(mon, MON_DATA_HP) == 0)
+            return FALSE;
+        return TRUE;
+    }
+
     if (GetMonData(mon, MON_DATA_IS_EGG)
         || GetMonData(mon, MON_DATA_LEVEL) > GetBattleEntryLevelCap()
         || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY)
@@ -7442,6 +7519,9 @@ static u8 CheckBattleEntriesAndGetMessage(void)
         return PARTY_MSG_X_MONS_ARE_NEEDED;
     }
 
+    if (sBossRosterPartySelect)
+        return 0xFF;
+
     facility = VarGet(VAR_FRONTIER_FACILITY);
     if (facility == FACILITY_UNION_ROOM || facility == FACILITY_MULTI_OR_EREADER)
         return 0xFF;
@@ -7475,9 +7555,55 @@ static bool8 HasPartySlotAlreadyBeenSelected(u8 slot)
     return FALSE;
 }
 
+static void Task_ValidateResetPlusParty(u8 taskId)
+{
+    u8 maxKeep = gSpecialVar_0x8005;
+    u8 minKeep = gSpecialVar_0x8006;
+    u8 chosen = 0;
+    u8 i;
+
+    if (maxKeep == 0 || maxKeep > PARTY_SIZE)
+        maxKeep = 1;
+    if (minKeep == 0 || minKeep > maxKeep)
+        minKeep = 1;
+
+    for (i = 0; i < maxKeep && i < PARTY_SIZE; i++)
+    {
+        if (gSelectedOrderFromParty[i] != 0)
+            chosen++;
+    }
+
+    if (chosen < minKeep)
+    {
+        PlaySE(SE_FAILURE);
+        ConvertIntToDecimalStringN(gStringVar1, minKeep, STR_CONV_MODE_LEFT_ALIGN, 1);
+        DisplayPartyMenuStdMessage(PARTY_MSG_X_MONS_ARE_NEEDED);
+        gTasks[taskId].func = Task_ContinueChoosingParty;
+        return;
+    }
+
+    gSpecialVar_0x8004 = 1;
+    PlaySE(SE_SELECT);
+    Task_ClosePartyMenu(taskId);
+}
+
 static void Task_ValidateChosenParty(u8 taskId)
 {
-    u8 msgId = CheckBattleEntriesAndGetMessage();
+    u8 msgId;
+
+    if (sResetPlusPartySelect)
+    {
+        Task_ValidateResetPlusParty(taskId);
+        return;
+    }
+
+    if (sBossRosterPartySelect)
+    {
+        Task_ValidateBossRosterParty(taskId);
+        return;
+    }
+
+    msgId = CheckBattleEntriesAndGetMessage();
 
     if (msgId != 0xFF)
     {
@@ -7502,8 +7628,14 @@ static void Task_ContinueChoosingParty(u8 taskId)
     }
 }
 
+static void Task_ValidateBossRosterParty(u8 taskId);
+static void ApplyBossRosterPartyOrder(void);
+
 static u8 GetMaxBattleEntries(void)
 {
+    if (sResetPlusPartySelect || sBossRosterPartySelect)
+        return gSpecialVar_0x8005;
+
     switch (VarGet(VAR_FRONTIER_FACILITY))
     {
     case FACILITY_MULTI_OR_EREADER:
@@ -7517,6 +7649,11 @@ static u8 GetMaxBattleEntries(void)
 
 static u8 GetMinBattleEntries(void)
 {
+    if (sResetPlusPartySelect)
+        return gSpecialVar_0x8006;
+    if (sBossRosterPartySelect)
+        return gSpecialVar_0x8005;
+
     switch (VarGet(VAR_FRONTIER_FACILITY))
     {
     case FACILITY_MULTI_OR_EREADER:
@@ -8772,3 +8909,242 @@ s8 Test_UpdatePartySelectionSingleLayout(s8 slotId, s8 movementDir, bool8 choose
     return slotId;
 }
 #endif
+
+struct RebirthData
+{
+    u16 species;
+    u32 pid;
+    u32 otId;
+    u8 hpIV, atkIV, defIV, speedIV, spAtkIV, spDefIV;
+    u8 abilityNum;
+    u8 ball;
+    u8 otGender;
+    u8 language;
+    u8 isShiny;
+    u8 hiddenNature;
+    u8 nickname[POKEMON_NAME_LENGTH + 1];
+    u8 otName[PLAYER_NAME_LENGTH + 1];
+};
+
+static bool8 DepositPartyForReset(void)
+{
+    u8 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+
+        mon->box.isResetLocked = TRUE;
+        if (CopyMonToPC(mon) != MON_GIVEN_TO_PC)
+        {
+            mon->box.isResetLocked = FALSE;
+            CompactPartySlots();
+            CalculatePlayerPartyCount();
+            return FALSE;
+        }
+
+        ZeroMonData(mon);
+    }
+
+    gPartiesCount[B_TRAINER_PLAYER] = 0;
+    return TRUE;
+}
+
+static void SnapshotResetMon(struct RebirthData *saved, struct Pokemon *mon)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+
+    saved->species = species;
+    saved->pid = GetMonData(mon, MON_DATA_PERSONALITY);
+    saved->otId = GetMonData(mon, MON_DATA_OT_ID);
+    saved->hpIV = GetMonData(mon, MON_DATA_HP_IV);
+    saved->atkIV = GetMonData(mon, MON_DATA_ATK_IV);
+    saved->defIV = GetMonData(mon, MON_DATA_DEF_IV);
+    saved->speedIV = GetMonData(mon, MON_DATA_SPEED_IV);
+    saved->spAtkIV = GetMonData(mon, MON_DATA_SPATK_IV);
+    saved->spDefIV = GetMonData(mon, MON_DATA_SPDEF_IV);
+    saved->abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
+    saved->ball = GetMonData(mon, MON_DATA_POKEBALL);
+    saved->otGender = GetMonData(mon, MON_DATA_OT_GENDER);
+    saved->language = GetMonData(mon, MON_DATA_LANGUAGE);
+    saved->isShiny = GetMonData(mon, MON_DATA_IS_SHINY);
+    saved->hiddenNature = GetMonData(mon, MON_DATA_HIDDEN_NATURE);
+    GetMonData(mon, MON_DATA_NICKNAME, saved->nickname);
+    GetMonData(mon, MON_DATA_OT_NAME, saved->otName);
+
+    if (StringCompare(saved->nickname, GetSpeciesName(species)) == 0)
+        saved->nickname[0] = EOS;
+}
+
+static u16 DevolveToBaseSpecies(u16 species)
+{
+    u16 preEvo;
+
+    while ((preEvo = GetSpeciesPreEvolution(species)) != SPECIES_NONE && preEvo != species)
+        species = preEvo;
+
+    return species;
+}
+
+static void CreateResetClone(struct Pokemon *mon, struct RebirthData *saved)
+{
+    u16 baseSpecies = DevolveToBaseSpecies(saved->species);
+    u16 maxHP;
+
+    CreateMon(mon, baseSpecies, 5, saved->pid, OTID_STRUCT_PRESET(saved->otId));
+    SetMonData(mon, MON_DATA_HP_IV, &saved->hpIV);
+    SetMonData(mon, MON_DATA_ATK_IV, &saved->atkIV);
+    SetMonData(mon, MON_DATA_DEF_IV, &saved->defIV);
+    SetMonData(mon, MON_DATA_SPEED_IV, &saved->speedIV);
+    SetMonData(mon, MON_DATA_SPATK_IV, &saved->spAtkIV);
+    SetMonData(mon, MON_DATA_SPDEF_IV, &saved->spDefIV);
+    SetMonData(mon, MON_DATA_ABILITY_NUM, &saved->abilityNum);
+    SetMonData(mon, MON_DATA_POKEBALL, &saved->ball);
+    SetMonData(mon, MON_DATA_OT_GENDER, &saved->otGender);
+    SetMonData(mon, MON_DATA_LANGUAGE, &saved->language);
+    SetMonData(mon, MON_DATA_IS_SHINY, &saved->isShiny);
+    SetMonData(mon, MON_DATA_HIDDEN_NATURE, &saved->hiddenNature);
+    SetMonData(mon, MON_DATA_OT_NAME, saved->otName);
+
+    if (saved->nickname[0] != EOS)
+        SetMonData(mon, MON_DATA_NICKNAME, saved->nickname);
+
+    GiveBoxMonInitialMoveset(&mon->box);
+    CalculateMonStats(mon);
+    maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+    SetMonData(mon, MON_DATA_HP, &maxHP);
+}
+
+bool8 BossRosterPartySelectActive(void)
+{
+    return sBossRosterPartySelect;
+}
+
+static void ApplyBossRosterPartyOrder(void)
+{
+    struct Pokemon reordered[PARTY_SIZE];
+    u8 used[PARTY_SIZE] = {0};
+    u8 count = 0;
+    u8 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        ZeroMonData(&reordered[i]);
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u8 slot = gSelectedOrderFromParty[i];
+
+        if (slot == 0 || slot > PARTY_SIZE)
+            continue;
+        slot--;
+        if (used[slot])
+            continue;
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+
+        CopyMon(&reordered[count], &gParties[B_TRAINER_PLAYER][slot], sizeof(struct Pokemon));
+        used[slot] = TRUE;
+        count++;
+    }
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (used[i])
+            continue;
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        CopyMon(&reordered[count], &gParties[B_TRAINER_PLAYER][i], sizeof(struct Pokemon));
+        count++;
+    }
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        CopyMon(&gParties[B_TRAINER_PLAYER][i], &reordered[i], sizeof(struct Pokemon));
+
+    CalculatePlayerPartyCount();
+}
+
+static void Task_ValidateBossRosterParty(u8 taskId)
+{
+    u8 required = gSpecialVar_0x8005;
+
+    if (required == 0 || required > PARTY_SIZE)
+        required = 1;
+
+    if (gSelectedOrderFromParty[required - 1] == 0)
+    {
+        PlaySE(SE_FAILURE);
+        ConvertIntToDecimalStringN(gStringVar1, required, STR_CONV_MODE_LEFT_ALIGN, 1);
+        DisplayPartyMenuStdMessage(PARTY_MSG_X_MONS_ARE_NEEDED);
+        gTasks[taskId].func = Task_ContinueChoosingParty;
+        return;
+    }
+
+    ApplyBossRosterPartyOrder();
+    gSpecialVar_0x8004 = 1;
+    sBossRosterPartySelect = FALSE;
+    PlaySE(SE_SELECT);
+    Task_ClosePartyMenu(taskId);
+}
+
+void Special_ChooseBossRosterParty(void)
+{
+    sBossRosterPartySelect = TRUE;
+    gSpecialVar_0x8004 = PARTY_SIZE + 1;
+    gMain.savedCallback = CB2_ReturnToFieldContinueScriptPlayMapMusic;
+    ClearSelectedPartyOrder();
+    InitPartyMenu(PARTY_MENU_TYPE_CHOOSE_NUMBER, PARTY_LAYOUT_SINGLE, PARTY_ACTION_CHOOSE_MON, FALSE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, gMain.savedCallback);
+    gPartyMenu.task = Task_ValidateChosenParty;
+    SetMainCallback2(CB2_InitPartyMenu);
+}
+
+void Special_ChooseResetPlusParty(void)
+{
+    gSpecialVar_0x8004 = PARTY_SIZE + 1;
+    sResetPlusPartySelect = TRUE;
+    gMain.savedCallback = CB2_ReturnToFieldContinueScriptPlayMapMusic;
+    ClearSelectedPartyOrder();
+    InitPartyMenu(PARTY_MENU_TYPE_CHOOSE_NUMBER, PARTY_LAYOUT_SINGLE, PARTY_ACTION_CHOOSE_MON, FALSE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, gMain.savedCallback);
+    gPartyMenu.task = Task_ValidateChosenParty;
+    SetMainCallback2(CB2_InitPartyMenu);
+}
+
+void Special_ExecuteResetPlusRebirth(void)
+{
+    u8 i;
+    u8 partyIndex;
+    u8 cloneCount = 0;
+    struct RebirthData savedMons[PARTY_SIZE];
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (gSelectedOrderFromParty[i] == 0)
+            continue;
+
+        partyIndex = gSelectedOrderFromParty[i] - 1;
+        if (partyIndex >= PARTY_SIZE)
+            continue;
+
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][partyIndex], MON_DATA_SPECIES) != SPECIES_NONE)
+            SnapshotResetMon(&savedMons[cloneCount++], &gParties[B_TRAINER_PLAYER][partyIndex]);
+    }
+
+    if (!DepositPartyForReset())
+        return;
+
+    for (i = 0; i < cloneCount; i++)
+    {
+        CreateResetClone(&gParties[B_TRAINER_PLAYER][i], &savedMons[i]);
+        gPartiesCount[B_TRAINER_PLAYER]++;
+    }
+
+    sResetPlusPartySelect = FALSE;
+}
+
+void Special_ExecuteExpertSweep(void)
+{
+    DepositPartyForReset();
+    sResetPlusPartySelect = FALSE;
+}

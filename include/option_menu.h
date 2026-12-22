@@ -2,5 +2,7 @@
 #define GUARD_OPTION_MENU_H
 
 void CB2_InitOptionMenu(void);
+void LockDifficulty(void);
+void UnlockDifficulty(void);
 
 #endif // GUARD_OPTION_MENU_H

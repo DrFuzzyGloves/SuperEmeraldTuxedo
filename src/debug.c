@@ -3278,9 +3278,9 @@ static u32 DebugSelectionStep_GetMaxAbility(u8 taskId)
 {
     enum Species species = DebugSelection_GetData(taskId, 0);
     u32 max = 0;
-    if ((gSpeciesInfo[species].abilities[1] != gSpeciesInfo[species].abilities[0]) && (gSpeciesInfo[species].abilities[1] != ABILITY_NONE))
+    if ((GetSpeciesAbility(species, 1) != GetSpeciesAbility(species, 0)) && (GetSpeciesAbility(species, 1) != ABILITY_NONE))
         max++;
-    if (gSpeciesInfo[species].abilities[2] != ABILITY_NONE)
+    if (GetSpeciesAbility(species, 2) != ABILITY_NONE)
         max++;
     return max;
 }
@@ -3289,16 +3289,16 @@ static void DebugSelectionStep_UpdateAbility(u8 taskId, u8 digits, u32 min, u32 
 {
     enum Ability abilities[NUM_ABILITY_SLOTS];
     enum Species species = DebugSelection_GetData(taskId, 0);
-    abilities[0] = gSpeciesInfo[species].abilities[0];
+    abilities[0] = GetSpeciesAbility(species, 0);
     u32 i = 1;
-    if (gSpeciesInfo[species].abilities[1] != abilities[0] && gSpeciesInfo[species].abilities[1] != ABILITY_NONE)
+    if (GetSpeciesAbility(species, 1) != abilities[0] && GetSpeciesAbility(species, 1) != ABILITY_NONE)
     {
-        abilities[1] = gSpeciesInfo[species].abilities[1];
+        abilities[1] = GetSpeciesAbility(species, 1);
         i++;
     }
-    if (gSpeciesInfo[species].abilities[2] != ABILITY_NONE)
+    if (GetSpeciesAbility(species, 2) != ABILITY_NONE)
     {
-        abilities[i] = gSpeciesInfo[species].abilities[2];
+        abilities[i] = GetSpeciesAbility(species, 2);
     }
 
     ConvertIntToDecimalStringN(gStringVar3, gTasks[taskId].tInput, STR_CONV_MODE_LEADING_ZEROS, digits);
@@ -3313,7 +3313,7 @@ static void DebugSelectionStep_AbilityConfirm(u8 taskId)
     enum Species species = DebugSelection_GetData(taskId, 0);
     if (gTasks[taskId].tInput == 1)
     {
-        if ((gSpeciesInfo[species].abilities[1] == gSpeciesInfo[species].abilities[0]) || (gSpeciesInfo[species].abilities[1] == ABILITY_NONE))
+        if ((GetSpeciesAbility(species, 1) == GetSpeciesAbility(species, 0)) || (GetSpeciesAbility(species, 1) == ABILITY_NONE))
             gTasks[taskId].tInput++;
     }
     DebugSelectionStep_GenericInputConfirm(taskId);
@@ -4061,7 +4061,6 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_VICTORY_GYM_LEADER)       \
     X(MUS_VICTORY_LEAGUE)           \
     X(MUS_C_COMM_CENTER)            \
-    X(MUS_GSC_PEWTER)               \
     X(MUS_C_VS_LEGEND_BEAST)        \
     X(MUS_ROUTE101)                 \
     X(MUS_ROUTE110)                 \
@@ -4238,7 +4237,6 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_RG_PHOTO)                 \
     X(MUS_RG_GAME_FREAK)            \
     X(MUS_RG_CAUGHT)                \
-    X(MUS_RG_NEW_GAME_INSTRUCT)     \
     X(MUS_RG_NEW_GAME_INTRO)        \
     X(MUS_RG_NEW_GAME_EXIT)         \
     X(MUS_RG_POKE_JUMP)             \
@@ -4249,17 +4247,12 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_RG_SEVII_CAVE)            \
     X(MUS_RG_TEACHY_TV_SHOW)        \
     X(MUS_RG_SEVII_ROUTE)           \
-    X(MUS_RG_SEVII_DUNGEON)         \
-    X(MUS_RG_SEVII_123)             \
-    X(MUS_RG_SEVII_45)              \
-    X(MUS_RG_SEVII_67)              \
     X(MUS_RG_POKE_FLUTE)            \
     X(MUS_RG_VS_DEOXYS)             \
     X(MUS_RG_VS_MEWTWO)             \
     X(MUS_RG_VS_LEGEND)             \
     X(MUS_RG_ENCOUNTER_GYM_LEADER)  \
     X(MUS_RG_ENCOUNTER_DEOXYS)      \
-    X(MUS_RG_TRAINER_TOWER)         \
     X(MUS_RG_SLOW_PALLET)           \
     X(MUS_RG_TEACHY_TV_MENU)
 
@@ -4288,19 +4281,12 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(SE_BOO)                       \
     X(SE_BALL)                      \
     X(SE_CONTEST_PLACE)             \
-    X(SE_A)                         \
-    X(SE_I)                         \
-    X(SE_U)                         \
-    X(SE_E)                         \
-    X(SE_O)                         \
-    X(SE_N)                         \
     X(SE_SUCCESS)                   \
     X(SE_FAILURE)                   \
     X(SE_EXP)                       \
     X(SE_BIKE_HOP)                  \
     X(SE_SWITCH)                    \
     X(SE_CLICK)                     \
-    X(SE_FU_ZAKU)                   \
     X(SE_CONTEST_CONDITION_LOSE)    \
     X(SE_LAVARIDGE_FALL_WARP)       \
     X(SE_ICE_STAIRS)                \
@@ -4317,7 +4303,6 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(SE_TRUCK_UNLOAD)              \
     X(SE_TRUCK_DOOR)                \
     X(SE_BERRY_BLENDER)             \
-    X(SE_CARD)                      \
     X(SE_SAVE)                      \
     X(SE_BALL_BOUNCE_1)             \
     X(SE_BALL_BOUNCE_2)             \
@@ -4511,17 +4496,12 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(SE_M_STAT_DECREASE)           \
     X(SE_M_HAZE)                    \
     X(SE_M_HYPER_BEAM2)             \
-    X(SE_RG_DOOR)                   \
     X(SE_RG_CARD_FLIP)              \
     X(SE_RG_CARD_FLIPPING)          \
     X(SE_RG_CARD_OPEN)              \
     X(SE_RG_BAG_CURSOR)             \
     X(SE_RG_BAG_POCKET)             \
     X(SE_RG_BALL_CLICK)             \
-    X(SE_RG_SHOP)                   \
-    X(SE_RG_HELP_OPEN)              \
-    X(SE_RG_HELP_CLOSE)             \
-    X(SE_RG_HELP_ERROR)             \
     X(SE_RG_DEOXYS_MOVE)            \
     X(SE_RG_POKE_JUMP_SUCCESS)      \
     X(SE_RG_POKE_JUMP_FAILURE)      \

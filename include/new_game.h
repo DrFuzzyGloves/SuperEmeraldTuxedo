@@ -12,5 +12,19 @@ void CopyTrainerId(u8 *dst, u8 *src);
 void NewGameInitData(void);
 void ResetMenuAndMonGlobals(void);
 void Sav2_ClearSetDefault(void);
+void Special_MarkResetPlusRun(void);
+void Special_MarkResetStandardRun(void);
+void Special_SetResetStartHoenn(void);
+void Special_SetResetStartKanto(void);
+void Special_SetResetStartCurrentRegion(void);
+void Special_GetResetStartRegion(void);
+void Special_ClearRegionTravelLabReturn(void);
+void Special_TakeRegionTravelLabReturn(void);
+void ResetPlusInitData(void);
+void SyncDifficultyToSaveBlock(void);
+void SyncClockToSystemTime(void);
+void ApplyBattleStyleFromAiDifficulty(void);
+void GetPlayerStartRegion(void);
+void SetChosenStartRegion(u8 region);
 
 #endif // GUARD_NEW_GAME_H

@@ -1562,6 +1562,24 @@ BattleScript_EndTurnEvents::
 	endturnevents
 	end
 
+BattleScript_PlayerGainedXpThenTrainerWon::
+	printstring STRINGID_PLAYERGAINEDEXP
+	waitmessage B_WAIT_TIME_LONG
+	jumpifnoplayerlevelup BattleScript_LocalTrainerBattleWon
+	fanfare MUS_LEVEL_UP
+	printstring STRINGID_PLAYERGREWTOLV
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_LocalTrainerBattleWon
+
+BattleScript_PlayerGainedXpThenWildWon::
+	printstring STRINGID_PLAYERGAINEDEXP
+	waitmessage B_WAIT_TIME_LONG
+	jumpifnoplayerlevelup BattleScript_PayDayMoneyAndPickUpItems
+	fanfare MUS_LEVEL_UP
+	printstring STRINGID_PLAYERGREWTOLV
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_PayDayMoneyAndPickUpItems
+
 BattleScript_LocalTrainerBattleWon::
 	jumpifbattletype BATTLE_TYPE_TWO_OPPONENTS, BattleScript_LocalTwoTrainersDefeated
 	printstring STRINGID_PLAYERDEFEATEDTRAINER1

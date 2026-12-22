@@ -1640,6 +1640,21 @@
 	.4byte \jumpInstr
 	.endm
 
+	.macro jumpifnoplayerxp jumpInstr:req
+	callnative BS_JumpIfNoPlayerXpAwarded
+	.4byte \jumpInstr
+	.endm
+
+	.macro jumpifnoplayerlevelup jumpInstr:req
+	callnative BS_JumpIfNoPlayerLevelUp
+	.4byte \jumpInstr
+	.endm
+
+	.macro trycontinueaftercatch continueInstr:req
+	callnative BS_TryContinueAfterCatch
+	.4byte \continueInstr
+	.endm
+
 	.macro jumpifterrain comparison:req, terrain:req, jumpInstr:req
 	.byte B_SCR_OP_JUMPIFTERRAIN
 	.byte \comparison

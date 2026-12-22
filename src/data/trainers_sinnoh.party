@@ -8,11 +8,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HOUNDOOM
-Level: 72
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_CROBAT
-Level: 72
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_LAWRENCE_SINNOH ===
@@ -25,11 +23,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 53
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_SKUNTANK
-Level: 54
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_WYATT_SINNOH ===
@@ -42,11 +38,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 53
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_TOXICROAK
-Level: 54
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_CALVIN_3_SINNOH ===
@@ -59,7 +53,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 56
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_WING_ATTACK
 - MOVE_QUICK_ATTACK
@@ -67,7 +60,6 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_ROSERADE
-Level: 55
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_MEGA_DRAIN
 - MOVE_POISON_STING
@@ -75,7 +67,6 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_MAGICAL_LEAF
 
 SPECIES_RAPIDASH
-Level: 55
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_EMBER
 - MOVE_STOMP
@@ -83,7 +74,6 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_GROWL
 
 SPECIES_EMPOLEON
-Level: 57
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_BUBBLE_BEAM
 - MOVE_PECK
@@ -100,7 +90,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 56
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_WING_ATTACK
 - MOVE_QUICK_ATTACK
@@ -108,7 +97,6 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_FLOATZEL
-Level: 55
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_AQUA_JET
 - MOVE_QUICK_ATTACK
@@ -116,7 +104,6 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_GROWL
 
 SPECIES_ROSERADE
-Level: 55
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_MEGA_DRAIN
 - MOVE_POISON_STING
@@ -124,7 +111,6 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_MAGICAL_LEAF
 
 SPECIES_INFERNAPE
-Level: 57
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_FLAME_WHEEL
 - MOVE_MACH_PUNCH
@@ -141,7 +127,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 56
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_WING_ATTACK
 - MOVE_QUICK_ATTACK
@@ -149,7 +134,6 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_FLOATZEL
-Level: 55
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_AQUA_JET
 - MOVE_QUICK_ATTACK
@@ -157,7 +141,6 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_GROWL
 
 SPECIES_RAPIDASH
-Level: 55
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_EMBER
 - MOVE_STOMP
@@ -165,7 +148,6 @@ IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_GROWL
 
 SPECIES_TORTERRA
-Level: 57
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 - MOVE_RAZOR_LEAF
 - MOVE_BITE
@@ -182,7 +164,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_AERIAL_ACE
 - MOVE_TAKE_DOWN
@@ -190,7 +171,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_ROSERADE
-Level: 56
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_GIGA_DRAIN
 - MOVE_TOXIC_SPIKES
@@ -198,7 +178,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_GRASS_WHISTLE
 
 SPECIES_HERACROSS
-Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_BRICK_BREAK
 - MOVE_AERIAL_ACE
@@ -206,7 +185,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_HORN_ATTACK
 
 SPECIES_RAPIDASH
-Level: 56
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_FIRE_SPIN
 - MOVE_TAKE_DOWN
@@ -214,7 +192,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_TAIL_WHIP
 
 SPECIES_EMPOLEON
-Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_BUBBLE_BEAM
 - MOVE_AERIAL_ACE
@@ -231,7 +208,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_AERIAL_ACE
 - MOVE_TAKE_DOWN
@@ -239,7 +215,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_FLOATZEL
-Level: 56
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_AQUA_JET
 - MOVE_PURSUIT
@@ -247,7 +222,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_SWIFT
 
 SPECIES_HERACROSS
-Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_BRICK_BREAK
 - MOVE_AERIAL_ACE
@@ -255,7 +229,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_HORN_ATTACK
 
 SPECIES_ROSERADE
-Level: 56
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_GIGA_DRAIN
 - MOVE_TOXIC_SPIKES
@@ -263,7 +236,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_GRASS_WHISTLE
 
 SPECIES_INFERNAPE
-Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_BRICK_BREAK
 - MOVE_FLAME_WHEEL
@@ -280,7 +252,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_AERIAL_ACE
 - MOVE_TAKE_DOWN
@@ -288,7 +259,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_FLOATZEL
-Level: 56
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_AQUA_JET
 - MOVE_PURSUIT
@@ -296,7 +266,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_SWIFT
 
 SPECIES_HERACROSS
-Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_BRICK_BREAK
 - MOVE_AERIAL_ACE
@@ -304,7 +273,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_HORN_ATTACK
 
 SPECIES_RAPIDASH
-Level: 56
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_FIRE_SPIN
 - MOVE_TAKE_DOWN
@@ -312,7 +280,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_TAIL_WHIP
 
 SPECIES_TORTERRA
-Level: 57
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_RAZOR_LEAF
 - MOVE_BITE
@@ -329,7 +296,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 66
 
 === TRAINER_JOEY_SINNOH ===
 Name: Natalie
@@ -341,7 +307,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BIBAREL
-Level: 66
 
 === TRAINER_TIMMY_SINNOH ===
 Name: Logan
@@ -353,7 +318,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BURMY
-Level: 66
 
 === TRAINER_EDDIE_SINNOH ===
 Name: Sebastian
@@ -365,7 +329,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 67
 
 === TRAINER_ALLEN_SINNOH ===
 Name: Michael
@@ -377,10 +340,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_KRICKETUNE
-Level: 66
 
 SPECIES_CROBAT
-Level: 66
 
 === TRAINER_DILLON_SINNOH ===
 Name: Kaitlin
@@ -392,16 +353,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BIBAREL
-Level: 66
 
 SPECIES_ROSERADE
-Level: 66
 
 SPECIES_STARAPTOR
-Level: 66
 
 SPECIES_ALAKAZAM
-Level: 66
 
 === TRAINER_JAYLEN_SINNOH ===
 Name: Dallas
@@ -413,7 +370,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUXRAY
-Level: 67
 
 === TRAINER_TRAVIS_SINNOH ===
 Name: Madeline
@@ -425,7 +381,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLDUCK
-Level: 67
 
 === TRAINER_MARCEL_SINNOH ===
 Name: Sarah
@@ -437,7 +392,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUXRAY
-Level: 66
 
 === TRAINER_ALBERTO_SINNOH ===
 Name: Samantha
@@ -449,10 +403,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 66
 
 SPECIES_LILLIGANT_HISUI
-Level: 66
 
 === TRAINER_ED_SINNOH ===
 Name: Tyler
@@ -464,7 +416,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 67
 
 === TRAINER_DECLAN_SINNOH ===
 Name: Brandon
@@ -476,10 +427,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BEAUTIFLY
-Level: 67
 
 SPECIES_KRICKETUNE
-Level: 68
 
 === TRAINER_FREDRICK_SINNOH ===
 Name: Taylor
@@ -491,10 +440,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 67
 
 SPECIES_CHERRIM_OVERCAST
-Level: 68
 
 === TRAINER_ZANDER_SINNOH ===
 Name: Liv & Liz
@@ -506,10 +453,8 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_PACHIRISU
-Level: 68
 
 SPECIES_PACHIRISU
-Level: 68
 
 === TRAINER_SHELBY_2_SINNOH ===
 Name: Liv and Li
@@ -521,10 +466,8 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_PACHIRISU
-Level: 68
 
 SPECIES_PACHIRISU
-Level: 68
 
 === TRAINER_JULIE_SINNOH ===
 Name: Andrew
@@ -536,22 +479,16 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 67
 
 SPECIES_GYARADOS
-Level: 67
 
 SPECIES_GYARADOS
-Level: 68
 
 SPECIES_GYARADOS
-Level: 68
 
 SPECIES_GYARADOS
-Level: 68
 
 SPECIES_GYARADOS
-Level: 68
 
 === TRAINER_PATRICIA_SINNOH ===
 Name: Joseph
@@ -563,10 +500,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SEAKING
-Level: 68
 
 SPECIES_OVERQWIL
-Level: 68
 
 === TRAINER_SAMUEL_SINNOH ===
 Name: Zachary
@@ -578,13 +513,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 68
 
 SPECIES_SEAKING
-Level: 68
 
 SPECIES_GYARADOS
-Level: 68
 
 === TRAINER_LEAH_SINNOH ===
 Name: Daniel
@@ -596,13 +528,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 67
 
 SPECIES_GOLEM
-Level: 68
 
 SPECIES_GOLEM
-Level: 68
 
 === TRAINER_FELIX_SINNOH ===
 Name: Elizabeth
@@ -614,10 +543,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 68
 
 SPECIES_LILLIGANT_HISUI
-Level: 68
 
 === TRAINER_VIOLET_SINNOH ===
 Name: Jacob
@@ -629,7 +556,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAPIDASH
-Level: 68
 
 === TRAINER_CHIP_SINNOH ===
 Name: Siena
@@ -641,10 +567,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BIBAREL
-Level: 68
 
 SPECIES_PACHIRISU
-Level: 68
 
 === TRAINER_FOSTER_SINNOH ===
 Name: Nicholas
@@ -656,10 +580,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STEELIX
-Level: 68
 
 SPECIES_ARCANINE_HISUI
-Level: 68
 
 === TRAINER_AUSTINA_SINNOH ===
 Name: Kelsey
@@ -671,10 +593,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 68
 
 SPECIES_LILLIGANT_HISUI
-Level: 68
 
 === TRAINER_GWEN_SINNOH ===
 Name: Karina
@@ -686,7 +606,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_EMPOLEON
-Level: 68
 
 === TRAINER_SIMON_SINNOH ===
 Name: Zackary
@@ -698,7 +617,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AMBIPOM
-Level: 68
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_1_SINNOH ===
 Name: Axel
@@ -710,7 +628,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAICHU
-Level: 69
 
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_1_SINNOH ===
 Name: Megan
@@ -722,7 +639,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 69
 
 === TRAINER_ISABELLA_SINNOH ===
 Name: James
@@ -734,7 +650,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAPIDASH
-Level: 69
 
 === TRAINER_JONATHAN_SINNOH ===
 Name: Nicole
@@ -746,13 +661,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 68
 
 SPECIES_STARAPTOR
-Level: 69
 
 SPECIES_STARAPTOR
-Level: 69
 
 === TRAINER_GRUNT_WEATHER_INST_1_SINNOH ===
 Name: John
@@ -764,10 +676,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 69
 
 SPECIES_STARAPTOR
-Level: 69
 
 === TRAINER_GRUNT_MUSEUM_1_SINNOH ===
 Name: Kayla
@@ -779,7 +689,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAICHU
-Level: 69
 
 === TRAINER_GRUNT_SPACE_CENTER_1_SINNOH ===
 Name: Ryan
@@ -791,7 +700,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUXRAY
-Level: 69
 
 === TRAINER_GRUNT_MT_PYRE_1_SINNOH ===
 Name: Rachel
@@ -803,10 +711,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAPIDASH
-Level: 69
 
 SPECIES_LUXRAY
-Level: 69
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_6_SINNOH ===
 Name: Theodore
@@ -818,10 +724,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STEELIX
-Level: 69
 
 SPECIES_STEELIX
-Level: 69
 
 === TRAINER_MATT_SINNOH ===
 Name: Anthony
@@ -833,7 +737,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_INFERNAPE
-Level: 70
 
 === TRAINER_SHELLY_WEATHER_INSTITUTE_SINNOH ===
 Name: Lauren
@@ -845,7 +748,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PACHIRISU
-Level: 70
 - MOVE_SPARK
 - MOVE_QUICK_ATTACK
 - MOVE_CHARM
@@ -860,13 +762,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_FLOATZEL
-Level: 69
 
 SPECIES_LUXRAY
-Level: 69
 
 SPECIES_GLISCOR
-Level: 69
 
 === TRAINER_ARCHIE_SINNOH ===
 Name: Justin
@@ -878,10 +777,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 69
 
 SPECIES_PROBOPASS
-Level: 69
 
 === TRAINER_VINCENT_SINNOH ===
 Name: Kevin
@@ -893,16 +790,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 68
 
 SPECIES_GOLEM
-Level: 68
 
 SPECIES_STEELIX
-Level: 69
 
 SPECIES_GOLEM
-Level: 69
 
 === TRAINER_LEROY_SINNOH ===
 Name: Helen
@@ -914,10 +807,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 69
 
 SPECIES_MEDICHAM
-Level: 69
 
 === TRAINER_EDGAR_SINNOH ===
 Name: Robert
@@ -929,10 +820,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PROBOPASS
-Level: 70
 
 SPECIES_KLEAVOR
-Level: 70
 
 === TRAINER_ALBERT_SINNOH ===
 Name: Alexander
@@ -944,10 +833,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 73
 
 SPECIES_PROBOPASS
-Level: 74
 
 === TRAINER_KINDRA_SINNOH ===
 Name: Jonathan
@@ -959,10 +846,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STEELIX
-Level: 70
 
 SPECIES_URSALUNA
-Level: 70
 
 === TRAINER_TAMMY_SINNOH ===
 Name: Kyle
@@ -974,10 +859,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 70
 
 SPECIES_SNEASLER
-Level: 70
 
 === TRAINER_TASHA_SINNOH ===
 Name: Cody
@@ -989,10 +872,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WHISCASH
-Level: 72
 
 SPECIES_GYARADOS
-Level: 72
 
 === TRAINER_NAOMI_SINNOH ===
 Name: Hannah
@@ -1004,10 +885,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 69
 
 SPECIES_VESPIQUEN
-Level: 70
 
 === TRAINER_MELISSA_SINNOH ===
 Name: William
@@ -1019,10 +898,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MR_MIME
-Level: 69
 
 SPECIES_SUDOWOODO
-Level: 69
 
 === TRAINER_SHEILA_SINNOH ===
 Name: Albert
@@ -1034,16 +911,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 69
 
 SPECIES_SUDOWOODO
-Level: 69
 
 SPECIES_RAICHU
-Level: 69
 
 SPECIES_JOLTEON
-Level: 69
 
 === TRAINER_SHIRLEY_SINNOH ===
 Name: Jennifer
@@ -1055,16 +928,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 69
 
 SPECIES_MR_MIME
-Level: 69
 
 SPECIES_CLEFABLE
-Level: 69
 
 SPECIES_JOLTEON
-Level: 69
 
 === TRAINER_MOLLIE_SINNOH ===
 Name: Shelley
@@ -1076,7 +945,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAPIDASH
-Level: 70
 
 === TRAINER_GARRET_SINNOH ===
 Name: Richard
@@ -1088,7 +956,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUXRAY
-Level: 70
 
 === TRAINER_MARK_SINNOH ===
 Name: Raul
@@ -1100,7 +967,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 70
 
 === TRAINER_GRUNT_MT_CHIMNEY_1_SINNOH ===
 Name: Danielle
@@ -1112,7 +978,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAICHU
-Level: 70
 
 === TRAINER_LUIS_SINNOH ===
 Name: Emma & Lil
@@ -1124,10 +989,8 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_SUDOWOODO
-Level: 70
 
 SPECIES_MR_MIME
-Level: 70
 
 === TRAINER_DOMINIK_SINNOH ===
 Name: Ty & Sue
@@ -1139,14 +1002,12 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_LOPUNNY
-Level: 70
 - MOVE_FORESIGHT
 - MOVE_JUMP_KICK
 - MOVE_QUICK_ATTACK
 - MOVE_DEFENSE_CURL
 
 SPECIES_FLOATZEL
-Level: 70
 - MOVE_AQUA_JET
 - MOVE_SWIFT
 - MOVE_PURSUIT
@@ -1162,21 +1023,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SCIZOR
-Level: 72
 - MOVE_SLASH
 - MOVE_WING_ATTACK
 - MOVE_PURSUIT
 - MOVE_QUICK_ATTACK
 
 SPECIES_PROBOPASS
-Level: 72
 - MOVE_THUNDER_WAVE
 - MOVE_ROCK_SLIDE
 - MOVE_MAGNET_BOMB
 - MOVE_IRON_DEFENSE
 
 SPECIES_LUXRAY
-Level: 72
 - MOVE_THUNDERBOLT
 - MOVE_CRUNCH
 - MOVE_SWAGGER
@@ -1192,21 +1050,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AMBIPOM
-Level: 72
 - MOVE_SWIFT
 - MOVE_WATER_PULSE
 - MOVE_SHOCK_WAVE
 - MOVE_AERIAL_ACE
 
 SPECIES_FARIGIRAF
-Level: 72
 - MOVE_DOUBLE_HIT
 - MOVE_PSYBEAM
 - MOVE_ASSURANCE
 - MOVE_LIGHT_SCREEN
 
 SPECIES_TORTERRA
-Level: 72
 - MOVE_MEGA_DRAIN
 - MOVE_BITE
 - MOVE_CURSE
@@ -1221,16 +1076,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 72
 
 SPECIES_DRAPION
-Level: 72
 
 SPECIES_SKUNTANK
-Level: 72
 
 SPECIES_CROBAT
-Level: 72
 
 === TRAINER_MATTHEW_SINNOH ===
 Name: Nathan
@@ -1242,10 +1093,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKUNTANK
-Level: 72
 
 SPECIES_CROBAT
-Level: 72
 
 === TRAINER_DAVID_SINNOH ===
 Name: Davido
@@ -1257,10 +1106,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MOTHIM
-Level: 72
 
 SPECIES_ZOROARK_HISUI
-Level: 72
 
 === TRAINER_SPENCER_SINNOH ===
 Name: Patrick
@@ -1272,10 +1119,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GARCHOMP
-Level: 72
 
 SPECIES_GOODRA_HISUI
-Level: 72
 
 === TRAINER_ROLAND_SINNOH ===
 Name: Brianna
@@ -1287,10 +1132,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NOCTOWL
-Level: 72
 
 SPECIES_NOCTOWL
-Level: 72
 
 === TRAINER_NOLEN_SINNOH ===
 Name: Zac & Jen
@@ -1302,10 +1145,8 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 73
 
 SPECIES_RAICHU
-Level: 73
 
 === TRAINER_STAN_SINNOH ===
 Name: Brian
@@ -1317,20 +1158,17 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TYPHLOSION_HISUI
-Level: 72
 - MOVE_INFERNAL_PARADE
 - MOVE_FLAMETHROWER
 - MOVE_SHADOW_BALL
 - MOVE_FOCUS_BLAST
 
 SPECIES_RAPIDASH
-Level: 72
 - MOVE_FIRE_SPIN
 - MOVE_STOMP
 - MOVE_TAKE_DOWN
 
 SPECIES_FLOATZEL
-Level: 72
 - MOVE_AQUA_JET
 - MOVE_WHIRLPOOL
 - MOVE_PURSUIT
@@ -1346,7 +1184,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 72
 
 === TRAINER_DEAN_SINNOH ===
 Name: Fabian
@@ -1358,10 +1195,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 72
 
 SPECIES_TOXICROAK
-Level: 72
 
 === TRAINER_RODNEY_SINNOH ===
 Name: Brennan
@@ -1373,10 +1208,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 72
 
 SPECIES_DRAPION
-Level: 72
 
 === TRAINER_RICHARD_SINNOH ===
 Name: Teri & Tia
@@ -1388,10 +1221,8 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_RAICHU
-Level: 70
 
 SPECIES_CLEFABLE
-Level: 70
 
 === TRAINER_HERMAN_SINNOH ===
 Name: Bruce
@@ -1403,10 +1234,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKUNTANK
-Level: 72
 
 SPECIES_SNEASLER
-Level: 72
 
 === TRAINER_SANTIAGO_SINNOH ===
 Name: Wyatt
@@ -1418,7 +1247,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAICHU
-Level: 70
 
 === TRAINER_GILBERT_SINNOH ===
 Name: Kahlil
@@ -1430,10 +1258,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ELECTIVIRE
-Level: 70
 
 SPECIES_BLISSEY
-Level: 70
 
 === TRAINER_FRANKLIN_SINNOH ===
 Name: Amber
@@ -1445,10 +1271,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGMORTAR
-Level: 70
 
 SPECIES_TOGEKISS
-Level: 70
 
 === TRAINER_KEVIN_SINNOH ===
 Name: Ava & Matt
@@ -1460,10 +1284,8 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_RAPIDASH
-Level: 70
 
 SPECIES_RAPIDASH
-Level: 70
 
 === TRAINER_JACK_SINNOH ===
 Name: Marco
@@ -1475,7 +1297,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAPIDASH
-Level: 70
 
 === TRAINER_DUDLEY_SINNOH ===
 Name: Katherine
@@ -1487,10 +1308,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NOCTOWL
-Level: 72
 
 SPECIES_BRAVIARY_HISUI
-Level: 72
 
 === TRAINER_CHAD_SINNOH ===
 Name: Nick
@@ -1502,10 +1321,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DRAPION
-Level: 72
 
 SPECIES_TOXICROAK
-Level: 72
 
 === TRAINER_HITOSHI_SINNOH ===
 Name: Sean
@@ -1517,13 +1334,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 72
 
 SPECIES_MEDICHAM
-Level: 72
 
 SPECIES_MACHAMP
-Level: 72
 
 === TRAINER_KIYO_SINNOH ===
 Name: Harry
@@ -1535,13 +1349,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BRONZONG
-Level: 71
 
 SPECIES_BRONZONG
-Level: 72
 
 SPECIES_BRONZONG
-Level: 72
 
 === TRAINER_KOICHI_SINNOH ===
 Name: Alexandra
@@ -1553,10 +1364,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 68
 
 SPECIES_NOCTOWL
-Level: 68
 
 === TRAINER_YUJI_SINNOH ===
 Name: Louis
@@ -1568,10 +1377,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 68
 
 SPECIES_STEELIX
-Level: 69
 
 === TRAINER_DAISUKE_SINNOH ===
 Name: Zach
@@ -1583,13 +1390,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 68
 
 SPECIES_CROBAT
-Level: 68
 
 SPECIES_CROBAT
-Level: 68
 
 === TRAINER_ATSUSHI_SINNOH ===
 Name: Jason
@@ -1601,7 +1405,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_EMPOLEON
-Level: 71
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_7_SINNOH ===
 Name: Melissa
@@ -1613,7 +1416,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CHERRIM_OVERCAST
-Level: 71
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_8_SINNOH ===
 Name: Jeremy
@@ -1625,7 +1427,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CHATOT
-Level: 71
 
 === TRAINER_DREW_SINNOH ===
 Name: Reina
@@ -1637,7 +1438,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 71
 
 === TRAINER_BEAU_SINNOH ===
 Name: Bobby
@@ -1649,10 +1449,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NOCTOWL
-Level: 70
 
 SPECIES_MACHAMP
-Level: 71
 
 === TRAINER_LARRY_SINNOH ===
 Name: Alex
@@ -1664,10 +1462,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NOCTOWL
-Level: 71
 
 SPECIES_MACHAMP
-Level: 71
 
 === TRAINER_SHANE_SINNOH ===
 Name: Dylan
@@ -1679,10 +1475,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NOCTOWL
-Level: 71
 
 SPECIES_MACHAMP
-Level: 70
 
 === TRAINER_JUSTIN_SINNOH ===
 Name: Caleb
@@ -1694,10 +1488,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NOCTOWL
-Level: 70
 
 SPECIES_MACHAMP
-Level: 71
 
 === TRAINER_BRENT_SINNOH ===
 Name: Juan
@@ -1709,10 +1501,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 72
 
 SPECIES_OVERQWIL
-Level: 72
 
 === TRAINER_DONALD_SINNOH ===
 Name: Josh
@@ -1724,13 +1514,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SEAKING
-Level: 71
 
 SPECIES_SEAKING
-Level: 71
 
 SPECIES_BASCULEGION_M
-Level: 71
 
 === TRAINER_TAYLOR_SINNOH ===
 Name: Travis
@@ -1742,16 +1529,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WHISCASH
-Level: 70
 
 SPECIES_WHISCASH
-Level: 71
 
 SPECIES_GYARADOS
-Level: 71
 
 SPECIES_WHISCASH
-Level: 71
 
 === TRAINER_DEREK_SINNOH ===
 Name: Taylor
@@ -1763,13 +1546,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CARNIVINE
-Level: 71
 
 SPECIES_LUXRAY
-Level: 72
 
 SPECIES_URSALUNA
-Level: 72
 
 === TRAINER_EDWARD_SINNOH ===
 Name: Allison
@@ -1781,13 +1561,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AZUMARILL
-Level: 72
 
 SPECIES_LEAFEON
-Level: 72
 
 SPECIES_DECIDUEYE_HISUI
-Level: 72
 
 === TRAINER_WILLIAM_SINNOH ===
 Name: Jeffrey
@@ -1799,10 +1576,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_INFERNAPE
-Level: 72
 
 SPECIES_WYRDEER
-Level: 72
 
 === TRAINER_JOSHUA_SINNOH ===
 Name: Danny
@@ -1814,10 +1589,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NOCTOWL
-Level: 71
 
 SPECIES_MACHAMP
-Level: 71
 
 === TRAINER_JACLYN_SINNOH ===
 Name: Stefano
@@ -1829,7 +1602,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ALAKAZAM
-Level: 72
 - MOVE_PSYBEAM
 - MOVE_DISABLE
 - MOVE_KINESIS
@@ -1845,10 +1617,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_UMBREON
-Level: 71
 
 SPECIES_ESPEON
-Level: 71
 
 === TRAINER_ALEXIS_SINNOH ===
 Name: Shaun
@@ -1860,12 +1630,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGNEZONE
-Level: 72
 - MOVE_SPARK
 - MOVE_MAGNET_BOMB
 
 SPECIES_ALAKAZAM
-Level: 71
 - MOVE_PSYBEAM
 - MOVE_DISABLE
 - MOVE_KINESIS
@@ -1881,10 +1649,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SEAKING
-Level: 71
 
 SPECIES_BIBAREL
-Level: 71
 
 === TRAINER_THOMAS_SINNOH ===
 Name: Sabrina
@@ -1896,10 +1662,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_QUAGSIRE
-Level: 71
 
 SPECIES_QUAGSIRE
-Level: 71
 
 === TRAINER_PAUL_SINNOH ===
 Name: Sheltin
@@ -1911,13 +1675,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 72
 
 SPECIES_GYARADOS
-Level: 72
 
 SPECIES_GYARADOS
-Level: 72
 
 === TRAINER_GEORGIA_SINNOH ===
 Name: Evan
@@ -1929,10 +1690,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLDUCK
-Level: 72
 
 SPECIES_GOLDUCK
-Level: 72
 
 === TRAINER_KATE_AND_JOY_SINNOH ===
 Name: Mary
@@ -1944,10 +1703,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUMINEON
-Level: 72
 
 SPECIES_PELIPPER
-Level: 72
 
 === TRAINER_VICTOR_SINNOH ===
 Name: Haley
@@ -1959,10 +1716,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLDUCK
-Level: 72
 
 SPECIES_AZUMARILL
-Level: 72
 
 === TRAINER_COLTON_SINNOH ===
 Name: Jared
@@ -1974,13 +1729,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SHELLOS
-Level: 71
 
 SPECIES_SHELLOS
-Level: 71
 
 SPECIES_SHELLOS
-Level: 71
 
 === TRAINER_VICTORIA_SINNOH ===
 Name: Chelsea
@@ -1992,7 +1744,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AZUMARILL
-Level: 71
 
 === TRAINER_VANESSA_SINNOH ===
 Name: Cyndy
@@ -2004,7 +1755,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PURUGLY
-Level: 72
 
 === TRAINER_VICKY_SINNOH ===
 Name: Kenneth
@@ -2016,13 +1766,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_OCTILLERY
-Level: 71
 
 SPECIES_OCTILLERY
-Level: 71
 
 SPECIES_GYARADOS
-Level: 71
 
 === TRAINER_QUINCY_SINNOH ===
 Name: Paul
@@ -2034,13 +1781,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TENTACRUEL
-Level: 72
 
 SPECIES_PELIPPER
-Level: 72
 
 SPECIES_MACHAMP
-Level: 72
 
 === TRAINER_KATELYNN_SINNOH ===
 Name: Carlos
@@ -2052,7 +1796,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SEAKING
-Level: 72
 - MOVE_HORN_DRILL
 - MOVE_FLAIL
 
@@ -2066,13 +1809,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_JOLTEON
-Level: 70
 
 SPECIES_VAPOREON
-Level: 70
 
 SPECIES_FLAREON
-Level: 70
 
 === TRAINER_IVAN_SINNOH ===
 Name: Brady
@@ -2084,22 +1824,16 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DRAPION
-Level: 69
 
 SPECIES_TANGROWTH
-Level: 69
 
 SPECIES_YANMEGA
-Level: 69
 
 SPECIES_CARNIVINE
-Level: 69
 
 SPECIES_TOXICROAK
-Level: 69
 
 SPECIES_TROPIUS
-Level: 69
 
 === TRAINER_CLAUDE_SINNOH ===
 Name: Bryan
@@ -2111,10 +1845,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BRONZONG
-Level: 70
 
 SPECIES_RAMPARDOS
-Level: 71
 
 === TRAINER_NED_SINNOH ===
 Name: Ronald
@@ -2126,10 +1858,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BASTIODON
-Level: 71
 
 SPECIES_ELECTRODE_HISUI
-Level: 71
 
 === TRAINER_DALE_SINNOH ===
 Name: Jamal
@@ -2141,7 +1871,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PORYGON_Z
-Level: 71
 
 === TRAINER_NOLAN_SINNOH ===
 Name: Devon
@@ -2153,13 +1882,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WORMADAM
-Level: 70
 
 SPECIES_WORMADAM
-Level: 70
 
 SPECIES_WORMADAM
-Level: 70
 
 === TRAINER_BARNY_SINNOH ===
 Name: Mitchell
@@ -2171,10 +1897,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DUSKNOIR
-Level: 71
 
 SPECIES_ALAKAZAM
-Level: 71
 
 === TRAINER_WADE_SINNOH ===
 Name: Abigail
@@ -2186,13 +1910,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CHIMECHO
-Level: 70
 
 SPECIES_DRIFBLIM
-Level: 71
 
 SPECIES_GARDEVOIR
-Level: 71
 
 === TRAINER_CARTER_SINNOH ===
 Name: Derek
@@ -2204,7 +1925,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 71
 
 === TRAINER_RONALD_SINNOH ===
 Name: Gregory
@@ -2216,13 +1936,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 70
 
 SPECIES_MACHAMP
-Level: 70
 
 SPECIES_MACHAMP
-Level: 70
 
 === TRAINER_JACOB_SINNOH ===
 Name: Nathaniel
@@ -2234,13 +1951,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 69
 
 SPECIES_MEDICHAM
-Level: 70
 
 SPECIES_MACHAMP
-Level: 70
 
 === TRAINER_ANTHONY_SINNOH ===
 Name: Scott
@@ -2252,7 +1966,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 71
 
 === TRAINER_JASMINE_SINNOH ===
 Name: Calvin
@@ -2264,10 +1977,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BRONZONG
-Level: 70
 
 SPECIES_BASTIODON
-Level: 70
 
 === TRAINER_CAMDEN_SINNOH ===
 Name: Dennis
@@ -2279,21 +1990,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GLISCOR
-Level: 70
 - MOVE_SCREECH
 - MOVE_FAINT_ATTACK
 - MOVE_QUICK_ATTACK
 - MOVE_POISON_STING
 
 SPECIES_FLOATZEL
-Level: 70
 - MOVE_AQUA_JET
 - MOVE_SWIFT
 - MOVE_PURSUIT
 - MOVE_QUICK_ATTACK
 
 SPECIES_DRIFBLIM
-Level: 71
 - MOVE_SWALLOW
 - MOVE_GUST
 - MOVE_STOCKPILE
@@ -2309,20 +2017,17 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 70
 - MOVE_TOXIC_SPIKES
 - MOVE_GIGA_DRAIN
 - MOVE_LEECH_SEED
 
 SPECIES_GARDEVOIR
-Level: 70
 - MOVE_PSYCHIC
 - MOVE_MAGICAL_LEAF
 - MOVE_CALM_MIND
 - MOVE_DOUBLE_TEAM
 
 SPECIES_LICKILICKY
-Level: 71
 - MOVE_SUPERSONIC
 - MOVE_STOMP
 - MOVE_ROLLOUT
@@ -2338,10 +2043,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUXRAY
-Level: 70
 
 SPECIES_LUXRAY
-Level: 70
 
 === TRAINER_ISOBEL_SINNOH ===
 Name: Blake
@@ -2353,14 +2056,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AMBIPOM
-Level: 73
 - MOVE_DOUBLE_HIT
 - MOVE_U_TURN
 - MOVE_SAND_ATTACK
 - MOVE_SCREECH
 
 SPECIES_PORYGON_Z
-Level: 74
 - MOVE_PSYBEAM
 - MOVE_SIGNAL_BEAM
 - MOVE_CONVERSION_2
@@ -2376,14 +2077,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TROPIUS
-Level: 74
 - MOVE_AIR_SLASH
 - MOVE_BODY_SLAM
 - MOVE_MAGICAL_LEAF
 - MOVE_SWEET_SCENT
 
 SPECIES_DECIDUEYE_HISUI
-Level: 74
 - MOVE_TRIPLE_ARROWS
 - MOVE_LEAF_BLADE
 - MOVE_BRAVE_BIRD
@@ -2399,10 +2098,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 74
 
 SPECIES_SNEASLER
-Level: 74
 
 === TRAINER_ALLISON_SINNOH ===
 Name: Bradley
@@ -2414,13 +2111,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GLALIE
-Level: 73
 
 SPECIES_MAMOSWINE
-Level: 73
 
 SPECIES_ABOMASNOW
-Level: 73
 
 === TRAINER_AARON_SINNOH ===
 Name: Garrett
@@ -2432,21 +2126,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MR_MIME
-Level: 73
 - MOVE_PSYBEAM
 - MOVE_MIMIC
 - MOVE_REFLECT
 - MOVE_LIGHT_SCREEN
 
 SPECIES_DUSKNOIR
-Level: 73
 - MOVE_WILL_O_WISP
 - MOVE_SHADOW_PUNCH
 - MOVE_PURSUIT
 - MOVE_CONFUSE_RAY
 
 SPECIES_SCIZOR
-Level: 73
 - MOVE_SLASH
 - MOVE_X_SCISSOR
 - MOVE_QUICK_ATTACK
@@ -2462,21 +2153,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLDUCK
-Level: 73
 - MOVE_WATER_PULSE
 - MOVE_CONFUSION
 - MOVE_DISABLE
 - MOVE_SCREECH
 
 SPECIES_RAPIDASH
-Level: 73
 - MOVE_FIRE_BLAST
 - MOVE_TAKE_DOWN
 - MOVE_FURY_ATTACK
 - MOVE_WILL_O_WISP
 
 SPECIES_SUDOWOODO
-Level: 73
 - MOVE_ROCK_SLIDE
 - MOVE_LOW_KICK
 - MOVE_FLAIL
@@ -2492,13 +2180,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAMOSWINE
-Level: 73
 
 SPECIES_ABOMASNOW
-Level: 73
 
 SPECIES_AVALUGG_HISUI
-Level: 73
 
 === TRAINER_PHIL_SINNOH ===
 Name: Edward
@@ -2510,7 +2195,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WEAVILE
-Level: 73
 
 === TRAINER_PRESLEY_SINNOH ===
 Name: Andrea
@@ -2522,10 +2206,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ABOMASNOW
-Level: 73
 
 SPECIES_AVALUGG_HISUI
-Level: 73
 
 === TRAINER_COLIN_SINNOH ===
 Name: Shawn
@@ -2537,13 +2219,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ABOMASNOW
-Level: 72
 
 SPECIES_ABOMASNOW
-Level: 73
 
 SPECIES_ABOMASNOW
-Level: 73
 
 === TRAINER_BENNY_SINNOH ===
 Name: Lexie
@@ -2555,10 +2234,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAMOSWINE
-Level: 73
 
 SPECIES_GLACEON
-Level: 73
 
 === TRAINER_CHESTER_SINNOH ===
 Name: Bjorn
@@ -2570,10 +2247,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAMOSWINE
-Level: 73
 
 SPECIES_WEAVILE
-Level: 73
 
 === TRAINER_ALEX_SINNOH ===
 Name: Madison
@@ -2585,10 +2260,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GLALIE
-Level: 73
 
 SPECIES_ZOROARK_HISUI
-Level: 73
 
 === TRAINER_BECK_SINNOH ===
 Name: Matthew
@@ -2600,10 +2273,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 73
 
 SPECIES_ZOROARK_HISUI
-Level: 73
 
 === TRAINER_YASU_SINNOH ===
 Name: Ethan
@@ -2615,10 +2286,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DRAPION
-Level: 73
 
 SPECIES_CROBAT
-Level: 73
 
 === TRAINER_TAKASHI_SINNOH ===
 Name: Luke
@@ -2630,13 +2299,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 73
 
 SPECIES_LUCARIO
-Level: 73
 
 SPECIES_MACHAMP
-Level: 73
 
 === TRAINER_DIANNE_SINNOH ===
 Name: Dalton
@@ -2648,14 +2314,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ELECTIVIRE
-Level: 74
 - MOVE_THUNDERBOLT
 - MOVE_SWIFT
 - MOVE_QUICK_ATTACK
 - MOVE_THUNDER_WAVE
 
 SPECIES_MAGMORTAR
-Level: 74
 - MOVE_FLAMETHROWER
 - MOVE_FAINT_ATTACK
 - MOVE_SMOG
@@ -2671,21 +2335,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GARDEVOIR
-Level: 73
 - MOVE_FUTURE_SIGHT
 - MOVE_PSYCHIC
 - MOVE_MAGICAL_LEAF
 - MOVE_LUCKY_CHANT
 
 SPECIES_SEAKING
-Level: 73
 - MOVE_WATERFALL
 - MOVE_POISON_JAB
 - MOVE_SUPERSONIC
 - MOVE_AQUA_RING
 
 SPECIES_LOPUNNY
-Level: 73
 - MOVE_DIZZY_PUNCH
 - MOVE_QUICK_ATTACK
 - MOVE_JUMP_KICK
@@ -2701,10 +2362,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_KRICKETUNE
-Level: 72
 
 SPECIES_MAGNEZONE
-Level: 72
 
 === TRAINER_CORA_SINNOH ===
 Name: Skyler
@@ -2716,10 +2375,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MANTINE
-Level: 72
 
 SPECIES_MACHAMP
-Level: 72
 
 === TRAINER_PAULA_SINNOH ===
 Name: Miguel
@@ -2731,10 +2388,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 72
 
 SPECIES_GYARADOS
-Level: 72
 
 === TRAINER_CLARISSA_SINNOH ===
 Name: Luc
@@ -2746,19 +2401,14 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_OCTILLERY
-Level: 72
 
 SPECIES_OCTILLERY
-Level: 72
 
 SPECIES_OCTILLERY
-Level: 72
 
 SPECIES_GYARADOS
-Level: 72
 
 SPECIES_OCTILLERY
-Level: 72
 
 === TRAINER_ANGELICA_SINNOH ===
 Name: Trenton
@@ -2770,10 +2420,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SHELLOS
-Level: 72
 
 SPECIES_SHELLOS
-Level: 72
 
 === TRAINER_BEVERLY_SINNOH ===
 Name: Mariel
@@ -2785,10 +2433,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AZUMARILL
-Level: 72
 
 SPECIES_AZUMARILL
-Level: 72
 
 === TRAINER_IMANI_SINNOH ===
 Name: Erik
@@ -2800,7 +2446,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TENTACRUEL
-Level: 72
 
 === TRAINER_KYLA_SINNOH ===
 Name: Vincent
@@ -2812,10 +2457,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PELIPPER
-Level: 72
 
 SPECIES_GASTRODON
-Level: 72
 
 === TRAINER_DENISE_SINNOH ===
 Name: Jessica
@@ -2827,16 +2470,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SEAKING
-Level: 72
 
 SPECIES_SEAKING
-Level: 72
 
 SPECIES_SEAKING
-Level: 72
 
 SPECIES_SEAKING
-Level: 72
 
 === TRAINER_BETH_SINNOH ===
 Name: Erica
@@ -2848,7 +2487,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUMINEON
-Level: 72
 
 === TRAINER_TARA_SINNOH ===
 Name: Adrian
@@ -2860,13 +2498,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_OCTILLERY
-Level: 72
 
 SPECIES_TENTACRUEL
-Level: 72
 
 SPECIES_OCTILLERY
-Level: 72
 
 === TRAINER_MISSY_SINNOH ===
 Name: Katelyn
@@ -2878,21 +2513,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_FLOATZEL
-Level: 72
 - MOVE_AQUA_JET
 - MOVE_SONIC_BOOM
 - MOVE_QUICK_ATTACK
 - MOVE_ATTRACT
 
 SPECIES_MEDICHAM
-Level: 72
 - MOVE_CONFUSION
 - MOVE_BRICK_BREAK
 - MOVE_MEDITATE
 - MOVE_LIGHT_SCREEN
 
 SPECIES_SEAKING
-Level: 72
 - MOVE_WATER_PULSE
 - MOVE_HORN_ATTACK
 - MOVE_AQUA_RING
@@ -2908,7 +2540,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_FLOATZEL
-Level: 72
 
 === TRAINER_GRACE_SINNOH ===
 Name: Dillon
@@ -2920,10 +2551,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_OCTILLERY
-Level: 72
 
 SPECIES_FLOATZEL
-Level: 72
 
 === TRAINER_TANYA_SINNOH ===
 Name: Vanessa
@@ -2935,7 +2564,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLDUCK
-Level: 72
 
 === TRAINER_SHARON_SINNOH ===
 Name: Cory
@@ -2947,13 +2575,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_OVERQWIL
-Level: 72
 
 SPECIES_LUMINEON
-Level: 72
 
 SPECIES_LUMINEON
-Level: 72
 
 === TRAINER_NIKKI_SINNOH ===
 Name: Ivan
@@ -2965,7 +2590,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOGEKISS
-Level: 72
 
 === TRAINER_BRENDA_SINNOH ===
 Name: Jake
@@ -2977,14 +2601,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 72
 - MOVE_TAKE_DOWN
 - MOVE_AERIAL_ACE
 - MOVE_ENDEAVOR
 - MOVE_QUICK_ATTACK
 
 SPECIES_FARIGIRAF
-Level: 73
 - MOVE_DOUBLE_HIT
 - MOVE_PSYCHIC
 
@@ -2998,19 +2620,16 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CHERRIM
-Level: 72
 - MOVE_PETAL_DANCE
 - MOVE_MAGICAL_LEAF
 - MOVE_LEECH_SEED
 
 SPECIES_AZUMARILL
-Level: 72
 - MOVE_DOUBLE_EDGE
 - MOVE_BUBBLE_BEAM
 - MOVE_AQUA_RING
 
 SPECIES_LOPUNNY
-Level: 72
 - MOVE_JUMP_KICK
 - MOVE_QUICK_ATTACK
 - MOVE_CHARM
@@ -3025,13 +2644,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 75
 
 SPECIES_LUMINEON
-Level: 74
 
 SPECIES_MILOTIC
-Level: 74
 
 === TRAINER_KARA_SINNOH ===
 Name: Alec
@@ -3043,13 +2659,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 74
 
 SPECIES_GYARADOS
-Level: 75
 
 SPECIES_BASCULEGION_F
-Level: 75
 
 === TRAINER_DANA_SINNOH ===
 Name: George
@@ -3061,16 +2674,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 74
 
 SPECIES_LUMINEON
-Level: 74
 
 SPECIES_OCTILLERY
-Level: 74
 
 SPECIES_GYARADOS
-Level: 74
 
 === TRAINER_SIENNA_SINNOH ===
 Name: Cole
@@ -3082,13 +2691,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 75
 
 SPECIES_OCTILLERY
-Level: 74
 
 SPECIES_GYARADOS
-Level: 75
 
 === TRAINER_DEBRA_SINNOH ===
 Name: Nicola
@@ -3100,7 +2706,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LOPUNNY
-Level: 75
 
 === TRAINER_LINDA_SINNOH ===
 Name: Conner
@@ -3112,7 +2717,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_OCTILLERY
-Level: 75
 
 === TRAINER_KAYLEE_SINNOH ===
 Name: Trey
@@ -3124,7 +2728,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUXRAY
-Level: 75
 
 === TRAINER_LAUREL_SINNOH ===
 Name: Luther
@@ -3136,13 +2739,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PELIPPER
-Level: 74
 
 SPECIES_MACHAMP
-Level: 74
 
 SPECIES_GASTRODON
-Level: 75
 
 === TRAINER_CARLEE_SINNOH ===
 Name: Thomas
@@ -3154,10 +2754,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NOCTOWL
-Level: 75
 
 SPECIES_MACHAMP
-Level: 75
 
 === TRAINER_HEIDI_SINNOH ===
 Name: Holly
@@ -3169,7 +2767,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_OCTILLERY
-Level: 75
 
 === TRAINER_BECKY_SINNOH ===
 Name: Marc
@@ -3181,7 +2778,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MANTINE
-Level: 75
 
 === TRAINER_CAROL_SINNOH ===
 Name: Wesley
@@ -3193,10 +2789,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_FLOATZEL
-Level: 75
 
 SPECIES_TENTACRUEL
-Level: 75
 
 === TRAINER_NANCY_SINNOH ===
 Name: Ricardo
@@ -3208,7 +2802,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TENTACRUEL
-Level: 75
 
 === TRAINER_MARTHA_SINNOH ===
 Name: Francisco
@@ -3220,10 +2813,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TENTACRUEL
-Level: 74
 
 SPECIES_GOLDUCK
-Level: 75
 
 === TRAINER_CEDRIC_SINNOH ===
 Name: Colton
@@ -3235,13 +2826,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PELIPPER
-Level: 74
 
 SPECIES_OCTILLERY
-Level: 75
 
 SPECIES_PELIPPER
-Level: 75
 
 === TRAINER_IRENE_SINNOH ===
 Name: Troy
@@ -3253,7 +2841,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GYARADOS
-Level: 75
 
 === TRAINER_GINA_AND_MIA_1_SINNOH ===
 Name: Oscar
@@ -3265,13 +2852,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MANTINE
-Level: 74
 
 SPECIES_OCTILLERY
-Level: 74
 
 SPECIES_MANTINE
-Level: 75
 
 === TRAINER_MIU_AND_YUKI_SINNOH ===
 Name: Miranda
@@ -3283,7 +2867,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUMINEON
-Level: 75
 
 === TRAINER_HUEY_SINNOH ===
 Name: Aubree
@@ -3295,10 +2878,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BIBAREL
-Level: 75
 
 SPECIES_AZUMARILL
-Level: 75
 
 === TRAINER_EDMOND_SINNOH ===
 Name: Paige
@@ -3310,13 +2891,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AZUMARILL
-Level: 74
 
 SPECIES_PELIPPER
-Level: 74
 
 SPECIES_GOLDUCK
-Level: 75
 
 === TRAINER_DWAYNE_SINNOH ===
 Name: Crystal
@@ -3328,10 +2906,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PELIPPER
-Level: 74
 
 SPECIES_SEAKING
-Level: 75
 
 === TRAINER_LEONARD_SINNOH ===
 Name: Cassandra
@@ -3343,10 +2919,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUMINEON
-Level: 75
 
 SPECIES_PELIPPER
-Level: 74
 
 === TRAINER_DUNCAN_SINNOH ===
 Name: Gabrielle
@@ -3358,7 +2932,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLDUCK
-Level: 75
 
 === TRAINER_JAZMYN_SINNOH ===
 Name: Zachariah
@@ -3370,13 +2943,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PELIPPER
-Level: 74
 
 SPECIES_MACHAMP
-Level: 74
 
 SPECIES_GASTRODON
-Level: 75
 
 === TRAINER_JONAS_SINNOH ===
 Name: Ruben
@@ -3388,14 +2958,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SHIFTRY
-Level: 87
 - MOVE_EXTRASENSORY
 - MOVE_FAKE_OUT
 - MOVE_FAINT_ATTACK
 - MOVE_RAZOR_LEAF
 
 SPECIES_GYARADOS
-Level: 88
 - MOVE_AQUA_TAIL
 - MOVE_HYDRO_PUMP
 - MOVE_DRAGON_DANCE
@@ -3411,10 +2979,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MISMAGIUS
-Level: 88
 
 SPECIES_GENGAR
-Level: 87
 
 === TRAINER_AURON_SINNOH ===
 Name: Carl
@@ -3426,10 +2992,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HITMONCHAN
-Level: 87
 
 SPECIES_HITMONLEE
-Level: 88
 
 === TRAINER_KELVIN_SINNOH ===
 Name: Armando
@@ -3441,21 +3005,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SAMUROTT_HISUI
-Level: 86
 - MOVE_CEASELESS_EDGE
 - MOVE_RAZOR_SHELL
 - MOVE_SUCKER_PUNCH
 - MOVE_SWORDS_DANCE
 
 SPECIES_MIGHTYENA
-Level: 86
 - MOVE_SUCKER_PUNCH
 - MOVE_TAUNT
 - MOVE_ASSURANCE
 - MOVE_TAKE_DOWN
 
 SPECIES_LICKILICKY
-Level: 87
 - MOVE_POWER_WHIP
 - MOVE_GIGA_IMPACT
 - MOVE_SURF
@@ -3471,13 +3032,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HYPNO
-Level: 87
 
 SPECIES_ALAKAZAM
-Level: 88
 
 SPECIES_WYRDEER
-Level: 88
 
 === TRAINER_REYNA_SINNOH ===
 Name: Jamie
@@ -3489,14 +3047,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_METAGROSS
-Level: 89
 - MOVE_METEOR_MASH
 - MOVE_HAMMER_ARM
 - MOVE_PSYCHIC
 - MOVE_MAGNET_RISE
 
 SPECIES_GOODRA_HISUI
-Level: 89
 - MOVE_DRAGON_PULSE
 - MOVE_FLASH_CANNON
 - MOVE_THUNDERBOLT
@@ -3512,10 +3068,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AERODACTYL
-Level: 88
 
 SPECIES_KLEAVOR
-Level: 88
 
 === TRAINER_CONOR_SINNOH ===
 Name: Hayden
@@ -3527,10 +3081,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ALTARIA
-Level: 87
 
 SPECIES_KINGDRA
-Level: 87
 
 === TRAINER_HECTOR_SINNOH ===
 Name: Rodolfo
@@ -3542,14 +3094,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARMIE
-Level: 87
 - MOVE_WATER_PULSE
 - MOVE_RECOVER
 - MOVE_PSYCHIC
 - MOVE_SWIFT
 
 SPECIES_FLYGON
-Level: 87
 - MOVE_DRAGON_BREATH
 - MOVE_EARTHQUAKE
 - MOVE_FAINT_ATTACK
@@ -3565,10 +3115,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LINOONE
-Level: 87
 
 SPECIES_ARBOK
-Level: 87
 
 === TRAINER_WALLY_VR_1_SINNOH ===
 Name: Audrey
@@ -3580,13 +3128,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SWELLOW
-Level: 86
 
 SPECIES_FARFETCHD
-Level: 86
 
 SPECIES_PIDGEOT
-Level: 87
 
 === TRAINER_TIANA_SINNOH ===
 Name: Daisy
@@ -3598,10 +3143,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SLOWBRO
-Level: 86
 
 SPECIES_SLOWBRO
-Level: 87
 
 === TRAINER_JANICE_SINNOH ===
 Name: Geoffrey
@@ -3613,10 +3156,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GARCHOMP
-Level: 86
 
 SPECIES_ALTARIA
-Level: 87
 
 === TRAINER_BRENDAN_ROUTE_119_MUDKIP_SINNOH ===
 Name: Deanna
@@ -3628,14 +3169,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AMPHAROS
-Level: 87
 - MOVE_DISCHARGE
 - MOVE_POWER_GEM
 - MOVE_SIGNAL_BEAM
 - MOVE_LIGHT_SCREEN
 
 SPECIES_TROPIUS
-Level: 87
 - MOVE_SOLAR_BEAM
 - MOVE_AIR_SLASH
 - MOVE_SYNTHESIS
@@ -3651,13 +3190,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKARMORY
-Level: 87
 
 SPECIES_GOLDUCK
-Level: 87
 
 SPECIES_DONPHAN
-Level: 87
 
 === TRAINER_SALLY_SINNOH ===
 Name: Quinn
@@ -3669,14 +3205,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PINSIR
-Level: 87
 - MOVE_SUPERPOWER
 - MOVE_X_SCISSOR
 - MOVE_SWORDS_DANCE
 - MOVE_ROCK_TOMB
 
 SPECIES_LANTURN
-Level: 87
 - MOVE_DISCHARGE
 - MOVE_SIGNAL_BEAM
 - MOVE_SURF
@@ -3692,13 +3226,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AZUMARILL
-Level: 87
 
 SPECIES_WALREIN
-Level: 87
 
 SPECIES_WAILORD
-Level: 87
 
 === TRAINER_ROBIN_SINNOH ===
 Name: Graham
@@ -3710,10 +3241,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HITMONCHAN
-Level: 87
 
 SPECIES_HITMONCHAN
-Level: 88
 
 === TRAINER_RICK_SINNOH ===
 Name: Geneva
@@ -3725,10 +3254,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_FEAROW
-Level: 87
 
 SPECIES_XATU
-Level: 88
 
 === TRAINER_BRENDAN_ROUTE_119_TORCHIC_SINNOH ===
 Name: Stanley
@@ -3740,10 +3267,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DRAGONITE
-Level: 87
 
 SPECIES_ALTARIA
-Level: 88
 
 === TRAINER_MAY_ROUTE_103_MUDKIP_SINNOH ===
 Name: Wade
@@ -3755,13 +3280,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SHARPEDO
-Level: 86
 
 SPECIES_SHARPEDO
-Level: 86
 
 SPECIES_SHARPEDO
-Level: 87
 
 === TRAINER_MAY_ROUTE_110_MUDKIP_SINNOH ===
 Name: Saul
@@ -3773,7 +3295,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TAUROS
-Level: 89
 - MOVE_THRASH
 - MOVE_ZEN_HEADBUTT
 - MOVE_SWAGGER
@@ -3789,10 +3310,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_JUMPLUFF
-Level: 88
 
 SPECIES_LOPUNNY
-Level: 88
 
 === TRAINER_MAY_ROUTE_103_TREECKO_SINNOH ===
 Name: Griffin
@@ -3804,14 +3323,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BRELOOM
-Level: 88
 - MOVE_SPORE
 - MOVE_MACH_PUNCH
 - MOVE_SEED_BOMB
 - MOVE_SKY_UPPERCUT
 
 SPECIES_MEDICHAM
-Level: 88
 - MOVE_DETECT
 - MOVE_PSYCHIC
 - MOVE_HI_JUMP_KICK
@@ -3827,21 +3344,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SEVIPER
-Level: 87
 - MOVE_NIGHT_SLASH
 - MOVE_POISON_FANG
 - MOVE_WRING_OUT
 - MOVE_GLARE
 
 SPECIES_PERSIAN
-Level: 87
 - MOVE_NIGHT_SLASH
 - MOVE_POWER_GEM
 - MOVE_FAINT_ATTACK
 - MOVE_FAKE_OUT
 
 SPECIES_ABSOL
-Level: 87
 - MOVE_NIGHT_SLASH
 - MOVE_PSYCHO_CUT
 - MOVE_SLASH
@@ -3857,21 +3371,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLDUCK
-Level: 87
 - MOVE_HYDRO_PUMP
 - MOVE_BRICK_BREAK
 - MOVE_ZEN_HEADBUTT
 - MOVE_SCREECH
 
 SPECIES_SANDSLASH
-Level: 87
 - MOVE_EARTHQUAKE
 - MOVE_CRUSH_CLAW
 - MOVE_POISON_JAB
 - MOVE_SAND_TOMB
 
 SPECIES_MANECTRIC
-Level: 88
 - MOVE_THUNDER_FANG
 - MOVE_FIRE_FANG
 - MOVE_QUICK_ATTACK
@@ -3887,21 +3398,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SANDSLASH
-Level: 87
 - MOVE_SLASH
 - MOVE_GYRO_BALL
 - MOVE_DIG
 - MOVE_X_SCISSOR
 
 SPECIES_GASTRODON
-Level: 87
 - MOVE_MUDDY_WATER
 - MOVE_RECOVER
 - MOVE_BODY_SLAM
 - MOVE_PROTECT
 
 SPECIES_CLAYDOL
-Level: 88
 - MOVE_EARTHQUAKE
 - MOVE_PSYCHIC
 - MOVE_ANCIENT_POWER
@@ -3917,13 +3425,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_EXEGGUTOR
-Level: 87
 
 SPECIES_ZANGOOSE
-Level: 87
 
 SPECIES_EMPOLEON
-Level: 88
 
 === TRAINER_MAY_ROUTE_119_TORCHIC_SINNOH ===
 Name: Krista
@@ -3935,10 +3440,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AGGRON
-Level: 88
 
 SPECIES_MAROWAK
-Level: 88
 
 === TRAINER_DAVIS_SINNOH ===
 Name: Keegan
@@ -3950,10 +3453,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_FLYGON
-Level: 87
 
 SPECIES_FLYGON
-Level: 88
 
 === TRAINER_MITCHELL_SINNOH ===
 Name: Corbin
@@ -3965,10 +3466,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_XATU
-Level: 87
 
 SPECIES_GALLADE
-Level: 87
 
 === TRAINER_HALLE_SINNOH ===
 Name: Meagan
@@ -3980,14 +3479,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DELCATTY
-Level: 88
 - MOVE_FAKE_OUT
 - MOVE_CAPTIVATE
 - MOVE_FAINT_ATTACK
 - MOVE_DOUBLE_EDGE
 
 SPECIES_ABOMASNOW
-Level: 88
 - MOVE_ICE_SHARD
 - MOVE_AVALANCHE
 - MOVE_RAZOR_LEAF
@@ -4003,13 +3500,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HITMONCHAN
-Level: 87
 
 SPECIES_HARIYAMA
-Level: 87
 
 SPECIES_MACHAMP
-Level: 88
 
 === TRAINER_LORENZO_SINNOH ===
 Name: Deshawn
@@ -4021,13 +3515,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SPINDA
-Level: 87
 
 SPECIES_KECLEON
-Level: 87
 
 SPECIES_GRANBULL
-Level: 87
 
 === TRAINER_SEBASTIAN_SINNOH ===
 Name: Felix
@@ -4039,14 +3530,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DUSKNOIR
-Level: 87
 - MOVE_SHADOW_SNEAK
 - MOVE_PAYBACK
 - MOVE_CURSE
 - MOVE_WILL_O_WISP
 
 SPECIES_SALAMENCE
-Level: 87
 - MOVE_DRAGON_CLAW
 - MOVE_AERIAL_ACE
 - MOVE_ZEN_HEADBUTT
@@ -4062,14 +3551,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MIGHTYENA
-Level: 87
 - MOVE_CRUNCH
 - MOVE_SUCKER_PUNCH
 - MOVE_IRON_TAIL
 - MOVE_SCARY_FACE
 
 SPECIES_GARDEVOIR
-Level: 87
 - MOVE_PSYCHIC
 - MOVE_MAGICAL_LEAF
 - MOVE_SHOCK_WAVE
@@ -4085,13 +3572,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DUGTRIO
-Level: 87
 
 SPECIES_RAICHU
-Level: 87
 
 SPECIES_NINETALES
-Level: 87
 
 === TRAINER_JULIO_SINNOH ===
 Name: Glenn
@@ -4103,10 +3587,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_OCTILLERY
-Level: 86
 
 SPECIES_POLIWRATH
-Level: 86
 
 === TRAINER_GRUNT_UNUSED_SINNOH ===
 Name: Joanna
@@ -4118,10 +3600,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUVDISC
-Level: 86
 
 SPECIES_LAPRAS
-Level: 87
 
 === TRAINER_GRUNT_JAGGED_PASS_SINNOH ===
 Name: Kurt
@@ -4133,13 +3613,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_KINGLER
-Level: 86
 
 SPECIES_CRAWDAUNT
-Level: 86
 
 SPECIES_KINGLER
-Level: 87
 
 === TRAINER_LEONARDO_SINNOH ===
 Name: Sophia
@@ -4151,10 +3628,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DELIBIRD
-Level: 86
 
 SPECIES_MANTINE
-Level: 86
 
 === TRAINER_ATHENA_SINNOH ===
 Name: Sam
@@ -4166,10 +3641,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WALREIN
-Level: 86
 
 SPECIES_GASTRODON
-Level: 86
 
 === TRAINER_HARRISON_SINNOH ===
 Name: Mallory
@@ -4181,10 +3654,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MASQUERAIN
-Level: 86
 
 SPECIES_LUDICOLO
-Level: 87
 
 === TRAINER_ROBERT_2_SINNOH ===
 Name: Grunt
@@ -4196,7 +3667,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 72
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_ANGELINA_SINNOH ===
@@ -4210,7 +3680,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_HOUNDOOM
-Level: 62
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FLAMETHROWER
 - MOVE_SLUDGE_BOMB
@@ -4218,7 +3687,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SUNNY_DAY
 
 SPECIES_FLAREON
-Level: 62
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_OVERHEAT
 - MOVE_GIGA_IMPACT
@@ -4226,7 +3694,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_WILL_O_WISP
 
 SPECIES_MAGMORTAR @ ITEM_SITRUS_BERRY
-Level: 63
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FLAMETHROWER
 - MOVE_THUNDERBOLT
@@ -4244,7 +3711,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_LUXRAY
-Level: 62
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ICE_FANG
 - MOVE_THUNDER_FANG
@@ -4252,7 +3718,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FIRE_FANG
 
 SPECIES_JOLTEON
-Level: 62
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_PIN_MISSILE
 - MOVE_CHARGE_BEAM
@@ -4260,7 +3725,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_ELECTIVIRE @ ITEM_SITRUS_BERRY
-Level: 63
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_THUNDER_PUNCH
 - MOVE_FIRE_PUNCH
@@ -4278,7 +3742,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 89
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_CLOSE_COMBAT
 - MOVE_AERIAL_ACE
@@ -4286,7 +3749,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_U_TURN
 
 SPECIES_ROSERADE
-Level: 88
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_POISON_JAB
 - MOVE_GIGA_DRAIN
@@ -4294,7 +3756,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_GRASS_WHISTLE
 
 SPECIES_HERACROSS
-Level: 89
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_MEGAHORN
 - MOVE_CLOSE_COMBAT
@@ -4302,7 +3763,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_ROCK_SLIDE
 
 SPECIES_RAPIDASH
-Level: 88
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FIRE_BLAST
 - MOVE_SUNNY_DAY
@@ -4310,7 +3770,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_WILL_O_WISP
 
 SPECIES_SNORLAX
-Level: 89
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_BODY_SLAM
 - MOVE_CRUNCH
@@ -4318,7 +3777,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_REST
 
 SPECIES_EMPOLEON @ ITEM_SITRUS_BERRY
-Level: 90
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_HYDRO_PUMP
 - MOVE_METAL_CLAW
@@ -4336,7 +3794,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 89
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_CLOSE_COMBAT
 - MOVE_AERIAL_ACE
@@ -4344,7 +3801,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_U_TURN
 
 SPECIES_FLOATZEL
-Level: 88
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_AQUA_JET
 - MOVE_CRUNCH
@@ -4352,7 +3808,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_BRICK_BREAK
 
 SPECIES_HERACROSS
-Level: 89
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_MEGAHORN
 - MOVE_CLOSE_COMBAT
@@ -4360,7 +3815,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_ROCK_SLIDE
 
 SPECIES_ROSERADE
-Level: 88
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_POISON_JAB
 - MOVE_GIGA_DRAIN
@@ -4368,7 +3822,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_GRASS_WHISTLE
 
 SPECIES_SNORLAX
-Level: 89
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_BODY_SLAM
 - MOVE_CRUNCH
@@ -4376,7 +3829,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_REST
 
 SPECIES_INFERNAPE @ ITEM_SITRUS_BERRY
-Level: 90
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FLAMETHROWER
 - MOVE_FOCUS_BLAST
@@ -4394,7 +3846,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 89
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_CLOSE_COMBAT
 - MOVE_AERIAL_ACE
@@ -4402,7 +3853,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_U_TURN
 
 SPECIES_FLOATZEL
-Level: 88
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_AQUA_JET
 - MOVE_CRUNCH
@@ -4410,7 +3860,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_BRICK_BREAK
 
 SPECIES_HERACROSS
-Level: 89
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_MEGAHORN
 - MOVE_CLOSE_COMBAT
@@ -4418,7 +3867,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_ROCK_SLIDE
 
 SPECIES_RAPIDASH
-Level: 88
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FIRE_BLAST
 - MOVE_SUNNY_DAY
@@ -4426,7 +3874,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_WILL_O_WISP
 
 SPECIES_SNORLAX
-Level: 89
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_BODY_SLAM
 - MOVE_CRUNCH
@@ -4434,7 +3881,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_REST
 
 SPECIES_TORTERRA @ ITEM_SITRUS_BERRY
-Level: 90
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_LEAF_STORM
 - MOVE_EARTHQUAKE
@@ -4451,7 +3897,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 57
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AIR_CUTTER
 - MOVE_BITE
@@ -4459,7 +3904,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SUPERSONIC
 
 SPECIES_BRONZONG
-Level: 57
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GYRO_BALL
 - MOVE_EXTRASENSORY
@@ -4467,7 +3911,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_PURUGLY @ ITEM_SITRUS_BERRY
-Level: 58
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SLASH
 - MOVE_FEINT_ATTACK
@@ -4484,7 +3927,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_ABIGAIL_1_SINNOH ===
@@ -4497,7 +3939,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PURUGLY
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - MOVE_FURY_SWIPES
 - MOVE_FEINT_ATTACK
@@ -4505,7 +3946,6 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - MOVE_FAKE_OUT
 
 SPECIES_CROBAT
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - MOVE_AIR_CUTTER
 - MOVE_WING_ATTACK
@@ -4513,7 +3953,6 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - MOVE_SUPERSONIC
 
 SPECIES_HONCHKROW
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - MOVE_FEINT_ATTACK
 - MOVE_NIGHT_SHADE
@@ -4529,11 +3968,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKUNTANK
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_HOUNDOOM
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_ABIGAIL_3_SINNOH ===
@@ -4546,11 +3983,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HOUNDOOM
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_PURUGLY
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_CHARLIE_SINNOH ===
@@ -4563,7 +3998,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PURUGLY
-Level: 50
 
 === TRAINER_JODY_SINNOH ===
 Name: Jack
@@ -4575,20 +4009,17 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BEAUTIFLY
-Level: 68
 - Tackle
 - String Shot
 - Poison Sting
 
 SPECIES_BEAUTIFLY
-Level: 68
 - Tackle
 - String Shot
 - Poison Sting
 - Harden
 
 SPECIES_BEAUTIFLY
-Level: 68
 - Tackle
 - Poison Sting
 - Absorb
@@ -4604,7 +4035,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PACHIRISU
-Level: 68
 
 === TRAINER_KEIRA_SINNOH ===
 Name: Lindsey
@@ -4616,7 +4046,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ALAKAZAM
-Level: 68
 - Hidden Power
 
 === TRAINER_JENNIFER_SINNOH ===
@@ -4629,7 +4058,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ALAKAZAM
-Level: 68
 - Hidden Power
 
 === TRAINER_HOPE_SINNOH ===
@@ -4642,20 +4070,17 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BEAUTIFLY
-Level: 68
 - Tackle
 - String Shot
 - Poison Sting
 
 SPECIES_DUSTOX
-Level: 68
 - Tackle
 - String Shot
 - Poison Sting
 - Harden
 
 SPECIES_DUSTOX
-Level: 68
 - Tackle
 - Poison Sting
 - Confusion
@@ -4671,10 +4096,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BURMY
-Level: 68
 
 SPECIES_BURMY
-Level: 68
 
 === TRAINER_MICHELLE_SINNOH ===
 Name: Kody
@@ -4686,7 +4109,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MEDICHAM
-Level: 68
 - Confusion
 - Bide
 - Meditate
@@ -4701,7 +4123,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLDUCK
-Level: 68
 - Confusion
 - Water Gun
 - Scratch
@@ -4716,7 +4137,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKUNTANK
-Level: 50
 
 === TRAINER_PARKER_SINNOH ===
 Name: Grunt
@@ -4728,10 +4148,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 50
 
 SPECIES_CROBAT
-Level: 50
 
 === TRAINER_FERNANDO_1_SINNOH ===
 Name: Darien
@@ -4743,11 +4161,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DRAGONITE
-Level: 89
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_GOODRA_HISUI
-Level: 89
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_AUTUMN_SINNOH ===
@@ -4760,7 +4176,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BIBAREL
-Level: 67
 
 === TRAINER_TED_SINNOH ===
 Name: Curtis
@@ -4772,10 +4187,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 66
 
 SPECIES_LUXRAY
-Level: 66
 
 === TRAINER_JEFFREY_2_SINNOH ===
 Name: Grant
@@ -4787,7 +4200,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUCARIO
-Level: 72
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_FORCE_PALM
 - MOVE_QUICK_ATTACK
@@ -4795,7 +4207,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_SCREECH
 
 SPECIES_STARAPTOR
-Level: 72
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_AERIAL_ACE
 - MOVE_TAKE_DOWN
@@ -4803,7 +4214,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_GROWL
 
 SPECIES_GOLEM
-Level: 72
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_EARTHQUAKE
 - MOVE_ROCK_SLIDE
@@ -4820,7 +4230,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 67
 
 === TRAINER_ALIX_SINNOH ===
 Name: Colin
@@ -4832,10 +4241,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 66
 
 SPECIES_MACHAMP
-Level: 67
 
 === TRAINER_GRUNT_SEAFLOOR_CAVERN_2_SINNOH ===
 Name: Karl
@@ -4847,13 +4254,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 69
 
 SPECIES_GOLEM
-Level: 69
 
 SPECIES_BRONZONG
-Level: 70
 
 === TRAINER_ROSE_3_SINNOH ===
 Name: Lawrence
@@ -4865,10 +4269,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AMBIPOM
-Level: 72
 
 SPECIES_FLOATZEL
-Level: 73
 
 === TRAINER_ROSE_4_SINNOH ===
 Name: Summer
@@ -4880,7 +4282,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAICHU
-Level: 73
 
 === TRAINER_ROSE_5_SINNOH ===
 Name: Damon
@@ -4892,13 +4293,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PROBOPASS
-Level: 72
 
 SPECIES_STEELIX
-Level: 72
 
 SPECIES_STEELIX
-Level: 72
 
 === TRAINER_DUSTY_1_SINNOH ===
 Name: Maurice
@@ -4910,10 +4308,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 72
 
 SPECIES_RHYPERIOR
-Level: 72
 
 === TRAINER_DUSTY_2_SINNOH ===
 Name: Kendal
@@ -4925,7 +4321,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 73
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_DUSTY_3_SINNOH ===
@@ -4938,7 +4333,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MEDICHAM
-Level: 73
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_DUSTY_4_SINNOH ===
@@ -4951,13 +4345,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 72
 
 SPECIES_GOLEM
-Level: 72
 
 SPECIES_MACHAMP
-Level: 73
 
 === TRAINER_DUSTY_5_SINNOH ===
 Name: Quentin
@@ -4969,13 +4360,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGNEZONE
-Level: 72
 
 SPECIES_MACHAMP
-Level: 72
 
 SPECIES_GOLEM
-Level: 72
 
 === TRAINER_LOLA_1_SINNOH ===
 Name: Jonah
@@ -4987,15 +4375,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_QUAGSIRE
-Level: 72
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_STARAPTOR
-Level: 73
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_HIPPOWDON
-Level: 73
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_LOLA_2_SINNOH ===
@@ -5008,15 +4393,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LOPUNNY
-Level: 73
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_GARDEVOIR
-Level: 73
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_MEDICHAM
-Level: 72
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_ELLIOT_3_SINNOH ===
@@ -5029,15 +4411,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_HOUNDOOM
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_CROBAT
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_ELLIOT_4_SINNOH ===
@@ -5050,15 +4429,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PURUGLY
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_SKUNTANK
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_TOXICROAK
-Level: 56
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_LOLA_3_SINNOH ===
@@ -5071,10 +4447,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGNEZONE
-Level: 72
 
 SPECIES_MAGNEZONE
-Level: 73
 
 === TRAINER_LOLA_4_SINNOH ===
 Name: Braden
@@ -5086,7 +4460,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STEELIX
-Level: 73
 
 === TRAINER_RICKY_3_SINNOH ===
 Name: Diego
@@ -5098,7 +4471,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AMBIPOM
-Level: 70
 
 === TRAINER_RICKY_4_SINNOH ===
 Name: Tori
@@ -5110,7 +4482,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLDUCK
-Level: 70
 
 === TRAINER_RICKY_5_SINNOH ===
 Name: Cassidy
@@ -5122,7 +4493,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LOPUNNY
-Level: 70
 
 === TRAINER_WILTON_1_SINNOH ===
 Name: Wayne
@@ -5134,13 +4504,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 68
 
 SPECIES_SHELLOS
-Level: 69
 
 SPECIES_RAPIDASH
-Level: 69
 
 === TRAINER_WILTON_2_SINNOH ===
 Name: Reginald
@@ -5152,10 +4519,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 69
 
 SPECIES_GOLEM
-Level: 69
 
 === TRAINER_WILTON_3_SINNOH ===
 Name: Terry
@@ -5167,7 +4532,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GARCHOMP
-Level: 70
 
 === TRAINER_WILTON_4_SINNOH ===
 Name: Ana
@@ -5179,7 +4543,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NOCTOWL
-Level: 70
 
 === TRAINER_WILTON_5_SINNOH ===
 Name: Parker
@@ -5191,13 +4554,11 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_FLOATZEL
-Level: 69
 - MOVE_WATER_GUN
 - MOVE_SWIFT
 - MOVE_QUICK_ATTACK
 
 SPECIES_LUXRAY
-Level: 69
 - MOVE_SPARK
 - MOVE_BITE
 
@@ -5211,10 +4572,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 69
 
 SPECIES_BRONZONG
-Level: 69
 
 === TRAINER_BROOKE_2_SINNOH ===
 Name: Lorenzo
@@ -5226,7 +4585,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STEELIX
-Level: 70
 
 === TRAINER_BROOKE_3_SINNOH ===
 Name: Grunt
@@ -5238,15 +4596,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 73
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_SKUNTANK
-Level: 74
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_TOXICROAK
-Level: 74
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_BROOKE_4_SINNOH ===
@@ -5259,7 +4614,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 75
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_BROOKE_5_SINNOH ===
@@ -5272,15 +4626,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HONCHKROW
-Level: 73
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_PURUGLY
-Level: 74
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_HONCHKROW
-Level: 73
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_VALERIE_1_SINNOH ===
@@ -5293,7 +4644,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKUNTANK
-Level: 59
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_VALERIE_2_SINNOH ===
@@ -5306,7 +4656,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HONCHKROW
-Level: 59
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_VALERIE_3_SINNOH ===
@@ -5319,11 +4668,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKUNTANK
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_CROBAT
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_VALERIE_4_SINNOH ===
@@ -5336,15 +4683,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HOUNDOOM
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_CROBAT
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_HOUNDOOM
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_VALERIE_5_SINNOH ===
@@ -5357,11 +4701,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HOUNDOOM
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_PURUGLY
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_CINDY_1_SINNOH ===
@@ -5374,11 +4716,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PURUGLY
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_CROBAT
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_2_SINNOH ===
@@ -5391,15 +4731,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 73
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_TOXICROAK
-Level: 74
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_HONCHKROW
-Level: 74
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_DYLAN_1_SINNOH ===
@@ -5412,11 +4749,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_TOXICROAK
-Level: 59
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_DYLAN_2_SINNOH ===
@@ -5429,11 +4764,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKUNTANK
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_PURUGLY
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_DYLAN_3_SINNOH ===
@@ -5446,7 +4779,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BRONZONG
-Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GYRO_BALL
 - MOVE_EXTRASENSORY
@@ -5454,7 +4786,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_CROBAT
-Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AIR_CUTTER
 - MOVE_BITE
@@ -5462,7 +4793,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_PURUGLY @ ITEM_SITRUS_BERRY
-Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SLASH
 - MOVE_SHADOW_CLAW
@@ -5479,7 +4809,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BRONZONG
-Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GYRO_BALL
 - MOVE_EXTRASENSORY
@@ -5487,7 +4816,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_REFLECT
 
 SPECIES_CROBAT
-Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SLUDGE_BOMB
 - MOVE_AIR_CUTTER
@@ -5495,7 +4823,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_MEAN_LOOK
 
 SPECIES_SKUNTANK @ ITEM_SITRUS_BERRY
-Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_NIGHT_SLASH
 - MOVE_POISON_JAB
@@ -5513,7 +4840,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HOUNDOOM
-Level: 59
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FLAMETHROWER
 - MOVE_DARK_PULSE
@@ -5521,7 +4847,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_THUNDER_FANG
 
 SPECIES_HONCHKROW
-Level: 60
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_DRILL_PECK
 - MOVE_NIGHT_SLASH
@@ -5529,7 +4854,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_PSYCHIC
 
 SPECIES_CROBAT
-Level: 59
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_CROSS_POISON
 - MOVE_AIR_SLASH
@@ -5537,7 +4861,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_GYARADOS
-Level: 59
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_GIGA_IMPACT
 - MOVE_WATERFALL
@@ -5545,7 +4868,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_EARTHQUAKE
 
 SPECIES_WEAVILE @ ITEM_SITRUS_BERRY
-Level: 60
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_NIGHT_SLASH
 - MOVE_ICE_PUNCH
@@ -5562,7 +4884,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 57
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AIR_CUTTER
 - MOVE_BITE
@@ -5570,7 +4891,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SUPERSONIC
 
 SPECIES_BRONZONG
-Level: 57
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GYRO_BALL
 - MOVE_SHADOW_BALL
@@ -5578,7 +4898,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_IRON_DEFENSE
 
 SPECIES_TOXICROAK @ ITEM_SITRUS_BERRY
-Level: 58
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_POISON_JAB
 - MOVE_REVENGE
@@ -5595,13 +4914,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GENGAR
-Level: 75
 
 SPECIES_GARDEVOIR
-Level: 75
 
 SPECIES_GENGAR
-Level: 75
 
 === TRAINER_CINDY_6_SINNOH ===
 Name: Miles
@@ -5613,7 +4929,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 76
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_JESSICA_1_SINNOH ===
@@ -5626,10 +4941,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NOCTOWL
-Level: 75
 
 SPECIES_TOGEKISS
-Level: 76
 
 === TRAINER_JESSICA_2_SINNOH ===
 Name: Mariah
@@ -5641,7 +4954,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BLISSEY
-Level: 75
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_DOUBLE_EDGE
 - MOVE_SING
@@ -5649,7 +4961,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_LIGHT_SCREEN
 
 SPECIES_GLALIE
-Level: 75
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_ICE_BEAM
 - MOVE_CRUNCH
@@ -5657,7 +4968,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_SHADOW_BALL
 
 SPECIES_MAGNEZONE
-Level: 76
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_DISCHARGE
 - MOVE_FLASH_CANNON
@@ -5674,7 +4984,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PORYGON_Z
-Level: 75
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_HYPER_BEAM
 - MOVE_SIGNAL_BEAM
@@ -5682,7 +4991,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_THUNDERBOLT
 
 SPECIES_TANGROWTH
-Level: 75
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_POWER_WHIP
 - MOVE_MEGA_DRAIN
@@ -5690,7 +4998,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_SLAM
 
 SPECIES_EMPOLEON
-Level: 75
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_BRINE
 - MOVE_DRILL_PECK
@@ -5707,15 +5014,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GARCHOMP
-Level: 75
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_ALTARIA
-Level: 75
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_GARCHOMP
-Level: 76
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_JESSICA_5_SINNOH ===
@@ -5728,7 +5032,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAMOSWINE
-Level: 75
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_BLIZZARD
 - MOVE_ICE_FANG
@@ -5736,7 +5039,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_GIGA_IMPACT
 
 SPECIES_MOTHIM
-Level: 75
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_SILVER_WIND
 - MOVE_AIR_SLASH
@@ -5744,7 +5046,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_TOXIC
 
 SPECIES_RAMPARDOS
-Level: 76
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_HEAD_SMASH
 - MOVE_ZEN_HEADBUTT
@@ -5761,7 +5062,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CLEFABLE
-Level: 76
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_METEOR_MASH
 - MOVE_REFLECT
@@ -5769,7 +5069,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_GRAVITY
 
 SPECIES_TORTERRA
-Level: 76
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_EARTHQUAKE
 - MOVE_CRUNCH
@@ -5786,7 +5085,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 76
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_BRAVE_BIRD
 - MOVE_QUICK_ATTACK
@@ -5794,7 +5092,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_GROWL
 
 SPECIES_LICKILICKY
-Level: 76
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_SLAM
 - MOVE_POWER_WHIP
@@ -5811,14 +5108,12 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 76
 - MOVE_CLOSE_COMBAT
 - MOVE_BRAVE_BIRD
 - MOVE_GROWL
 - MOVE_QUICK_ATTACK
 
 SPECIES_AMBIPOM
-Level: 76
 - MOVE_DOUBLE_HIT
 - MOVE_AERIAL_ACE
 - MOVE_SHOCK_WAVE
@@ -5834,14 +5129,12 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_LUMINEON
-Level: 76
 - MOVE_WATER_PULSE
 - MOVE_AQUA_RING
 - MOVE_CAPTIVATE
 - MOVE_SILVER_WIND
 
 SPECIES_RAPIDASH
-Level: 76
 - MOVE_FIRE_BLAST
 - MOVE_STOMP
 - MOVE_QUICK_ATTACK
@@ -5857,11 +5150,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ALTARIA
-Level: 75
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_GARCHOMP
-Level: 76
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_STEVE_1_SINNOH ===
@@ -5874,13 +5165,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CHIMECHO
-Level: 75
 
 SPECIES_ABSOL
-Level: 75
 
 SPECIES_DUSKNOIR
-Level: 75
 
 === TRAINER_THALIA_1_SINNOH ===
 Name: Henry
@@ -5892,7 +5180,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RHYPERIOR
-Level: 76
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_STONE_EDGE
 - MOVE_EARTHQUAKE
@@ -5900,7 +5187,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_TAKE_DOWN
 
 SPECIES_CARNIVINE
-Level: 76
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_WRING_OUT
 - MOVE_CRUNCH
@@ -5917,7 +5203,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_METAGROSS
-Level: 77
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_BULLET_PUNCH
 - MOVE_ZEN_HEADBUTT
@@ -5925,7 +5210,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_METEOR_MASH
 
 SPECIES_LUDICOLO
-Level: 77
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_WATER_PULSE
 - MOVE_ZEN_HEADBUTT
@@ -5942,7 +5226,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAROWAK
-Level: 77
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_BONE_RUSH
 - MOVE_STONE_EDGE
@@ -5950,7 +5233,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_ENDEAVOR
 
 SPECIES_KANGASKHAN
-Level: 78
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_DIZZY_PUNCH
 - MOVE_CRUNCH
@@ -5967,14 +5249,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MR_MIME
-Level: 77
 - MOVE_PSYCHIC
 - MOVE_REFLECT
 - MOVE_LIGHT_SCREEN
 - MOVE_DRAIN_PUNCH
 
 SPECIES_MISMAGIUS
-Level: 77
 - MOVE_SHADOW_BALL
 - MOVE_MAGICAL_LEAF
 - MOVE_AERIAL_ACE
@@ -5990,14 +5270,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BANETTE
-Level: 76
 - MOVE_SHADOW_BALL
 - MOVE_WILL_O_WISP
 - MOVE_SUCKER_PUNCH
 - MOVE_CONFUSE_RAY
 
 SPECIES_ALAKAZAM
-Level: 77
 - MOVE_PSYCHIC
 - MOVE_FUTURE_SIGHT
 - MOVE_RECOVER
@@ -6013,15 +5291,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ANNIHILAPE
-Level: 76
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_MACHAMP
-Level: 76
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_INFERNAPE
-Level: 77
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_TONY_2_SINNOH ===
@@ -6034,7 +5309,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PARASECT
-Level: 76
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_X_SCISSOR
 - MOVE_GIGA_DRAIN
@@ -6042,7 +5316,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_SLASH
 
 SPECIES_RHYPERIOR
-Level: 77
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_HAMMER_ARM
 - MOVE_STONE_EDGE
@@ -6050,7 +5323,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_MEGAHORN
 
 SPECIES_MAGMORTAR
-Level: 77
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_FIRE_BLAST
 - MOVE_CONFUSE_RAY
@@ -6067,7 +5339,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GASTRODON
-Level: 77
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_MUDDY_WATER
 - MOVE_RECOVER
@@ -6075,7 +5346,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_WATER_PULSE
 
 SPECIES_BEEDRILL
-Level: 77
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_POISON_JAB
 - MOVE_U_TURN
@@ -6083,7 +5353,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_SWORDS_DANCE
 
 SPECIES_ELECTRODE_HISUI
-Level: 77
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_CHLOROBLAST
 - MOVE_THUNDERBOLT
@@ -6100,7 +5369,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SWALOT
-Level: 76
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_GUNK_SHOT
 - MOVE_YAWN
@@ -6108,7 +5376,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_PROTECT
 
 SPECIES_NINETALES
-Level: 77
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_WILL_O_WISP
 - MOVE_FLAMETHROWER
@@ -6116,7 +5383,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_EXTRASENSORY
 
 SPECIES_MAGNEZONE
-Level: 77
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_FLASH_CANNON
 - MOVE_MIRROR_COAT
@@ -6133,7 +5399,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DUSKNOIR
-Level: 77
 - MOVE_SHADOW_PUNCH
 - MOVE_FIRE_PUNCH
 - MOVE_ICE_PUNCH
@@ -6149,21 +5414,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CHIMECHO
-Level: 76
 - MOVE_EXTRASENSORY
 - MOVE_SHADOW_BALL
 - MOVE_ENERGY_BALL
 - MOVE_CHARGE_BEAM
 
 SPECIES_GENGAR
-Level: 76
 - MOVE_SHADOW_PUNCH
 - MOVE_DARK_PULSE
 - MOVE_CONFUSE_RAY
 - MOVE_TOXIC
 
 SPECIES_GENGAR
-Level: 77
 - MOVE_SHADOW_BALL
 - MOVE_DARK_PULSE
 - MOVE_FRUSTRATION
@@ -6179,13 +5441,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HONCHKROW
-Level: 77
 
 SPECIES_XATU
-Level: 77
 
 SPECIES_BRAVIARY_HISUI
-Level: 77
 
 === TRAINER_NOB_3_SINNOH ===
 Name: Joe
@@ -6197,11 +5456,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DRAGONITE
-Level: 76
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_GARCHOMP
-Level: 77
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_NOB_4_SINNOH ===
@@ -6214,15 +5471,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HERACROSS
-Level: 77
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_MACHAMP
-Level: 77
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_SNEASLER
-Level: 77
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_NOB_5_SINNOH ===
@@ -6235,7 +5489,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_FORRETRESS
-Level: 77
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_FLASH_CANNON
 - MOVE_ROCK_SLIDE
@@ -6243,7 +5496,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_TOXIC_SPIKES
 
 SPECIES_GYARADOS
-Level: 77
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_EARTHQUAKE
 - MOVE_AQUA_TAIL
@@ -6251,7 +5503,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_DRAGON_PULSE
 
 SPECIES_HIPPOWDON
-Level: 77
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_DIG
 - MOVE_CRUNCH
@@ -6268,13 +5519,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MOTHIM
-Level: 69
 
 SPECIES_WHISCASH
-Level: 69
 
 SPECIES_CHATOT
-Level: 69
 
 === TRAINER_TIMOTHY_2_SINNOH ===
 Name: Leonard
@@ -6287,13 +5535,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAICHU @ ITEM_SITRUS_BERRY
-Level: 69
 
 SPECIES_RAICHU @ ITEM_SITRUS_BERRY
-Level: 69
 
 SPECIES_RAICHU @ ITEM_SITRUS_BERRY
-Level: 70
 
 === TRAINER_TIMOTHY_3_SINNOH ===
 Name: Kirby
@@ -6305,7 +5550,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CLEFABLE
-Level: 70
 
 === TRAINER_TIMOTHY_4_SINNOH ===
 Name: Rebekah
@@ -6318,7 +5562,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SUDOWOODO @ ITEM_SITRUS_BERRY
-Level: 70
 
 === TRAINER_TIMOTHY_5_SINNOH ===
 Name: Mike and N
@@ -6330,10 +5573,8 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_HONCHKROW
-Level: 70
 
 SPECIES_MISMAGIUS
-Level: 70
 
 === TRAINER_SHELBY_1_SINNOH ===
 Name: Beth and B
@@ -6345,10 +5586,8 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_RAPIDASH
-Level: 70
 
 SPECIES_RAPIDASH
-Level: 70
 
 === TRAINER_SOPHIE_SINNOH ===
 Name: Mars
@@ -6360,7 +5599,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BRONZONG
-Level: 63
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GYRO_BALL
 - MOVE_EXTRASENSORY
@@ -6368,7 +5606,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_CROBAT
-Level: 63
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AIR_CUTTER
 - MOVE_BITE
@@ -6376,7 +5613,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_PURUGLY @ ITEM_SITRUS_BERRY
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SLASH
 - MOVE_SHADOW_CLAW
@@ -6393,7 +5629,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BRONZONG
-Level: 63
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GYRO_BALL
 - MOVE_EXTRASENSORY
@@ -6401,7 +5636,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_REFLECT
 
 SPECIES_CROBAT
-Level: 63
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SLUDGE_BOMB
 - MOVE_AIR_CUTTER
@@ -6409,7 +5643,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_MEAN_LOOK
 
 SPECIES_SKUNTANK @ ITEM_SITRUS_BERRY
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_NIGHT_SLASH
 - MOVE_POISON_JAB
@@ -6426,15 +5659,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ANNIHILAPE
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_ELECTIVIRE
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_BANETTE
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_DALTON_2_SINNOH ===
@@ -6447,7 +5677,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_JUMPLUFF
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_MEMENTO
 - MOVE_GIGA_DRAIN
@@ -6455,7 +5684,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_BOUNCE
 
 SPECIES_STEELIX
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_STONE_EDGE
 - MOVE_EARTHQUAKE
@@ -6463,7 +5691,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_DRAGON_BREATH
 
 SPECIES_AMPHAROS
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_THUNDER_PUNCH
 - MOVE_POWER_GEM
@@ -6480,11 +5707,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TYRANITAR
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_TORTERRA
-Level: 89
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_BERNIE_5_SINNOH ===
@@ -6497,7 +5722,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DRAPION
-Level: 89
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_CROSS_POISON
 - MOVE_CRUNCH
@@ -6514,15 +5738,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GARCHOMP
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_GARCHOMP
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_DRAGONITE
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_ETHAN_2_SINNOH ===
@@ -6535,7 +5756,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 89
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - MOVE_CROSS_CHOP
 - MOVE_FIRE_PUNCH
@@ -6552,7 +5772,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_EXPLOUD
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_HYPER_VOICE
 - MOVE_BITE
@@ -6560,7 +5779,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_SCREECH
 
 SPECIES_RAMPARDOS
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_HEAD_SMASH
 - MOVE_ZEN_HEADBUTT
@@ -6568,7 +5786,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_SCREECH
 
 SPECIES_PELIPPER
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_AIR_SLASH
 - MOVE_WATER_PULSE
@@ -6585,7 +5802,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WIGGLYTUFF
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_HYPER_VOICE
 - MOVE_REFLECT
@@ -6593,7 +5809,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_SHADOW_BALL
 
 SPECIES_GARDEVOIR
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_PSYCHIC
 - MOVE_MAGICAL_LEAF
@@ -6601,7 +5816,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_FOCUS_BLAST
 
 SPECIES_MEDICHAM
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_RECOVER
 - MOVE_FORCE_PALM
@@ -6618,10 +5832,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUNATONE
-Level: 88
 
 SPECIES_GARDEVOIR
-Level: 88
 
 === TRAINER_BERNIE_1_SINNOH ===
 Name: Sterling
@@ -6633,13 +5845,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SOLROCK
-Level: 88
 
 SPECIES_GALLADE
-Level: 88
 
 SPECIES_BRAVIARY_HISUI
-Level: 88
 
 === TRAINER_BERNIE_2_SINNOH ===
 Name: Krystal
@@ -6651,13 +5860,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 87
 
 SPECIES_FEAROW
-Level: 88
 
 SPECIES_NOCTOWL
-Level: 88
 
 === TRAINER_BERNIE_3_SINNOH ===
 Name: Ray
@@ -6669,7 +5875,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BRELOOM
-Level: 88
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - MOVE_SEED_BOMB
 - MOVE_MACH_PUNCH
@@ -6677,7 +5882,6 @@ IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - MOVE_SPORE
 
 SPECIES_TOXICROAK
-Level: 88
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 - MOVE_SLUDGE_BOMB
 - MOVE_NASTY_PLOT
@@ -6694,7 +5898,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GLALIE
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_HAIL
 - MOVE_ICE_BEAM
@@ -6702,7 +5905,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_CRUNCH
 
 SPECIES_CROBAT
-Level: 89
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_AIR_SLASH
 - MOVE_POISON_FANG
@@ -6719,7 +5921,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUXRAY
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_DISCHARGE
 - MOVE_CRUNCH
@@ -6727,7 +5928,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_FACADE
 
 SPECIES_URSALUNA
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_HAMMER_ARM
 - MOVE_STONE_EDGE
@@ -6735,7 +5935,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_GIGA_IMPACT
 
 SPECIES_GLISCOR
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_AERIAL_ACE
 - MOVE_X_SCISSOR
@@ -6752,7 +5951,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RATICATE
-Level: 88
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_ENDEAVOR
 - MOVE_SUPER_FANG
@@ -6760,7 +5958,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_DRIFBLIM
-Level: 88
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_EXPLOSION
 - MOVE_SHADOW_BALL
@@ -6768,7 +5965,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_FLY
 
 SPECIES_SHIFTRY
-Level: 88
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_LEAF_STORM
 - MOVE_FEINT_ATTACK
@@ -6785,15 +5981,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SALAMENCE
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_SALAMENCE
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 SPECIES_FLYGON
-Level: 88
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_CELINA_SINNOH ===
@@ -6806,7 +5999,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 54
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_WING_ATTACK
 - MOVE_QUICK_ATTACK
@@ -6814,7 +6006,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_ROSERADE
-Level: 53
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_MEGA_DRAIN
 - MOVE_POISON_STING
@@ -6822,7 +6013,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_STUN_SPORE
 
 SPECIES_RAPIDASH
-Level: 53
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_EMBER
 - MOVE_TACKLE
@@ -6830,7 +6020,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_GROWL
 
 SPECIES_EMPOLEON
-Level: 54
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_BUBBLE_BEAM
 - MOVE_PECK
@@ -6847,7 +6036,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 54
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_WING_ATTACK
 - MOVE_QUICK_ATTACK
@@ -6855,7 +6043,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_FLOATZEL
-Level: 53
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_WATER_GUN
 - MOVE_QUICK_ATTACK
@@ -6863,7 +6050,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_GROWL
 
 SPECIES_ROSERADE
-Level: 53
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_MEGA_DRAIN
 - MOVE_POISON_STING
@@ -6871,7 +6057,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_STUN_SPORE
 
 SPECIES_INFERNAPE
-Level: 54
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_FLAME_WHEEL
 - MOVE_MACH_PUNCH
@@ -6888,7 +6073,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 54
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_WING_ATTACK
 - MOVE_QUICK_ATTACK
@@ -6896,7 +6080,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_FLOATZEL
-Level: 53
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_WATER_GUN
 - MOVE_QUICK_ATTACK
@@ -6904,7 +6087,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_GROWL
 
 SPECIES_RAPIDASH
-Level: 53
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_EMBER
 - MOVE_TACKLE
@@ -6912,7 +6094,6 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_GROWL
 
 SPECIES_TORTERRA
-Level: 54
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_RAZOR_LEAF
 - MOVE_TACKLE
@@ -6929,10 +6110,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 51
 
 SPECIES_PURUGLY
-Level: 51
 
 === TRAINER_GEORGE_SINNOH ===
 Name: Grunt
@@ -6944,7 +6123,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 50
 
 === TRAINER_BERKE_SINNOH ===
 Name: Grunt
@@ -6956,10 +6134,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PURUGLY
-Level: 50
 
 SPECIES_SKUNTANK
-Level: 50
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_2_SINNOH ===
 Name: Fernando
@@ -6971,7 +6147,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HERACROSS
-Level: 71
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_3_SINNOH ===
 Name: Edwin
@@ -6983,7 +6158,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SNORLAX
-Level: 71
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_4_SINNOH ===
 Name: Kati
@@ -6995,7 +6169,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CLEFABLE
-Level: 71
 
 === TRAINER_SAWYER_1_SINNOH ===
 Name: Janet
@@ -7007,10 +6180,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAICHU
-Level: 74
 
 SPECIES_RAICHU
-Level: 74
 
 === TRAINER_MARLENE_SINNOH ===
 Name: Emilio
@@ -7023,7 +6194,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ALAKAZAM
-Level: 71
 
 === TRAINER_HELENE_SINNOH ===
 Name: Kaylee
@@ -7035,13 +6205,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AMBIPOM
-Level: 71
 
 SPECIES_AZUMARILL
-Level: 71
 
 SPECIES_ALTARIA
-Level: 71
 
 === TRAINER_JOHNSON_SINNOH ===
 Name: Kendrick
@@ -7053,7 +6220,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RHYPERIOR
-Level: 72
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_HORN_DRILL
 - MOVE_REVERSAL
@@ -7068,7 +6234,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUMINEON
-Level: 71
 
 === TRAINER_BRANDI_SINNOH ===
 Name: Darryl
@@ -7080,10 +6245,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGNEZONE
-Level: 71
 
 SPECIES_MR_MIME
-Level: 71
 
 === TRAINER_MELINA_SINNOH ===
 Name: Valerie
@@ -7095,7 +6258,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GARDEVOIR
-Level: 71
 
 === TRAINER_MAKAYLA_SINNOH ===
 Name: Emanuel
@@ -7107,14 +6269,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 71
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_SEISMIC_TOSS
 - MOVE_LOW_KICK
 - MOVE_FORESIGHT
 
 SPECIES_BRONZONG
-Level: 71
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_EXTRASENSORY
 - MOVE_TACKLE
@@ -7130,10 +6290,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CHIMECHO
-Level: 71
 
 SPECIES_LOPUNNY
-Level: 71
 
 === TRAINER_MAY_RUSTBORO_TORCHIC_SINNOH ===
 Name: Esteban
@@ -7146,7 +6304,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_QUAGSIRE
-Level: 71
 - MOVE_MUD_BOMB
 - MOVE_SLAM
 - MOVE_WATER_GUN
@@ -7162,10 +6319,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAICHU @ ITEM_SITRUS_BERRY
-Level: 71
 
 SPECIES_PACHIRISU @ ITEM_SITRUS_BERRY
-Level: 71
 
 === TRAINER_PAT_SINNOH ===
 Name: Eugene
@@ -7177,7 +6332,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MILOTIC
-Level: 71
 
 === TRAINER_MAY_RUSTBORO_TREECKO_SINNOH ===
 Name: Alison
@@ -7189,7 +6343,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 71
 
 === TRAINER_CALE_SINNOH ===
 Name: Leonardo
@@ -7202,7 +6355,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CHATOT
-Level: 71
 - MOVE_MIMIC
 - MOVE_SING
 - MOVE_FURY_ATTACK
@@ -7219,7 +6371,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PURUGLY
-Level: 71
 
 === TRAINER_LEONEL_SINNOH ===
 Name: Roman
@@ -7232,7 +6383,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LICKILICKY
-Level: 71
 
 === TRAINER_CALLIE_SINNOH ===
 Name: Kylie
@@ -7245,10 +6395,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CLEFABLE
-Level: 70
 
 SPECIES_CLEFABLE
-Level: 71
 
 === TRAINER_DAYTON_SINNOH ===
 Name: Ismael
@@ -7260,7 +6408,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_KRICKETUNE
-Level: 71
 
 === TRAINER_RACHEL_SINNOH ===
 Name: Harley
@@ -7272,7 +6419,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLDUCK
-Level: 71
 
 === TRAINER_CAMRON_SINNOH ===
 Name: Belinda
@@ -7284,7 +6430,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CLEFABLE
-Level: 71
 - MOVE_METRONOME
 - MOVE_MINIMIZE
 - MOVE_METEOR_MASH
@@ -7300,7 +6445,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CLEFABLE
-Level: 71
 - MOVE_METRONOME
 - MOVE_SING
 - MOVE_METEOR_MASH
@@ -7316,7 +6460,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CLEFABLE
-Level: 72
 - MOVE_METRONOME
 - MOVE_ENCORE
 - MOVE_METEOR_MASH
@@ -7332,7 +6475,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CLEFABLE
-Level: 72
 - MOVE_METRONOME
 - MOVE_SWAGGER
 - MOVE_METEOR_MASH
@@ -7348,7 +6490,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CLEFABLE
-Level: 72
 - MOVE_METRONOME
 - MOVE_BOUNCE
 - MOVE_METEOR_MASH
@@ -7365,7 +6506,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BLISSEY @ ITEM_RARE_CANDY
-Level: 72
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_BRYANT_SINNOH ===
@@ -7379,7 +6519,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BLISSEY @ ITEM_RARE_CANDY
-Level: 72
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FLING
 - MOVE_SOFT_BOILED
@@ -7396,10 +6535,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 72
 
 SPECIES_MACHAMP
-Level: 72
 
 === TRAINER_RICKY_1_SINNOH ===
 Name: Holden
@@ -7411,13 +6548,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGNEZONE
-Level: 72
 
 SPECIES_MAGNEZONE
-Level: 72
 
 SPECIES_MAGNEZONE
-Level: 72
 
 === TRAINER_RICKY_2_SINNOH ===
 Name: Conrad
@@ -7429,7 +6563,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGMORTAR
-Level: 72
 
 === TRAINER_DAISY_SINNOH ===
 Name: Harrison
@@ -7441,7 +6574,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 66
 
 === TRAINER_JOHANNA_SINNOH ===
 Name: Christine
@@ -7453,7 +6585,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BIBAREL
-Level: 66
 
 === TRAINER_JOSH_SINNOH ===
 Name: Jonathon
@@ -7465,7 +6596,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 68
 - Tackle
 - Defense Curl
 
@@ -7479,12 +6609,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GOLEM
-Level: 67
 - Tackle
 - Defense Curl
 
 SPECIES_STEELIX
-Level: 67
 - Rock Throw
 - Tackle
 - Harden
@@ -7499,10 +6627,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CHERRIM_OVERCAST
-Level: 68
 
 SPECIES_ROSERADE
-Level: 68
 
 === TRAINER_OWEN_SINNOH ===
 Name: Jenna
@@ -7514,13 +6640,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 68
 
 SPECIES_ROSERADE
-Level: 68
 
 SPECIES_ROSERADE
-Level: 68
 
 === TRAINER_WARREN_SINNOH ===
 Name: Angela
@@ -7532,10 +6655,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ROSERADE
-Level: 69
 
 SPECIES_LILLIGANT_HISUI
-Level: 69
 
 === TRAINER_ALEXIA_SINNOH ===
 Name: Gardenia
@@ -7547,21 +6668,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TORTERRA
-Level: 69
 - Grass Knot
 - Razor Leaf
 - Sunny Day
 - Reflect
 
 SPECIES_CHERRIM
-Level: 69
 - Grass Knot
 - Leech Seed
 - Magical Leaf
 - Safeguard
 
 SPECIES_ROSERADE
-Level: 70
 - Grass Knot
 - Magical Leaf
 - Poison Sting
@@ -7578,11 +6696,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_SIMISAGE
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_JUMPLUFF
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SILVER_WIND
 - MOVE_TOXIC
@@ -7590,19 +6706,15 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BOUNCE
 
 SPECIES_LEAVANNY
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_FERROTHORN
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_SAWSBUCK_SPRING
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_ROSERADE @ ITEM_SITRUS_BERRY
-Level: 80
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SHADOW_BALL
 - MOVE_LEAF_STORM
@@ -7619,10 +6731,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 51
 
 SPECIES_SKUNTANK
-Level: 51
 
 === TRAINER_TERRY_SINNOH ===
 Name: Grunt
@@ -7634,10 +6744,8 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 51
 
 SPECIES_PURUGLY
-Level: 52
 
 === TRAINER_GRUNT_SPACE_CENTER_6_SINNOH ===
 Name: Grunt
@@ -7649,7 +6757,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 52
 
 === TRAINER_GRUNT_SPACE_CENTER_7_SINNOH ===
 Name: Grunt
@@ -7661,7 +6768,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PURUGLY
-Level: 52
 
 === TRAINER_BRENDAN_RUSTBORO_TREECKO_SINNOH ===
 Name: Grunt
@@ -7673,13 +6779,10 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKUNTANK
-Level: 51
 
 SPECIES_TOXICROAK
-Level: 51
 
 SPECIES_PURUGLY
-Level: 51
 
 === TRAINER_BRENDAN_RUSTBORO_MUDKIP_SINNOH ===
 Name: Travon
@@ -7691,7 +6794,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ALAKAZAM
-Level: 52
 - MOVE_CONFUSION
 
 === TRAINER_PAXTON_SINNOH ===
@@ -7704,13 +6806,11 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_CROBAT
-Level: 52
 - MOVE_GIGA_DRAIN
 - MOVE_WING_ATTACK
 - MOVE_BITE
 
 SPECIES_SKUNTANK @ ITEM_SITRUS_BERRY
-Level: 53
 
 === TRAINER_JEFFREY_4_SINNOH ===
 Name: Donny
@@ -7722,7 +6822,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GENGAR
-Level: 69
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_SUCKER_PUNCH
 - MOVE_NIGHT_SHADE
@@ -7730,7 +6829,6 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_CURSE
 
 SPECIES_DRIFBLIM
-Level: 70
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_SPIT_UP
 - MOVE_SWALLOW
@@ -7746,7 +6844,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MISMAGIUS
-Level: 70
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_PAIN_SPLIT
 - MOVE_PSYBEAM
@@ -7763,7 +6860,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_DRIFBLIM
-Level: 69
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_PAYBACK
 - MOVE_GUST
@@ -7771,7 +6867,6 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_MINIMIZE
 
 SPECIES_DRIFBLIM
-Level: 69
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_SPIT_UP
 - MOVE_SWALLOW
@@ -7787,7 +6882,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GENGAR
-Level: 69
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_NIGHT_SHADE
 - MOVE_SUCKER_PUNCH
@@ -7795,7 +6889,6 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_GENGAR
-Level: 70
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_NIGHT_SHADE
 - MOVE_SUCKER_PUNCH
@@ -7803,7 +6896,6 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_GENGAR
-Level: 70
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_SHADOW_BALL
 - MOVE_CONFUSE_RAY
@@ -7821,7 +6913,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GENGAR
-Level: 70
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_NIGHT_SHADE
 - MOVE_SUCKER_PUNCH
@@ -7838,7 +6929,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GENGAR
-Level: 70
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_NIGHT_SHADE
 - MOVE_CONFUSE_RAY
@@ -7846,7 +6936,6 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_CURSE
 
 SPECIES_MISMAGIUS
-Level: 70
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_PSYBEAM
 - MOVE_PAIN_SPLIT
@@ -7864,7 +6953,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_DUSKNOIR
-Level: 70
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_WILL_O_WISP
 - MOVE_PURSUIT
@@ -7872,7 +6960,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_FUTURE_SIGHT
 
 SPECIES_GENGAR
-Level: 70
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_SHADOW_CLAW
 - MOVE_SUCKER_PUNCH
@@ -7880,7 +6967,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_MISMAGIUS @ ITEM_SITRUS_BERRY
-Level: 71
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - MOVE_SHADOW_BALL
 - MOVE_PSYBEAM
@@ -7898,11 +6984,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_CHANDELURE
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_BANETTE
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SHADOW_CLAW
 - MOVE_FEINT_ATTACK
@@ -7910,19 +6994,15 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_WILL_O_WISP
 
 SPECIES_POLTEAGEIST_PHONY
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_HOUNDSTONE
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_BASCULEGION_M
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_GENGAR @ ITEM_SITRUS_BERRY
-Level: 80
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SHADOW_BALL
 - MOVE_PSYCHIC
@@ -7939,20 +7019,17 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 70
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_KARATE_CHOP
 - MOVE_LEER
 - MOVE_FORESIGHT
 
 SPECIES_MACHAMP
-Level: 71
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_LOW_KICK
 - MOVE_FORESIGHT
 
 SPECIES_MACHAMP
-Level: 71
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_SUBMISSION
 - MOVE_LEER
@@ -7968,7 +7045,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_MEDICHAM
-Level: 71
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_CONFUSION
@@ -7976,7 +7052,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FAKE_OUT
 
 SPECIES_MACHAMP
-Level: 72
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_KARATE_CHOP
 - MOVE_ROCK_TOMB
@@ -7984,7 +7059,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FOCUS_ENERGY
 
 SPECIES_LUCARIO
-Level: 72
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_FORCE_PALM
@@ -8001,19 +7075,16 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MACHAMP
-Level: 71
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_KARATE_CHOP
 - MOVE_FORESIGHT
 
 SPECIES_MEDICHAM
-Level: 71
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_CONFUSION
 - MOVE_FORCE_PALM
 
 SPECIES_MACHAMP
-Level: 71
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_KARATE_CHOP
 - MOVE_FORESIGHT
@@ -8028,7 +7099,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HERACROSS
-Level: 71
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_BRICK_BREAK
 - MOVE_AERIAL_ACE
@@ -8044,7 +7114,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MACHAMP
-Level: 68
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_JACKI_4_SINNOH ===
@@ -8057,14 +7126,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 71
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_SWAGGER
 - MOVE_REVENGE
 - MOVE_FEINT_ATTACK
 
 SPECIES_MACHAMP
-Level: 71
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_KARATE_CHOP
 - MOVE_FORESIGHT
@@ -8079,7 +7146,6 @@ Double Battle: No
 AI: Check Bad Move
 
 SPECIES_MEDICHAM
-Level: 68
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_KATELYN_2_SINNOH ===
@@ -8092,11 +7158,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_PANGORO
-Level: 80
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_HITMONTOP
-Level: 79
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_TRIPLE_KICK
 - MOVE_AERIAL_ACE
@@ -8104,11 +7168,9 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FAKE_OUT
 
 SPECIES_HERACROSS
-Level: 79
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 SPECIES_BRELOOM
-Level: 79
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_STONE_EDGE
 - MOVE_SPORE
@@ -8116,7 +7178,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SEED_BOMB
 
 SPECIES_MACHAMP
-Level: 80
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_CROSS_CHOP
 - MOVE_ROCK_CLIMB
@@ -8124,7 +7185,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_LUCARIO
-Level: 80
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_CLOSE_COMBAT
@@ -8141,7 +7201,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PURUGLY
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_GABRIELLE_1_SINNOH ===
@@ -8155,14 +7214,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GARDEVOIR
-Level: 58
 - MOVE_PSYCHIC
 - MOVE_MAGICAL_LEAF
 - MOVE_HYPNOSIS
 - MOVE_FUTURE_SIGHT
 
 SPECIES_ALAKAZAM
-Level: 58
 - MOVE_PSYCHIC
 - MOVE_PSYCHO_CUT
 - MOVE_THUNDER_WAVE
@@ -8178,15 +7235,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PURUGLY
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_HONCHKROW
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_TOXICROAK
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_2_SINNOH ===
@@ -8199,11 +7253,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_CROBAT
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_3_SINNOH ===
@@ -8216,11 +7268,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_HOUNDOOM
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_GRUNT_MUSEUM_2_SINNOH ===
@@ -8234,7 +7284,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PORYGON_Z
-Level: 58
 - MOVE_PSYCHIC
 - MOVE_SIGNAL_BEAM
 - MOVE_ICE_BEAM
@@ -8250,11 +7299,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HONCHKROW
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_SKUNTANK
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_GRUNT_MT_PYRE_3_SINNOH ===
@@ -8267,11 +7314,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKUNTANK
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_TOXICROAK
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_4_SINNOH ===
@@ -8284,15 +7329,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_TOXICROAK
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_SKUNTANK
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_PURUGLY
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_GRUNT_AQUA_HIDEOUT_5_SINNOH ===
@@ -8305,7 +7347,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SKUNTANK
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_ABIGAIL_5_SINNOH ===
@@ -8319,7 +7360,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WEAVILE
-Level: 75
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SLASH
 - MOVE_ICE_PUNCH
@@ -8327,7 +7367,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SCREECH
 
 SPECIES_CROBAT
-Level: 75
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_POISON_FANG
 - MOVE_AIR_CUTTER
@@ -8335,7 +7374,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SUPERSONIC
 
 SPECIES_HONCHKROW @ ITEM_SITRUS_BERRY
-Level: 75
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_DRILL_PECK
 - MOVE_NIGHT_SHADE
@@ -8352,7 +7390,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_ROSE_2_SINNOH ===
@@ -8365,11 +7402,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_HOUNDOOM
-Level: 57
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 SPECIES_HONCHKROW
-Level: 58
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
 === TRAINER_ABIGAIL_4_SINNOH ===
@@ -8382,7 +7417,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_CROBAT
-Level: 58
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AIR_CUTTER
 - MOVE_BITE
@@ -8390,7 +7424,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_BRONZONG
-Level: 58
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GYRO_BALL
 - MOVE_EXTRASENSORY
@@ -8398,7 +7431,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CONFUSE_RAY
 
 SPECIES_TOXICROAK @ ITEM_SITRUS_BERRY
-Level: 59
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_POISON_JAB
 - MOVE_BRICK_BREAK
@@ -8415,7 +7447,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BIBAREL
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_WATER_GUN
 - MOVE_ROLLOUT
@@ -8432,14 +7463,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PELIPPER
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_WATER_PULSE
 - MOVE_WING_ATTACK
 - MOVE_QUICK_ATTACK
 
 SPECIES_PELIPPER
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_WATER_PULSE
 - MOVE_WING_ATTACK
@@ -8455,14 +7484,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_AZUMARILL
-Level: 71
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_WATER_GUN
 - MOVE_SLAM
 - MOVE_CHARM
 
 SPECIES_AZUMARILL
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_BUBBLE_BEAM
 - MOVE_ROLLOUT
@@ -8470,7 +7497,6 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_AQUA_RING
 
 SPECIES_AZUMARILL
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_BUBBLE_BEAM
 - MOVE_DOUBLE_EDGE
@@ -8487,21 +7513,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PELIPPER
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_WATER_PULSE
 - MOVE_WING_ATTACK
 - MOVE_SUPERSONIC
 
 SPECIES_SHELLOS
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_WATER_PULSE
 - MOVE_MUD_BOMB
 - MOVE_RAIN_DANCE
 
 SPECIES_GOLDUCK
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_FURY_SWIPES
 - MOVE_CONFUSION
@@ -8517,7 +7540,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SEAKING
-Level: 71
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_WATER_PULSE
 - MOVE_PECK
@@ -8525,7 +7547,6 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_SUPERSONIC
 
 SPECIES_SEAKING
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_WATER_PULSE
 - MOVE_FURY_ATTACK
@@ -8533,7 +7554,6 @@ IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_SUPERSONIC
 
 SPECIES_GYARADOS
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_THRASH
 - MOVE_BITE
@@ -8548,7 +7568,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WHISCASH
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_WATER_PULSE
 - MOVE_MAGNITUDE
@@ -8564,7 +7583,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_GYARADOS
-Level: 72
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - MOVE_WATERFALL
 - MOVE_BRINE
@@ -8572,7 +7590,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - MOVE_TWISTER
 
 SPECIES_QUAGSIRE
-Level: 72
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - MOVE_MUD_SHOT
 - MOVE_ROCK_TOMB
@@ -8580,7 +7597,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - MOVE_YAWN
 
 SPECIES_FLOATZEL @ ITEM_SITRUS_BERRY
-Level: 73
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - MOVE_BRINE
 - MOVE_ICE_FANG
@@ -8598,11 +7614,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_CARRACOSTA
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_SHARPEDO
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AQUA_JET
 - MOVE_NIGHT_SLASH
@@ -8610,7 +7624,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ENDURE
 
 SPECIES_QUAGSIRE
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_EARTHQUAKE
 - MOVE_STONE_EDGE
@@ -8618,7 +7631,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SURF
 
 SPECIES_GYARADOS
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AQUA_TAIL
 - MOVE_AVALANCHE
@@ -8626,7 +7638,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GIGA_IMPACT
 
 SPECIES_FLOATZEL
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BRINE
 - MOVE_ICE_FANG
@@ -8634,7 +7645,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AQUA_JET
 
 SPECIES_LUDICOLO @ ITEM_SITRUS_BERRY
-Level: 80
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SURF
 - MOVE_ICE_BEAM
@@ -8652,7 +7662,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WEAVILE
-Level: 56
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SLASH
 - MOVE_ICE_PUNCH
@@ -8660,7 +7669,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SCREECH
 
 SPECIES_CROBAT
-Level: 56
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_POISON_FANG
 - MOVE_AIR_CUTTER
@@ -8668,7 +7676,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SUPERSONIC
 
 SPECIES_HONCHKROW @ ITEM_SITRUS_BERRY
-Level: 57
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_DRILL_PECK
 - MOVE_NIGHT_SHADE
@@ -8685,7 +7692,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STEELIX
-Level: 72
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_IRON_TAIL
 - MOVE_ROCK_SLIDE
@@ -8693,7 +7699,6 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_SCREECH
 
 SPECIES_STEELIX
-Level: 73
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_IRON_TAIL
 - MOVE_ROCK_SLIDE
@@ -8710,21 +7715,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGNEZONE
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_MAGNET_BOMB
 - MOVE_SPARK
 - MOVE_THUNDER_WAVE
 
 SPECIES_MAGNEZONE
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_MAGNET_BOMB
 - MOVE_SPARK
 - MOVE_THUNDER_WAVE
 
 SPECIES_MAGNEZONE
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_MAGNET_BOMB
 - MOVE_SPARK
@@ -8740,7 +7742,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGNEZONE
-Level: 73
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_SPARK
 - MOVE_MAGNET_BOMB
@@ -8755,7 +7756,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STEELIX
-Level: 73
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - MOVE_IRON_TAIL
 - MOVE_TAUNT
@@ -8772,7 +7772,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SCIZOR
-Level: 74
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_METAL_CLAW
 - MOVE_X_SCISSOR
@@ -8780,7 +7779,6 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_PURSUIT
 
 SPECIES_KLEAVOR
-Level: 74
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_STONE_AXE
 - MOVE_X_SCISSOR
@@ -8797,14 +7795,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGNEZONE
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_SUPERSONIC
 - MOVE_MAGNET_BOMB
 - MOVE_SPARK
 
 SPECIES_MAGNEZONE
-Level: 72
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_THUNDER_WAVE
 - MOVE_MAGNET_BOMB
@@ -8820,21 +7816,18 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_BRONZONG
-Level: 72
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_GYRO_BALL
 - MOVE_EXTRASENSORY
 - MOVE_CONFUSE_RAY
 
 SPECIES_BRONZONG
-Level: 73
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_GYRO_BALL
 - MOVE_EXTRASENSORY
 - MOVE_CONFUSE_RAY
 
 SPECIES_BRONZONG
-Level: 73
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_GYRO_BALL
 - MOVE_EXTRASENSORY
@@ -8851,7 +7844,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_MAGNEZONE
-Level: 73
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FLASH_CANNON
 - MOVE_THUNDERBOLT
@@ -8859,7 +7851,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_METAL_SOUND
 
 SPECIES_STEELIX
-Level: 73
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FLASH_CANNON
 - MOVE_ICE_FANG
@@ -8867,7 +7858,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SANDSTORM
 
 SPECIES_BASTIODON @ ITEM_SITRUS_BERRY
-Level: 74
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_METAL_BURST
 - MOVE_STONE_EDGE
@@ -8885,11 +7875,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_KLEFKI
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_SKARMORY
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_NIGHT_SLASH
 - MOVE_DRILL_PECK
@@ -8897,7 +7885,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_STEALTH_ROCK
 
 SPECIES_STEELIX
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GYRO_BALL
 - MOVE_ICE_FANG
@@ -8905,7 +7892,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SANDSTORM
 
 SPECIES_MAGNEZONE
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FLASH_CANNON
 - MOVE_THUNDERBOLT
@@ -8913,7 +7899,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_THUNDER_WAVE
 
 SPECIES_BASTIODON
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_METAL_BURST
 - MOVE_ANCIENT_POWER
@@ -8921,7 +7906,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_REST
 
 SPECIES_AGGRON @ ITEM_SITRUS_BERRY
-Level: 80
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_METAL_BURST
 - MOVE_STONE_EDGE
@@ -8939,7 +7923,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_WEAVILE
-Level: 74
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SLASH
 - MOVE_AERIAL_ACE
@@ -8947,7 +7930,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_ICE_SHARD
 
 SPECIES_MAMOSWINE
-Level: 74
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_AVALANCHE
 - MOVE_STONE_EDGE
@@ -8955,7 +7937,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_HAIL
 
 SPECIES_ABOMASNOW
-Level: 74
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_AVALANCHE
 - MOVE_WOOD_HAMMER
@@ -8963,7 +7944,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FOCUS_BLAST
 
 SPECIES_FROSLASS @ ITEM_SITRUS_BERRY
-Level: 75
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_BLIZZARD
 - MOVE_DOUBLE_TEAM
@@ -8980,7 +7960,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GLALIE
-Level: 75
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_ICE_BEAM
 - MOVE_CRUNCH
@@ -8995,7 +7974,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_GLALIE
-Level: 73
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_ICE_FANG
 - MOVE_CRUNCH
@@ -9003,7 +7981,6 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_PROTECT
 
 SPECIES_GLALIE
-Level: 74
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_ICE_FANG
 - MOVE_CRUNCH
@@ -9011,7 +7988,6 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_PROTECT
 
 SPECIES_GLALIE
-Level: 74
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_ICE_FANG
 - MOVE_CRUNCH
@@ -9028,7 +8004,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WEAVILE
-Level: 74
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_ICY_WIND
 - MOVE_SLASH
@@ -9036,7 +8011,6 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_FEINT_ATTACK
 
 SPECIES_WEAVILE
-Level: 75
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_ICY_WIND
 - MOVE_SLASH
@@ -9053,7 +8027,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAMOSWINE
-Level: 75
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_EARTHQUAKE
 - MOVE_FURY_ATTACK
@@ -9070,7 +8043,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WEAVILE
-Level: 74
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_ICE_SHARD
 - MOVE_SLASH
@@ -9078,14 +8050,12 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_GLALIE
-Level: 74
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_ICE_FANG
 - MOVE_CRUNCH
 - MOVE_HAIL
 
 SPECIES_ABOMASNOW
-Level: 74
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - MOVE_ICE_SHARD
 - MOVE_WOOD_HAMMER
@@ -9102,7 +8072,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ABOMASNOW
-Level: 74
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_ICE_SHARD
 - MOVE_SWAGGER
@@ -9110,7 +8079,6 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_WOOD_HAMMER
 
 SPECIES_WEAVILE
-Level: 74
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_ICY_WIND
 - MOVE_SLASH
@@ -9128,11 +8096,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_ARCTOVISH
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_WEAVILE
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AVALANCHE
 - MOVE_SLASH
@@ -9140,7 +8106,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_TAUNT
 
 SPECIES_MAMOSWINE
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AVALANCHE
 - MOVE_ANCIENT_POWER
@@ -9148,7 +8113,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_HAIL
 
 SPECIES_ABOMASNOW
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AVALANCHE
 - MOVE_WOOD_HAMMER
@@ -9156,7 +8120,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_INGRAIN
 
 SPECIES_FROSLASS
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BLIZZARD
 - MOVE_CONFUSE_RAY
@@ -9164,7 +8127,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_HAIL
 
 SPECIES_GLACEON @ ITEM_SITRUS_BERRY
-Level: 80
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BLIZZARD
 - MOVE_MIRROR_COAT
@@ -9182,7 +8144,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PACHIRISU
-Level: 76
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_LAST_RESORT
 - MOVE_SUPER_FANG
@@ -9200,7 +8161,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGNEZONE
-Level: 76
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_THUNDERBOLT
 - MOVE_TRI_ATTACK
@@ -9216,15 +8176,12 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_MAGNEZONE
-Level: 75
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 SPECIES_LUXRAY
-Level: 75
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 SPECIES_LUXRAY
-Level: 75
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 === TRAINER_ISABEL_1_SINNOH ===
@@ -9237,19 +8194,15 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAICHU
-Level: 74
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 SPECIES_RAICHU
-Level: 74
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 SPECIES_RAICHU
-Level: 74
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 SPECIES_RAICHU
-Level: 74
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 === TRAINER_ISABEL_2_SINNOH ===
@@ -9262,7 +8215,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ELECTIVIRE
-Level: 76
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_THUNDERBOLT
 - MOVE_SHOCK_WAVE
@@ -9270,7 +8222,6 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_IRON_TAIL
 
 SPECIES_RAICHU
-Level: 76
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_THUNDERBOLT
 - MOVE_DIG
@@ -9287,11 +8238,9 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_LUXRAY
-Level: 75
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 SPECIES_LUXRAY
-Level: 75
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 === TRAINER_ISABEL_4_SINNOH ===
@@ -9304,7 +8253,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_RAICHU
-Level: 76
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 - MOVE_THUNDERBOLT
 - MOVE_SLAM
@@ -9321,7 +8269,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ELECTIVIRE
-Level: 76
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_THUNDERBOLT
 - MOVE_SHOCK_WAVE
@@ -9329,7 +8276,6 @@ IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_IRON_TAIL
 
 SPECIES_MAGNEZONE
-Level: 76
 IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
 - MOVE_THUNDERBOLT
 - MOVE_TRI_ATTACK
@@ -9346,7 +8292,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_JOLTEON
-Level: 75
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_THUNDER_WAVE
 - MOVE_CHARGE_BEAM
@@ -9354,7 +8299,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_RAICHU
-Level: 75
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_CHARGE_BEAM
 - MOVE_FOCUS_BLAST
@@ -9362,7 +8306,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_LUXRAY
-Level: 76
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_ICE_FANG
 - MOVE_THUNDER_FANG
@@ -9370,7 +8313,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FIRE_FANG
 
 SPECIES_ELECTIVIRE @ ITEM_SITRUS_BERRY
-Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_THUNDER_PUNCH
 - MOVE_FIRE_PUNCH
@@ -9388,11 +8330,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_AMPHAROS
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_JOLTEON
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_PIN_MISSILE
 - MOVE_CHARGE_BEAM
@@ -9400,11 +8340,9 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_VIKAVOLT
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_LUXRAY
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ICE_FANG
 - MOVE_THUNDER_FANG
@@ -9412,7 +8350,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FIRE_FANG
 
 SPECIES_LANTURN
-Level: 79
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DISCHARGE
 - MOVE_SIGNAL_BEAM
@@ -9420,7 +8357,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ICE_BEAM
 
 SPECIES_ELECTIVIRE @ ITEM_SITRUS_BERRY
-Level: 80
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_THUNDER_PUNCH
 - MOVE_FIRE_PUNCH
@@ -9438,7 +8374,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_YANMEGA
-Level: 60
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_AIR_SLASH
 - MOVE_BUG_BUZZ
@@ -9446,7 +8381,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_SCIZOR
-Level: 60
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_IRON_HEAD
 - MOVE_X_SCISSOR
@@ -9454,7 +8388,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_VESPIQUEN
-Level: 61
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_ATTACK_ORDER
 - MOVE_DEFEND_ORDER
@@ -9462,7 +8395,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_POWER_GEM
 
 SPECIES_HERACROSS
-Level: 61
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_MEGAHORN
 - MOVE_CLOSE_COMBAT
@@ -9470,7 +8402,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_DRAPION @ ITEM_SITRUS_BERRY
-Level: 61
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_X_SCISSOR
 - MOVE_CROSS_POISON
@@ -9488,11 +8419,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_DURANT
-Level: 66
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_YANMEGA
-Level: 65
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_AIR_SLASH
 - MOVE_BUG_BUZZ
@@ -9500,15 +8429,12 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_VIKAVOLT
-Level: 65
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 SPECIES_SHUCKLE
-Level: 65
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 SPECIES_HERACROSS
-Level: 66
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_MEGAHORN
 - MOVE_CLOSE_COMBAT
@@ -9516,7 +8442,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_DRAPION @ ITEM_SITRUS_BERRY
-Level: 66
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_X_SCISSOR
 - MOVE_CROSS_POISON
@@ -9534,7 +8459,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_WHISCASH
-Level: 61
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_EARTH_POWER
 - MOVE_AQUA_TAIL
@@ -9542,7 +8466,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SANDSTORM
 
 SPECIES_GLISCOR
-Level: 61
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_EARTHQUAKE
 - MOVE_ICE_FANG
@@ -9550,7 +8473,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_THUNDER_FANG
 
 SPECIES_HIPPOWDON
-Level: 61
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_EARTHQUAKE
 - MOVE_STONE_EDGE
@@ -9558,7 +8480,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_YAWN
 
 SPECIES_GOLEM
-Level: 61
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_EARTHQUAKE
 - MOVE_FIRE_PUNCH
@@ -9566,7 +8487,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SANDSTORM
 
 SPECIES_RHYPERIOR @ ITEM_SITRUS_BERRY
-Level: 62
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_EARTHQUAKE
 - MOVE_ROCK_WRECKER
@@ -9584,11 +8504,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_NIDOQUEEN
-Level: 66
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_WHISCASH
-Level: 65
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_EARTH_POWER
 - MOVE_AQUA_TAIL
@@ -9596,15 +8514,12 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SANDSTORM
 
 SPECIES_MAMOSWINE
-Level: 66
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 SPECIES_GOLURK
-Level: 66
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 SPECIES_GOLEM
-Level: 66
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_EARTHQUAKE
 - MOVE_FIRE_PUNCH
@@ -9612,7 +8527,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SANDSTORM
 
 SPECIES_RHYPERIOR @ ITEM_SITRUS_BERRY
-Level: 67
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_EARTHQUAKE
 - MOVE_ROCK_WRECKER
@@ -9630,7 +8544,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_HOUNDOOM
-Level: 61
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FLAMETHROWER
 - MOVE_SLUDGE_BOMB
@@ -9638,7 +8551,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SUNNY_DAY
 
 SPECIES_FLAREON
-Level: 62
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_OVERHEAT
 - MOVE_GIGA_IMPACT
@@ -9646,7 +8558,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_WILL_O_WISP
 
 SPECIES_RAPIDASH
-Level: 61
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FLARE_BLITZ
 - MOVE_SOLAR_BEAM
@@ -9654,7 +8565,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SUNNY_DAY
 
 SPECIES_INFERNAPE
-Level: 62
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FLARE_BLITZ
 - MOVE_THUNDER_PUNCH
@@ -9662,7 +8572,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_EARTHQUAKE
 
 SPECIES_MAGMORTAR @ ITEM_SITRUS_BERRY
-Level: 63
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FLAMETHROWER
 - MOVE_THUNDERBOLT
@@ -9680,27 +8589,21 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_SCOVILLAIN
-Level: 67
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_GRENINJA
-Level: 66
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 SPECIES_HEATMOR
-Level: 67
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 SPECIES_ARMAROUGE
-Level: 66
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 SPECIES_TORKOAL
-Level: 67
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 SPECIES_MAGMORTAR @ ITEM_SITRUS_BERRY
-Level: 67
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FLAMETHROWER
 - MOVE_THUNDERBOLT
@@ -9718,7 +8621,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_MR_MIME
-Level: 61
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_PSYCHIC
 - MOVE_THUNDERBOLT
@@ -9726,7 +8628,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_LIGHT_SCREEN
 
 SPECIES_ESPEON
-Level: 62
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_PSYCHIC
 - MOVE_SHADOW_BALL
@@ -9734,7 +8635,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SIGNAL_BEAM
 
 SPECIES_BRONZONG
-Level: 62
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_PSYCHIC
 - MOVE_GYRO_BALL
@@ -9742,7 +8642,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_CALM_MIND
 
 SPECIES_ALAKAZAM
-Level: 62
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_PSYCHIC
 - MOVE_ENERGY_BALL
@@ -9750,7 +8649,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_RECOVER
 
 SPECIES_GALLADE @ ITEM_SITRUS_BERRY
-Level: 63
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_PSYCHO_CUT
@@ -9768,11 +8666,9 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_INDEEDEE_M
-Level: 67
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 SPECIES_MR_MIME
-Level: 66
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_PSYCHIC
 - MOVE_THUNDERBOLT
@@ -9780,11 +8676,9 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_LIGHT_SCREEN
 
 SPECIES_HATTERENE
-Level: 67
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 SPECIES_BRONZONG
-Level: 66
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_PSYCHIC
 - MOVE_GYRO_BALL
@@ -9792,7 +8686,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_CALM_MIND
 
 SPECIES_ALAKAZAM
-Level: 67
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_PSYCHIC
 - MOVE_ENERGY_BALL
@@ -9800,7 +8693,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_RECOVER
 
 SPECIES_GALLADE @ ITEM_SITRUS_BERRY
-Level: 68
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_PSYCHO_CUT
@@ -9817,7 +8709,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CLOSE_COMBAT
 - MOVE_AERIAL_ACE
@@ -9825,7 +8716,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_U_TURN
 
 SPECIES_ROSERADE
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_POISON_JAB
 - MOVE_GIGA_DRAIN
@@ -9833,7 +8723,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GRASS_WHISTLE
 
 SPECIES_HERACROSS
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CLOSE_COMBAT
 - MOVE_ROCK_SLIDE
@@ -9841,7 +8730,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AERIAL_ACE
 
 SPECIES_RAPIDASH
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FIRE_BLAST
 - MOVE_SUNNY_DAY
@@ -9849,7 +8737,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_WILL_O_WISP
 
 SPECIES_SNORLAX
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BODY_SLAM
 - MOVE_CRUNCH
@@ -9857,7 +8744,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_REST
 
 SPECIES_EMPOLEON
-Level: 61
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BRINE
 - MOVE_AERIAL_ACE
@@ -9874,7 +8760,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CLOSE_COMBAT
 - MOVE_AERIAL_ACE
@@ -9882,7 +8767,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_U_TURN
 
 SPECIES_FLOATZEL
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AQUA_JET
 - MOVE_CRUNCH
@@ -9890,7 +8774,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BRICK_BREAK
 
 SPECIES_HERACROSS
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CLOSE_COMBAT
 - MOVE_ROCK_SLIDE
@@ -9898,7 +8781,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AERIAL_ACE
 
 SPECIES_ROSERADE
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_POISON_JAB
 - MOVE_GIGA_DRAIN
@@ -9906,7 +8788,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GRASS_WHISTLE
 
 SPECIES_SNORLAX
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BODY_SLAM
 - MOVE_CRUNCH
@@ -9914,7 +8795,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_REST
 
 SPECIES_INFERNAPE
-Level: 61
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FLAMETHROWER
 - MOVE_FOCUS_BLAST
@@ -9931,7 +8811,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_STARAPTOR
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CLOSE_COMBAT
 - MOVE_AERIAL_ACE
@@ -9939,7 +8818,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_U_TURN
 
 SPECIES_FLOATZEL
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AQUA_JET
 - MOVE_CRUNCH
@@ -9947,7 +8825,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BRICK_BREAK
 
 SPECIES_HERACROSS
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CLOSE_COMBAT
 - MOVE_ROCK_SLIDE
@@ -9955,7 +8832,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AERIAL_ACE
 
 SPECIES_RAPIDASH
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FIRE_BLAST
 - MOVE_SUNNY_DAY
@@ -9963,7 +8839,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_WILL_O_WISP
 
 SPECIES_SNORLAX
-Level: 60
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BODY_SLAM
 - MOVE_CRUNCH
@@ -9971,7 +8846,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_REST
 
 SPECIES_TORTERRA
-Level: 61
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_LEAF_STORM
 - MOVE_EARTHQUAKE
@@ -9989,7 +8863,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_AERODACTYL
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_STONE_EDGE
 - MOVE_AERIAL_ACE
@@ -9997,7 +8870,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DRAGON_CLAW
 
 SPECIES_PROBOPASS
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_EARTH_POWER
 - MOVE_STEALTH_ROCK
@@ -10005,7 +8877,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_GOLEM
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_STONE_EDGE
 - MOVE_EARTHQUAKE
@@ -10013,7 +8884,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FLAMETHROWER
 
 SPECIES_RAMPARDOS
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_HEAD_SMASH
 - MOVE_ZEN_HEADBUTT
@@ -10021,7 +8891,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_EARTHQUAKE
 
 SPECIES_TYRANITAR @ ITEM_SITRUS_BERRY
-Level: 65
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_STONE_EDGE
 - MOVE_CRUNCH
@@ -10039,7 +8908,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_JUMPLUFF
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SILVER_WIND
 - MOVE_TOXIC
@@ -10047,7 +8915,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BOUNCE
 
 SPECIES_CHERRIM
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SOLAR_BEAM
 - MOVE_TOXIC
@@ -10055,7 +8922,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_LEECH_SEED
 
 SPECIES_BELLOSSOM
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_GIGA_DRAIN
@@ -10063,7 +8929,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SUNNY_DAY
 
 SPECIES_TORTERRA
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_WOOD_HAMMER
 - MOVE_CRUNCH
@@ -10071,7 +8936,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_ROSERADE @ ITEM_SITRUS_BERRY
-Level: 65
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SHADOW_BALL
 - MOVE_LEAF_STORM
@@ -10089,7 +8953,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_BANETTE
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SHADOW_CLAW
 - MOVE_FEINT_ATTACK
@@ -10097,7 +8960,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_WILL_O_WISP
 
 SPECIES_DRIFBLIM
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_OMINOUS_WIND
 - MOVE_PSYCHIC
@@ -10105,7 +8967,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BATON_PASS
 
 SPECIES_DUSKNOIR
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ROCK_SLIDE
 - MOVE_SHADOW_PUNCH
@@ -10113,7 +8974,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_PROTECT
 
 SPECIES_MISMAGIUS
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SHADOW_BALL
 - MOVE_PSYCHIC
@@ -10121,7 +8981,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_THUNDERBOLT
 
 SPECIES_GENGAR @ ITEM_SITRUS_BERRY
-Level: 65
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SHADOW_BALL
 - MOVE_PSYCHIC
@@ -10138,7 +8997,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_HITMONTOP
-Level: 64
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_TRIPLE_KICK
 - MOVE_AERIAL_ACE
@@ -10146,7 +9004,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FAKE_OUT
 
 SPECIES_MEDICHAM
-Level: 64
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_FIRE_PUNCH
 - MOVE_ICE_PUNCH
@@ -10154,7 +9011,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_HIGH_JUMP_KICK
 
 SPECIES_BRELOOM
-Level: 64
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_STONE_EDGE
 - MOVE_SPORE
@@ -10162,7 +9018,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_SEED_BOMB
 
 SPECIES_MACHAMP
-Level: 65
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_CROSS_CHOP
 - MOVE_ROCK_CLIMB
@@ -10170,7 +9025,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_LUCARIO
-Level: 65
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - MOVE_DRAIN_PUNCH
 - MOVE_CLOSE_COMBAT
@@ -10188,7 +9042,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_SHARPEDO
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AQUA_JET
 - MOVE_NIGHT_SLASH
@@ -10196,7 +9049,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ENDURE
 
 SPECIES_QUAGSIRE
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_EARTHQUAKE
 - MOVE_STONE_EDGE
@@ -10204,7 +9056,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SURF
 
 SPECIES_GYARADOS
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AQUA_TAIL
 - MOVE_AVALANCHE
@@ -10212,7 +9063,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GIGA_IMPACT
 
 SPECIES_FLOATZEL
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BRINE
 - MOVE_ICE_FANG
@@ -10220,7 +9070,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AQUA_JET
 
 SPECIES_LUDICOLO @ ITEM_SITRUS_BERRY
-Level: 65
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SURF
 - MOVE_ICE_BEAM
@@ -10238,7 +9087,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_SKARMORY
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_NIGHT_SLASH
 - MOVE_DRILL_PECK
@@ -10246,7 +9094,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_STEALTH_ROCK
 
 SPECIES_STEELIX
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_GYRO_BALL
 - MOVE_ICE_FANG
@@ -10254,7 +9101,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SANDSTORM
 
 SPECIES_MAGNEZONE
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FLASH_CANNON
 - MOVE_THUNDERBOLT
@@ -10262,7 +9108,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_THUNDER_WAVE
 
 SPECIES_BASTIODON
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_METAL_BURST
 - MOVE_ANCIENT_POWER
@@ -10270,7 +9115,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_REST
 
 SPECIES_AGGRON @ ITEM_SITRUS_BERRY
-Level: 65
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_METAL_BURST
 - MOVE_STONE_EDGE
@@ -10288,7 +9132,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_WEAVILE
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AVALANCHE
 - MOVE_SLASH
@@ -10296,7 +9139,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_TAUNT
 
 SPECIES_MAMOSWINE
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AVALANCHE
 - MOVE_ANCIENT_POWER
@@ -10304,7 +9146,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_HAIL
 
 SPECIES_ABOMASNOW
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AVALANCHE
 - MOVE_WOOD_HAMMER
@@ -10312,7 +9153,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_INGRAIN
 
 SPECIES_FROSLASS
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BLIZZARD
 - MOVE_CONFUSE_RAY
@@ -10320,7 +9160,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_HAIL
 
 SPECIES_GLACEON @ ITEM_SITRUS_BERRY
-Level: 65
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BLIZZARD
 - MOVE_MIRROR_COAT
@@ -10338,7 +9177,6 @@ Double Battle: No
 AI: SE Boss
 
 SPECIES_JOLTEON
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_PIN_MISSILE
 - MOVE_CHARGE_BEAM
@@ -10346,7 +9184,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_RAICHU
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CHARGE_BEAM
 - MOVE_BRICK_BREAK
@@ -10354,7 +9191,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_LIGHT_SCREEN
 
 SPECIES_LUXRAY
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ICE_FANG
 - MOVE_THUNDER_FANG
@@ -10362,7 +9198,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FIRE_FANG
 
 SPECIES_LANTURN
-Level: 64
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DISCHARGE
 - MOVE_SIGNAL_BEAM
@@ -10370,7 +9205,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ICE_BEAM
 
 SPECIES_ELECTIVIRE @ ITEM_SITRUS_BERRY
-Level: 65
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_THUNDER_PUNCH
 - MOVE_FIRE_PUNCH
@@ -10388,7 +9222,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_SHUCKLE
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_REST
 - MOVE_TOXIC
@@ -10396,7 +9229,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SANDSTORM
 
 SPECIES_UMBREON
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DARK_PULSE
 - MOVE_PSYCHIC
@@ -10404,7 +9236,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_TORKOAL
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_EARTHQUAKE
 - MOVE_WILL_O_WISP
@@ -10412,7 +9243,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_PROTECT
 
 SPECIES_DUSKNOIR
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FIRE_PUNCH
 - MOVE_ICE_PUNCH
@@ -10420,7 +9250,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SHADOW_BALL
 
 SPECIES_CLAYDOL @ ITEM_SITRUS_BERRY
-Level: 90
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_EARTH_POWER
 - MOVE_PSYCHIC
@@ -10438,7 +9267,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_WOBBUFFET
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_COUNTER
 - MOVE_MIRROR_COAT
@@ -10446,7 +9274,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ENCORE
 
 SPECIES_DRIFBLIM
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_TOXIC
 - MOVE_OMINOUS_WIND
@@ -10454,7 +9281,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_PROTECT
 
 SPECIES_HARIYAMA
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CLOSE_COMBAT
 - MOVE_EARTHQUAKE
@@ -10462,7 +9288,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_STONE_EDGE
 
 SPECIES_WAILORD
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_WATER_SPOUT
 - MOVE_BRINE
@@ -10470,7 +9295,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AVALANCHE
 
 SPECIES_BLISSEY @ ITEM_SITRUS_BERRY
-Level: 90
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SOFT_BOILED
 - MOVE_COUNTER
@@ -10488,7 +9312,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_ABSOL
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_PSYCHO_CUT
 - MOVE_NIGHT_SLASH
@@ -10496,7 +9319,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_QUICK_ATTACK
 
 SPECIES_URSALUNA
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AVALANCHE
 - MOVE_SLASH
@@ -10504,7 +9326,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SHADOW_CLAW
 
 SPECIES_METAGROSS
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_METEOR_MASH
 - MOVE_ZEN_HEADBUTT
@@ -10512,7 +9333,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BULLET_PUNCH
 
 SPECIES_SALAMENCE
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DRAGON_CLAW
 - MOVE_CRUNCH
@@ -10520,7 +9340,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_THUNDER_FANG
 
 SPECIES_LUCARIO @ ITEM_SITRUS_BERRY
-Level: 90
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_EXTREME_SPEED
 - MOVE_CLOSE_COMBAT
@@ -10538,7 +9357,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_NINJASK
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_X_SCISSOR
 - MOVE_AERIAL_ACE
@@ -10546,7 +9364,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SLASH
 
 SPECIES_ELECTRODE_HISUI
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_CHLOROBLAST
 - MOVE_THUNDERBOLT
@@ -10554,7 +9371,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_TAUNT
 
 SPECIES_CROBAT
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AIR_SLASH
 - MOVE_POISON_FANG
@@ -10562,7 +9378,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DOUBLE_TEAM
 
 SPECIES_WEAVILE
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ICE_SHARD
 - MOVE_NIGHT_SLASH
@@ -10570,7 +9385,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_AERIAL_ACE
 
 SPECIES_ARCANINE_HISUI @ ITEM_SITRUS_BERRY
-Level: 90
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FLARE_BLITZ
 - MOVE_STONE_EDGE
@@ -10588,7 +9402,6 @@ Double Battle: No
 AI: Basic Trainer
 
 SPECIES_PORYGON_Z
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_TRI_ATTACK
 - MOVE_PSYCHIC
@@ -10596,7 +9409,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_DARK_PULSE
 
 SPECIES_GENGAR
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_SHADOW_BALL
 - MOVE_PSYCHIC
@@ -10604,7 +9416,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_ENERGY_BALL
 
 SPECIES_MAGNEZONE
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_THUNDER
 - MOVE_FLASH_CANNON
@@ -10612,7 +9423,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_HYPER_BEAM
 
 SPECIES_TOGEKISS
-Level: 89
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_EXTREME_SPEED
 - MOVE_AIR_SLASH
@@ -10620,7 +9430,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_PSYCHIC
 
 SPECIES_ALAKAZAM @ ITEM_SITRUS_BERRY
-Level: 90
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_PSYCHIC
 - MOVE_FOCUS_BLAST

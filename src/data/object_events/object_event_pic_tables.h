@@ -2617,7 +2617,7 @@ static const struct SpriteFrameImage sPicTable_SinnohCyrus[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_SinnohDawn[] = {
-    overworld_ascending_frames(gObjectEventPic_SinnohDawn, 2, 4),
+    overworld_ascending_frames(gObjectEventPic_SinnohDawnWalkRun, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_SinnohDragonTamer[] = {
@@ -2685,7 +2685,7 @@ static const struct SpriteFrameImage sPicTable_SinnohLooker[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_SinnohLucas[] = {
-    overworld_ascending_frames(gObjectEventPic_SinnohLucas, 2, 4),
+    overworld_ascending_frames(gObjectEventPic_SinnohLucasWalkRun, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_SinnohLucian[] = {
@@ -2985,7 +2985,7 @@ static const struct SpriteFrameImage sPicTable_SEWulfric[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_SEKris[] = {
-    overworld_ascending_frames(gObjectEventPic_SEKris, 2, 4),
+    overworld_ascending_frames(gObjectEventPic_SEKrisWalkRun, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_SEKukui[] = {

@@ -1950,3 +1950,41 @@ u32 FldEff_OWE_SpawnAnim(void)
     }
     return spriteId;
 }
+
+void DestroyObjectEventReflectionSprites(struct ObjectEvent *objectEvent)
+{
+    u8 i;
+    u8 objectEventId = objectEvent - gObjectEvents;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        struct Sprite *sprite = &gSprites[i];
+
+        if (sprite->inUse
+         && sprite->callback == UpdateObjectReflectionSprite
+         && (u8)sprite->data[0] == objectEventId
+         && (u8)sprite->data[1] == objectEvent->localId)
+        {
+            FieldEffectFreePaletteIfUnused(sprite->oam.paletteNum);
+            DestroySprite(sprite);
+        }
+    }
+}
+
+void DestroyReflectionSpritesForLocalId(u8 localId)
+{
+    u8 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        struct Sprite *sprite = &gSprites[i];
+
+        if (sprite->inUse
+         && sprite->callback == UpdateObjectReflectionSprite
+         && (u8)sprite->data[1] == localId)
+        {
+            FieldEffectFreePaletteIfUnused(sprite->oam.paletteNum);
+            DestroySprite(sprite);
+        }
+    }
+}

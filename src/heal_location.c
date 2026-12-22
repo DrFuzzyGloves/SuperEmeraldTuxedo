@@ -77,6 +77,23 @@ bool32 IsLastHealLocationPlayerHouse()
     return FALSE;
 }
 
+bool32 IsProfessorHealLocation(u32 healLocationId)
+{
+    return healLocationId == HEAL_LOCATION_LITTLEROOT_TOWN_BIRCH_LAB
+        || healLocationId == HEAL_LOCATION_PALLET_TOWN_OAK_LAB
+        || healLocationId == HEAL_LOCATION_NEW_BARK_TOWN_HNS
+        || healLocationId == HEAL_LOCATION_SANDGEM_TOWN_ROWAN_LAB;
+}
+
+bool32 IsLastHealLocationProfessor(void)
+{
+    u32 healLocationId = GetHealLocationIndexByWarpData(&gSaveBlock1Ptr->lastHealLocation);
+
+    if (healLocationId == HEAL_LOCATION_NONE)
+        return FALSE;
+    return IsProfessorHealLocation(healLocationId);
+}
+
 u32 GetHealNpcLocalId(u32 healLocationId)
 {
     if (healLocationId == HEAL_LOCATION_NONE || healLocationId >= NUM_HEAL_LOCATIONS)

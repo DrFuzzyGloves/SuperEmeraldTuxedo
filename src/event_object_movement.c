@@ -20,6 +20,8 @@
 #include "fieldmap.h"
 #include "follower_npc.h"
 #include "follower_helper.h"
+#include "follower_smart_exceptions.h"
+#include "tilesets.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "item.h"
@@ -42,6 +44,7 @@
 #include "util.h"
 #include "wild_encounter.h"
 #include "wild_encounter_ow.h"
+#include "overworld_wild.h"
 #include "constants/event_object_movement.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
@@ -2135,6 +2138,34 @@ u8 TrySpawnObjectEventTemplate(const struct ObjectEventTemplate *objectEventTemp
     const struct SubspriteTable *subspriteTables = NULL;
     const struct ObjectEventTemplate objectEventTemplateLocal = TryGetObjectEventTemplateForOWE(objectEventTemplate);
     u16 graphicsId = objectEventTemplateLocal.graphicsId;
+    u8 lookupLocalId = objectEventTemplateLocal.localId;
+    u8 lookupMapNum = mapNum;
+    u8 lookupMapGroup = mapGroup;
+
+    // Camera updates revisit every in-view template. Already-loaded objects must
+    // return before graphics setup, and must not evict a wild to "make room".
+    if (objectEventTemplateLocal.kind == OBJ_KIND_CLONE)
+    {
+        lookupLocalId = objectEventTemplateLocal.targetLocalId;
+        lookupMapNum = objectEventTemplateLocal.targetMapNum;
+        lookupMapGroup = objectEventTemplateLocal.targetMapGroup;
+    }
+    if (GetObjectEventIdByLocalIdAndMap(lookupLocalId, lookupMapNum, lookupMapGroup) != OBJECT_EVENTS_COUNT)
+        return OBJECT_EVENTS_COUNT;
+
+    if (!IsOwWildLocalId(objectEventTemplateLocal.localId))
+    {
+        u8 i;
+        u8 active = 0;
+
+        for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        {
+            if (gObjectEvents[i].active)
+                active++;
+        }
+        if (active >= 15)
+            OverworldWild_EvictFurthestFromPlayer();
+    }
 
     graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     CopyObjectGraphicsInfoToSpriteTemplate_WithMovementType(graphicsId, objectEventTemplateLocal.movementType, &spriteTemplate, &subspriteTables);
@@ -2589,6 +2620,55 @@ bool8 GetFollowerInfo(enum Species *species, bool32 *shiny, bool32 *female)
     return GetMonInfo(GetFirstLiveMon(), species, shiny, female);
 }
 
+static void EnsureFollowersOptionMigrated(void)
+{
+    if (gSaveBlock3Ptr->followersMigrated)
+        return;
+    // Legacy SaveBlock2 bit: 0 = ON, 1 = OFF
+    gSaveBlock3Ptr->optionsFollowers = gSaveBlock2Ptr->optionsFollowersLegacy
+        ? OPTIONS_FOLLOWERS_OFF
+        : OPTIONS_FOLLOWERS_ON;
+    gSaveBlock3Ptr->followersMigrated = TRUE;
+}
+
+extern const struct Tileset gTileset_Johto_Building_Hns;
+extern const struct Tileset gTileset_Building_Sinnoh;
+
+// SMART mode: hide on building primary tilesets unless map or zone is excepted.
+static bool8 ShouldHideFollowerForSmartInterior(void)
+{
+    const struct Tileset *primary;
+    u32 i;
+    u16 mapsec;
+
+    if (gSaveBlock3Ptr->optionsFollowers != OPTIONS_FOLLOWERS_SMART)
+        return FALSE;
+    if (gMapHeader.mapLayout == NULL)
+        return FALSE;
+
+    primary = gMapHeader.mapLayout->primaryTileset;
+    if (primary != &gTileset_Building
+     && primary != &gTileset_BuildingFrlg
+     && primary != &gTileset_Johto_Building_Hns
+     && primary != &gTileset_Building_Sinnoh)
+        return FALSE;
+
+    for (i = 0; sFollowerSmartMapExceptions[i].mapGroup != 0xFF; i++)
+    {
+        if (sFollowerSmartMapExceptions[i].mapGroup == gSaveBlock1Ptr->location.mapGroup
+         && sFollowerSmartMapExceptions[i].mapNum == gSaveBlock1Ptr->location.mapNum)
+            return FALSE;
+    }
+
+    mapsec = gMapHeader.regionMapSectionId;
+    for (i = 0; sFollowerSmartZoneExceptions[i] != MAPSEC_NONE; i++)
+    {
+        if (sFollowerSmartZoneExceptions[i] == mapsec)
+            return FALSE;
+    }
+    return TRUE;
+}
+
 // Update following Pokémon if any
 void UpdateFollowingPokemon(void)
 {
@@ -2597,13 +2677,19 @@ void UpdateFollowingPokemon(void)
     enum Species species;
     bool32 shiny;
     bool32 female;
+
+    EnsureFollowersOptionMigrated();
+
     // Don't spawn follower if:
     // 1. GetFollowerInfo returns FALSE
     // 2. Map is indoors and gfx is larger than 32x32
     // 3. flag is set
     // 4. a follower NPC is present
+    // 5. SMART mode + building tileset (unless excepted)
     if (OW_POKEMON_OBJECT_EVENTS == FALSE
      || OW_FOLLOWERS_ENABLED == FALSE
+     || gSaveBlock3Ptr->optionsFollowers == OPTIONS_FOLLOWERS_OFF
+     || ShouldHideFollowerForSmartInterior()
      || FlagGet(B_FLAG_FOLLOWERS_DISABLED)
      || !GetFollowerInfo(&species, &shiny, &female)
      || SpeciesToGraphicsInfo(species, shiny, female) == NULL

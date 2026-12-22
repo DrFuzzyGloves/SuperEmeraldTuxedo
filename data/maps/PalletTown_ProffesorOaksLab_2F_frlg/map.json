@@ -2,21 +2,19 @@
   "id": "MAP_PALLET_TOWN_PROFFESOR_OAKS_LAB_2F_FRLG",
   "name": "PalletTown_ProffesorOaksLab_2F_frlg",
   "layout": "LAYOUT_PALLET_TOWN_PROFFESOR_OAKS_LAB_2F_FRLG",
-  "music": "MUS_RG_OAK_LAB",
+  "music": "MUS_DUMMY",
   "region_map_section": "MAPSEC_PALLET_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
-  "map_type": "MAP_TYPE_INDOOR",
+  "map_type": "MAP_TYPE_NONE",
   "allow_cycling": false,
   "allow_escaping": false,
   "allow_running": false,
-  "show_map_name": false,
-  "floor_number": 0,
+  "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "object_events": [
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
       "x": 12,
       "y": 5,
@@ -26,7 +24,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "PalletTown_ProffesorOaksLab_2F_frlg_EventScript_LegendResearcher",
       "flag": "0"
     }
   ],
@@ -39,17 +37,25 @@
       "dest_warp_id": "2"
     }
   ],
-  "coord_events": [
+  "coord_events": [],
+  "bg_events": [
     {
-      "type": "trigger",
+      "type": "sign",
       "x": 4,
       "y": 1,
       "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "NULL"
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PalletTown_ProffesorOaksLab_2F_frlg_OakLab2F_EventScript_ResetMachine"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PalletTown_ProffesorOaksLab_2F_frlg_EventScript_PC"
     }
   ],
-  "bg_events": [],
+  "floor_number": 0,
   "region": "REGION_KANTO"
 }

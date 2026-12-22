@@ -198,6 +198,7 @@ enum
 
 enum
 {
+    MC_HEADER_IAN = 0xFF,
     MC_HEADER_MR_STONE,
     MC_HEADER_PROF_BIRCH,
     MC_HEADER_BRENDAN,

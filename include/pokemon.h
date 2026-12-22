@@ -20,6 +20,7 @@
 #include "constants/trainers.h"
 
 #define FORM_SPECIES_END (0xffff)
+#define GET_BASE_SPECIES_ID(speciesId) (GetFormSpeciesId(speciesId, 0))
 
 // Property labels for Get(Box)MonData / Set(Box)MonData
 enum MonData {
@@ -267,7 +268,7 @@ struct BoxPokemon
     u8 isEgg:1;
     u8 blockBoxRS:1; // Unused, but Pokémon Box Ruby & Sapphire will refuse to deposit a Pokémon with this flag set.
     u8 daysSinceFormChange:3; // 7 days.
-    u8 unused_13:1;
+    u8 isResetLocked:1;
     u8 otName[PLAYER_NAME_LENGTH];
     u8 markings:4;
     u8 compressedStatus:4;
@@ -1035,5 +1036,10 @@ static inline enum ReturnToIdleOWE OWE_GetReturnToIdleFromSpecies(enum Species s
     enum OverworldWildEncounterBehaviors behavior = gSpeciesInfo[speciesId].overworldEncounterBehavior;
     return gOWESpeciesBehavior[behavior].returnToIdle;
 }
+
+void RecalculatePlayerPartyStats(void);
+void UnlockAllBoxedPokemon(void);
+void LockAllBoxedPokemon(void);
+bool8 ItemIsFromRegion(u16 item, u8 region);
 
 #endif // GUARD_POKEMON_H

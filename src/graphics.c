@@ -2138,3 +2138,6 @@ const u16 gBattleIcons_Pal2[] = INCGFX_U16("graphics/types/battle_icons2.pal", "
 
 const u16 gGhostPalette[] = INCGFX_U16("graphics/pokemon/ghost/front.png", ".gbapal");
 const u32 gGhostFrontPic[] = INCGFX_U32("graphics/pokemon/ghost/front.png", ".4bpp.smol");
+
+const u32 gPlayerSkills_Gfx[] = INCBIN_U32("graphics/summary_screen/trainer_ui_tiles.4bpp.smol");
+const u16 gPlayerSkills_Pal[] = INCBIN_U16("graphics/summary_screen/trainer_ui_tiles.gbapal");

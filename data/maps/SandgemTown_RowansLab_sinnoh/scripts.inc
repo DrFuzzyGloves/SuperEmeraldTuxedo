@@ -1,3 +1,108 @@
 SandgemTown_RowansLab_sinnoh_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SandgemTown_RowansLab_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SandgemTown_RowansLab_OnFrame
 	.byte 0
 
+SandgemTown_RowansLab_OnTransition::
+	special SE_TrySetProfessorRespawn
+	call SE_StartLab_EventScript_HideBallsIfPutAway
+	goto_if_ne VAR_SE_START_LAB_STATE, 0, SandgemTown_RowansLab_OnTransitionDone
+	goto_if_unset FLAG_SE_RECEIVED_SINNOH_STARTER, SandgemTown_RowansLab_OnTransitionDone
+	setflag FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_TURTWIG
+	setflag FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_CHIMCHAR
+	setflag FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_PIPLUP
+SandgemTown_RowansLab_OnTransitionDone::
+	end
+
+SandgemTown_RowansLab_OnFrame::
+	map_script_2 VAR_SE_START_LAB_STATE, 0, SE_StartLab_EventScript_Intro
+	.2byte 0
+
+SandgemTown_RowansLab_EventScript_TurtwigBall::
+	setvar VAR_0x8004, SPECIES_TURTWIG
+	goto SE_StartLab_EventScript_TryBall
+	end
+
+SandgemTown_RowansLab_EventScript_ChimcharBall::
+	setvar VAR_0x8004, SPECIES_CHIMCHAR
+	goto SE_StartLab_EventScript_TryBall
+	end
+
+SandgemTown_RowansLab_EventScript_PiplupBall::
+	setvar VAR_0x8004, SPECIES_PIPLUP
+	goto SE_StartLab_EventScript_TryBall
+	end
+
+SandgemTown_RowansLab_EventScript_DeclineStarter::
+	hidemonpic
+	release
+	end
+
+SandgemTown_RowansLab_EventScript_AlreadyChoseStarter::
+	lock
+	faceplayer
+	msgbox SandgemTown_RowansLab_Text_AlreadyChoseStarter, MSGBOX_DEFAULT
+	release
+	end
+
+SandgemTown_RowansLab_EventScript_ReceiveStarter::
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, SandgemTown_RowansLab_EventScript_StarterToParty
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, SandgemTown_RowansLab_EventScript_StarterToPC
+	hidemonpic
+	goto Common_EventScript_NoMoreRoomForPokemon
+	end
+
+SandgemTown_RowansLab_EventScript_StarterToParty::
+	call SandgemTown_RowansLab_EventScript_FinishStarter
+	playfanfare MUS_OBTAIN_ITEM
+	message SandgemTown_RowansLab_Text_ReceivedStarter
+	waitmessage
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SandgemTown_RowansLab_EventScript_StarterDone
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto SandgemTown_RowansLab_EventScript_StarterDone
+	end
+
+SandgemTown_RowansLab_EventScript_StarterToPC::
+	call SandgemTown_RowansLab_EventScript_FinishStarter
+	playfanfare MUS_OBTAIN_ITEM
+	message SandgemTown_RowansLab_Text_ReceivedStarter
+	waitmessage
+	waitfanfare
+	call Common_EventScript_TransferredToPC
+	goto SandgemTown_RowansLab_EventScript_StarterDone
+	end
+
+SandgemTown_RowansLab_EventScript_FinishStarter::
+	removeobject LOCALID_ROWANS_LAB_TURTWIG_BALL
+	removeobject LOCALID_ROWANS_LAB_CHIMCHAR_BALL
+	removeobject LOCALID_ROWANS_LAB_PIPLUP_BALL
+	setflag FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_TURTWIG
+	setflag FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_CHIMCHAR
+	setflag FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_PIPLUP
+	setflag FLAG_SE_RECEIVED_SINNOH_STARTER
+	setflag FLAG_SYS_POKEMON_GET
+	return
+
+SandgemTown_RowansLab_EventScript_StarterDone::
+	hidemonpic
+	msgbox SE_Text_RowanAfterGift, MSGBOX_DEFAULT
+	release
+	end
+
+SandgemTown_RowansLab_Text_TakeTurtwig:
+	.string "Take Turtwig?$"
+
+SandgemTown_RowansLab_Text_TakeChimchar:
+	.string "Take Chimchar?$"
+
+SandgemTown_RowansLab_Text_TakePiplup:
+	.string "Take Piplup?$"
+
+SandgemTown_RowansLab_Text_ReceivedStarter:
+	.string "{PLAYER} received {STR_VAR_1}!$"
+
+SandgemTown_RowansLab_Text_AlreadyChoseStarter:
+	.string "You already chose a POKéMON.$"

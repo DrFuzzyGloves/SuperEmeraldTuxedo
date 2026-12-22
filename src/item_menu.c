@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "item_menu.h"
 #include "se_favourites.h"
 #include "battle.h"
@@ -48,6 +49,7 @@
 #include "window.h"
 #include "apprentice.h"
 #include "battle_pike.h"
+#include "player_level_tms.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -964,8 +966,15 @@ static void GetItemNameFromPocket(u8 *dest, enum Item itemId)
         }
         else
         {
-            // Get TM number
-            ConvertIntToDecimalStringN(gStringVar1, GetItemTMHMIndex(itemId), STR_CONV_MODE_LEADING_ZEROS, NUM_TECHNICAL_MACHINES >= 100 ? 3 : 2);
+            u32 tmNumber;
+
+            // Prefer ITEM_TM01..TM100 numbering so TM51-100 stay correct
+            // even though classic FOREACH_TM only covers 50 named aliases.
+            if (IsPlayerLevelTmItem(itemId))
+                tmNumber = GetPlayerLevelTmNumber(itemId);
+            else
+                tmNumber = GetItemTMHMIndex(itemId);
+            ConvertIntToDecimalStringN(gStringVar1, tmNumber, STR_CONV_MODE_LEADING_ZEROS, (tmNumber >= 100) ? 3 : 2);
             StringExpandPlaceholders(dest, gText_NumberItem_TMBerry);
         }
         break;
@@ -2160,6 +2169,13 @@ static void ItemMenu_UseInBattle(u8 taskId)
     enum ItemType type = GetItemType(gSpecialVar_ItemId);
     if (!GetItemBattleUsage(gSpecialVar_ItemId))
         return;
+
+    if (GetItemPocket(gSpecialVar_ItemId) != POCKET_POKE_BALLS && !Nuzlocke_AllowBattleItem())
+    {
+        RemoveContextWindow();
+        DisplayItemMessage(taskId, FONT_NORMAL, gText_NuzlockeNoBattleItem, HandleErrorMessage);
+        return;
+    }
 
     RemoveContextWindow();
     if (type == ITEM_USE_BAG_MENU || (type == ITEM_USE_BATTLER && !IsDoubleBattle()))

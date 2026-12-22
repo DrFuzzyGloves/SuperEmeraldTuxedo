@@ -78,7 +78,10 @@ struct PackedPokemonStorage
     u8 names[TOTAL_BOXES_COUNT][BOX_NAME_LENGTH + 1];
     u8 wallpapers[TOTAL_BOXES_COUNT];
     struct Pokemon fusions[MAX_FUSION_STORAGE];
+    struct NuzlockeSave nuzlocke;
 };
+
+EWRAM_DATA struct NuzlockeSave gNuzlockeSave = {0};
 
 #define PACKED_STORAGE_SIZE sizeof(struct PackedPokemonStorage)
 #define LEGACY_STORAGE_SIZE sizeof(struct LegacyPokemonStorage)
@@ -257,6 +260,7 @@ static void TransferStorageSector(u16 id, struct SaveSector *sector, bool32 read
         TransferStorageRange(&transfer, offsetof(struct PackedPokemonStorage, names), storage->boxNames, sizeof(storage->boxNames));
         TransferStorageRange(&transfer, offsetof(struct PackedPokemonStorage, wallpapers), storage->boxWallpapers, sizeof(storage->boxWallpapers));
         TransferStorageRange(&transfer, offsetof(struct PackedPokemonStorage, fusions), storage->fusions, sizeof(storage->fusions));
+        TransferStorageRange(&transfer, offsetof(struct PackedPokemonStorage, nuzlocke), &gNuzlockeSave, sizeof(gNuzlockeSave));
     }
     else
     {
@@ -568,6 +572,7 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
 
     for (u32 box = LEGACY_BOX_COUNT; box < TOTAL_BOXES_COUNT; box++)
         ResetPokemonStorageBox(box);
+    memset(&gNuzlockeSave, 0, sizeof(gNuzlockeSave));
 
     for (u32 i = 0; i < NUM_SECTORS_PER_SLOT; i++)
     {

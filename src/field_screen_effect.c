@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nuzlocke.h"
 #include "regions.h"
 #include "cable_club.h"
 #include "event_data.h"
@@ -66,6 +67,7 @@ static void ForceStairsMovement(u32, s16*, s16*);
 static const u8 sText_PlayerScurriedFromSafari[] = _("{PLAYER} scurried away,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p");
 static const u8 sText_PlayerScurriedToCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p");
 static const u8 sText_PlayerScurriedBackHome[] = _("{PLAYER} scurried back home, protecting\nthe exhausted and fainted POKéMON from\nfurther harm…\p");
+static const u8 sText_PlayerScurriedToLab[] = _("{PLAYER} scurried back to the professor,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p");
 static const u8 sText_PlayerRegroupCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nto regroup and reconsider the battle\nstrategy…\p");
 static const u8 sText_PlayerRegroupHome[] = _("{PLAYER} scurried back home, to regroup\nand reconsider the battle strategy…\p");
 
@@ -1447,6 +1449,8 @@ static const u8 *GenerateRecoveryMessage(u8 taskId)
 
     if (GetSafariZoneFlag() && ShouldRetireFromSafariOnWhiteout())
         return sText_PlayerScurriedFromSafari;
+    if (IsLastHealLocationProfessor())
+        return sText_PlayerScurriedToLab;
     if (forfeitTrainer && destinationIsPlayersHouse)
         return sText_PlayerRegroupHome;
     else if (forfeitTrainer && !destinationIsPlayersHouse)
@@ -1473,7 +1477,7 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
 
         gTasks[taskId].tIsPlayerHouse = IsLastHealLocationPlayerHouse();
         gTasks[taskId].tState = WHITEOUT_CUTSCENE_PRINT_MSG;
-        StringExpandPlaceholders(gStringVar4, GenerateRecoveryMessage(taskId));
+        StringExpandPlaceholders(gStringVar4, Nuzlocke_WhiteoutText(GenerateRecoveryMessage(taskId)));
         break;
     case WHITEOUT_CUTSCENE_PRINT_MSG:
     {
@@ -1507,7 +1511,11 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
                 }
                 return;
             }
-            if (gTasks[taskId].tIsPlayerHouse)
+            if (IsLastHealLocationProfessor())
+            {
+                ScriptContext_SetupScript(EventScript_AfterWhiteOutProfessorHeal);
+            }
+            else if (gTasks[taskId].tIsPlayerHouse)
             {
                 if (IsInKanto()) // Super Fire Red
                     StringCopy(gStringVar1, COMPOUND_STRING("Prof. Oak"));

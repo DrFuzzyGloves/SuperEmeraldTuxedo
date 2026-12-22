@@ -1,4 +1,5 @@
 #include "global.h"
+#include "player_level.h"
 #include "main.h"
 #include "credits.h"
 #include "event_data.h"
@@ -95,6 +96,8 @@ int GameClear(void)
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2Ptr->playTimeHours << 16) | (gSaveBlock2Ptr->playTimeMinutes << 8) | gSaveBlock2Ptr->playTimeSeconds);
 
     SetContinueGameWarpStatus();
+    FlagClear(FLAG_RESET_PLUS_RUN);
+    RestoreBankedPlayerXp();
 
     if (gSaveBlock2Ptr->playerGender == MALE)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
@@ -174,6 +177,8 @@ bool8 EnterHallOfFame(void)
         SetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME, (gSaveBlock2Ptr->playTimeHours << 16) | (gSaveBlock2Ptr->playTimeMinutes << 8) | gSaveBlock2Ptr->playTimeSeconds);
     }
     SetContinueGameWarpStatus();
+    FlagClear(FLAG_RESET_PLUS_RUN);
+    RestoreBankedPlayerXp();
     // Super Emerald: continue where the League script set the respawn (SE_EventScript_HallOfFameRespawn):
     // NEW BARK after the first JOHTO LEAGUE win, PALLET after the KANTO rematch
     gSaveBlock1Ptr->continueGameWarp = gSaveBlock1Ptr->lastHealLocation;

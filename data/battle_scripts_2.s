@@ -183,6 +183,14 @@ BattleScript_SuccessBallThrow::
 	setbyte sMON_CAUGHT, TRUE
 	incrementgamestat GAME_STAT_POKEMON_CAPTURES
 	printstring STRINGID_GOTCHAPKMNCAUGHTPLAYER
+	jumpifnoplayerxp BattleScript_AfterCatchPlayerXp
+	printstring STRINGID_PLAYERGAINEDEXP
+	waitmessage B_WAIT_TIME_LONG
+	jumpifnoplayerlevelup BattleScript_AfterCatchPlayerXp
+	fanfare MUS_LEVEL_UP
+	printstring STRINGID_PLAYERGREWTOLV
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_AfterCatchPlayerXp:
 	jumpifbyte CMP_NOT_EQUAL, sEXP_CATCH, TRUE, BattleScript_TryPrintCaughtMonInfo
 	setbyte sGIVEEXP_STATE, 0
 	getexp BS_TARGET
@@ -206,8 +214,11 @@ BattleScript_TryNicknameCaughtMon::
 BattleScript_GiveCaughtMonEnd::
 	givecaughtmon BattleScript_SuccessBallThrowEnd
 BattleScript_SuccessBallThrowEnd::
+	trycontinueaftercatch BattleScript_SuccessBallThrowContinue
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
 	finishturn
+BattleScript_SuccessBallThrowContinue::
+	finishaction
 
 BattleScript_WallyBallThrow::
 	printstring STRINGID_GOTCHAPKMNCAUGHTWALLY

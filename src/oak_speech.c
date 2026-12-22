@@ -21,6 +21,12 @@
 #include "util.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "sprite.h"
+#include "text.h"
+#include "event_object_movement.h"
+#include "field_player_avatar.h"
+#include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
 
 #if TRUE // Super Fire Red: was IS_FRLG
 
@@ -52,6 +58,51 @@ struct OakSpeechResources
 };
 
 static EWRAM_DATA struct OakSpeechResources *sOakSpeechResources = NULL;
+static EWRAM_DATA u8 sAppearanceSpriteIds[8] = {0};
+static EWRAM_DATA u8 sAppearanceArrowId = 0;
+static EWRAM_DATA u8 sAppearanceIndex = 0;
+
+static const u16 sAppearanceGraphicsIds[8] =
+{
+    OBJ_EVENT_GFX_RED_NORMAL,
+    OBJ_EVENT_GFX_GOLD_NORMAL_HNS,
+    OBJ_EVENT_GFX_BRENDAN_NORMAL,
+    OBJ_EVENT_GFX_SINNOH_LUCAS,
+    OBJ_EVENT_GFX_GREEN_NORMAL,
+    OBJ_EVENT_GFX_SE_KRIS,
+    OBJ_EVENT_GFX_MAY_NORMAL,
+    OBJ_EVENT_GFX_SINNOH_DAWN,
+};
+
+static const u32 sPlatformPicTilesRed[] = INCGFX_U32("graphics/oak_speech/appearance/gen1_m.png", ".8bpp.smol");
+static const u32 sPlatformPicTilesLeaf[] = INCGFX_U32("graphics/oak_speech/appearance/gen1_f.png", ".8bpp.smol");
+static const u32 sPlatformPicTilesGold[] = INCGFX_U32("graphics/oak_speech/appearance/gen2_m.png", ".8bpp.smol");
+static const u32 sPlatformPicTilesKris[] = INCGFX_U32("graphics/oak_speech/appearance/gen2_f.png", ".8bpp.smol");
+static const u32 sPlatformPicTilesBrendan[] = INCGFX_U32("graphics/oak_speech/appearance/gen3_m.png", ".8bpp.smol");
+static const u32 sPlatformPicTilesMay[] = INCGFX_U32("graphics/oak_speech/appearance/gen3_f.png", ".8bpp.smol");
+static const u32 sPlatformPicTilesLucas[] = INCGFX_U32("graphics/oak_speech/appearance/gen4_m.png", ".8bpp.smol");
+static const u32 sPlatformPicTilesDawn[] = INCGFX_U32("graphics/oak_speech/appearance/gen4_f.png", ".8bpp.smol");
+
+static const u16 sPlatformPicPalRed[] = INCGFX_U16("graphics/oak_speech/appearance/gen1_m.png", ".gbapal");
+static const u16 sPlatformPicPalLeaf[] = INCGFX_U16("graphics/oak_speech/appearance/gen1_f.png", ".gbapal");
+static const u16 sPlatformPicPalGold[] = INCGFX_U16("graphics/oak_speech/appearance/gen2_m.png", ".gbapal");
+static const u16 sPlatformPicPalKris[] = INCGFX_U16("graphics/oak_speech/appearance/gen2_f.png", ".gbapal");
+static const u16 sPlatformPicPalBrendan[] = INCGFX_U16("graphics/oak_speech/appearance/gen3_m.png", ".gbapal");
+static const u16 sPlatformPicPalMay[] = INCGFX_U16("graphics/oak_speech/appearance/gen3_f.png", ".gbapal");
+static const u16 sPlatformPicPalLucas[] = INCGFX_U16("graphics/oak_speech/appearance/gen4_m.png", ".gbapal");
+static const u16 sPlatformPicPalDawn[] = INCGFX_U16("graphics/oak_speech/appearance/gen4_f.png", ".gbapal");
+
+static const u8 sAppearanceValues[8] =
+{
+    PLAYER_APPEARANCE_RED,
+    PLAYER_APPEARANCE_GOLD,
+    PLAYER_APPEARANCE_BRENDAN,
+    PLAYER_APPEARANCE_LUCAS,
+    PLAYER_APPEARANCE_LEAF,
+    PLAYER_APPEARANCE_KRIS,
+    PLAYER_APPEARANCE_MAY,
+    PLAYER_APPEARANCE_DAWN,
+};
 
 static void Task_NewGameScene(u8);
 
@@ -75,9 +126,12 @@ static void Task_OakSpeech_TellMeALittleAboutYourself(u8);
 static void Task_OakSpeech_FadeOutOak(u8);
 static void Task_OakSpeech_AskPlayerGender(u8);
 static void Task_OakSpeech_ShowGenderOptions(u8);
-static void Task_OakSpeech_HandleGenderInput(u8);
 static void Task_OakSpeech_ClearGenderWindows(u8);
-static void Task_OakSpeech_LoadPlayerPic(u8);
+static void Task_OakSpeech_ShowAppearanceChoices(u8);
+static void Task_OakSpeech_HandleAppearanceInput(u8);
+static void Task_OakSpeech_FadeInOakAfterAppearance(u8);
+static void Task_OakSpeech_ShowChosenPlayerPic(u8);
+static void Task_OakSpeech_FadeInChosenPlayerPic(u8);
 static void Task_OakSpeech_YourNameWhatIsIt(u8);
 static void Task_OakSpeech_FadeOutForPlayerNamingScreen(u8);
 static void Task_OakSpeech_HandleRivalNameInput(u8);
@@ -669,7 +723,8 @@ enum
     MALE_PLAYER_PIC,
     FEMALE_PLAYER_PIC,
     RIVAL_PIC,
-    OAK_PIC
+    OAK_PIC,
+    PLAYER_PIC
 };
 
 static void VBlankCB_NewGameScene(void)
@@ -762,35 +817,20 @@ static void Task_NewGameScene(u8 taskId)
         LoadPalette(GetTextWindowPalette(2) + 15, BG_PLTT_ID(0), PLTT_SIZEOF(1));
         break;
     case 5:
+        // Skip the controls guide and Pikachu tutorial. Oak asks name and gender.
         sOakSpeechResources->textSpeed = GetPlayerTextSpeedDelay();
         gTextFlags.canABSpeedUpPrint = TRUE;
-        DecompressAndCopyTileDataToVram(1, sControlsGuide_PikachuIntro_Background_Tiles, 0, 0, 0);
-        break;
-    case 6:
-        if (FreeTempTileDataBuffersIfPossible())
-            return;
+        gPaletteFade.bufferTransferDisabled = FALSE;
         ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
         FillBgTilemapBufferRect_Palette0(1, 0, 0, 0, 32, 32);
         CopyBgTilemapBufferToVram(1);
-        break;
-    case 7:
-        HofPCTopBar_AddWindow(0, 30, 0, 13, 0x1C4);
-        FillBgTilemapBufferRect_Palette0(1, 0xD00F, 0,  0, 30, 2);
-        FillBgTilemapBufferRect_Palette0(1, 0xD002, 0,  2, 30, 1);
-        FillBgTilemapBufferRect_Palette0(1, 0xD00E, 0, 19, 30, 1);
-        ControlsGuide_LoadPage1();
-        gPaletteFade.bufferTransferDisabled = FALSE;
-        gTasks[taskId].tTextCursorSpriteId = CreateTextCursorSprite(0, 230, 149, 0, 0);
         BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
-        break;
-    case 10:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
         ShowBg(0);
         ShowBg(1);
         SetVBlankCallback(VBlankCB_NewGameScene);
-        PlayBGM(MUS_RG_NEW_GAME_INSTRUCT);
-        gTasks[taskId].func = Task_ControlsGuide_HandleInput;
+        gTasks[taskId].tTimer = 0;
+        gTasks[taskId].func = Task_OakSpeech_Init;
         gMain.state = 0;
         return;
     }
@@ -1258,98 +1298,194 @@ static void Task_OakSpeech_TellMeALittleAboutYourself(u8 taskId)
 
 static void Task_OakSpeech_FadeOutOak(u8 taskId)
 {
-    s16 *data = gTasks[taskId].data;
-
     if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
     {
         ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, 1);
-        CreateFadeInTask(taskId, 2);
-        tTimer = 48;
         gTasks[taskId].func = Task_OakSpeech_AskPlayerGender;
     }
 }
 
 static void Task_OakSpeech_AskPlayerGender(u8 taskId)
 {
-    s16 *data = gTasks[taskId].data;
-
-    if (tTrainerPicFadeState != 0)
-    {
-        if (tTimer != 0)
-        {
-            tTimer--;
-        }
-        else
-        {
-            tTrainerPicPosX = -60;
-            ClearTrainerPic();
-            OakSpeechPrintMessage(gOakSpeech_Text_AskPlayerGender, sOakSpeechResources->textSpeed, FALSE);
-            gTasks[taskId].func = Task_OakSpeech_ShowGenderOptions;
-        }
-    }
+    OakSpeechPrintMessage(gOakSpeech_Text_AskPlayerGender, sOakSpeechResources->textSpeed, FALSE);
+    gTasks[taskId].func = Task_OakSpeech_ShowGenderOptions;
 }
 
 static void Task_OakSpeech_ShowGenderOptions(u8 taskId)
 {
+    s16 *data = gTasks[taskId].data;
+
     if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
     {
-        gTasks[taskId].tMenuWindowId = AddWindow(&sIntro_WindowTemplates[WIN_INTRO_BOYGIRL]);
-        PutWindowTilemap(gTasks[taskId].tMenuWindowId);
-        DrawStdFrameWithCustomTileAndPalette(gTasks[taskId].tMenuWindowId, TRUE, STD_WINDOW_BASE_TILE_NUM, 14);
-        FillWindowPixelBuffer(gTasks[taskId].tMenuWindowId, PIXEL_FILL(1));
-        sOakSpeechResources->textColor[0] = 1;
-        sOakSpeechResources->textColor[1] = 2;
-        sOakSpeechResources->textColor[2] = 3;
-        AddTextPrinterParameterized3(gTasks[taskId].tMenuWindowId, FONT_NORMAL, 8, 1, sOakSpeechResources->textColor, 0, gText_Boy);
-        sOakSpeechResources->textColor[0] = 1;
-        sOakSpeechResources->textColor[1] = 2;
-        sOakSpeechResources->textColor[2] = 3;
-        AddTextPrinterParameterized3(gTasks[taskId].tMenuWindowId, FONT_NORMAL, 8, 17, sOakSpeechResources->textColor, 0, gText_Girl);
-        InitMenuNormal(gTasks[taskId].tMenuWindowId, FONT_NORMAL, 0, 1, GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT) + 2, 2, 0);
-        CopyWindowToVram(gTasks[taskId].tMenuWindowId, COPYWIN_FULL);
-        gTasks[taskId].func = Task_OakSpeech_HandleGenderInput;
+        ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
+        CreateFadeInTask(taskId, 2);
+        tTimer = 24;
+        gTasks[taskId].func = Task_OakSpeech_ShowAppearanceChoices;
     }
 }
 
-static void Task_OakSpeech_HandleGenderInput(u8 taskId)
+static void UpdateAppearanceArrow(void)
 {
-    s8 input = Menu_ProcessInputNoWrap();
-    switch (input)
+    u8 col = sAppearanceIndex % 4;
+    u8 row = sAppearanceIndex / 4;
+    u8 i;
+
+    gSprites[sAppearanceArrowId].x = 36 + col * 56;
+    gSprites[sAppearanceArrowId].y = 28 + row * 56;
+
+    for (i = 0; i < 8; i++)
     {
-    case 0: // BOY
-        gSaveBlock2Ptr->playerGender = MALE;
-        break;
-    case 1: // GIRL
-        gSaveBlock2Ptr->playerGender = FEMALE;
-        break;
-    case MENU_B_PRESSED:
-    case MENU_NOTHING_CHOSEN:
+        if (i == sAppearanceIndex)
+            StartSpriteAnim(&gSprites[sAppearanceSpriteIds[i]], ANIM_RUN_SOUTH);
+        else
+            StartSpriteAnim(&gSprites[sAppearanceSpriteIds[i]], ANIM_STD_FACE_SOUTH);
+    }
+}
+
+static void DestroyAppearanceChoices(void)
+{
+    u8 i;
+
+    for (i = 0; i < 8; i++)
+    {
+        if (sAppearanceSpriteIds[i] < MAX_SPRITES)
+            DestroySpriteAndFreeResources(&gSprites[sAppearanceSpriteIds[i]]);
+        sAppearanceSpriteIds[i] = MAX_SPRITES;
+    }
+    if (sAppearanceArrowId < MAX_SPRITES)
+        DestroyTextCursorSprite(sAppearanceArrowId);
+    sAppearanceArrowId = MAX_SPRITES;
+}
+
+static void Task_OakSpeech_ShowAppearanceChoices(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u8 i;
+
+    if (tTrainerPicFadeState == 0)
+        return;
+
+    if (tTimer != 0)
+    {
+        tTimer--;
         return;
     }
-    gTasks[taskId].func = Task_OakSpeech_ClearGenderWindows;
 
+    tTrainerPicPosX = -60;
+    ClearTrainerPic();
+    DestroyPikachuOrPlatformSprites(taskId, SPRITE_TYPE_PLATFORM);
+
+    sAppearanceIndex = 0;
+    for (i = 0; i < 8; i++)
+    {
+        u8 col = i % 4;
+        u8 row = i / 4;
+        sAppearanceSpriteIds[i] = CreateObjectGraphicsSprite(sAppearanceGraphicsIds[i], SpriteCallbackDummy, 36 + col * 56, 52 + row * 56, 0);
+        gSprites[sAppearanceSpriteIds[i]].oam.priority = 0;
+    }
+    sAppearanceArrowId = CreateTextCursorSprite(0, 36, 28, 0, 0);
+    UpdateAppearanceArrow();
+    gTasks[taskId].func = Task_OakSpeech_HandleAppearanceInput;
+}
+
+static void Task_OakSpeech_HandleAppearanceInput(u8 taskId)
+{
+    u8 col = sAppearanceIndex % 4;
+    u8 row = sAppearanceIndex / 4;
+    bool8 moved = FALSE;
+
+    if (JOY_NEW(DPAD_LEFT) && col > 0)
+    {
+        sAppearanceIndex--;
+        moved = TRUE;
+    }
+    else if (JOY_NEW(DPAD_RIGHT) && col < 3)
+    {
+        sAppearanceIndex++;
+        moved = TRUE;
+    }
+    else if (JOY_NEW(DPAD_UP) && row > 0)
+    {
+        sAppearanceIndex -= 4;
+        moved = TRUE;
+    }
+    else if (JOY_NEW(DPAD_DOWN) && row < 1)
+    {
+        sAppearanceIndex += 4;
+        moved = TRUE;
+    }
+
+    if (moved)
+    {
+        PlaySE(SE_SELECT);
+        UpdateAppearanceArrow();
+        return;
+    }
+
+    if (JOY_NEW(A_BUTTON))
+    {
+        u8 appearance = sAppearanceValues[sAppearanceIndex];
+
+        PlaySE(SE_SELECT);
+        SetPlayerAppearance(appearance);
+        if (appearance == PLAYER_APPEARANCE_LEAF
+         || appearance == PLAYER_APPEARANCE_KRIS
+         || appearance == PLAYER_APPEARANCE_MAY
+         || appearance == PLAYER_APPEARANCE_DAWN)
+            gSaveBlock2Ptr->playerGender = FEMALE;
+        else
+            gSaveBlock2Ptr->playerGender = MALE;
+        DestroyAppearanceChoices();
+        gTasks[taskId].func = Task_OakSpeech_FadeInOakAfterAppearance;
+    }
+}
+
+static void Task_OakSpeech_FadeInOakAfterAppearance(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    CreatePikachuOrPlatformSprites(taskId, SPRITE_TYPE_PLATFORM);
+    tTrainerPicPosX = 0;
+    LoadTrainerPic(OAK_PIC, 0);
+    CreateFadeOutTask(taskId, 2);
+    gTasks[taskId].func = Task_OakSpeech_ShowChosenPlayerPic;
+}
+
+static void Task_OakSpeech_ShowChosenPlayerPic(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (tTrainerPicFadeState == 0)
+        return;
+
+    CreateFadeInTask(taskId, 2);
+    gTasks[taskId].func = Task_OakSpeech_FadeInChosenPlayerPic;
+}
+
+static void Task_OakSpeech_FadeInChosenPlayerPic(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (tTrainerPicFadeState == 0)
+        return;
+
+    ClearTrainerPic();
+    LoadTrainerPic(PLAYER_PIC, 0);
+    CreateFadeOutTask(taskId, 2);
+    gTasks[taskId].func = Task_OakSpeech_ClearGenderWindows;
 }
 
 static void Task_OakSpeech_ClearGenderWindows(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    ClearStdWindowAndFrameToTransparent(tMenuWindowId, TRUE);
-    RemoveWindow(tMenuWindowId);
-    tMenuWindowId = WIN_INTRO_TEXTBOX;
-    ClearDialogWindowAndFrame(tMenuWindowId, TRUE);
+
+    if (tTrainerPicFadeState == 0)
+        return;
+
+    ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 30, 20);
     CopyBgTilemapBufferToVram(0);
-    gTasks[taskId].func = Task_OakSpeech_LoadPlayerPic;
-}
-
-static void Task_OakSpeech_LoadPlayerPic(u8 taskId)
-{
-    if (gSaveBlock2Ptr->playerGender == MALE)
-        LoadTrainerPic(MALE_PLAYER_PIC, 0);
-    else
-        LoadTrainerPic(FEMALE_PLAYER_PIC, 0);
-    CreateFadeOutTask(taskId, 2);
-    gTasks[taskId].tTimer = 32;
+    gTasks[taskId].tTimer = 16;
     gTasks[taskId].func = Task_OakSpeech_YourNameWhatIsIt;
 }
 
@@ -1502,9 +1638,13 @@ static void Task_OakSpeech_HandleConfirmNameInput(u8 taskId)
         gTasks[taskId].tTimer = 40;
         if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
         {
+            static const u8 sText_Gary[] = _("GARY");
+            StringCopy(gSaveBlock1Ptr->rivalName, sText_Gary);
             ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
-            CreateFadeInTask(taskId, 2);
-            gTasks[taskId].func = Task_OakSpeech_FadeOutPlayerPic;
+            StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_LetsGo);
+            OakSpeechPrintMessage(gStringVar4, sOakSpeechResources->textSpeed, TRUE);
+            gTasks[taskId].tTimer = 30;
+            gTasks[taskId].func = Task_OakSpeech_FadeOutBGM;
         }
         else
         {
@@ -1534,7 +1674,12 @@ static void Task_OakSpeech_FadeOutPlayerPic(u8 taskId)
         if (tTimer != 0)
             tTimer--;
         else
-            gTasks[taskId].func = Task_OakSpeech_FadeInRivalPic;
+        {
+            // Skip the rival-name question. Gary is assigned automatically.
+            static const u8 sText_Gary[] = _("GARY");
+            StringCopy(gSaveBlock1Ptr->rivalName, sText_Gary);
+            gTasks[taskId].func = Task_OakSpeech_ReshowPlayersPic;
+        }
     }
 }
 
@@ -1583,10 +1728,6 @@ static void Task_OakSpeech_ReshowPlayersPic(u8 taskId)
         }
         else
         {
-            if (gSaveBlock2Ptr->playerGender == MALE)
-                LoadTrainerPic(MALE_PLAYER_PIC, 0);
-            else
-                LoadTrainerPic(FEMALE_PLAYER_PIC, 0);
             gTasks[taskId].tTrainerPicPosX = 0;
             gSpriteCoordOffsetX = 0;
             ChangeBgX(2, 0, BG_COORD_SET);
@@ -1618,7 +1759,8 @@ static void Task_OakSpeech_FadeOutBGM(u8 taskId)
         else
         {
             FadeOutBGM(4);
-            gTasks[taskId].func = Task_OakSpeech_SetUpExitAnimation;
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            gTasks[taskId].func = Task_OakSpeech_WaitForFade;
         }
     }
 }
@@ -1852,17 +1994,10 @@ static void CB2_ReturnFromNamingScreen(void)
         break;
     case 6:
         taskId = CreateTask(Task_OakSpeech_ConfirmName, 0);
-        if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
-        {
-            if (gSaveBlock2Ptr->playerGender == MALE)
-                LoadTrainerPic(MALE_PLAYER_PIC, 0);
-            else
-                LoadTrainerPic(FEMALE_PLAYER_PIC, 0);
-        }
-        else
-        {
+        if (sOakSpeechResources->hasPlayerBeenNamed != FALSE)
             LoadTrainerPic(RIVAL_PIC, 0);
-        }
+        else
+            LoadTrainerPic(PLAYER_PIC, 0);
         gTasks[taskId].tTrainerPicPosX = -60;
         gSpriteCoordOffsetX += 60;
         ChangeBgX(2, 0xFFFFC400, BG_COORD_SET);
@@ -1990,6 +2125,48 @@ static void LoadTrainerPic(u16 whichPic, u16 tileOffset)
         LoadPalette(sOakSpeech_Oak_Pal, BG_PLTT_ID(6), sizeof(sOakSpeech_Oak_Pal));
         DecompressDataWithHeaderVram(sOakSpeech_Oak_Tiles, (void *)VRAM + 0x600 + tileOffset);
         break;
+    case PLAYER_PIC:
+    {
+        const u16 *pal = sPlatformPicPalBrendan;
+        const u32 *tiles = sPlatformPicTilesBrendan;
+
+        switch (GetPlayerAppearance())
+        {
+        case PLAYER_APPEARANCE_RED:
+            pal = sPlatformPicPalRed;
+            tiles = sPlatformPicTilesRed;
+            break;
+        case PLAYER_APPEARANCE_LEAF:
+            pal = sPlatformPicPalLeaf;
+            tiles = sPlatformPicTilesLeaf;
+            break;
+        case PLAYER_APPEARANCE_GOLD:
+            pal = sPlatformPicPalGold;
+            tiles = sPlatformPicTilesGold;
+            break;
+        case PLAYER_APPEARANCE_KRIS:
+            pal = sPlatformPicPalKris;
+            tiles = sPlatformPicTilesKris;
+            break;
+        case PLAYER_APPEARANCE_MAY:
+            pal = sPlatformPicPalMay;
+            tiles = sPlatformPicTilesMay;
+            break;
+        case PLAYER_APPEARANCE_LUCAS:
+            pal = sPlatformPicPalLucas;
+            tiles = sPlatformPicTilesLucas;
+            break;
+        case PLAYER_APPEARANCE_DAWN:
+            pal = sPlatformPicPalDawn;
+            tiles = sPlatformPicTilesDawn;
+            break;
+        default:
+            break;
+        }
+        LoadPalette(pal, BG_PLTT_ID(4), 32 * sizeof(u16));
+        DecompressDataWithHeaderVram(tiles, (void *)VRAM + 0x600 + tileOffset);
+        break;
+    }
     default:
         return;
     }

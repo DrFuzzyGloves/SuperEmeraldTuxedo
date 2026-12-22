@@ -40,6 +40,9 @@
 #include "title_screen.h"
 #include "window.h"
 #include "mystery_gift_menu.h"
+#include "new_game.h"
+#include "new_game_survey.h"
+#include "constants/regions.h"
 
 /*
  * Main menu state machine
@@ -192,6 +195,9 @@ static void Task_HandleMainMenuInput(u8);
 static void Task_HandleMainMenuAPressed(u8);
 static void Task_HandleMainMenuBPressed(u8);
 static void Task_NewGameBirchSpeech_Init(u8);
+static void Task_NewGameRegionSelect(u8);
+static void Task_NewGameRegionSelect_HandleInput(u8);
+static void Task_NewGameSurvey_ContinueToOak(u8);
 static void Task_DisplayMainMenuInvalidActionError(u8);
 static void AddBirchSpeechObjects(u8);
 static void Task_NewGameBirchSpeech_WaitToShowBirch(u8);
@@ -1089,9 +1095,18 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
                 return;
             }
 
+            FreeAllWindowBuffers();
+            SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+            SetGpuReg(REG_OFFSET_WIN0H, 0);
+            SetGpuReg(REG_OFFSET_WIN0V, 0);
+            SetGpuReg(REG_OFFSET_WININ, 0);
+            SetGpuReg(REG_OFFSET_WINOUT, 0);
+            SetGpuReg(REG_OFFSET_BLDCNT, 0);
+            SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+            SetGpuReg(REG_OFFSET_BLDY, 0);
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
-            gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
+            gTasks[taskId].func = Task_NewGameRegionSelect;
             break;
         case ACTION_CONTINUE:
             gPlttBufferUnfaded[0] = RGB_BLACK;
@@ -2300,3 +2315,171 @@ static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8 taskId)
 }
 
 #undef tTimer
+
+static const u8 sText_WhichRegion[] = _("Where would you like your journey to begin?");
+static const u8 sText_RegionKanto[] = _("Kanto");
+static const u8 sText_RegionJohto[] = _("Johto");
+static const u8 sText_RegionHoenn[] = _("Hoenn");
+static const u8 sText_RegionSinnoh[] = _("Sinnoh");
+
+static const u8 *const sRegionSelectNames[] =
+{
+    sText_RegionKanto,
+    sText_RegionJohto,
+    sText_RegionHoenn,
+    sText_RegionSinnoh,
+};
+
+static const u8 sRegionSelectIds[] =
+{
+    REGION_KANTO,
+    REGION_JOHTO,
+    REGION_HOENN,
+    REGION_SINNOH,
+};
+
+static const struct WindowTemplate sRegionSelectWindows[] =
+{
+    {
+        .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 30, .height = 4,
+        .paletteNum = 15, .baseBlock = 1,
+    },
+    {
+        .bg = 0, .tilemapLeft = 1, .tilemapTop = 5, .width = 13, .height = 4,
+        .paletteNum = 15, .baseBlock = 1 + 30 * 4,
+    },
+    {
+        .bg = 0, .tilemapLeft = 16, .tilemapTop = 5, .width = 13, .height = 4,
+        .paletteNum = 15, .baseBlock = 1 + 30 * 4 + 13 * 4,
+    },
+    {
+        .bg = 0, .tilemapLeft = 1, .tilemapTop = 11, .width = 13, .height = 4,
+        .paletteNum = 15, .baseBlock = 1 + 30 * 4 + 13 * 8,
+    },
+    {
+        .bg = 0, .tilemapLeft = 16, .tilemapTop = 11, .width = 13, .height = 4,
+        .paletteNum = 15, .baseBlock = 1 + 30 * 4 + 13 * 12,
+    },
+    DUMMY_WIN_TEMPLATE,
+};
+
+static void Task_NewGameRegionSelect_Redraw(u8 cursor)
+{
+    u8 i;
+    u8 colorsSelected[] = {TEXT_COLOR_WHITE, TEXT_COLOR_BLUE, TEXT_COLOR_LIGHT_BLUE};
+    u8 colorsIdle[] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+
+    for (i = 0; i < 4; i++)
+    {
+        u8 *colors = (i == cursor) ? colorsSelected : colorsIdle;
+        u8 width = sRegionSelectWindows[i + 1].width * 8;
+        u8 x;
+
+        FillWindowPixelBuffer(i + 1, PIXEL_FILL(1));
+        x = GetStringCenterAlignXOffset(FONT_NORMAL, sRegionSelectNames[i], width);
+        AddTextPrinterParameterized4(i + 1, FONT_NORMAL, x, 8, 0, 0, colors, TEXT_SKIP_DRAW, sRegionSelectNames[i]);
+        PutWindowTilemap(i + 1);
+        DrawMainMenuWindowBorder(&sRegionSelectWindows[i + 1], MAIN_MENU_BORDER_TILE);
+        CopyWindowToVram(i + 1, COPYWIN_FULL);
+    }
+    CopyBgTilemapBufferToVram(0);
+}
+
+static void Task_NewGameRegionSelect(u8 taskId)
+{
+    u8 headerColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+    u8 blankTile[TILE_SIZE_4BPP];
+    u8 x;
+
+    // Drop the main-menu WIN0 dimmer so BG0 text is not covered.
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+    SetGpuReg(REG_OFFSET_WIN0H, 0);
+    SetGpuReg(REG_OFFSET_WIN0V, 0);
+    SetGpuReg(REG_OFFSET_WININ, 0);
+    SetGpuReg(REG_OFFSET_WINOUT, 0);
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+    SetGpuReg(REG_OFFSET_BLDY, 0);
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sMainMenuBgTemplates, ARRAY_COUNT(sMainMenuBgTemplates));
+    ChangeBgX(0, 0, BG_COORD_SET);
+    ChangeBgY(0, 0, BG_COORD_SET);
+    InitWindows(sRegionSelectWindows);
+    DeactivateAllTextPrinters();
+    LoadPalette(sMainMenuBgPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    FillPalette(RGB(29, 29, 28), BG_PLTT_ID(0), PLTT_SIZEOF(1));
+    LoadPalette(sMainMenuTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    FillPalette(RGB_WHITE, BG_PLTT_ID(15), PLTT_SIZEOF(1));
+    FillPalette(RGB_BLUE, BG_PLTT_ID(15) + 8, PLTT_SIZEOF(1));
+    FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
+    ShowBg(0);
+    HideBg(1);
+    HideBg(2);
+    HideBg(3);
+
+    memset(blankTile, 0, sizeof(blankTile));
+    LoadBgTiles(0, blankTile, sizeof(blankTile), 0);
+    LoadMainMenuWindowFrameTiles(0, MAIN_MENU_BORDER_TILE);
+
+    FillWindowPixelBuffer(0, PIXEL_FILL(1));
+    x = GetStringCenterAlignXOffset(FONT_SMALL, sText_WhichRegion, 30 * 8);
+    AddTextPrinterParameterized4(0, FONT_SMALL, x, 8, 0, 0, headerColors, TEXT_SKIP_DRAW, sText_WhichRegion);
+    PutWindowTilemap(0);
+    CopyWindowToVram(0, COPYWIN_FULL);
+
+    gTasks[taskId].data[0] = 0;
+    Task_NewGameRegionSelect_Redraw(0);
+    CopyBgTilemapBufferToVram(0);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    gTasks[taskId].func = Task_NewGameRegionSelect_HandleInput;
+}
+
+static void Task_NewGameRegionSelect_HandleInput(u8 taskId)
+{
+    u8 cursor = gTasks[taskId].data[0];
+    u8 next = cursor;
+
+    if (gPaletteFade.active)
+        return;
+
+    if (JOY_NEW(DPAD_LEFT) && (cursor & 1))
+        next = cursor - 1;
+    else if (JOY_NEW(DPAD_RIGHT) && !(cursor & 1))
+        next = cursor + 1;
+    else if (JOY_NEW(DPAD_UP) && cursor >= 2)
+        next = cursor - 2;
+    else if (JOY_NEW(DPAD_DOWN) && cursor < 2)
+        next = cursor + 2;
+
+    if (next != cursor)
+    {
+        PlaySE(SE_SELECT);
+        gTasks[taskId].data[0] = next;
+        Task_NewGameRegionSelect_Redraw(next);
+        return;
+    }
+
+    if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        SetMainCallback2(CB2_ReinitMainMenu);
+        DestroyTask(taskId);
+        return;
+    }
+
+    if (!JOY_NEW(A_BUTTON))
+        return;
+
+    PlaySE(SE_SELECT);
+    SetChosenStartRegion(sRegionSelectIds[cursor]);
+    FreeAllWindowBuffers();
+    gPlttBufferUnfaded[0] = RGB_BLACK;
+    gPlttBufferFaded[0] = RGB_BLACK;
+    StartNewGameSurvey(taskId, Task_NewGameSurvey_ContinueToOak, MAIN_MENU_BORDER_TILE);
+}
+
+static void Task_NewGameSurvey_ContinueToOak(u8 taskId)
+{
+    DestroyTask(taskId);
+    StartNewGameSceneFrlg();
+}

@@ -8,10 +8,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Fearow
-Level: 53
 
 Raticate
-Level: 55
 
 === TRAINER_YOUNGSTER_CALVIN ===
 Name: Regis
@@ -23,10 +21,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Golbat
-Level: 54
 
 Electrode
-Level: 54
 
 === TRAINER_YOUNGSTER_JOSH ===
 Name: Josh
@@ -38,13 +34,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 47
 
 Rattata
-Level: 47
 
 Zubat
-Level: 47
 
 === TRAINER_YOUNGSTER_TIMMY ===
 Name: Timmy
@@ -56,10 +49,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandshrew
-Level: 48
 
 Ekans
-Level: 48
 
 === TRAINER_YOUNGSTER_JOEY ===
 Name: Joe
@@ -71,10 +62,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Tangela
-Level: 55
 
 Vaporeon
-Level: 55
 
 === TRAINER_YOUNGSTER_DAN ===
 Name: Shannon
@@ -86,13 +75,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Paras
-Level: 53
 
 Paras
-Level: 53
 
 Parasect
-Level: 55
 
 === TRAINER_YOUNGSTER_CHAD ===
 Name: Chad
@@ -104,10 +90,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Ekans
-Level: 48
 
 Sandshrew
-Level: 48
 
 === TRAINER_YOUNGSTER_TYLER ===
 Name: Tyler
@@ -119,7 +103,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidoran M
-Level: 51
 
 === TRAINER_YOUNGSTER_EDDIE ===
 Name: Owen
@@ -131,7 +114,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Growlithe
-Level: 55
 
 === TRAINER_YOUNGSTER_DILLON ===
 Name: Jason
@@ -143,10 +125,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandslash
-Level: 55
 
 Crobat
-Level: 55
 
 === TRAINER_YOUNGSTER_YASU ===
 Name: Yasu
@@ -158,13 +138,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 50
 
 Rattata
-Level: 50
 
 Raticate
-Level: 50
 
 === TRAINER_YOUNGSTER_DAVE ===
 Name: Herman
@@ -176,13 +153,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Exeggcute
-Level: 54
 
 Exeggcute
-Level: 54
 
 Exeggutor
-Level: 54
 
 === TRAINER_YOUNGSTER_BEN_2 ===
 Name: Warren
@@ -194,10 +168,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Fearow
-Level: 56
 
 Raticate
-Level: 58
 
 === TRAINER_BUG_CATCHER_RICK ===
 Name: Abner
@@ -209,13 +181,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Butterfree
-Level: 55
 
 Beedrill
-Level: 55
 
 Pikachu
-Level: 55
 
 === TRAINER_BUG_CATCHER_DOUG ===
 Name: Ellis
@@ -227,13 +196,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Weedle
-Level: 50
 
 Kakuna
-Level: 53
 
 Beedrill
-Level: 56
 
 === TRAINER_BUG_CATCHER_SAMMY ===
 Name: Stacey
@@ -245,13 +211,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Metapod
-Level: 58
 
 Metapod
-Level: 59
 
 Metapod
-Level: 60
 
 === TRAINER_BUG_CATCHER_COLTON ===
 Name: Ander
@@ -263,13 +226,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Primeape
-Level: 55
 
 Graveler
-Level: 54
 
 Machoke
-Level: 55
 
 === TRAINER_BUG_CATCHER_GREG ===
 Name: Bruce
@@ -281,13 +241,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Graveler
-Level: 54
 
 Rhydon
-Level: 55
 
 Clefairy
-Level: 56
 
 === TRAINER_BUG_CATCHER_JAMES ===
 Name: Zac & Jen
@@ -299,10 +256,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Dugtrio
-Level: 56
 
 Electabuzz
-Level: 56
 
 === TRAINER_BUG_CATCHER_KENT ===
 Name: Kent
@@ -314,10 +269,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Weedle
-Level: 47
 
 Kakuna
-Level: 47
 
 === TRAINER_BUG_CATCHER_ROBBY ===
 Name: Robby
@@ -329,13 +282,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Caterpie
-Level: 47
 
 Metapod
-Level: 47
 
 Caterpie
-Level: 47
 
 === TRAINER_BUG_CATCHER_CALE ===
 Name: Cale
@@ -347,16 +297,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Caterpie
-Level: 47
 
 Weedle
-Level: 47
 
 Metapod
-Level: 47
 
 Kakuna
-Level: 47
 
 === TRAINER_BUG_CATCHER_KEIGO ===
 Name: Day & Dani
@@ -368,10 +314,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Plusle
-Level: 54
 
 Minun
-Level: 54
 
 === TRAINER_BUG_CATCHER_ELIJAH ===
 Name: Elijah
@@ -383,7 +327,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Butterfree
-Level: 51
 
 === TRAINER_BUG_CATCHER_BRENT ===
 Name: Brent
@@ -395,10 +338,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Beedrill
-Level: 50
 
 Beedrill
-Level: 50
 
 === TRAINER_BUG_CATCHER_CONNER ===
 Name: Conner
@@ -410,13 +351,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Caterpie
-Level: 51
 
 Weedle
-Level: 51
 
 Venonat
-Level: 51
 
 === TRAINER_LASS_JANICE ===
 Name: Manford
@@ -428,7 +366,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Poliwrath
-Level: 56
 
 === TRAINER_LASS_SALLY ===
 Name: Otis
@@ -440,13 +377,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Magmar
-Level: 55
 
 Weezing
-Level: 54
 
 Camerupt
-Level: 56
 
 === TRAINER_LASS_ROBIN ===
 Name: Jimmy
@@ -458,13 +392,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Raticate
-Level: 55
 
 Arbok
-Level: 55
 
 Parasect
-Level: 55
 
 === TRAINER_LASS_CRISSY ===
 Name: Hope
@@ -476,7 +407,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Flaaffy
-Level: 55
 
 === TRAINER_LASS_MIRIAM ===
 Name: Miriam
@@ -488,10 +418,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Oddish
-Level: 47
 
 Bellsprout
-Level: 47
 
 === TRAINER_LASS_IRIS ===
 Name: Iris
@@ -503,7 +431,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Clefairy
-Level: 48
 
 === TRAINER_LASS_RELI ===
 Name: Reli
@@ -515,10 +442,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidoran M
-Level: 49
 
 Nidoran F
-Level: 49
 
 === TRAINER_LASS_ALI ===
 Name: Ali
@@ -530,13 +455,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 48
 
 Oddish
-Level: 48
 
 Bellsprout
-Level: 48
 
 === TRAINER_LASS_HALEY ===
 Name: Ellen
@@ -548,10 +470,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Wigglytuff
-Level: 54
 
 Granbull
-Level: 55
 
 === TRAINER_LASS_ANN ===
 Name: Ann
@@ -563,10 +483,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 50
 
 Nidoran F
-Level: 50
 
 === TRAINER_LASS_DAWN ===
 Name: Dawn
@@ -578,10 +496,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 50
 
 Pikachu
-Level: 50
 
 === TRAINER_LASS_PAIGE ===
 Name: Milton
@@ -593,7 +509,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Growlithe
-Level: 56
 
 === TRAINER_LASS_ANDREA ===
 Name: Andrea
@@ -605,13 +520,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Meowth
-Level: 52
 
 Meowth
-Level: 52
 
 Meowth
-Level: 52
 
 === TRAINER_LASS_MEGAN ===
 Name: Megan
@@ -623,19 +535,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 50
 
 Rattata
-Level: 50
 
 Nidoran M
-Level: 50
 
 Meowth
-Level: 50
 
 Pikachu
-Level: 50
 
 === TRAINER_LASS_JULIA ===
 Name: Zeke
@@ -647,10 +554,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 55
 
 Koffing
-Level: 55
 
 === TRAINER_LASS_KAY ===
 Name: Michelle
@@ -662,13 +567,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Skiploom
-Level: 55
 
 Hoppip
-Level: 56
 
 Jumpluff
-Level: 56
 
 === TRAINER_LASS_LISA ===
 Name: Lisa
@@ -680,10 +582,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Oddish
-Level: 52
 
 Gloom
-Level: 52
 
 === TRAINER_SAILOR_EDMOND ===
 Name: Edmond
@@ -695,10 +595,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 50
 
 Shellder
-Level: 50
 
 === TRAINER_SAILOR_TREVOR ===
 Name: Trevor
@@ -710,10 +608,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 50
 
 Tentacool
-Level: 50
 
 === TRAINER_SAILOR_LEONARD ===
 Name: Leonard
@@ -725,7 +621,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Shellder
-Level: 51
 
 === TRAINER_SAILOR_DUNCAN ===
 Name: Duncan
@@ -737,13 +632,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Horsea
-Level: 50
 
 Shellder
-Level: 50
 
 Tentacool
-Level: 50
 
 === TRAINER_SAILOR_HUEY ===
 Name: Huey
@@ -755,10 +647,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Tentacool
-Level: 50
 
 Staryu
-Level: 50
 
 === TRAINER_SAILOR_DYLAN ===
 Name: Dylan
@@ -770,13 +660,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Horsea
-Level: 50
 
 Horsea
-Level: 50
 
 Horsea
-Level: 50
 
 === TRAINER_SAILOR_PHILLIP ===
 Name: Phillip
@@ -788,7 +675,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 51
 
 === TRAINER_SAILOR_DWAYNE ===
 Name: Vincent
@@ -800,13 +686,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Jolteon
-Level: 56
 
 Voltorb
-Level: 55
 
 Magnemite
-Level: 55
 
 === TRAINER_CAMPER_LIAM ===
 Name: Jerry
@@ -818,7 +701,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Rhydon
-Level: 57
 
 === TRAINER_CAMPER_SHANE ===
 Name: Shane
@@ -830,10 +712,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 48
 
 Ekans
-Level: 48
 
 === TRAINER_CAMPER_ETHAN ===
 Name: Ethan
@@ -845,7 +725,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Mankey
-Level: 50
 
 === TRAINER_CAMPER_RICKY ===
 Name: Virgil
@@ -857,7 +736,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Slakoth
-Level: 55
 
 === TRAINER_CAMPER_JEFF ===
 Name: Jeff
@@ -869,10 +747,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spearow
-Level: 49
 
 Raticate
-Level: 49
 
 === TRAINER_CAMPER_CHRIS ===
 Name: Sid
@@ -884,13 +760,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Dugtrio
-Level: 55
 
 Poliwrath
-Level: 54
 
 Primeape
-Level: 54
 
 === TRAINER_CAMPER_DREW ===
 Name: Dean
@@ -902,10 +775,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Golduck
-Level: 55
 
 Sandslash
-Level: 55
 
 === TRAINER_PICNICKER_DIANA ===
 Name: Eddie
@@ -917,7 +788,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Azumarill
-Level: 57
 
 === TRAINER_PICNICKER_NANCY ===
 Name: Selina
@@ -929,7 +799,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Cherubi
-Level: 55
 
 === TRAINER_PICNICKER_ISABELLE ===
 Name: Isabelle
@@ -941,13 +810,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 49
 
 Pidgey
-Level: 49
 
 Pidgey
-Level: 49
 
 === TRAINER_PICNICKER_KELSEY ===
 Name: Pat
@@ -959,7 +825,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Porygon
-Level: 56
 
 === TRAINER_PICNICKER_ALICIA ===
 Name: Edna
@@ -971,10 +836,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidorina
-Level: 54
 
 Raichu
-Level: 56
 
 === TRAINER_PICNICKER_CAITLIN ===
 Name: Heidi
@@ -986,10 +849,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Skiploom
-Level: 55
 
 Skiploom
-Level: 55
 
 === TRAINER_PICNICKER_HEIDI ===
 Name: Heidi
@@ -1001,10 +862,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Pikachu
-Level: 51
 
 Clefairy
-Level: 51
 
 === TRAINER_PICNICKER_CAROL ===
 Name: Robert
@@ -1016,7 +875,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Quagsire
-Level: 55
 
 === TRAINER_PICNICKER_SOFIA ===
 Name: Sofia
@@ -1028,13 +886,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Jigglypuff
-Level: 51
 
 Pidgey
-Level: 51
 
 Meowth
-Level: 51
 
 === TRAINER_PICNICKER_MARTHA ===
 Name: Martha
@@ -1046,10 +901,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Oddish
-Level: 51
 
 Bulbasaur
-Level: 51
 
 === TRAINER_PICNICKER_TINA ===
 Name: Tanya
@@ -1061,7 +914,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Exeggutor
-Level: 57
 
 === TRAINER_PICNICKER_HANNAH ===
 Name: Hannah
@@ -1073,23 +925,18 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Meowth
-Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rattata
-Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Pikachu
-Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Meowth
-Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_POKEMANIAC_MARK ===
@@ -1102,10 +949,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Rhyhorn
-Level: 54
 
 Lickitung
-Level: 54
 
 === TRAINER_POKEMANIAC_HERMAN ===
 Name: Herman
@@ -1117,10 +962,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Cubone
-Level: 51
 
 Slowpoke
-Level: 51
 
 === TRAINER_POKEMANIAC_COOPER ===
 Name: Cooper
@@ -1132,13 +975,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Slowpoke
-Level: 51
 
 Slowpoke
-Level: 51
 
 Slowpoke
-Level: 51
 
 === TRAINER_POKEMANIAC_STEVE ===
 Name: Steve
@@ -1150,10 +990,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Charmander
-Level: 51
 
 Cubone
-Level: 51
 
 === TRAINER_POKEMANIAC_WINSTON ===
 Name: Winston
@@ -1165,7 +1003,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Slowpoke
-Level: 52
 
 === TRAINER_POKEMANIAC_DAWSON ===
 Name: Dawson
@@ -1177,13 +1014,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Charmeleon
-Level: 58
 
 Lapras
-Level: 58
 
 Lickitung
-Level: 58
 
 === TRAINER_POKEMANIAC_ASHTON ===
 Name: Ashton
@@ -1195,10 +1029,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Cubone
-Level: 52
 
 Slowpoke
-Level: 52
 
 === TRAINER_SUPER_NERD_JOVAN ===
 Name: Jovan
@@ -1210,10 +1042,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 47
 
 Voltorb
-Level: 47
 
 === TRAINER_SUPER_NERD_MIGUEL ===
 Name: Miguel
@@ -1225,13 +1055,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Grimer
-Level: 48
 
 Voltorb
-Level: 48
 
 Koffing
-Level: 48
 
 === TRAINER_SUPER_NERD_AIDAN ===
 Name: Aidan
@@ -1243,16 +1070,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Voltorb
-Level: 51
 
 Koffing
-Level: 51
 
 Voltorb
-Level: 51
 
 Magnemite
-Level: 51
 
 === TRAINER_SUPER_NERD_GLENN ===
 Name: Sam
@@ -1264,10 +1087,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Grimer
-Level: 55
 
 Muk
-Level: 55
 
 === TRAINER_SUPER_NERD_LESLIE ===
 Name: Tyrone
@@ -1279,13 +1100,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 54
 
 Magnemite
-Level: 54
 
 Magnemite
-Level: 54
 
 === TRAINER_SUPER_NERD_ERIK ===
 Name: Cary
@@ -1297,7 +1115,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Torkoal
-Level: 58
 
 === TRAINER_SUPER_NERD_AVERY ===
 Name: Waldo
@@ -1309,7 +1126,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Numel
-Level: 58
 
 === TRAINER_SUPER_NERD_DEREK ===
 Name: Merle
@@ -1321,7 +1137,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Magcargo
-Level: 58
 
 === TRAINER_SUPER_NERD_ZAC ===
 Name: Zac
@@ -1333,10 +1148,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Growlithe
-Level: 57
 
 Vulpix
-Level: 57
 
 === TRAINER_HIKER_MARCOS ===
 Name: Marcos
@@ -1348,13 +1161,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Geodude
-Level: 47
 
 Geodude
-Level: 47
 
 Onix
-Level: 47
 
 === TRAINER_HIKER_FRANKLIN ===
 Name: Dudley
@@ -1366,7 +1176,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Oddish
-Level: 56
 
 === TRAINER_HIKER_NOB ===
 Name: Kevin
@@ -1378,13 +1187,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Rhyhorn
-Level: 57
 
 Charmeleon
-Level: 56
 
 Wartortle
-Level: 56
 
 === TRAINER_HIKER_WAYNE ===
 Name: Laura
@@ -1396,13 +1202,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Gloom
-Level: 53
 
 Bellossom
-Level: 54
 
 Pidgeotto
-Level: 54
 
 === TRAINER_HIKER_ALAN ===
 Name: Clarke
@@ -1414,10 +1217,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Onix
-Level: 55
 
 Dugtrio
-Level: 56
 
 === TRAINER_HIKER_BRICE ===
 Name: Brice
@@ -1429,13 +1230,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Geodude
-Level: 51
 
 Machop
-Level: 51
 
 Geodude
-Level: 51
 
 === TRAINER_HIKER_CLARK ===
 Name: Jim
@@ -1447,7 +1245,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Machamp
-Level: 56
 
 === TRAINER_HIKER_TRENT ===
 Name: Trent
@@ -1459,10 +1256,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Onix
-Level: 50
 
 Graveler
-Level: 50
 
 === TRAINER_HIKER_DUDLEY ===
 Name: Dudley
@@ -1474,13 +1269,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Geodude
-Level: 51
 
 Geodude
-Level: 51
 
 Graveler
-Level: 51
 
 === TRAINER_HIKER_ALLEN ===
 Name: Allen
@@ -1492,7 +1284,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Geodude
-Level: 52
 
 === TRAINER_HIKER_ERIC ===
 Name: Eric
@@ -1504,10 +1295,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 51
 
 Onix
-Level: 51
 
 === TRAINER_HIKER_LENNY ===
 Name: Lenny
@@ -1519,16 +1308,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Geodude
-Level: 50
 
 Machop
-Level: 50
 
 Geodude
-Level: 50
 
 Geodude
-Level: 50
 
 === TRAINER_HIKER_OLIVER ===
 Name: Oliver
@@ -1540,13 +1325,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Onix
-Level: 51
 
 Onix
-Level: 51
 
 Geodude
-Level: 51
 
 === TRAINER_HIKER_LUCAS ===
 Name: Lucas
@@ -1558,10 +1340,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Geodude
-Level: 51
 
 Graveler
-Level: 51
 
 === TRAINER_BIKER_JARED ===
 Name: Kenny
@@ -1573,13 +1353,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandslash
-Level: 50
 
 Graveler
-Level: 51
 
 Golem
-Level: 52
 
 === TRAINER_BIKER_MALIK ===
 Name: Clarice
@@ -1591,10 +1368,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Zigzagoon
-Level: 54
 
 Roselia
-Level: 55
 
 === TRAINER_BIKER_ERNEST ===
 Name: Hillary
@@ -1606,10 +1381,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Sunkern
-Level: 54
 
 Aipom
-Level: 51
 
 === TRAINER_BIKER_ALEX ===
 Name: Tommy
@@ -1621,10 +1394,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Xatu
-Level: 54
 
 Alakazam
-Level: 55
 
 === TRAINER_BIKER_LAO ===
 Name: Lao
@@ -1636,10 +1407,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Grimer
-Level: 54
 
 Koffing
-Level: 54
 
 === TRAINER_BIKER_HIDEO ===
 Name: Hideo
@@ -1651,7 +1420,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Weezing
-Level: 55
 
 === TRAINER_BIKER_RUBEN ===
 Name: Ruben
@@ -1663,13 +1431,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Weezing
-Level: 53
 
 Koffing
-Level: 53
 
 Weezing
-Level: 53
 
 === TRAINER_BIKER_BILLY ===
 Name: Joel
@@ -1681,10 +1446,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Magmar
-Level: 55
 
 Magmar
-Level: 55
 
 === TRAINER_BIKER_NIKOLAS ===
 Name: Reese
@@ -1696,7 +1459,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Weezing
-Level: 56
 
 === TRAINER_BIKER_JAXON ===
 Name: Ernest
@@ -1708,10 +1470,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Teddiursa
-Level: 56
 
 Marill
-Level: 55
 
 === TRAINER_BIKER_WILLIAM ===
 Name: Jacob
@@ -1723,10 +1483,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Magmar
-Level: 55
 
 Tentacruel
-Level: 55
 
 === TRAINER_BIKER_LUKAS ===
 Name: Lukas
@@ -1738,16 +1496,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 53
 
 Koffing
-Level: 53
 
 Grimer
-Level: 53
 
 Koffing
-Level: 53
 
 === TRAINER_BIKER_ISAAC ===
 Name: Connor
@@ -1759,7 +1513,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Zigzagoon
-Level: 55
 
 === TRAINER_BIKER_GERALD ===
 Name: Trevor
@@ -1771,7 +1524,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Psyduck
-Level: 55
 
 === TRAINER_BURGLAR_QUINN ===
 Name: Lowell
@@ -1783,7 +1535,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Arcanine
-Level: 57
 
 === TRAINER_BURGLAR_RAMON ===
 Name: Daniel
@@ -1795,7 +1546,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Ninetales
-Level: 57
 
 === TRAINER_BURGLAR_DUSTY ===
 Name: Linden
@@ -1807,7 +1557,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Magmar
-Level: 57
 
 === TRAINER_BURGLAR_ARNIE ===
 Name: Arnie
@@ -1819,10 +1568,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Charmander
-Level: 56
 
 Charmeleon
-Level: 56
 
 === TRAINER_BURGLAR_SIMON ===
 Name: Simon
@@ -1834,7 +1581,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Ninetales
-Level: 57
 
 === TRAINER_BURGLAR_LEWIS ===
 Name: Lewis
@@ -1846,10 +1592,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Growlithe
-Level: 56
 
 Ponyta
-Level: 56
 
 === TRAINER_ENGINEER_BAILY ===
 Name: Horton
@@ -1861,13 +1605,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Electrode
-Level: 55
 
 Electrode
-Level: 55
 
 Electrode
-Level: 55
 
 === TRAINER_ENGINEER_BRAXTON ===
 Name: Braxton
@@ -1879,7 +1620,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 51
 
 === TRAINER_ENGINEER_BERNIE ===
 Name: Bernie
@@ -1891,13 +1631,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 50
 
 Magnemite
-Level: 50
 
 Magneton
-Level: 50
 
 === TRAINER_FISHERMAN_DALE ===
 Name: Dale
@@ -1909,13 +1646,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Goldeen
-Level: 50
 
 Tentacool
-Level: 50
 
 Goldeen
-Level: 50
 
 === TRAINER_FISHERMAN_BARNY ===
 Name: Barny
@@ -1927,13 +1661,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Tentacool
-Level: 50
 
 Staryu
-Level: 50
 
 Shellder
-Level: 50
 
 === TRAINER_FISHERMAN_NED ===
 Name: Kyle
@@ -1945,13 +1676,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Goldeen
-Level: 54
 
 Qwilfish
-Level: 52
 
 Goldeen
-Level: 54
 
 === TRAINER_FISHERMAN_CHIP ===
 Name: Martin
@@ -1963,10 +1691,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Remoraid
-Level: 53
 
 Octillery
-Level: 55
 
 === TRAINER_FISHERMAN_HANK ===
 Name: Stephen
@@ -1978,13 +1704,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Quagsire
-Level: 55
 
 Qwilfish
-Level: 53
 
 Tentacruel
-Level: 53
 
 === TRAINER_FISHERMAN_ELLIOT ===
 Name: Barney
@@ -1996,13 +1719,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Gyarados
-Level: 54
 
 Gyarados
-Level: 53
 
 Gyarados
-Level: 53
 
 === TRAINER_FISHERMAN_RONALD ===
 Name: Arnold
@@ -2014,7 +1734,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Shellder
-Level: 55
 
 === TRAINER_FISHERMAN_CLAUDE ===
 Name: Liam
@@ -2026,7 +1745,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Seadra
-Level: 55
 
 === TRAINER_FISHERMAN_WADE ===
 Name: Murphy
@@ -2038,16 +1756,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Corsola
-Level: 51
 
 Corsola
-Level: 52
 
 Corsola
-Level: 53
 
 Corsola
-Level: 53
 
 === TRAINER_FISHERMAN_NOLAN ===
 Name: Gideon
@@ -2059,10 +1773,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Lanturn
-Level: 55
 
 Mantine
-Level: 54
 
 === TRAINER_FISHERMAN_ANDREW ===
 Name: Kyler
@@ -2074,13 +1786,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Magikarp
-Level: 47
 
 Magikarp
-Level: 47
 
 Magikarp
-Level: 47
 
 === TRAINER_SWIMMER_MALE_LUIS ===
 Name: Parker
@@ -2092,10 +1801,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Horsea
-Level: 55
 
 Seadra
-Level: 55
 
 === TRAINER_SWIMMER_MALE_RICHARD ===
 Name: Harold
@@ -2107,10 +1814,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Remoraid
-Level: 55
 
 Seadra
-Level: 54
 
 === TRAINER_SWIMMER_MALE_REECE ===
 Name: Tucker
@@ -2122,10 +1827,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Shellder
-Level: 54
 
 Cloyster
-Level: 55
 
 === TRAINER_SWIMMER_MALE_MATTHEW ===
 Name: Matthew
@@ -2137,10 +1840,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Poliwag
-Level: 54
 
 Poliwhirl
-Level: 54
 
 === TRAINER_SWIMMER_MALE_DOUGLAS ===
 Name: Douglas
@@ -2152,16 +1853,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Horsea
-Level: 53
 
 Tentacool
-Level: 53
 
 Tentacool
-Level: 53
 
 Goldeen
-Level: 53
 
 === TRAINER_SWIMMER_MALE_DAVID ===
 Name: David
@@ -2173,13 +1870,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Goldeen
-Level: 54
 
 Shellder
-Level: 54
 
 Seaking
-Level: 54
 
 === TRAINER_SWIMMER_MALE_TONY ===
 Name: Jerome
@@ -2191,16 +1885,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Seadra
-Level: 53
 
 Tentacool
-Level: 53
 
 Tentacruel
-Level: 54
 
 Goldeen
-Level: 53
 
 === TRAINER_SWIMMER_MALE_AXLE ===
 Name: Axle
@@ -2212,19 +1902,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Tentacool
-Level: 53
 
 Tentacool
-Level: 53
 
 Staryu
-Level: 53
 
 Horsea
-Level: 53
 
 Tentacruel
-Level: 53
 
 === TRAINER_SWIMMER_MALE_BARRY ===
 Name: Luis
@@ -2236,10 +1921,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Seadra
-Level: 56
 
 Quagsire
-Level: 55
 
 === TRAINER_SWIMMER_MALE_DEAN ===
 Name: Frankie
@@ -2251,7 +1934,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Azumarill
-Level: 55
 
 === TRAINER_SWIMMER_MALE_DARRIN ===
 Name: Elmo
@@ -2263,10 +1945,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Poliwhirl
-Level: 56
 
 Tentacruel
-Level: 55
 
 === TRAINER_SWIMMER_MALE_SPENCER ===
 Name: Tyson
@@ -2278,10 +1958,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Quagsire
-Level: 55
 
 Octillery
-Level: 55
 
 === TRAINER_SWIMMER_MALE_JACK ===
 Name: Esteban
@@ -2293,10 +1971,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Golduck
-Level: 53
 
 Poliwhirl
-Level: 53
 
 === TRAINER_SWIMMER_MALE_JEROME ===
 Name: Duane
@@ -2308,10 +1984,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Seaking
-Level: 54
 
 Kabutops
-Level: 54
 
 === TRAINER_SWIMMER_MALE_ROLAND ===
 Name: Kinsley
@@ -2323,13 +1997,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Farfetchd
-Level: 53
 
 Fearow
-Level: 53
 
 Pidgeotto
-Level: 53
 
 === TRAINER_CUE_BALL_KOJI ===
 Name: Koji
@@ -2341,13 +2012,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 53
 
 Mankey
-Level: 53
 
 Machop
-Level: 53
 
 === TRAINER_CUE_BALL_LUKE ===
 Name: Luke
@@ -2359,10 +2027,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Mankey
-Level: 54
 
 Machop
-Level: 54
 
 === TRAINER_CUE_BALL_CAMRON ===
 Name: Camron
@@ -2374,10 +2040,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Mankey
-Level: 54
 
 Machop
-Level: 54
 
 === TRAINER_CUE_BALL_RAUL ===
 Name: Dan
@@ -2389,13 +2053,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Gulpin
-Level: 54
 
 Weezing
-Level: 53
 
 Weezing
-Level: 53
 
 === TRAINER_CUE_BALL_ISAIAH ===
 Name: Aiden
@@ -2407,7 +2068,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Tentacruel
-Level: 56
 
 === TRAINER_CUE_BALL_ZEEK ===
 Name: Glenn
@@ -2419,13 +2079,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 54
 
 Magmar
-Level: 54
 
 Weezing
-Level: 55
 
 === TRAINER_CUE_BALL_JAMAL ===
 Name: Theron
@@ -2437,7 +2094,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Croagunk
-Level: 56
 
 === TRAINER_CUE_BALL_COREY ===
 Name: Teddy
@@ -2449,7 +2105,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Seviper
-Level: 56
 
 === TRAINER_CUE_BALL_CHASE ===
 Name: Chase
@@ -2461,15 +2116,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Tentacool
-Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Tentacool
-Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Tentacruel
-Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GAMER_HUGO ===
@@ -2482,7 +2134,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Xatu
-Level: 55
 
 === TRAINER_GAMER_JASPER ===
 Name: Jasper
@@ -2494,10 +2145,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Bellsprout
-Level: 50
 
 Oddish
-Level: 50
 
 === TRAINER_GAMER_DIRK ===
 Name: Dirk
@@ -2509,10 +2158,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Voltorb
-Level: 50
 
 Magnemite
-Level: 50
 
 === TRAINER_GAMER_DARIAN ===
 Name: Darian
@@ -2524,10 +2171,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Growlithe
-Level: 50
 
 Vulpix
-Level: 50
 
 === TRAINER_GAMER_STAN ===
 Name: Stan
@@ -2539,13 +2184,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Poliwag
-Level: 51
 
 Poliwag
-Level: 51
 
 Poliwhirl
-Level: 51
 
 === TRAINER_GAMER_RICH ===
 Name: Moe & Lulu
@@ -2557,10 +2199,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Seedot
-Level: 55
 
 Lotad
-Level: 55
 
 === TRAINER_BEAUTY_BRIDGET ===
 Name: Julia
@@ -2572,13 +2212,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Paras
-Level: 55
 
 Carnivine
-Level: 55
 
 Parasect
-Level: 56
 
 === TRAINER_BEAUTY_TAMIA ===
 Name: Jo & Zoe
@@ -2590,10 +2227,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Victreebel
-Level: 56
 
 Vileplume
-Level: 56
 
 === TRAINER_BEAUTY_LORI ===
 Name: Lori
@@ -2605,7 +2240,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Exeggcute
-Level: 52
 
 === TRAINER_BEAUTY_LOLA ===
 Name: Joshua
@@ -2617,22 +2251,16 @@ Double Battle: No
 AI: Check Bad Move
 
 Pikachu
-Level: 51
 
 Pikachu
-Level: 51
 
 Pikachu
-Level: 51
 
 Pikachu
-Level: 51
 
 Pikachu
-Level: 51
 
 Pikachu
-Level: 51
 
 === TRAINER_BEAUTY_SHEILA ===
 Name: Tim & Sue
@@ -2644,10 +2272,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Kadabra
-Level: 54
 
 Psyduck
-Level: 56
 
 === TRAINER_SWIMMER_FEMALE_TIFFANY ===
 Name: Nicole
@@ -2659,13 +2285,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Marill
-Level: 54
 
 Marill
-Level: 54
 
 Lapras
-Level: 55
 
 === TRAINER_SWIMMER_FEMALE_NORA ===
 Name: Leona
@@ -2677,7 +2300,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Bidoof
-Level: 55
 
 === TRAINER_SWIMMER_FEMALE_MELISSA ===
 Name: Mina
@@ -2689,13 +2311,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 53
 
 Luvdisc
-Level: 54
 
 Luvdisc
-Level: 54
 
 === TRAINER_BEAUTY_GRACE ===
 Name: Johnny
@@ -2707,13 +2326,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Bellsprout
-Level: 54
 
 Weepinbell
-Level: 54
 
 Victreebel
-Level: 55
 
 === TRAINER_BEAUTY_OLIVIA ===
 Name: Kipp
@@ -2725,16 +2341,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Voltorb
-Level: 53
 
 Voltorb
-Level: 54
 
 Magnemite
-Level: 53
 
 Magneton
-Level: 54
 
 === TRAINER_BEAUTY_LAUREN ===
 Name: Lauren
@@ -2746,15 +2358,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Weepinbell
-Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Bellsprout
-Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Weepinbell
-Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_SWIMMER_FEMALE_ANYA ===
@@ -2767,19 +2376,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Poliwag
-Level: 53
 
 Goldeen
-Level: 53
 
 Seaking
-Level: 53
 
 Goldeen
-Level: 53
 
 Poliwag
-Level: 53
 
 === TRAINER_SWIMMER_FEMALE_ALICE ===
 Name: Debbie
@@ -2791,7 +2395,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Clamperl
-Level: 56
 
 === TRAINER_SWIMMER_FEMALE_CONNIE ===
 Name: Connie
@@ -2803,13 +2406,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Staryu
-Level: 54
 
 Staryu
-Level: 54
 
 Staryu
-Level: 54
 
 === TRAINER_SWIMMER_FEMALE_SHIRLEY ===
 Name: Lori
@@ -2821,13 +2421,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Starmie
-Level: 55
 
 Starmie
-Level: 55
 
 Starmie
-Level: 55
 
 === TRAINER_PSYCHIC_JOHAN ===
 Name: Franklin
@@ -2839,10 +2436,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Kadabra
-Level: 55
 
 Girafarig
-Level: 56
 
 === TRAINER_PSYCHIC_TYRON ===
 Name: Tyron
@@ -2854,10 +2449,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Mr Mime
-Level: 56
 
 Kadabra
-Level: 56
 
 === TRAINER_PSYCHIC_CAMERON ===
 Name: Jared
@@ -2869,13 +2462,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Mr Mime
-Level: 55
 
 Exeggcute
-Level: 55
 
 Exeggcute
-Level: 56
 
 === TRAINER_PSYCHIC_PRESTON ===
 Name: Preston
@@ -2887,7 +2477,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Slowbro
-Level: 57
 
 === TRAINER_ROCKER_RANDALL ===
 Name: Randall
@@ -2899,15 +2488,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Voltorb
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Magnemite
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Voltorb
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_ROCKER_LUCA ===
@@ -2920,10 +2506,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Xatu
-Level: 55
 
 Noctowl
-Level: 54
 
 === TRAINER_JUGGLER_DALTON ===
 Name: Dalton
@@ -2935,10 +2519,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Kadabra
-Level: 54
 
 Mr Mime
-Level: 54
 
 === TRAINER_JUGGLER_NELSON ===
 Name: Nelson
@@ -2950,16 +2532,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Drowzee
-Level: 58
 
 Hypno
-Level: 58
 
 Kadabra
-Level: 58
 
 Kadabra
-Level: 58
 
 === TRAINER_JUGGLER_KIRK ===
 Name: Alice
@@ -2971,13 +2549,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Gloom
-Level: 54
 
 Arbok
-Level: 56
 
 Vileplume
-Level: 54
 
 === TRAINER_JUGGLER_SHAWN ===
 Name: Barry
@@ -2989,7 +2564,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidoking
-Level: 57
 
 === TRAINER_JUGGLER_GREGORY ===
 Name: Gregory
@@ -3001,7 +2575,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Mr Mime
-Level: 61
 
 === TRAINER_JUGGLER_EDWARD ===
 Name: Edward
@@ -3013,16 +2586,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Togedemaru
-Level: 60
 
 Sandslash-Alola
-Level: 60
 
 Mimikyu
-Level: 60
 
 Marowak-Alola
-Level: 61
 
 === TRAINER_JUGGLER_KAYDEN ===
 Name: Cindy
@@ -3034,7 +2603,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidoqueen
-Level: 57
 
 === TRAINER_JUGGLER_NATE ===
 Name: Nate
@@ -3046,10 +2614,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Drowzee
-Level: 56
 
 Kadabra
-Level: 56
 
 === TRAINER_TAMER_PHIL ===
 Name: Phil
@@ -3061,10 +2627,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandslash
-Level: 56
 
 Arbok
-Level: 56
 
 === TRAINER_TAMER_EDGAR ===
 Name: Linda
@@ -3076,13 +2640,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Bulbasaur
-Level: 54
 
 Ivysaur
-Level: 55
 
 Venusaur
-Level: 56
 
 === TRAINER_TAMER_JASON ===
 Name: Jason
@@ -3094,7 +2655,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Rhyhorn
-Level: 59
 
 === TRAINER_TAMER_COLE ===
 Name: Cole
@@ -3106,10 +2666,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Arbok
-Level: 57
 
 Tauros
-Level: 57
 
 === TRAINER_TAMER_VINCENT ===
 Name: Vincent
@@ -3121,10 +2679,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Persian
-Level: 59
 
 Golduck
-Level: 59
 
 === TRAINER_TAMER_JOHN ===
 Name: John
@@ -3136,19 +2692,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Rhyhorn
-Level: 42
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 Primeape
-Level: 42
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 Arbok
-Level: 42
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 Tauros
-Level: 42
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_BIRD_KEEPER_SEBASTIAN ===
@@ -3161,10 +2713,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Taillow
-Level: 54
 
 Fearow
-Level: 54
 
 === TRAINER_BIRD_KEEPER_PERRY ===
 Name: Clark
@@ -3176,7 +2726,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Buizel
-Level: 54
 
 === TRAINER_BIRD_KEEPER_ROBERT ===
 Name: Perry
@@ -3188,7 +2737,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Farfetchd
-Level: 55
 
 === TRAINER_BIRD_KEEPER_DONALD ===
 Name: Josh
@@ -3200,7 +2748,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Fearow
-Level: 53
 
 === TRAINER_BIRD_KEEPER_BENNY ===
 Name: Benny
@@ -3212,10 +2759,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spearow
-Level: 54
 
 Fearow
-Level: 54
 
 === TRAINER_BIRD_KEEPER_EDWIN ===
 Name: Colette
@@ -3227,7 +2772,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Clefairy
-Level: 56
 
 === TRAINER_BIRD_KEEPER_CHESTER ===
 Name: Kay & Tia
@@ -3239,10 +2783,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Quagsire
-Level: 54
 
 Quagsire
-Level: 54
 
 === TRAINER_BIRD_KEEPER_WILTON ===
 Name: Charles
@@ -3254,13 +2796,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 54
 
 Charmeleon
-Level: 54
 
 Weezing
-Level: 55
 
 === TRAINER_BIRD_KEEPER_RAMIRO ===
 Name: Boris
@@ -3272,13 +2811,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Doduo
-Level: 54
 
 Doduo
-Level: 53
 
 Dodrio
-Level: 54
 
 === TRAINER_BIRD_KEEPER_JACOB ===
 Name: Bob
@@ -3290,7 +2826,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Noctowl
-Level: 57
 
 === TRAINER_BIRD_KEEPER_ROGER ===
 Name: Bert
@@ -3302,10 +2837,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Wingull
-Level: 56
 
 Fearow
-Level: 55
 
 === TRAINER_BIRD_KEEPER_REED ===
 Name: Reed
@@ -3317,19 +2850,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgeotto
-Level: 39
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Pidgeotto
-Level: 39
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Pidgey
-Level: 39
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Pidgeotto
-Level: 39
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BIRD_KEEPER_KEITH ===
@@ -3342,11 +2871,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Farfetchd
-Level: 39
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Fearow
-Level: 39
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BIRD_KEEPER_CARTER ===
@@ -3359,7 +2886,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Budew
-Level: 55
 
 === TRAINER_BIRD_KEEPER_MITCH ===
 Name: Torin
@@ -3371,10 +2897,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandslash
-Level: 54
 
 Golbat
-Level: 54
 
 === TRAINER_BIRD_KEEPER_BECK ===
 Name: Roy
@@ -3386,10 +2910,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Fearow
-Level: 53
 
 Fearow
-Level: 55
 
 === TRAINER_BIRD_KEEPER_MARLON ===
 Name: Carter
@@ -3401,13 +2923,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Bulbasaur
-Level: 53
 
 Charmander
-Level: 53
 
 Squirtle
-Level: 53
 
 === TRAINER_BLACK_BELT_KOICHI ===
 Name: Koichi
@@ -3419,10 +2938,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Hitmonlee @ Black Belt
-Level: 57
 
 Hitmonchan @ Black Belt
-Level: 57
 
 === TRAINER_BLACK_BELT_MIKE ===
 Name: Mike
@@ -3434,13 +2951,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Mankey @ Black Belt
-Level: 54
 
 Mankey @ Black Belt
-Level: 54
 
 Primeape @ Black Belt
-Level: 54
 
 === TRAINER_BLACK_BELT_HIDEKI ===
 Name: Hideki
@@ -3452,10 +2966,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop @ Black Belt
-Level: 55
 
 Machoke @ Black Belt
-Level: 55
 
 === TRAINER_BLACK_BELT_AARON ===
 Name: Aaron
@@ -3467,7 +2979,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Primeape @ Black Belt
-Level: 56
 
 === TRAINER_BLACK_BELT_HITOSHI ===
 Name: Hitoshi
@@ -3479,13 +2990,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop @ Black Belt
-Level: 54
 
 Mankey @ Black Belt
-Level: 54
 
 Primeape @ Black Belt
-Level: 54
 
 === TRAINER_BLACK_BELT_ATSUSHI ===
 Name: Atsushi
@@ -3497,10 +3005,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop @ Black Belt
-Level: 58
 
 Machoke @ Black Belt
-Level: 58
 
 === TRAINER_BLACK_BELT_KIYO ===
 Name: Kiyo
@@ -3512,7 +3018,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Machoke @ Black Belt
-Level: 59
 
 === TRAINER_BLACK_BELT_TAKASHI ===
 Name: Elan & Ida
@@ -3524,10 +3029,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Porygon2
-Level: 58
 
 Azumarill
-Level: 57
 
 === TRAINER_BLACK_BELT_DAISUKE ===
 Name: Daisuke
@@ -3539,13 +3042,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Machoke @ Black Belt
-Level: 59
 
 Machop @ Black Belt
-Level: 59
 
 Machoke @ Black Belt
-Level: 59
 
 === TRAINER_RIVAL_OAKS_LAB_SQUIRTLE ===
 Name: Terry
@@ -3557,7 +3057,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Squirtle
-Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Tail Whip
@@ -3572,7 +3071,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Bulbasaur
-Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Growl
@@ -3587,7 +3085,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Charmander
-Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Scratch
 - Growl
@@ -3602,13 +3099,11 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgey
-Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Sand Attack
 
 Squirtle
-Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Tail Whip
@@ -3623,13 +3118,11 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgey
-Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Sand Attack
 
 Bulbasaur
-Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Growl
@@ -3644,13 +3137,11 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgey
-Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Sand Attack
 
 Charmander
-Level: 9
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Scratch
 - Growl
@@ -3665,7 +3156,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeotto
-Level: 17
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Sand Attack
@@ -3673,19 +3163,16 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Quick Attack
 
 Abra
-Level: 16
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Teleport
 
 Rattata
-Level: 15
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Tail Whip
 - Quick Attack
 
 Squirtle
-Level: 18
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Tackle
 - Tail Whip
@@ -3702,7 +3189,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeotto
-Level: 17
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Sand Attack
@@ -3710,19 +3196,16 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Quick Attack
 
 Abra
-Level: 16
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Teleport
 
 Rattata
-Level: 15
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Tail Whip
 - Quick Attack
 
 Bulbasaur
-Level: 18
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Sleep Powder
 - Poison Powder
@@ -3739,7 +3222,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeotto
-Level: 17
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Sand Attack
@@ -3747,19 +3229,16 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Quick Attack
 
 Abra
-Level: 16
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Teleport
 
 Rattata
-Level: 15
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Tail Whip
 - Quick Attack
 
 Charmander
-Level: 18
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Metal Claw
 - Ember
@@ -3776,10 +3255,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Electrode
-Level: 54
 
 Weezing
-Level: 54
 
 === TRAINER_SCIENTIST_CONNOR ===
 Name: Connor
@@ -3791,16 +3268,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Grimer
-Level: 53
 
 Weezing
-Level: 53
 
 Koffing
-Level: 53
 
 Weezing
-Level: 53
 
 === TRAINER_SCIENTIST_JERRY ===
 Name: Jerry
@@ -3812,13 +3285,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 53
 
 Voltorb
-Level: 53
 
 Magneton
-Level: 53
 
 === TRAINER_SCIENTIST_JOSE ===
 Name: Jose
@@ -3830,10 +3300,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Electrode
-Level: 54
 
 Weezing
-Level: 54
 
 === TRAINER_SCIENTIST_RODNEY ===
 Name: Rodney
@@ -3845,7 +3313,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Electrode
-Level: 55
 
 === TRAINER_SCIENTIST_BEAU ===
 Name: Beau
@@ -3857,16 +3324,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Magneton
-Level: 53
 
 Koffing
-Level: 53
 
 Weezing
-Level: 53
 
 Magnemite
-Level: 53
 
 === TRAINER_SCIENTIST_TAYLOR ===
 Name: Taylor
@@ -3878,19 +3341,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Voltorb
-Level: 52
 
 Koffing
-Level: 52
 
 Magneton
-Level: 52
 
 Magnemite
-Level: 52
 
 Koffing
-Level: 52
 
 === TRAINER_SCIENTIST_JOSHUA ===
 Name: Joshua
@@ -3902,10 +3360,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Electrode
-Level: 54
 
 Muk
-Level: 54
 
 === TRAINER_SCIENTIST_PARKER ===
 Name: Parker
@@ -3917,10 +3373,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Grimer
-Level: 54
 
 Electrode
-Level: 54
 
 === TRAINER_SCIENTIST_ED ===
 Name: Ed
@@ -3932,13 +3386,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Voltorb
-Level: 53
 
 Koffing
-Level: 53
 
 Magneton
-Level: 53
 
 === TRAINER_SCIENTIST_TRAVIS ===
 Name: Travis
@@ -3950,10 +3401,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 54
 
 Koffing
-Level: 54
 
 === TRAINER_SCIENTIST_BRAYDON ===
 Name: Braydon
@@ -3965,13 +3414,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 55
 
 Magneton
-Level: 55
 
 Voltorb
-Level: 55
 
 === TRAINER_SCIENTIST_IVAN ===
 Name: Ivan
@@ -3983,10 +3429,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 56
 
 Electrode
-Level: 56
 
 === TRAINER_BOSS_GIOVANNI ===
 Name: Giovanni
@@ -3998,15 +3442,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Onix
-Level: 25
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 Rhyhorn
-Level: 24
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 Kangaskhan
-Level: 29
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_BOSS_GIOVANNI_2 ===
@@ -4019,19 +3460,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidorino
-Level: 37
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 Kangaskhan
-Level: 35
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 Rhyhorn
-Level: 37
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 Nidoqueen
-Level: 41
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 
 === TRAINER_LEADER_GIOVANNI ===
@@ -4045,7 +3482,6 @@ Double Battle: No
 AI: SE Boss
 
 Exeggutor
-Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Leaf Storm
 - Psychic
@@ -4053,7 +3489,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Trick Room
 
 Arcanine
-Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Roar
 - Dragon Pulse
@@ -4061,7 +3496,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Extreme Speed
 
 Rhydon
-Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Megahorn
 - Stone Edge
@@ -4069,7 +3503,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 
 Gyarados
-Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Fang
 - Waterfall
@@ -4077,7 +3510,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Return
 
 Machamp
-Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dynamic Punch
 - Earthquake
@@ -4085,7 +3517,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Punch
 
 Pidgeot @ Sitrus Berry
-Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Return
 - Whirlwind
@@ -4102,11 +3533,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_2 ===
@@ -4119,15 +3548,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandshrew
-Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rattata
-Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_3 ===
@@ -4140,11 +3566,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Zubat
-Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Ekans
-Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_4 ===
@@ -4157,11 +3581,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Sandshrew
-Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_5 ===
@@ -4174,11 +3596,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Drowzee
-Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_6 ===
@@ -4191,11 +3611,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Ekans
-Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 15
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_7 ===
@@ -4208,11 +3626,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Raticate
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_8 ===
@@ -4225,11 +3641,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Drowzee
-Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Machop
-Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_9 ===
@@ -4242,11 +3656,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Raticate
-Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Raticate
-Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_10 ===
@@ -4259,7 +3671,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Grimer
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Minimize
 - Sludge
@@ -4267,14 +3678,12 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Harden
 
 Koffing
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Smog
 - Tackle
 - Poison Gas
 
 Koffing
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Smog
 - Tackle
@@ -4290,19 +3699,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Raticate
-Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Raticate
-Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rattata
-Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_12 ===
@@ -4315,7 +3720,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Grimer
-Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Minimize
 - Sludge
@@ -4323,7 +3727,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Harden
 
 Koffing
-Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Sludge
 - Smog
@@ -4340,7 +3743,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Zubat
-Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Bite
 - Astonish
@@ -4348,14 +3750,12 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Leech Life
 
 Koffing
-Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Smog
 - Tackle
 - Poison Gas
 
 Grimer
-Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Sludge
 - Disable
@@ -4363,7 +3763,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Pound
 
 Zubat
-Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Bite
 - Astonish
@@ -4371,7 +3770,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Leech Life
 
 Raticate
-Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Hyper Fang
 - Quick Attack
@@ -4388,15 +3786,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Raticate
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Drowzee
-Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_15 ===
@@ -4409,11 +3804,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Machop
-Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_16 ===
@@ -4426,15 +3819,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandshrew
-Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Ekans
-Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Sandslash
-Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_17 ===
@@ -4447,15 +3837,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Ekans
-Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Sandshrew
-Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Arbok
-Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_18 ===
@@ -4468,11 +3855,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_19 ===
@@ -4485,15 +3870,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Zubat
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Golbat
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_20 ===
@@ -4506,11 +3888,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Drowzee
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_21 ===
@@ -4523,19 +3903,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Zubat
-Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rattata
-Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Raticate
-Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_22 ===
@@ -4548,11 +3924,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Drowzee
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Koffing
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_23 ===
@@ -4565,11 +3939,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Cubone
-Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_24 ===
@@ -4582,23 +3954,18 @@ Double Battle: No
 AI: Check Bad Move
 
 Golbat
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Raticate
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_25 ===
@@ -4611,15 +3978,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Raticate
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Hypno
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Raticate
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_26 ===
@@ -4632,11 +3996,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Drowzee
-Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_27 ===
@@ -4649,15 +4011,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Ekans
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Cubone
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_28 ===
@@ -4670,7 +4029,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Arbok
-Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_29 ===
@@ -4683,7 +4041,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Hypno
-Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_30 ===
@@ -4696,11 +4053,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Machoke
-Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_31 ===
@@ -4713,15 +4068,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Zubat
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Golbat
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_32 ===
@@ -4734,7 +4086,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Raticate
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Scary Face
 - Hyper Fang
@@ -4742,7 +4093,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tail Whip
 
 Arbok
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Glare
 - Bite
@@ -4750,7 +4100,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Leer
 
 Koffing
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Smokescreen
 - Sludge
@@ -4758,7 +4107,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 
 Golbat
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Wing Attack
 - Bite
@@ -4775,11 +4123,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Cubone
-Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Cubone
-Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_34 ===
@@ -4792,11 +4138,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandshrew
-Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Sandslash
-Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_35 ===
@@ -4809,19 +4153,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Raticate
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Golbat
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rattata
-Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_36 ===
@@ -4834,15 +4174,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Weezing
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Golbat
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Koffing
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_37 ===
@@ -4855,15 +4192,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Drowzee
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Grimer
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Machop
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_38 ===
@@ -4876,15 +4210,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Golbat
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Drowzee
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Hypno
-Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_39 ===
@@ -4897,7 +4228,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Machoke
-Level: 33
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_40 ===
@@ -4910,23 +4240,18 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rattata
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rattata
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Ekans
-Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_41 ===
@@ -4939,15 +4264,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Cubone
-Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Drowzee
-Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Marowak
-Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_COOLTRAINER_SAMUEL ===
@@ -4961,10 +4283,8 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Slowking
-Level: 57
 
 Lickilicky
-Level: 58
 
 === TRAINER_COOLTRAINER_GEORGE ===
 Name: George
@@ -4977,19 +4297,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Exeggutor
-Level: 58
 
 Sandslash
-Level: 58
 
 Cloyster
-Level: 58
 
 Electrode
-Level: 58
 
 Arcanine
-Level: 58
 
 === TRAINER_COOLTRAINER_COLBY ===
 Name: Colby
@@ -5002,19 +4317,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Kingler
-Level: 58
 
 Poliwhirl
-Level: 58
 
 Tentacruel
-Level: 58
 
 Seadra
-Level: 58
 
 Blastoise
-Level: 59
 
 === TRAINER_COOLTRAINER_PAUL ===
 Name: Paul
@@ -5027,7 +4337,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Slowpoke
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Headbutt
 - Confusion
@@ -5035,7 +4344,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Disable
 
 Shellder
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Aurora Beam
 - Clamp
@@ -5043,7 +4351,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Leer
 
 Kingler
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Guillotine
 - Stomp
@@ -5051,7 +4358,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Bubble
 
 Starmie
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Bubble Beam
 - Swift
@@ -5059,7 +4365,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rapid Spin
 
 Golduck
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Confusion
 - Scratch
@@ -5077,19 +4382,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Raticate
-Level: 58
 
 Ivysaur
-Level: 58
 
 Wartortle
-Level: 58
 
 Charmeleon
-Level: 58
 
 Charizard
-Level: 58
 
 === TRAINER_COOLTRAINER_GILBERT ===
 Name: Gilbert
@@ -5102,7 +4402,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeotto
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Wing Attack
 - Feather Dance
@@ -5110,7 +4409,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Quick Attack
 
 Fearow
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Drill Peck
 - Mirror Move
@@ -5118,7 +4416,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Leer
 
 Persian
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Pay Day
 - Faint Attack
@@ -5126,7 +4423,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Bite
 
 Lickitung
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Slam
 - Disable
@@ -5134,7 +4430,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Supersonic
 
 Tauros
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Horn Attack
 - Scary Face
@@ -5152,7 +4447,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Nidorino
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Scratch
 - Poison Sting
@@ -5160,7 +4454,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Bite
 
 Nidorina
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Horn Attack
 - Poison Sting
@@ -5168,7 +4461,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Leer
 
 Raticate
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Super Fang
 - Pursuit
@@ -5176,7 +4468,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Quick Attack
 
 Sandslash
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Fury Swipes
 - Swift
@@ -5184,7 +4475,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Poison Sting
 
 Rhyhorn
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rock Blast
 - Scary Face
@@ -5202,7 +4492,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Seel
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Take Down
 - Aurora Beam
@@ -5210,7 +4499,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Growl
 
 Graveler
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rock Blast
 - Magnitude
@@ -5218,7 +4506,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Mud Sport
 
 Kingler
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Guillotine
 - Stomp
@@ -5226,7 +4513,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Bubble
 
 Onix
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Slam
 - Sandstorm
@@ -5234,7 +4520,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rock Throw
 
 Cloyster
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Spike Cannon
 - Aurora Beam
@@ -5252,10 +4537,8 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Stantler
-Level: 58
 
 Tauros
-Level: 58
 
 === TRAINER_COOLTRAINER_WARREN ===
 Name: Bonita
@@ -5268,10 +4551,8 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Spinda
-Level: 57
 
 Sudowoodo
-Level: 58
 
 === TRAINER_COOLTRAINER_MARY ===
 Name: Mary
@@ -5284,19 +4565,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Bellsprout
-Level: 51
 
 Oddish
-Level: 51
 
 Weepinbell
-Level: 51
 
 Gloom
-Level: 51
 
 Ivysaur
-Level: 51
 
 === TRAINER_COOLTRAINER_CAROLINE ===
 Name: Caroline
@@ -5309,19 +4585,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Bellsprout
-Level: 58
 
 Weepinbell
-Level: 58
 
 Victreebel
-Level: 58
 
 Paras
-Level: 58
 
 Parasect
-Level: 58
 
 === TRAINER_COOLTRAINER_ALEXA ===
 Name: Alexa
@@ -5334,19 +4605,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Clefairy
-Level: 58
 
 Jigglypuff
-Level: 58
 
 Persian
-Level: 58
 
 Dewgong
-Level: 58
 
 Chansey
-Level: 58
 
 === TRAINER_COOLTRAINER_SHANNON ===
 Name: Shannon
@@ -5359,7 +4625,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Beedrill
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Pin Missile
 - Twineedle
@@ -5367,7 +4632,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Pursuit
 
 Butterfree
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Safeguard
 - Psybeam
@@ -5375,7 +4639,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Supersonic
 
 Parasect
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Spore
 - Leech Life
@@ -5383,7 +4646,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Growth
 
 Venonat
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Psybeam
 - Stun Spore
@@ -5391,7 +4653,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Disable
 
 Venomoth
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Psybeam
 - Gust
@@ -5409,19 +4670,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Persian
-Level: 58
 
 Ponyta
-Level: 58
 
 Rapidash
-Level: 58
 
 Vulpix
-Level: 58
 
 Ninetales
-Level: 58
 
 === TRAINER_COOLTRAINER_BROOKE ===
 Name: Brooke
@@ -5434,7 +4690,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Tangela
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Slam
 - Bind
@@ -5442,7 +4697,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Ingrain
 
 Gloom
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Acid
 - Moonlight
@@ -5450,7 +4704,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Stun Spore
 
 Vileplume
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Mega Drain
 - Acid
@@ -5458,7 +4711,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Aromatherapy
 
 Ivysaur
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Razor Leaf
 - Sweet Scent
@@ -5466,7 +4718,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Leech Seed
 
 Venusaur
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Razor Leaf
 - Growth
@@ -5484,7 +4735,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Rhyhorn
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Horn Drill
 - Rock Blast
@@ -5492,7 +4742,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Stomp
 
 Nidorina
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Double Kick
 - Fury Swipes
@@ -5500,7 +4749,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Flatter
 
 Nidoqueen
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Body Slam
 - Double Kick
@@ -5508,7 +4756,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Growl
 
 Nidorino
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Horn Attack
 - Poison Sting
@@ -5516,7 +4763,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Leer
 
 Nidoking
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Thrash
 - Double Kick
@@ -5534,7 +4780,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Persian
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Fury Swipes
 - Bite
@@ -5542,7 +4787,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Faint Attack
 
 Ninetales
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Flamethrower
 - Will O Wisp
@@ -5550,7 +4794,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Grudge
 
 Rapidash
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Fury Attack
 - Fire Spin
@@ -5558,7 +4801,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Agility
 
 Pikachu
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Thunderbolt
 - Thunder Wave
@@ -5566,7 +4808,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Quick Attack
 
 Raichu
-Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Thunder
 - Thunder Wave
@@ -5585,7 +4826,6 @@ AI: SE Boss
 Mugshot: Purple
 
 Xatu
-Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - U Turn
 - Me First
@@ -5593,7 +4833,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Jynx
-Level: 63
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double Slap
 - Lovely Kiss
@@ -5601,7 +4840,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Exeggutor
-Level: 63
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Reflect
 - Hypnosis
@@ -5609,7 +4847,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Slowbro
-Level: 63
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Curse
 - Amnesia
@@ -5617,7 +4854,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Xatu @ Sitrus Berry
-Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aerial Ace
 - Ominous Wind
@@ -5636,7 +4872,6 @@ AI: SE Boss
 Mugshot: Green
 
 Ariados
-Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Poison Jab
 - Spider Web
@@ -5644,7 +4879,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Giga Drain
 
 Venomoth
-Level: 63
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Supersonic
 - Gust
@@ -5652,7 +4886,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Toxic
 
 Forretress
-Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Protect
 - Swift
@@ -5660,7 +4893,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Toxic Spikes
 
 Muk @ Black Sludge
-Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Minimize
 - Screech
@@ -5668,7 +4900,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Toxic
 
 Crobat @ Sitrus Berry
-Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double Team
 - Quick Attack
@@ -5687,7 +4918,6 @@ AI: SE Boss
 Mugshot: Pink
 
 Hitmontop
-Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Counter
 - Quick Attack
@@ -5695,7 +4925,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Triple Kick
 
 Hitmonlee
-Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swagger
 - Focus Energy
@@ -5703,7 +4932,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Blaze Kick
 
 Hitmonchan
-Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Punch
 - Ice Punch
@@ -5711,7 +4939,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bullet Punch
 
 Onix
-Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Breath
 - Earthquake
@@ -5719,7 +4946,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 
 Machamp @ Sitrus Berry
-Level: 68
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Foresight
@@ -5738,7 +4964,6 @@ AI: SE Boss
 Mugshot: Blue
 
 Umbreon
-Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double Team
 - Confuse Ray
@@ -5746,7 +4971,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Payback
 
 Vileplume
-Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Stun Spore
 - Acid
@@ -5754,7 +4978,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Petal Dance
 
 Gengar
-Level: 67
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Lick
 - Spite
@@ -5762,7 +4985,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Destiny Bond
 
 Murkrow
-Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Pluck
 - Whirlwind
@@ -5770,7 +4992,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Feint Attack
 
 Houndoom @ Sitrus Berry
-Level: 69
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Nasty Plot
 - Dark Pulse
@@ -5788,7 +5009,6 @@ Double Battle: No
 AI: SE Boss
 
 Graveler
-Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Defense Curl
 - Rock Slide
@@ -5796,7 +5016,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 
 Rhyhorn
-Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sandstorm
 - Scary Face
@@ -5804,7 +5023,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Horn Drill
 
 Omastar
-Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ancient Power
 - Brine
@@ -5812,7 +5030,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Spike Cannon
 
 Onix @ Sitrus Berry
-Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Iron Tail
 - Rock Slide
@@ -5820,7 +5037,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sandstorm
 
 Kabutops
-Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Aqua Jet
@@ -5838,7 +5054,6 @@ Double Battle: No
 AI: SE Boss
 
 Golduck
-Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Pulse
 - Disable
@@ -5846,7 +5061,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Quagsire
-Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Pulse
 - Amnesia
@@ -5854,7 +5068,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rain Dance
 
 Lapras
-Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Pulse
 - Sing
@@ -5862,7 +5075,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Body Slam
 
 Starmie @ Sitrus Berry
-Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Pulse
 - Confuse Ray
@@ -5880,7 +5092,6 @@ Double Battle: No
 AI: SE Boss
 
 Raichu
-Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Quick Attack
@@ -5888,7 +5099,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double Team
 
 Electrode
-Level: 57
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Double Team
@@ -5896,7 +5106,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Light Screen
 
 Magneton
-Level: 57
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Supersonic
 - Double Team
@@ -5904,7 +5113,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Mirror Shot
 
 Electrode
-Level: 57
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Screech
 - Double Team
@@ -5912,7 +5120,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Charge Beam
 
 Electabuzz @ Sitrus Berry
-Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Quick Attack
 - Shock Wave
@@ -5930,7 +5137,6 @@ Double Battle: No
 AI: SE Boss
 
 Jumpluff
-Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - U Turn
 - Leech Seed
@@ -5938,7 +5144,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Giga Drain
 
 Tangela
-Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ancient Power
 - Wring Out
@@ -5946,7 +5151,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sleep Powder
 
 Victreebel
-Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sunny Day
 - Synthesis
@@ -5954,7 +5158,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Leaf Storm
 
 Bellossom @ Sitrus Berry
-Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sunny Day
 - Synthesis
@@ -5972,7 +5175,6 @@ Double Battle: No
 AI: SE Boss
 
 Crobat
-Level: 57
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Screech
 - Supersonic
@@ -5980,7 +5182,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Wing Attack
 
 Weezing
-Level: 55
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double Hit
 - Sludge Bomb
@@ -5988,7 +5189,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Explosion
 
 Ariados
-Level: 57
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Scary Face
 - Poison Jab
@@ -5996,7 +5196,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Ariados
-Level: 57
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Pin Missile
 - Poison Jab
@@ -6004,7 +5203,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Night Shade
 
 Venomoth @ Sitrus Berry
-Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 - Double Team
@@ -6022,7 +5220,6 @@ Double Battle: No
 AI: SE Boss
 
 Magcargo @ White Herb
-Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sunny Day
 - Smog
@@ -6030,7 +5227,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 
 Magmar @ White Herb
-Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Punch
 - Overheat
@@ -6038,7 +5234,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Confuse Ray
 
 Rapidash @ White Herb
-Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Quick Attack
 - Flare Blitz
@@ -6056,7 +5251,6 @@ Double Battle: No
 AI: SE Boss
 
 Espeon
-Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 - Skill Swap
@@ -6064,7 +5258,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Mr Mime
-Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Mimic
 - Light Screen
@@ -6072,7 +5265,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Alakazam @ Sitrus Berry
-Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Skill Swap
 - Psychic
@@ -6089,10 +5281,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Growlithe
-Level: 50
 
 Growlithe
-Level: 50
 
 === TRAINER_GENTLEMAN_ARTHUR ===
 Name: Arthur
@@ -6104,10 +5294,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidoran M
-Level: 50
 
 Nidoran F
-Level: 50
 
 === TRAINER_GENTLEMAN_TUCKER ===
 Name: Gregory
@@ -6119,13 +5307,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Pikachu
-Level: 56
 
 Flaaffy
-Level: 55
 
 Electrike
-Level: 55
 
 === TRAINER_GENTLEMAN_NORTON ===
 Name: Norton
@@ -6137,7 +5322,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Persian
-Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GENTLEMAN_WALTER ===
@@ -6150,11 +5334,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Growlithe
-Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Ponyta
-Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_RIVAL_SS_ANNE_SQUIRTLE ===
@@ -6167,19 +5349,15 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeotto
-Level: 19
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Raticate
-Level: 16
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Kadabra
-Level: 18
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Wartortle
-Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_RIVAL_SS_ANNE_BULBASAUR ===
@@ -6192,19 +5370,15 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeotto
-Level: 19
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Raticate
-Level: 16
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Kadabra
-Level: 18
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Ivysaur
-Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_RIVAL_SS_ANNE_CHARMANDER ===
@@ -6217,19 +5391,15 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeotto
-Level: 19
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Raticate
-Level: 16
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Kadabra
-Level: 18
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Charmeleon
-Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_RIVAL_POKEMON_TOWER_SQUIRTLE ===
@@ -6242,23 +5412,18 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeotto
-Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Growlithe
-Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Exeggcute
-Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Kadabra
-Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Wartortle
-Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_RIVAL_POKEMON_TOWER_BULBASAUR ===
@@ -6271,23 +5436,18 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeotto
-Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Gyarados
-Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Growlithe
-Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Kadabra
-Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Ivysaur
-Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_RIVAL_POKEMON_TOWER_CHARMANDER ===
@@ -6300,23 +5460,18 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeotto
-Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Exeggcute
-Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Gyarados
-Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Kadabra
-Level: 20
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Charmeleon
-Level: 25
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_RIVAL_SILPH_SQUIRTLE ===
@@ -6329,23 +5484,18 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeot
-Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Growlithe
-Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Exeggcute
-Level: 35
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Alakazam
-Level: 35
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Blastoise
-Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_RIVAL_SILPH_BULBASAUR ===
@@ -6358,23 +5508,18 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeot
-Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Gyarados
-Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Growlithe
-Level: 35
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Alakazam
-Level: 35
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Venusaur
-Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_RIVAL_SILPH_CHARMANDER ===
@@ -6387,23 +5532,18 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeot
-Level: 37
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Exeggcute
-Level: 38
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Gyarados
-Level: 35
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Alakazam
-Level: 35
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 Charizard
-Level: 40
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_RIVAL_ROUTE22_LATE_SQUIRTLE ===
@@ -6416,7 +5556,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeot
-Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Feather Dance
 - Wing Attack
@@ -6424,7 +5563,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Quick Attack
 
 Rhyhorn
-Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Take Down
 - Horn Drill
@@ -6432,7 +5570,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Fury Attack
 
 Growlithe
-Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Flame Wheel
 - Take Down
@@ -6440,7 +5577,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Agility
 
 Exeggcute
-Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Solar Beam
 - Sleep Powder
@@ -6448,7 +5584,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Stun Spore
 
 Alakazam
-Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Psychic
 - Calm Mind
@@ -6456,7 +5591,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Disable
 
 Blastoise
-Level: 53
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Water Gun
 - Rain Dance
@@ -6473,7 +5607,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeot
-Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Feather Dance
 - Wing Attack
@@ -6481,7 +5614,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Quick Attack
 
 Rhyhorn
-Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Take Down
 - Horn Drill
@@ -6489,7 +5621,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Fury Attack
 
 Gyarados
-Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Hydro Pump
 - Twister
@@ -6497,7 +5628,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Rain Dance
 
 Growlithe
-Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Flame Wheel
 - Take Down
@@ -6505,7 +5635,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Agility
 
 Alakazam
-Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Psychic
 - Calm Mind
@@ -6513,7 +5642,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Disable
 
 Venusaur
-Level: 53
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Razor Leaf
 - Sweet Scent
@@ -6530,7 +5658,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Pidgeot
-Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Feather Dance
 - Wing Attack
@@ -6538,7 +5665,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Quick Attack
 
 Rhyhorn
-Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Take Down
 - Horn Drill
@@ -6546,7 +5672,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Fury Attack
 
 Exeggcute
-Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Solar Beam
 - Sleep Powder
@@ -6554,7 +5679,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Stun Spore
 
 Gyarados
-Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Hydro Pump
 - Twister
@@ -6562,7 +5686,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Rain Dance
 
 Alakazam
-Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Psychic
 - Calm Mind
@@ -6570,7 +5693,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Disable
 
 Charizard
-Level: 53
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Flamethrower
 - Wing Attack
@@ -6589,7 +5711,6 @@ AI: SE Boss
 Mugshot: Yellow
 
 Gyarados
-Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flail
 - Dragon Pulse
@@ -6597,7 +5718,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Fang
 
 Dragonite
-Level: 69
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Dragon Rush
@@ -6605,7 +5725,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Dragonite
-Level: 69
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Dragon Rush
@@ -6613,7 +5732,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Aerodactyl
-Level: 68
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aerial Ace
 - Crunch
@@ -6621,7 +5739,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Fang
 
 Charizard
-Level: 68
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Claw
 - Air Slash
@@ -6629,7 +5746,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Fang
 
 Dragonite @ Sitrus Berry
-Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Safeguard
@@ -6648,7 +5764,6 @@ AI: SE Boss
 Mugshot: Yellow
 
 Gyarados
-Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flail
 - Dragon Pulse
@@ -6656,7 +5771,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Fang
 
 Dragonite
-Level: 69
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Dragon Rush
@@ -6664,7 +5778,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Dragonite
-Level: 69
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Dragon Rush
@@ -6672,7 +5785,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Aerodactyl
-Level: 68
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aerial Ace
 - Crunch
@@ -6680,7 +5792,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Fang
 
 Charizard
-Level: 68
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Claw
 - Air Slash
@@ -6688,7 +5799,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Fang
 
 Dragonite @ Sitrus Berry
-Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Safeguard
@@ -6707,7 +5817,6 @@ AI: SE Boss
 Mugshot: Yellow
 
 Gyarados
-Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flail
 - Dragon Pulse
@@ -6715,7 +5824,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Fang
 
 Dragonite
-Level: 69
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Dragon Rush
@@ -6723,7 +5831,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Dragonite
-Level: 69
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Dragon Rush
@@ -6731,7 +5838,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Aerodactyl
-Level: 68
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Aerial Ace
 - Crunch
@@ -6739,7 +5845,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Fang
 
 Charizard
-Level: 68
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Claw
 - Air Slash
@@ -6747,7 +5852,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Fang
 
 Dragonite @ Sitrus Berry
-Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Safeguard
@@ -6764,7 +5868,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 51
 
 === TRAINER_CHANNELER_CARLY ===
 Name: Carly
@@ -6776,7 +5879,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 52
 
 === TRAINER_CHANNELER_HOPE ===
 Name: Hope
@@ -6788,7 +5890,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 52
 
 === TRAINER_CHANNELER_PAULA ===
 Name: Paula
@@ -6800,7 +5901,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 52
 
 === TRAINER_CHANNELER_LAUREL ===
 Name: Laurel
@@ -6812,10 +5912,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 52
 
 Gastly
-Level: 52
 
 === TRAINER_CHANNELER_JODY ===
 Name: Jody
@@ -6827,7 +5925,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 51
 
 === TRAINER_CHANNELER_TAMMY ===
 Name: Tammy
@@ -6839,7 +5936,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Haunter
-Level: 52
 
 === TRAINER_CHANNELER_RUTH ===
 Name: Ruth
@@ -6851,7 +5947,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 51
 
 === TRAINER_CHANNELER_KARINA ===
 Name: Karina
@@ -6863,7 +5958,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 52
 
 === TRAINER_CHANNELER_JANAE ===
 Name: Janae
@@ -6875,7 +5969,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 51
 
 === TRAINER_CHANNELER_ANGELICA ===
 Name: Angelica
@@ -6887,13 +5980,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 51
 
 Gastly
-Level: 51
 
 Gastly
-Level: 51
 
 === TRAINER_CHANNELER_EMILIA ===
 Name: Emilia
@@ -6905,7 +5995,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 52
 
 === TRAINER_CHANNELER_JENNIFER ===
 Name: Jennifer
@@ -6917,7 +6006,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 52
 
 === TRAINER_CHANNELER_AMANDA ===
 Name: Rebecca
@@ -6929,10 +6017,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Bronzor
-Level: 56
 
 Hypno
-Level: 56
 
 === TRAINER_CHANNELER_STACY ===
 Name: Darcy
@@ -6944,10 +6030,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Slowpoke
-Level: 55
 
 Slowbro
-Level: 56
 
 === TRAINER_CHANNELER_TASHA ===
 Name: Tasha
@@ -6959,13 +6043,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Gastly
-Level: 55
 
 Gastly
-Level: 55
 
 Haunter
-Level: 55
 
 === TRAINER_HIKER_JEREMY ===
 Name: Eoin
@@ -6977,13 +6058,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Graveler
-Level: 55
 
 Graveler
-Level: 55
 
 Graveler
-Level: 55
 
 === TRAINER_PICNICKER_ALMA ===
 Name: Piper
@@ -6995,7 +6073,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Spoink
-Level: 54
 
 === TRAINER_PICNICKER_SUSIE ===
 Name: Ginger
@@ -7007,7 +6084,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Whismur
-Level: 54
 
 === TRAINER_PICNICKER_VALERIE ===
 Name: Alex
@@ -7019,13 +6095,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidoking
-Level: 51
 
 Slowking
-Level: 51
 
 Magikarp
-Level: 62
 
 === TRAINER_PICNICKER_GWEN ===
 Name: Tanner
@@ -7037,7 +6110,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Sudowoodo
-Level: 53
 
 === TRAINER_BIKER_VIRGIL ===
 Name: Dale
@@ -7049,7 +6121,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Gulpin
-Level: 56
 
 === TRAINER_CAMPER_FLINT ===
 Name: Lloyd
@@ -7061,7 +6132,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidoking
-Level: 56
 
 === TRAINER_PICNICKER_MISSY ===
 Name: Cheyenne
@@ -7073,7 +6143,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Shinx
-Level: 56
 
 === TRAINER_PICNICKER_IRENE ===
 Name: Adrian
@@ -7085,7 +6154,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Shroomish
-Level: 56
 
 === TRAINER_PICNICKER_DANA ===
 Name: Dana
@@ -7097,13 +6165,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Meowth
-Level: 51
 
 Oddish
-Level: 51
 
 Pidgey
-Level: 51
 
 === TRAINER_PICNICKER_ARIANA ===
 Name: Ariana
@@ -7115,16 +6180,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 50
 
 Rattata
-Level: 50
 
 Rattata
-Level: 50
 
 Bellsprout
-Level: 50
 
 === TRAINER_PICNICKER_LEAH ===
 Name: Leah
@@ -7136,10 +6197,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Bellsprout
-Level: 51
 
 Clefairy
-Level: 51
 
 === TRAINER_CAMPER_JUSTIN ===
 Name: Gail
@@ -7151,10 +6210,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Fearow
-Level: 55
 
 Spearow
-Level: 54
 
 === TRAINER_PICNICKER_YAZMIN ===
 Name: Billy
@@ -7166,13 +6223,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Parasect
-Level: 54
 
 Poliwhirl
-Level: 53
 
 Ditto
-Level: 52
 
 === TRAINER_PICNICKER_KINDRA ===
 Name: Eleanor
@@ -7184,10 +6238,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spinda
-Level: 55
 
 Illumise
-Level: 54
 
 === TRAINER_PICNICKER_BECKY ===
 Name: Boone
@@ -7199,10 +6251,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spinda
-Level: 55
 
 Volbeat
-Level: 54
 
 === TRAINER_PICNICKER_CELIA ===
 Name: Celia
@@ -7214,7 +6264,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Clefairy
-Level: 55
 
 === TRAINER_GENTLEMAN_BROOKS ===
 Name: Brooks
@@ -7226,7 +6275,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Pikachu
-Level: 52
 
 === TRAINER_GENTLEMAN_LAMAR ===
 Name: Lamar
@@ -7238,10 +6286,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Growlithe
-Level: 50
 
 Ponyta
-Level: 50
 
 === TRAINER_TWINS_ELI_ANNE ===
 Name: Eli & Anne
@@ -7253,10 +6299,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Clefairy
-Level: 51
 
 Jigglypuff
-Level: 51
 
 === TRAINER_COOL_COUPLE_RAY_TYRA ===
 Name: Ray & Tyra
@@ -7268,10 +6312,8 @@ Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Nidoqueen
-Level: 60
 
 Nidoking
-Level: 60
 
 === TRAINER_YOUNG_COUPLE_GIA_JES ===
 Name: Vic & Tera
@@ -7283,10 +6325,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Magmar
-Level: 55
 
 Sunflora
-Level: 55
 
 === TRAINER_TWINS_KIRI_JAN ===
 Name: Kiri & Jan
@@ -7298,10 +6338,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Charmander
-Level: 54
 
 Squirtle
-Level: 54
 
 === TRAINER_CRUSH_KIN_RON_MYA ===
 Name: Ron & Mya
@@ -7313,10 +6351,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Hitmonchan @ Black Belt
-Level: 54
 
 Hitmonlee @ Black Belt
-Level: 54
 
 === TRAINER_YOUNG_COUPLE_LEA_JED ===
 Name: Lea & Jed
@@ -7328,10 +6364,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Rapidash
-Level: 54
 
 Ninetales
-Level: 54
 
 === TRAINER_SIS_AND_BRO_LIA_LUC ===
 Name: Lia & Luc
@@ -7343,10 +6377,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Goldeen
-Level: 54
 
 Seaking
-Level: 54
 
 === TRAINER_SIS_AND_BRO_LIL_IAN ===
 Name: Nikki
@@ -7358,10 +6390,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Seel
-Level: 53
 
 Dewgong
-Level: 55
 
 === TRAINER_YOUNGSTER_BEN_3 ===
 Name: Warren
@@ -7373,10 +6403,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Fearow
-Level: 59
 
 Raticate
-Level: 61
 
 === TRAINER_YOUNGSTER_BEN_4 ===
 Name: Warren
@@ -7388,10 +6416,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Fearow
-Level: 62
 
 Raticate
-Level: 64
 
 === TRAINER_YOUNGSTER_CHAD_2 ===
 Name: Chad
@@ -7403,10 +6429,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Ekans
-Level: 51
 
 Sandshrew
-Level: 51
 
 === TRAINER_LASS_RELI_2 ===
 Name: Reli
@@ -7418,10 +6442,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidoran M
-Level: 52
 
 Nidoran F
-Level: 52
 
 === TRAINER_LASS_RELI_3 ===
 Name: Reli
@@ -7433,10 +6455,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidoran M
-Level: 55
 
 Nidoran F
-Level: 55
 
 === TRAINER_YOUNGSTER_TIMMY_2 ===
 Name: Timmy
@@ -7448,10 +6468,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandshrew
-Level: 51
 
 Ekans
-Level: 51
 
 === TRAINER_YOUNGSTER_TIMMY_3 ===
 Name: Timmy
@@ -7463,10 +6481,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandshrew
-Level: 54
 
 Ekans
-Level: 54
 
 === TRAINER_YOUNGSTER_TIMMY_4 ===
 Name: Timmy
@@ -7478,10 +6494,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandshrew
-Level: 57
 
 Ekans
-Level: 57
 
 === TRAINER_YOUNGSTER_CHAD_3 ===
 Name: Chad
@@ -7493,10 +6507,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Ekans
-Level: 54
 
 Sandshrew
-Level: 54
 
 === TRAINER_LASS_JANICE_2 ===
 Name: Manford
@@ -7508,7 +6520,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Poliwrath
-Level: 59
 
 === TRAINER_LASS_JANICE_3 ===
 Name: Manford
@@ -7520,7 +6531,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Poliwrath
-Level: 62
 
 === TRAINER_YOUNGSTER_CHAD_4 ===
 Name: Chad
@@ -7532,10 +6542,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Ekans
-Level: 57
 
 Sandshrew
-Level: 57
 
 === TRAINER_HIKER_FRANKLIN_2 ===
 Name: Dudley
@@ -7547,7 +6555,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Oddish
-Level: 59
 
 === TRAINER_PKMN_PROF_PROF_OAK ===
 Name: Prof. Oak
@@ -7559,7 +6566,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Ekans
-Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_42 ===
@@ -7572,11 +6578,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Houndour
-Level: 49
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Houndour
-Level: 49
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_PSYCHIC_JACLYN ===
@@ -7589,13 +6593,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Minior
-Level: 61
 
 Oranguru
-Level: 61
 
 Bruxish
-Level: 61
 
 === TRAINER_CRUSH_GIRL_SHARON ===
 Name: Sharon
@@ -7607,10 +6608,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Hakamo-o @ Black Belt
-Level: 57
 
 Kommo-o @ Black Belt
-Level: 57
 
 === TRAINER_TUBER_AMIRA ===
 Name: Amira
@@ -7622,13 +6621,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Popplio
-Level: 56
 
 Sandygast
-Level: 56
 
 Wishiwashi
-Level: 56
 
 === TRAINER_PKMN_BREEDER_ALIZE ===
 Name: Alize
@@ -7640,13 +6636,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Hakamo-o
-Level: 61
 
 Charjabug
-Level: 61
 
 Trumbeak
-Level: 61
 
 === TRAINER_PKMN_RANGER_NICOLAS ===
 Name: Nicolas
@@ -7659,10 +6652,8 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Toucannon
-Level: 62
 
 Bewear
-Level: 62
 
 === TRAINER_PKMN_RANGER_MADELINE ===
 Name: Madeline
@@ -7675,10 +6666,8 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Bewear
-Level: 62
 
 Lycanroc
-Level: 62
 
 === TRAINER_AROMA_LADY_NIKKI ===
 Name: Nikki
@@ -7690,10 +6679,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Tsareena
-Level: 57
 
 Lurantis
-Level: 57
 
 === TRAINER_RUIN_MANIAC_STANLY ===
 Name: Stanly
@@ -7705,13 +6692,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Graveler-Alola
-Level: 61
 
 Minior
-Level: 61
 
 Minior
-Level: 61
 
 === TRAINER_LADY_JACKI ===
 Name: Jacki
@@ -7724,10 +6708,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Tsareena @ Stardust
-Level: 61
 
 Ribombee @ Stardust
-Level: 61
 
 === TRAINER_PAINTER_DAISY ===
 Name: Daisy
@@ -7739,7 +6721,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Shiinotic
-Level: 61
 
 === TRAINER_BIKER_GOON ===
 Name: Goon
@@ -7751,10 +6732,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 57
 
 Grimer
-Level: 57
 
 === TRAINER_BIKER_GOON_2 ===
 Name: Goon
@@ -7766,7 +6745,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 57
 
 === TRAINER_BIKER_GOON_3 ===
 Name: Goon
@@ -7778,7 +6756,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Grimer
-Level: 57
 
 === TRAINER_BUG_CATCHER_ANTHONY ===
 Name: Dion
@@ -7790,7 +6767,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Ariados
-Level: 57
 
 === TRAINER_BUG_CATCHER_CHARLIE ===
 Name: Dane
@@ -7802,10 +6778,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Beedrill
-Level: 55
 
 Butterfree
-Level: 57
 
 === TRAINER_TWINS_ELI_ANNE_2 ===
 Name: Eli & Anne
@@ -7817,10 +6791,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Clefairy
-Level: 54
 
 Jigglypuff
-Level: 54
 
 === TRAINER_YOUNGSTER_JOHNSON ===
 Name: Johnson
@@ -7832,13 +6804,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Ekans
-Level: 55
 
 Ekans
-Level: 55
 
 Raticate
-Level: 56
 
 === TRAINER_BIKER_RICARDO ===
 Name: Dwayne
@@ -7850,16 +6819,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 53
 
 Koffing
-Level: 54
 
 Koffing
-Level: 54
 
 Koffing
-Level: 54
 
 === TRAINER_BIKER_JAREN ===
 Name: Harris
@@ -7871,7 +6836,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Flareon
-Level: 56
 
 === TRAINER_TEAM_ROCKET_GRUNT_43 ===
 Name: Grunt
@@ -7883,11 +6847,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Cubone
-Level: 37
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Marowak
-Level: 37
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_44 ===
@@ -7900,19 +6862,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 35
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Raticate
-Level: 35
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Sandshrew
-Level: 35
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Sandslash
-Level: 35
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_45 ===
@@ -7925,15 +6883,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Zubat
-Level: 38
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Zubat
-Level: 38
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Golbat
-Level: 38
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_46 ===
@@ -7946,15 +6901,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Muk
-Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Golbat
-Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Raticate
-Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_47 ===
@@ -7967,15 +6919,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Machop
-Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Machop
-Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Machoke
-Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_48 ===
@@ -7988,11 +6937,9 @@ Double Battle: No
 AI: Check Bad Move
 
 Hypno
-Level: 49
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Hypno
-Level: 49
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_ADMIN ===
@@ -8006,7 +6953,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Muk
-Level: 52
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Sludge Bomb
 - Screech
@@ -8014,7 +6960,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Rock Tomb
 
 Arbok
-Level: 53
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Sludge Bomb
 - Bite
@@ -8022,7 +6967,6 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Iron Tail
 
 Vileplume
-Level: 54
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Sludge Bomb
 - Giga Drain
@@ -8040,7 +6984,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Golbat
-Level: 53
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Confuse Ray
 - Sludge Bomb
@@ -8048,7 +6991,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Shadow Ball
 
 Weezing
-Level: 54
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Sludge Bomb
 - Thunderbolt
@@ -8056,7 +6998,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Shadow Ball
 
 Houndoom
-Level: 55
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Flamethrower
 - Crunch
@@ -8073,19 +7014,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Voltorb
-Level: 60
 
 Electrode
-Level: 60
 
 Magnemite
-Level: 60
 
 Magneton
-Level: 60
 
 Porygon
-Level: 60
 
 === TRAINER_SWIMMER_FEMALE_AMARA ===
 Name: Amara
@@ -8097,13 +7033,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Golisopod
-Level: 56
 
 Pyukumuku
-Level: 56
 
 Toxapex
-Level: 56
 
 === TRAINER_SWIMMER_FEMALE_MARIA ===
 Name: Maria
@@ -8115,10 +7048,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Wishiwashi
-Level: 57
 
 Mareanie
-Level: 57
 
 === TRAINER_SWIMMER_FEMALE_ABIGAIL ===
 Name: Abigail
@@ -8130,13 +7061,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Golisopod
-Level: 56
 
 Pyukumuku
-Level: 56
 
 Toxapex
-Level: 57
 
 === TRAINER_SWIMMER_MALE_FINN ===
 Name: Finn
@@ -8148,7 +7076,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Toxapex
-Level: 57
 
 === TRAINER_SWIMMER_MALE_GARRETT ===
 Name: Garrett
@@ -8160,13 +7087,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Toxapex
-Level: 56
 
 Dewpider
-Level: 56
 
 Dhelmise
-Level: 57
 
 === TRAINER_FISHERMAN_TOMMY ===
 Name: Tommy
@@ -8178,19 +7102,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Golisopod
-Level: 55
 
 Pyukumuku
-Level: 55
 
 Toxapex
-Level: 56
 
 Dewpider
-Level: 56
 
 Dhelmise
-Level: 56
 
 === TRAINER_CRUSH_GIRL_TANYA ===
 Name: Tanya
@@ -8202,10 +7121,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Bewear @ Black Belt
-Level: 57
 
 Passimian @ Black Belt
-Level: 57
 
 === TRAINER_BLACK_BELT_SHEA ===
 Name: Shea
@@ -8217,10 +7134,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Kommo-o @ Black Belt
-Level: 57
 
 Bewear @ Black Belt
-Level: 57
 
 === TRAINER_BLACK_BELT_HUGH ===
 Name: Hugh
@@ -8232,10 +7147,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Hakamo-o @ Black Belt
-Level: 57
 
 Kommo-o @ Black Belt
-Level: 57
 
 === TRAINER_CAMPER_BRYCE ===
 Name: Bryce
@@ -8247,13 +7160,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Raticate-Alola
-Level: 56
 
 Gumshoos
-Level: 56
 
 Vikavolt
-Level: 56
 
 === TRAINER_PICNICKER_CLAIRE ===
 Name: Claire
@@ -8265,16 +7175,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Lurantis
-Level: 56
 
 Tsareena
-Level: 56
 
 Comfey
-Level: 56
 
 Shiinotic
-Level: 56
 
 === TRAINER_CRUSH_KIN_MIK_KIA ===
 Name: Mik & Kia
@@ -8286,10 +7192,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Crabominable @ Black Belt
-Level: 57
 
 Bewear @ Black Belt
-Level: 57
 
 === TRAINER_AROMA_LADY_VIOLET ===
 Name: Violet
@@ -8301,13 +7205,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Comfey
-Level: 56
 
 Ribombee
-Level: 56
 
 Steenee
-Level: 56
 
 === TRAINER_TUBER_ALEXIS ===
 Name: Alexis
@@ -8319,16 +7220,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Dewpider
-Level: 56
 
 Pyukumuku
-Level: 56
 
 Popplio
-Level: 56
 
 Sandygast
-Level: 56
 
 === TRAINER_TWINS_JOY_MEG ===
 Name: Joy & Meg
@@ -8340,10 +7237,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Komala
-Level: 57
 
 Togedemaru
-Level: 57
 
 === TRAINER_SWIMMER_FEMALE_TISHA ===
 Name: Tisha
@@ -8355,7 +7250,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Dewpider
-Level: 57
 
 === TRAINER_PAINTER_CELINA ===
 Name: Celina
@@ -8367,7 +7261,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Shiinotic
-Level: 61
 
 === TRAINER_PAINTER_RAYNA ===
 Name: Rayna
@@ -8379,7 +7272,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Ribombee
-Level: 61
 
 === TRAINER_LADY_GILLIAN ===
 Name: Gillian
@@ -8392,13 +7284,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Ninetales-Alola @ Stardust
-Level: 60
 
 Comfey @ Stardust
-Level: 61
 
 Persian-Alola @ Nugget
-Level: 61
 
 === TRAINER_YOUNGSTER_DESTIN ===
 Name: Destin
@@ -8410,10 +7299,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Raticate-Alola
-Level: 61
 
 Vikavolt
-Level: 61
 
 === TRAINER_SWIMMER_MALE_TOBY ===
 Name: Toby
@@ -8425,13 +7312,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Wishiwashi
-Level: 61
 
 Mareanie
-Level: 61
 
 Golisopod
-Level: 61
 
 === TRAINER_TEAM_ROCKET_GRUNT_49 ===
 Name: Grunt
@@ -8443,15 +7327,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Grimer
-Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Muk
-Level: 48
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_GRUNT_50 ===
@@ -8464,7 +7345,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 49
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Memento
 - Haze
@@ -8472,7 +7352,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Sludge
 
 Weezing
-Level: 49
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Haze
 - Smokescreen
@@ -8489,15 +7368,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Ekans
-Level: 48
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Gloom
-Level: 48
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Gloom
-Level: 48
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_BIRD_KEEPER_MILO ===
@@ -8510,10 +7386,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Trumbeak
-Level: 60
 
 Oricorio
-Level: 61
 
 === TRAINER_BIRD_KEEPER_CHAZ ===
 Name: Chaz
@@ -8525,10 +7399,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Oricorio-Sensu
-Level: 60
 
 Toucannon
-Level: 61
 
 === TRAINER_BIRD_KEEPER_HAROLD ===
 Name: Harold
@@ -8540,10 +7412,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Trumbeak
-Level: 60
 
 Oricorio
-Level: 61
 
 === TRAINER_FISHERMAN_TYLOR ===
 Name: Tylor
@@ -8555,10 +7425,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Mareanie
-Level: 61
 
 Golisopod
-Level: 61
 
 === TRAINER_SWIMMER_MALE_MYMO ===
 Name: Mymo
@@ -8570,10 +7438,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Araquanid
-Level: 61
 
 Wishiwashi
-Level: 61
 
 === TRAINER_SWIMMER_FEMALE_NICOLE ===
 Name: Nicole
@@ -8585,7 +7451,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Golisopod
-Level: 61
 
 === TRAINER_SIS_AND_BRO_AVA_GEB ===
 Name: Ava & Geb
@@ -8597,10 +7462,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Primarina
-Level: 61
 
 Raichu-Alola
-Level: 61
 
 === TRAINER_AROMA_LADY_ROSE ===
 Name: Rose
@@ -8612,10 +7475,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Lurantis
-Level: 61
 
 Shiinotic
-Level: 61
 
 === TRAINER_SWIMMER_MALE_SAMIR ===
 Name: Samir
@@ -8627,7 +7488,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Pyukumuku
-Level: 61
 
 === TRAINER_SWIMMER_FEMALE_DENISE ===
 Name: Denise
@@ -8639,10 +7499,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Pyukumuku
-Level: 61
 
 Toxapex
-Level: 61
 
 === TRAINER_TWINS_MIU_MIA ===
 Name: Miu & Mia
@@ -8654,10 +7512,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Comfey
-Level: 61
 
 Komala
-Level: 61
 
 === TRAINER_HIKER_EARL ===
 Name: Earl
@@ -8669,10 +7525,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Palossand
-Level: 61
 
 Minior
-Level: 61
 
 === TRAINER_RUIN_MANIAC_FOSTER ===
 Name: Foster
@@ -8684,7 +7538,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Mudsdale
-Level: 61
 
 === TRAINER_RUIN_MANIAC_LARRY ===
 Name: Larry
@@ -8696,10 +7549,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Minior
-Level: 61
 
 Dugtrio-Alola
-Level: 61
 
 === TRAINER_HIKER_DARYL ===
 Name: Daryl
@@ -8711,7 +7562,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Palossand
-Level: 61
 
 === TRAINER_POKEMANIAC_HECTOR ===
 Name: Hector
@@ -8723,10 +7573,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Drampa
-Level: 61
 
 Mimikyu
-Level: 61
 
 === TRAINER_PSYCHIC_DARIO ===
 Name: Dario
@@ -8738,7 +7586,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Minior
-Level: 62
 
 === TRAINER_PSYCHIC_RODETTE ===
 Name: Rodette
@@ -8750,13 +7597,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Oranguru
-Level: 61
 
 Bruxish
-Level: 61
 
 Exeggutor-Alola
-Level: 61
 
 === TRAINER_AROMA_LADY_MIAH ===
 Name: Miah
@@ -8768,10 +7612,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Tsareena
-Level: 61
 
 Lurantis
-Level: 61
 
 === TRAINER_YOUNG_COUPLE_EVE_JON ===
 Name: Eve & Jon
@@ -8783,10 +7625,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Ribombee
-Level: 61
 
 Raichu-Alola
-Level: 61
 
 === TRAINER_JUGGLER_MASON ===
 Name: Mason
@@ -8798,16 +7638,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Togedemaru
-Level: 60
 
 Sandslash-Alola
-Level: 60
 
 Mimikyu
-Level: 60
 
 Marowak-Alola
-Level: 60
 
 === TRAINER_CRUSH_GIRL_CYNDY ===
 Name: Cyndy
@@ -8819,13 +7655,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Kommo-o @ Black Belt
-Level: 61
 
 Bewear @ Black Belt
-Level: 61
 
 Passimian @ Black Belt
-Level: 61
 
 === TRAINER_CRUSH_GIRL_JOCELYN ===
 Name: Jocelyn
@@ -8837,10 +7670,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Hitmonchan @ Black Belt
-Level: 57
 
 Hitmonchan @ Black Belt
-Level: 57
 
 === TRAINER_TAMER_EVAN ===
 Name: Evan
@@ -8852,13 +7683,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Kommo-o
-Level: 61
 
 Turtonator
-Level: 61
 
 Bewear
-Level: 61
 
 === TRAINER_POKEMANIAC_MARK_2 ===
 Name: Mark
@@ -8870,10 +7698,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Rhyhorn
-Level: 57
 
 Lickitung
-Level: 57
 
 === TRAINER_PKMN_RANGER_LOGAN ===
 Name: Logan
@@ -8886,10 +7712,8 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Exeggcute
-Level: 57
 
 Exeggutor
-Level: 58
 
 === TRAINER_PKMN_RANGER_JACKSON ===
 Name: Jackson
@@ -8902,13 +7726,10 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Bewear
-Level: 61
 
 Lycanroc
-Level: 61
 
 Kommo-o
-Level: 61
 
 === TRAINER_PKMN_RANGER_BETH ===
 Name: Beth
@@ -8921,13 +7742,10 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Bellsprout
-Level: 57
 
 Gloom
-Level: 57
 
 Gloom
-Level: 57
 
 === TRAINER_PKMN_RANGER_KATELYN ===
 Name: Katelyn
@@ -8940,7 +7758,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Salazzle
-Level: 62
 
 === TRAINER_COOLTRAINER_LEROY ===
 Name: Leroy
@@ -8953,19 +7770,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Drampa
-Level: 60
 
 Vikavolt
-Level: 61
 
 Kommo-o
-Level: 60
 
 Tsareena
-Level: 61
 
 Salazzle
-Level: 61
 
 === TRAINER_COOLTRAINER_MICHELLE ===
 Name: Michelle
@@ -8978,19 +7790,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Lycanroc
-Level: 60
 
 Toucannon
-Level: 60
 
 Turtonator
-Level: 61
 
 Golisopod
-Level: 61
 
 Mimikyu
-Level: 61
 
 === TRAINER_COOL_COUPLE_LEX_NYA ===
 Name: Lex & Nya
@@ -9003,10 +7810,8 @@ Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Kommo-o
-Level: 62
 
 Tsareena
-Level: 62
 
 === TRAINER_RUIN_MANIAC_BRANDON ===
 Name: Brandon
@@ -9018,7 +7823,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Palossand
-Level: 61
 
 === TRAINER_RUIN_MANIAC_BENJAMIN ===
 Name: Benjamin
@@ -9030,13 +7834,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Dugtrio-Alola
-Level: 61
 
 Palossand
-Level: 61
 
 Palossand
-Level: 61
 
 === TRAINER_PAINTER_EDNA ===
 Name: Edna
@@ -9048,7 +7849,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Smeargle
-Level: 61
 
 === TRAINER_GENTLEMAN_CLIFFORD ===
 Name: Clifford
@@ -9060,10 +7860,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Oranguru
-Level: 61
 
 Persian-Alola
-Level: 61
 
 === TRAINER_LADY_SELPHY ===
 Name: Selphy
@@ -9076,7 +7874,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Persian @ Nugget
-Level: 49
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Pay Day
 - Bite
@@ -9084,7 +7881,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Torment
 
 Persian @ Nugget
-Level: 49
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Pay Day
 - Scratch
@@ -9101,13 +7897,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Onix
-Level: 60
 
 Graveler
-Level: 61
 
 Marowak
-Level: 61
 
 === TRAINER_PSYCHIC_LAURA ===
 Name: Laura
@@ -9119,13 +7912,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Natu
-Level: 61
 
 Natu
-Level: 61
 
 Xatu
-Level: 61
 
 === TRAINER_PKMN_BREEDER_BETHANY ===
 Name: Bethany
@@ -9137,7 +7927,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Chansey
-Level: 61
 
 === TRAINER_PKMN_BREEDER_ALLISON ===
 Name: Allison
@@ -9149,13 +7938,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Clefairy
-Level: 61
 
 Clefairy
-Level: 61
 
 Clefable
-Level: 61
 
 === TRAINER_BUG_CATCHER_GARRET ===
 Name: Garret
@@ -9167,7 +7953,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Heracross
-Level: 61
 
 === TRAINER_BUG_CATCHER_JONAH ===
 Name: Jonah
@@ -9179,16 +7964,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Yanma
-Level: 60
 
 Beedrill
-Level: 60
 
 Yanma
-Level: 60
 
 Beedrill
-Level: 60
 
 === TRAINER_BUG_CATCHER_VANCE ===
 Name: Vance
@@ -9200,10 +7981,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Venonat
-Level: 61
 
 Venomoth
-Level: 61
 
 === TRAINER_YOUNGSTER_NASH ===
 Name: Nash
@@ -9215,13 +7994,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Weepinbell
-Level: 60
 
 Weepinbell
-Level: 60
 
 Victreebel
-Level: 61
 
 === TRAINER_YOUNGSTER_CORDELL ===
 Name: Cordell
@@ -9233,10 +8009,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Farfetchd
-Level: 61
 
 Farfetchd
-Level: 61
 
 === TRAINER_LASS_DALIA ===
 Name: Dalia
@@ -9248,16 +8022,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Hoppip
-Level: 60
 
 Hoppip
-Level: 60
 
 Skiploom
-Level: 60
 
 Skiploom
-Level: 61
 
 === TRAINER_LASS_JOANA ===
 Name: Joana
@@ -9269,7 +8039,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Snubbull
-Level: 61
 
 === TRAINER_CAMPER_RILEY ===
 Name: Riley
@@ -9281,10 +8050,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Pinsir
-Level: 61
 
 Heracross
-Level: 61
 
 === TRAINER_PICNICKER_MARCY ===
 Name: Marcy
@@ -9296,13 +8063,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Paras
-Level: 61
 
 Paras
-Level: 61
 
 Parasect
-Level: 61
 
 === TRAINER_RUIN_MANIAC_LAYTON ===
 Name: Layton
@@ -9314,13 +8078,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Sandslash
-Level: 61
 
 Onix
-Level: 61
 
 Sandslash
-Level: 61
 
 === TRAINER_PICNICKER_KELSEY_2 ===
 Name: Pat
@@ -9332,7 +8093,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Porygon
-Level: 59
 
 === TRAINER_PICNICKER_KELSEY_3 ===
 Name: Pat
@@ -9344,7 +8104,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Porygon
-Level: 62
 
 === TRAINER_PICNICKER_KELSEY_4 ===
 Name: Pat
@@ -9356,7 +8115,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Porygon
-Level: 65
 
 === TRAINER_CAMPER_RICKY_2 ===
 Name: Virgil
@@ -9368,7 +8126,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Slakoth
-Level: 58
 
 === TRAINER_CAMPER_RICKY_3 ===
 Name: Virgil
@@ -9380,7 +8137,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Slakoth
-Level: 61
 
 === TRAINER_CAMPER_RICKY_4 ===
 Name: Virgil
@@ -9392,7 +8148,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Slakoth
-Level: 64
 
 === TRAINER_CAMPER_JEFF_2 ===
 Name: Jeff
@@ -9404,10 +8159,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spearow
-Level: 52
 
 Raticate
-Level: 52
 
 === TRAINER_CAMPER_JEFF_3 ===
 Name: Jeff
@@ -9419,10 +8172,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spearow
-Level: 55
 
 Raticate
-Level: 55
 
 === TRAINER_CAMPER_JEFF_4 ===
 Name: Jeff
@@ -9434,10 +8185,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spearow
-Level: 58
 
 Raticate
-Level: 58
 
 === TRAINER_PICNICKER_ISABELLE_2 ===
 Name: Isabelle
@@ -9449,13 +8198,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 52
 
 Pidgey
-Level: 52
 
 Pidgey
-Level: 52
 
 === TRAINER_PICNICKER_ISABELLE_3 ===
 Name: Isabelle
@@ -9467,13 +8213,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 55
 
 Pidgey
-Level: 55
 
 Pidgey
-Level: 55
 
 === TRAINER_PICNICKER_ISABELLE_4 ===
 Name: Isabelle
@@ -9485,13 +8228,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 58
 
 Pidgey
-Level: 58
 
 Pidgey
-Level: 58
 
 === TRAINER_YOUNGSTER_YASU_2 ===
 Name: Yasu
@@ -9503,13 +8243,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 53
 
 Rattata
-Level: 53
 
 Raticate
-Level: 53
 
 === TRAINER_YOUNGSTER_YASU_3 ===
 Name: Yasu
@@ -9521,13 +8258,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Rattata
-Level: 56
 
 Rattata
-Level: 56
 
 Raticate
-Level: 56
 
 === TRAINER_ENGINEER_BERNIE_2 ===
 Name: Bernie
@@ -9539,13 +8273,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 53
 
 Magnemite
-Level: 53
 
 Magneton
-Level: 53
 
 === TRAINER_GAMER_DARIAN_2 ===
 Name: Darian
@@ -9557,10 +8288,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Growlithe
-Level: 53
 
 Vulpix
-Level: 53
 
 === TRAINER_CAMPER_CHRIS_2 ===
 Name: Sid
@@ -9572,13 +8301,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Dugtrio
-Level: 58
 
 Poliwrath
-Level: 57
 
 Primeape
-Level: 57
 
 === TRAINER_CAMPER_CHRIS_3 ===
 Name: Sid
@@ -9590,13 +8316,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Dugtrio
-Level: 61
 
 Poliwrath
-Level: 60
 
 Primeape
-Level: 60
 
 === TRAINER_CAMPER_CHRIS_4 ===
 Name: Sid
@@ -9608,13 +8331,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Dugtrio
-Level: 64
 
 Poliwrath
-Level: 63
 
 Primeape
-Level: 63
 
 === TRAINER_PICNICKER_ALICIA_2 ===
 Name: Edna
@@ -9626,10 +8346,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidorina
-Level: 57
 
 Raichu
-Level: 59
 
 === TRAINER_PICNICKER_ALICIA_3 ===
 Name: Edna
@@ -9641,10 +8359,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidorina
-Level: 60
 
 Raichu
-Level: 62
 
 === TRAINER_PICNICKER_ALICIA_4 ===
 Name: Edna
@@ -9656,10 +8372,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Nidorina
-Level: 63
 
 Raichu
-Level: 65
 
 === TRAINER_HIKER_JEREMY_2 ===
 Name: Eoin
@@ -9671,13 +8385,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Graveler
-Level: 58
 
 Graveler
-Level: 58
 
 Graveler
-Level: 58
 
 === TRAINER_POKEMANIAC_MARK_3 ===
 Name: Mark
@@ -9689,10 +8400,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Rhyhorn
-Level: 60
 
 Lickitung
-Level: 60
 
 === TRAINER_POKEMANIAC_HERMAN_2 ===
 Name: Herman
@@ -9704,10 +8413,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Cubone
-Level: 54
 
 Slowpoke
-Level: 54
 
 === TRAINER_POKEMANIAC_HERMAN_3 ===
 Name: Herman
@@ -9719,10 +8426,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Cubone
-Level: 57
 
 Slowpoke
-Level: 57
 
 === TRAINER_HIKER_TRENT_2 ===
 Name: Trent
@@ -9734,10 +8439,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Onix
-Level: 53
 
 Graveler
-Level: 53
 
 === TRAINER_LASS_MEGAN_2 ===
 Name: Megan
@@ -9749,19 +8452,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 53
 
 Rattata
-Level: 53
 
 Nidoran M
-Level: 53
 
 Meowth
-Level: 53
 
 Pikachu
-Level: 53
 
 === TRAINER_LASS_MEGAN_3 ===
 Name: Megan
@@ -9773,19 +8471,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Pidgey
-Level: 56
 
 Rattata
-Level: 56
 
 Nidoran M
-Level: 56
 
 Meowth
-Level: 56
 
 Pikachu
-Level: 56
 
 === TRAINER_SUPER_NERD_GLENN_2 ===
 Name: Sam
@@ -9797,10 +8490,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Grimer
-Level: 58
 
 Muk
-Level: 58
 
 === TRAINER_GAMER_RICH_2 ===
 Name: Moe & Lulu
@@ -9812,10 +8503,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Seedot
-Level: 58
 
 Lotad
-Level: 58
 
 === TRAINER_BIKER_JAREN_2 ===
 Name: Harris
@@ -9827,7 +8516,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Flareon
-Level: 59
 
 === TRAINER_FISHERMAN_ELLIOT_2 ===
 Name: Barney
@@ -9839,13 +8527,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Gyarados
-Level: 57
 
 Gyarados
-Level: 56
 
 Gyarados
-Level: 56
 
 === TRAINER_ROCKER_LUCA_2 ===
 Name: Justin
@@ -9857,10 +8542,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Xatu
-Level: 58
 
 Noctowl
-Level: 57
 
 === TRAINER_BEAUTY_SHEILA_2 ===
 Name: Tim & Sue
@@ -9872,10 +8555,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Kadabra
-Level: 57
 
 Psyduck
-Level: 59
 
 === TRAINER_BIRD_KEEPER_ROBERT_2 ===
 Name: Perry
@@ -9887,7 +8568,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Farfetchd
-Level: 58
 
 === TRAINER_BIRD_KEEPER_ROBERT_3 ===
 Name: Perry
@@ -9899,7 +8579,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Farfetchd
-Level: 61
 
 === TRAINER_PICNICKER_SUSIE_2 ===
 Name: Ginger
@@ -9911,7 +8590,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Whismur
-Level: 57
 
 === TRAINER_PICNICKER_SUSIE_3 ===
 Name: Ginger
@@ -9923,7 +8601,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Whismur
-Level: 60
 
 === TRAINER_PICNICKER_SUSIE_4 ===
 Name: Ginger
@@ -9935,7 +8612,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Whismur
-Level: 63
 
 === TRAINER_BIKER_LUKAS_2 ===
 Name: Lukas
@@ -9947,16 +8623,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Koffing
-Level: 56
 
 Koffing
-Level: 56
 
 Grimer
-Level: 56
 
 Koffing
-Level: 56
 
 === TRAINER_BIRD_KEEPER_BENNY_2 ===
 Name: Benny
@@ -9968,10 +8640,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spearow
-Level: 57
 
 Fearow
-Level: 57
 
 === TRAINER_BIRD_KEEPER_BENNY_3 ===
 Name: Benny
@@ -9983,10 +8653,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spearow
-Level: 60
 
 Fearow
-Level: 60
 
 === TRAINER_BIRD_KEEPER_MARLON_2 ===
 Name: Carter
@@ -9998,13 +8666,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Bulbasaur
-Level: 56
 
 Charmander
-Level: 56
 
 Squirtle
-Level: 56
 
 === TRAINER_BIRD_KEEPER_MARLON_3 ===
 Name: Carter
@@ -10016,13 +8681,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Bulbasaur
-Level: 59
 
 Charmander
-Level: 59
 
 Squirtle
-Level: 59
 
 === TRAINER_BEAUTY_GRACE_2 ===
 Name: Johnny
@@ -10034,13 +8696,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Bellsprout
-Level: 57
 
 Weepinbell
-Level: 57
 
 Victreebel
-Level: 58
 
 === TRAINER_BIRD_KEEPER_CHESTER_2 ===
 Name: Kay & Tia
@@ -10052,10 +8711,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Quagsire
-Level: 57
 
 Quagsire
-Level: 57
 
 === TRAINER_BIRD_KEEPER_CHESTER_3 ===
 Name: Kay & Tia
@@ -10067,10 +8724,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Quagsire
-Level: 60
 
 Quagsire
-Level: 60
 
 === TRAINER_PICNICKER_BECKY_2 ===
 Name: Boone
@@ -10082,10 +8737,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spinda
-Level: 58
 
 Volbeat
-Level: 57
 
 === TRAINER_PICNICKER_BECKY_3 ===
 Name: Boone
@@ -10097,10 +8750,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spinda
-Level: 61
 
 Volbeat
-Level: 60
 
 === TRAINER_PICNICKER_BECKY_4 ===
 Name: Boone
@@ -10112,10 +8763,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Spinda
-Level: 64
 
 Volbeat
-Level: 63
 
 === TRAINER_CRUSH_KIN_RON_MYA_2 ===
 Name: Ron & Mya
@@ -10127,10 +8776,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Hitmonchan @ Black Belt
-Level: 57
 
 Hitmonlee @ Black Belt
-Level: 57
 
 === TRAINER_CRUSH_KIN_RON_MYA_3 ===
 Name: Ron & Mya
@@ -10142,10 +8789,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Hitmonchan @ Black Belt
-Level: 60
 
 Hitmonlee @ Black Belt
-Level: 60
 
 === TRAINER_CRUSH_KIN_RON_MYA_4 ===
 Name: Ron & Mya
@@ -10157,10 +8802,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Hitmonchan @ Black Belt
-Level: 63
 
 Hitmonlee @ Black Belt
-Level: 63
 
 === TRAINER_BIKER_RUBEN_2 ===
 Name: Ruben
@@ -10172,13 +8815,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Weezing
-Level: 56
 
 Koffing
-Level: 56
 
 Weezing
-Level: 56
 
 === TRAINER_CUE_BALL_CAMRON_2 ===
 Name: Camron
@@ -10190,10 +8830,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Mankey
-Level: 57
 
 Machop
-Level: 57
 
 === TRAINER_BIKER_JAXON_2 ===
 Name: Ernest
@@ -10205,10 +8843,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Teddiursa
-Level: 59
 
 Marill
-Level: 58
 
 === TRAINER_CUE_BALL_ISAIAH_2 ===
 Name: Aiden
@@ -10220,7 +8856,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Tentacruel
-Level: 59
 
 === TRAINER_CUE_BALL_COREY_2 ===
 Name: Teddy
@@ -10232,7 +8867,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Seviper
-Level: 59
 
 === TRAINER_BIRD_KEEPER_JACOB_2 ===
 Name: Bob
@@ -10244,7 +8878,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Noctowl
-Level: 60
 
 === TRAINER_BIRD_KEEPER_JACOB_3 ===
 Name: Bob
@@ -10256,7 +8889,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Noctowl
-Level: 63
 
 === TRAINER_SWIMMER_FEMALE_ALICE_2 ===
 Name: Debbie
@@ -10268,7 +8900,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Clamperl
-Level: 59
 
 === TRAINER_SWIMMER_MALE_DARRIN_2 ===
 Name: Elmo
@@ -10280,10 +8911,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Poliwhirl
-Level: 59
 
 Tentacruel
-Level: 58
 
 === TRAINER_PICNICKER_MISSY_2 ===
 Name: Cheyenne
@@ -10295,7 +8924,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Shinx
-Level: 59
 
 === TRAINER_PICNICKER_MISSY_3 ===
 Name: Cheyenne
@@ -10307,7 +8935,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Shinx
-Level: 62
 
 === TRAINER_FISHERMAN_WADE_2 ===
 Name: Murphy
@@ -10319,16 +8946,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Corsola
-Level: 54
 
 Corsola
-Level: 55
 
 Corsola
-Level: 56
 
 Corsola
-Level: 56
 
 === TRAINER_SWIMMER_MALE_JACK_2 ===
 Name: Esteban
@@ -10340,10 +8963,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Golduck
-Level: 56
 
 Poliwhirl
-Level: 56
 
 === TRAINER_SIS_AND_BRO_LIL_IAN_2 ===
 Name: Nikki
@@ -10355,10 +8976,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Seel
-Level: 56
 
 Dewgong
-Level: 58
 
 === TRAINER_SIS_AND_BRO_LIL_IAN_3 ===
 Name: Nikki
@@ -10370,10 +8989,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Seel
-Level: 59
 
 Dewgong
-Level: 61
 
 === TRAINER_SWIMMER_MALE_FINN_2 ===
 Name: Finn
@@ -10385,7 +9002,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Golisopod
-Level: 60
 
 === TRAINER_CRUSH_GIRL_SHARON_2 ===
 Name: Sharon
@@ -10397,10 +9013,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Hakamo-o @ Black Belt
-Level: 60
 
 Kommo-o @ Black Belt
-Level: 60
 
 === TRAINER_CRUSH_GIRL_SHARON_3 ===
 Name: Sharon
@@ -10412,10 +9026,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Hakamo-o @ Black Belt
-Level: 63
 
 Kommo-o @ Black Belt
-Level: 63
 
 === TRAINER_CRUSH_GIRL_TANYA_2 ===
 Name: Tanya
@@ -10427,10 +9039,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Crabominable @ Black Belt
-Level: 60
 
 Hakamo-o @ Black Belt
-Level: 60
 
 === TRAINER_CRUSH_GIRL_TANYA_3 ===
 Name: Tanya
@@ -10442,10 +9052,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Hakamo-o @ Black Belt
-Level: 63
 
 Kommo-o @ Black Belt
-Level: 63
 
 === TRAINER_BLACK_BELT_SHEA_2 ===
 Name: Shea
@@ -10457,10 +9065,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Hakamo-o @ Black Belt
-Level: 60
 
 Kommo-o @ Black Belt
-Level: 60
 
 === TRAINER_BLACK_BELT_SHEA_3 ===
 Name: Shea
@@ -10472,10 +9078,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Passimian @ Black Belt
-Level: 63
 
 Crabominable @ Black Belt
-Level: 63
 
 === TRAINER_BLACK_BELT_HUGH_2 ===
 Name: Hugh
@@ -10487,10 +9091,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Passimian @ Black Belt
-Level: 60
 
 Crabominable @ Black Belt
-Level: 60
 
 === TRAINER_BLACK_BELT_HUGH_3 ===
 Name: Hugh
@@ -10502,10 +9104,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Passimian @ Black Belt
-Level: 63
 
 Crabominable @ Black Belt
-Level: 63
 
 === TRAINER_CRUSH_KIN_MIK_KIA_2 ===
 Name: Mik & Kia
@@ -10517,10 +9117,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Hakamo-o @ Black Belt
-Level: 60
 
 Crabominable @ Black Belt
-Level: 60
 
 === TRAINER_CRUSH_KIN_MIK_KIA_3 ===
 Name: Mik & Kia
@@ -10532,10 +9130,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Crabrawler @ Black Belt
-Level: 63
 
 Stufful @ Black Belt
-Level: 63
 
 === TRAINER_TUBER_AMIRA_2 ===
 Name: Amira
@@ -10547,13 +9143,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Popplio
-Level: 59
 
 Sandygast
-Level: 59
 
 Wishiwashi
-Level: 59
 
 === TRAINER_TWINS_JOY_MEG_2 ===
 Name: Joy & Meg
@@ -10565,10 +9158,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Ribombee
-Level: 60
 
 Comfey
-Level: 60
 
 === TRAINER_PAINTER_RAYNA_2 ===
 Name: Rayna
@@ -10580,7 +9171,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Shiinotic
-Level: 64
 
 === TRAINER_YOUNGSTER_DESTIN_2 ===
 Name: Destin
@@ -10592,10 +9182,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Vikavolt
-Level: 64
 
 Gumshoos
-Level: 64
 
 === TRAINER_PKMN_BREEDER_ALIZE_2 ===
 Name: Alize
@@ -10607,13 +9195,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Salandit
-Level: 64
 
 Steenee
-Level: 64
 
 Hakamo-o
-Level: 64
 
 === TRAINER_YOUNG_COUPLE_GIA_JES_2 ===
 Name: Vic & Tera
@@ -10625,10 +9210,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Magmar
-Level: 58
 
 Sunflora
-Level: 58
 
 === TRAINER_YOUNG_COUPLE_GIA_JES_3 ===
 Name: Vic & Tera
@@ -10640,10 +9223,8 @@ Double Battle: Yes
 AI: Check Bad Move
 
 Magmar
-Level: 61
 
 Sunflora
-Level: 61
 
 === TRAINER_BIRD_KEEPER_MILO_2 ===
 Name: Milo
@@ -10655,10 +9236,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Toucannon
-Level: 63
 
 Trumbeak
-Level: 64
 
 === TRAINER_BIRD_KEEPER_CHAZ_2 ===
 Name: Chaz
@@ -10670,10 +9249,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Toucannon
-Level: 63
 
 Trumbeak
-Level: 64
 
 === TRAINER_BIRD_KEEPER_HAROLD_2 ===
 Name: Harold
@@ -10685,10 +9262,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Toucannon
-Level: 63
 
 Trumbeak
-Level: 64
 
 === TRAINER_SWIMMER_FEMALE_NICOLE_2 ===
 Name: Nicole
@@ -10700,7 +9275,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Dhelmise
-Level: 64
 
 === TRAINER_PSYCHIC_JACLYN_2 ===
 Name: Jaclyn
@@ -10712,13 +9286,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Mimikyu
-Level: 64
 
 Minior
-Level: 64
 
 Oranguru
-Level: 64
 
 === TRAINER_SWIMMER_MALE_SAMIR_2 ===
 Name: Samir
@@ -10730,7 +9301,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Pyukumuku
-Level: 64
 
 === TRAINER_HIKER_EARL_2 ===
 Name: Earl
@@ -10742,10 +9312,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Mudsdale
-Level: 64
 
 Palossand
-Level: 64
 
 === TRAINER_RUIN_MANIAC_LARRY_2 ===
 Name: Larry
@@ -10757,10 +9325,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Dugtrio-Alola
-Level: 64
 
 Palossand
-Level: 64
 
 === TRAINER_POKEMANIAC_HECTOR_2 ===
 Name: Hector
@@ -10772,10 +9338,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Turtonator
-Level: 64
 
 Komala
-Level: 64
 
 === TRAINER_PSYCHIC_DARIO_2 ===
 Name: Dario
@@ -10787,7 +9351,6 @@ Double Battle: No
 AI: Check Bad Move
 
 Minior
-Level: 65
 
 === TRAINER_PSYCHIC_RODETTE_2 ===
 Name: Rodette
@@ -10799,13 +9362,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Mimikyu
-Level: 64
 
 Minior
-Level: 64
 
 Oranguru
-Level: 64
 
 === TRAINER_JUGGLER_MASON_2 ===
 Name: Mason
@@ -10817,16 +9377,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Togedemaru
-Level: 63
 
 Sandslash-Alola
-Level: 63
 
 Mimikyu
-Level: 63
 
 Marowak-Alola
-Level: 63
 
 === TRAINER_PKMN_RANGER_NICOLAS_2 ===
 Name: Nicolas
@@ -10839,10 +9395,8 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Lycanroc
-Level: 65
 
 Kommo-o
-Level: 65
 
 === TRAINER_PKMN_RANGER_MADELINE_2 ===
 Name: Madeline
@@ -10855,10 +9409,8 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Lycanroc
-Level: 65
 
 Kommo-o
-Level: 65
 
 === TRAINER_CRUSH_GIRL_CYNDY_2 ===
 Name: Cyndy
@@ -10870,13 +9422,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Kommo-o @ Black Belt
-Level: 64
 
 Bewear @ Black Belt
-Level: 64
 
 Passimian @ Black Belt
-Level: 64
 
 === TRAINER_TAMER_EVAN_2 ===
 Name: Evan
@@ -10888,13 +9437,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Kommo-o
-Level: 64
 
 Turtonator
-Level: 64
 
 Bewear
-Level: 64
 
 === TRAINER_PKMN_RANGER_JACKSON_2 ===
 Name: Jackson
@@ -10907,13 +9453,10 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Mudsdale
-Level: 64
 
 Lurantis
-Level: 64
 
 Toucannon
-Level: 64
 
 === TRAINER_PKMN_RANGER_KATELYN_2 ===
 Name: Katelyn
@@ -10926,7 +9469,6 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Kommo-o
-Level: 65
 
 === TRAINER_COOLTRAINER_LEROY_2 ===
 Name: Leroy
@@ -10939,19 +9481,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Mimikyu
-Level: 63
 
 Drampa
-Level: 64
 
 Vikavolt
-Level: 63
 
 Kommo-o
-Level: 64
 
 Tsareena
-Level: 64
 
 === TRAINER_COOLTRAINER_MICHELLE_2 ===
 Name: Michelle
@@ -10964,19 +9501,14 @@ Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Vikavolt
-Level: 63
 
 Kommo-o
-Level: 63
 
 Tsareena
-Level: 64
 
 Salazzle
-Level: 64
 
 Lycanroc
-Level: 64
 
 === TRAINER_COOL_COUPLE_LEX_NYA_2 ===
 Name: Lex & Nya
@@ -10989,10 +9521,8 @@ Double Battle: Yes
 AI: Check Bad Move / Try To Faint / Check Viability
 
 Kommo-o
-Level: 65
 
 Tsareena
-Level: 65
 
 === TRAINER_BUG_CATCHER_COLTON_2 ===
 Name: Ander
@@ -11004,13 +9534,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Primeape
-Level: 58
 
 Graveler
-Level: 57
 
 Machoke
-Level: 58
 
 === TRAINER_BUG_CATCHER_COLTON_3 ===
 Name: Ander
@@ -11022,13 +9549,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Primeape
-Level: 61
 
 Graveler
-Level: 60
 
 Machoke
-Level: 61
 
 === TRAINER_BUG_CATCHER_COLTON_4 ===
 Name: Ander
@@ -11040,13 +9564,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Primeape
-Level: 64
 
 Graveler
-Level: 63
 
 Machoke
-Level: 64
 
 === TRAINER_SWIMMER_MALE_MATTHEW_2 ===
 Name: Matthew
@@ -11058,10 +9579,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Poliwag
-Level: 57
 
 Poliwhirl
-Level: 57
 
 === TRAINER_SWIMMER_MALE_TONY_2 ===
 Name: Jerome
@@ -11073,16 +9592,12 @@ Double Battle: No
 AI: Check Bad Move
 
 Seadra
-Level: 56
 
 Tentacool
-Level: 56
 
 Tentacruel
-Level: 57
 
 Goldeen
-Level: 56
 
 === TRAINER_SWIMMER_FEMALE_MELISSA_2 ===
 Name: Mina
@@ -11094,13 +9609,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Luvdisc
-Level: 56
 
 Luvdisc
-Level: 57
 
 Luvdisc
-Level: 57
 
 === TRAINER_ELITE_FOUR_LORELEI_2 ===
 Name: Will
@@ -11114,7 +9626,6 @@ AI: SE Boss
 Mugshot: Purple
 
 Bronzong
-Level: 69
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Reflect
 - Payback
@@ -11122,7 +9633,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Jynx
-Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fake Tears
 - Lovely Kiss
@@ -11130,7 +9640,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dream Eater
 
 Grumpig
-Level: 69
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Confuse Ray
 - Signal Beam
@@ -11138,7 +9647,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Slowbro
-Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Curse
 - Amnesia
@@ -11146,7 +9654,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Gardevoir
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Focus Blast
 - Charge Beam
@@ -11154,7 +9661,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Xatu @ Sitrus Berry
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Quick Attack
 - Shadow Ball
@@ -11173,7 +9679,6 @@ AI: SE Boss
 Mugshot: Green
 
 Skuntank
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sucker Punch
 - Dig
@@ -11181,7 +9686,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Explosion
 
 Venomoth
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double Team
 - Baton Pass
@@ -11189,7 +9693,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Silver Wind
 
 Toxicroak
-Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Cross Chop
 - X Scissor
@@ -11197,7 +9700,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Gunk Shot
 
 Muk @ Black Sludge
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Minimize
 - Screech
@@ -11205,7 +9707,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Toxic
 
 Crobat
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Toxic
 - Mean Look
@@ -11213,7 +9714,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Cross Poison
 
 Swalot @ Leftovers
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Yawn
 - Amnesia
@@ -11232,7 +9732,6 @@ AI: SE Boss
 Mugshot: Pink
 
 Hitmontop
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Counter
 - Quick Attack
@@ -11240,7 +9739,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 
 Hitmonlee
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swagger
 - Close Combat
@@ -11248,7 +9746,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Blaze Kick
 
 Hitmonchan
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Substitute
 - Drain Punch
@@ -11256,7 +9753,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bullet Punch
 
 Hariyama @ Sitrus Berry
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Low Kick
 - Payback
@@ -11264,7 +9760,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bulk Up
 
 Machamp
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bullet Punch
 - Foresight
@@ -11272,7 +9767,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dynamic Punch
 
 Lucario
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Extreme Speed
 - Close Combat
@@ -11291,7 +9785,6 @@ AI: SE Boss
 Mugshot: Blue
 
 Weavile
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Shard
 - Night Slash
@@ -11299,7 +9792,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Low Kick
 
 Spiritomb
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Curse
 - Confuse Ray
@@ -11307,7 +9799,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sucker Punch
 
 Absol
-Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Night Slash
 - Psycho Cut
@@ -11315,7 +9806,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Perish Song
 
 Honchkrow
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Drill Peck
 - Whirlwind
@@ -11323,7 +9813,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 
 Houndoom
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Nasty Plot
 - Dark Pulse
@@ -11331,7 +9820,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 
 Umbreon @ Sitrus Berry
-Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Curse
 - Payback
@@ -11350,7 +9838,6 @@ AI: SE Boss
 Mugshot: Yellow
 
 Salamence @ Lum Berry
-Level: 77
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 - Shadow Claw
@@ -11358,7 +9845,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rest
 
 Gyarados
-Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Ice Fang
@@ -11366,7 +9852,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Dance
 
 Garchomp
-Level: 77
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swords Dance
 - Outrage
@@ -11374,7 +9859,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Roar
 
 Altaria
-Level: 78
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Perish Song
 - Dragon Breath
@@ -11382,7 +9866,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Charizard
-Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 - Air Slash
@@ -11390,7 +9873,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Dragonite @ Sitrus Berry
-Level: 79
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Safeguard
@@ -11409,7 +9891,6 @@ AI: SE Boss
 Mugshot: Yellow
 
 Salamence @ Lum Berry
-Level: 77
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 - Shadow Claw
@@ -11417,7 +9898,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rest
 
 Gyarados
-Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Ice Fang
@@ -11425,7 +9905,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Dance
 
 Garchomp
-Level: 77
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swords Dance
 - Outrage
@@ -11433,7 +9912,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Roar
 
 Altaria
-Level: 78
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Perish Song
 - Dragon Breath
@@ -11441,7 +9919,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Charizard
-Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 - Air Slash
@@ -11449,7 +9926,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Dragonite @ Sitrus Berry
-Level: 79
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Safeguard
@@ -11468,7 +9944,6 @@ AI: SE Boss
 Mugshot: Yellow
 
 Salamence @ Lum Berry
-Level: 77
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 - Shadow Claw
@@ -11476,7 +9951,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rest
 
 Gyarados
-Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 - Ice Fang
@@ -11484,7 +9958,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Dance
 
 Garchomp
-Level: 77
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swords Dance
 - Outrage
@@ -11492,7 +9965,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Roar
 
 Altaria
-Level: 78
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Perish Song
 - Dragon Breath
@@ -11500,7 +9972,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Charizard
-Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
 - Air Slash
@@ -11508,7 +9979,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Beam
 
 Dragonite @ Sitrus Berry
-Level: 79
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Safeguard
@@ -11525,10 +9995,8 @@ Double Battle: No
 AI: Check Bad Move
 
 Weezing
-Level: 57
 
 Muk
-Level: 57
 
 
 === TRAINER_AROMA_LADY_IVY ===
@@ -11541,16 +10009,12 @@ Double Battle: No
 AI: Basic Trainer
 
 Cherrim
-Level: 59
 
 Roserade
-Level: 60
 
 Kleavor
-Level: 60
 
 Lilligant-Hisui
-Level: 61
 
 === TRAINER_LADY_CAMILLE ===
 Name: Camille
@@ -11562,16 +10026,12 @@ Double Battle: No
 AI: Basic Trainer
 
 Furfrou
-Level: 59
 
 Meowstic
-Level: 59
 
 Florges
-Level: 60
 
 Aegislash
-Level: 60
 
 === TRAINER_BEAUTY_MALIA ===
 Name: Malia
@@ -11583,13 +10043,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Toucannon
-Level: 60
 
 Lurantis
-Level: 60
 
 Primarina
-Level: 61
 
 === TRAINER_GENTLEMAN_ALISTAIR ===
 Name: Alistair
@@ -11601,13 +10058,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Polteageist
-Level: 59
 
 Hatterene
-Level: 59
 
 Corviknight
-Level: 60
 
 === TRAINER_COOLTRAINER_REN ===
 Name: Ren
@@ -11619,16 +10073,12 @@ Double Battle: No
 AI: Basic Trainer
 
 Tinkaton
-Level: 60
 
 Garganacl
-Level: 60
 
 Armarouge
-Level: 61
 
 Kingambit
-Level: 61
 
 === TRAINER_AGATHA_HOTEL ===
 Name: Agatha
@@ -11642,7 +10092,6 @@ AI: SE Boss
 Mugshot: Purple
 
 Spiritomb @ Leftovers
-Level: 71
 Nature: Careful
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Foul Play
@@ -11651,7 +10100,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Pain Split
 
 Banette @ Sitrus Berry
-Level: 71
 Ability: Frisk
 Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -11661,7 +10109,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunder Wave
 
 Marowak-Alola @ Thick Club
-Level: 72
 Ability: Rock Head
 Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -11671,7 +10118,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Will-O-Wisp
 
 Chandelure @ Choice Specs
-Level: 72
 Ability: Flash Fire
 Nature: Modest
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -11681,7 +10127,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 
 Mimikyu @ Life Orb
-Level: 72
 Nature: Jolly
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Play Rough
@@ -11690,7 +10135,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Sneak
 
 Gengar @ Black Sludge
-Level: 74
 Nature: Timid
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
@@ -11710,7 +10154,6 @@ AI: SE Boss
 Mugshot: Blue
 
 Ninetales-Alola @ Light Clay
-Level: 76
 Ability: Snow Warning
 Nature: Timid
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -11720,7 +10163,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Encore
 
 Sandslash-Alola @ Life Orb
-Level: 75
 Ability: Slush Rush
 Nature: Jolly
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -11730,7 +10172,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Knock Off
 
 Crabominable @ Sitrus Berry
-Level: 75
 Ability: Iron Fist
 Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -11740,7 +10181,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bulk Up
 
 Dewgong @ Leftovers
-Level: 74
 Ability: Thick Fat
 Nature: Bold
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -11750,7 +10190,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Protect
 
 Slowbro @ Sitrus Berry
-Level: 75
 Ability: Oblivious
 Nature: Modest
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -11760,7 +10199,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Slack Off
 
 Lapras @ Expert Belt
-Level: 78
 Ability: Water Absorb
 Nature: Modest
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -11779,13 +10217,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Espeon
-Level: 60
 
 Umbreon
-Level: 60
 
 Houndoom
-Level: 61
 
 === TRAINER_BLACK_BELT_KENJI ===
 Name: Kenji
@@ -11797,13 +10232,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Hitmontop
-Level: 60
 
 Heracross
-Level: 60
 
 Ursaring
-Level: 61
 
 === TRAINER_COOLTRAINER_CLARA ===
 Name: Clara
@@ -11815,16 +10247,12 @@ Double Battle: No
 AI: Basic Trainer
 
 Skarmory
-Level: 59
 
 Ampharos
-Level: 60
 
 Scizor
-Level: 60
 
 Kingdra
-Level: 61
 
 === TRAINER_PICNICKER_HANA ===
 Name: Hana
@@ -11836,13 +10264,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Swellow
-Level: 59
 
 Breloom
-Level: 60
 
 Gardevoir
-Level: 61
 
 === TRAINER_HIKER_GUNNAR ===
 Name: Gunnar
@@ -11854,13 +10279,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Torkoal
-Level: 60
 
 Flygon
-Level: 60
 
 Aggron
-Level: 61
 
 === TRAINER_SWIMMER_MARINA ===
 Name: Marina
@@ -11872,16 +10294,12 @@ Double Battle: No
 AI: Basic Trainer
 
 Pelipper
-Level: 59
 
 Sharpedo
-Level: 60
 
 Ludicolo
-Level: 60
 
 Milotic
-Level: 61
 
 === TRAINER_PSYCHIC_SELENE ===
 Name: Selene
@@ -11893,13 +10311,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Bronzong
-Level: 60
 
 Mismagius
-Level: 60
 
 Gallade
-Level: 61
 
 === TRAINER_RUIN_MANIAC_HECTOR ===
 Name: Hector
@@ -11911,13 +10326,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Hippowdon
-Level: 60
 
 Rhyperior
-Level: 60
 
 Garchomp
-Level: 61
 
 === TRAINER_PAINTER_CARMEN ===
 Name: Carmen
@@ -11929,13 +10341,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Smeargle
-Level: 59
 
 Lilligant
-Level: 60
 
 Zoroark
-Level: 61
 
 === TRAINER_ENGINEER_GUS ===
 Name: Gus
@@ -11947,13 +10356,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Eelektross
-Level: 60
 
 Conkeldurr
-Level: 60
 
 Excadrill
-Level: 61
 
 === TRAINER_RANGER_AVA ===
 Name: Ava
@@ -11965,13 +10371,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Braviary
-Level: 60
 
 Volcarona
-Level: 60
 
 Haxorus
-Level: 61
 
 === TRAINER_COOLTRAINER_AURELIEN ===
 Name: Aurélien
@@ -11983,13 +10386,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Talonflame
-Level: 60
 
 Hawlucha
-Level: 60
 
 Goodra
-Level: 61
 
 === TRAINER_BEAUTY_SYLVIE ===
 Name: Sylvie
@@ -12001,13 +10401,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Gourgeist
-Level: 59
 
 Dragalge
-Level: 60
 
 Sylveon
-Level: 61
 
 === TRAINER_SWIMMER_KAI ===
 Name: Kai
@@ -12019,13 +10416,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Toxapex
-Level: 59
 
 Wishiwashi
-Level: 60
 
 Golisopod
-Level: 61
 
 === TRAINER_CAMPER_KEONI ===
 Name: Keoni
@@ -12037,13 +10431,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Salazzle
-Level: 60
 
 Mudsdale
-Level: 60
 
 Decidueye
-Level: 61
 
 === TRAINER_PSYCHIC_OLIVER ===
 Name: Oliver
@@ -12055,13 +10446,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Indeedee
-Level: 59
 
 Grimmsnarl
-Level: 60
 
 Dragapult
-Level: 61
 
 === TRAINER_SAILOR_NIGEL ===
 Name: Nigel
@@ -12073,13 +10461,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Barraskewda
-Level: 60
 
 Drednaw
-Level: 60
 
 Copperajah
-Level: 61
 
 === TRAINER_LASS_NEMI ===
 Name: Nemi
@@ -12091,13 +10476,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Lokix
-Level: 59
 
 Pawmot
-Level: 60
 
 Meowscarada
-Level: 61
 
 === TRAINER_SCIENTIST_JACQ ===
 Name: Jacques
@@ -12109,13 +10491,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Farigiraf
-Level: 59
 
 Kilowattrel
-Level: 60
 
 Baxcalibur
-Level: 61
 
 === TRAINER_HAU_PRACTICE ===
 Name: Hau
@@ -12127,21 +10506,18 @@ Double Battle: No
 AI: Basic Trainer
 
 Toucannon
-Level: 57
 - Beak Blast
 - Rock Blast
 - Bullet Seed
 - Roost
 
 Komala
-Level: 57
 - Wood Hammer
 - Sucker Punch
 - Rapid Spin
 - Yawn
 
 Raichu-Alola @ Electrium Z
-Level: 59
 Ability: Surge Surfer
 - Thunderbolt
 - Psychic
@@ -12159,14 +10535,12 @@ AI: Smart Trainer
 Mugshot: Green
 
 Shiinotic
-Level: 60
 - Spore
 - Moonblast
 - Giga Drain
 - Strength Sap
 
 Tsareena
-Level: 61
 Ability: Queenly Majesty
 - Trop Kick
 - High Jump Kick
@@ -12174,7 +10548,6 @@ Ability: Queenly Majesty
 - U-turn
 
 Lurantis @ Grassium Z
-Level: 62
 Ability: Contrary
 - Leaf Blade
 - Superpower
@@ -12192,7 +10565,6 @@ AI: Smart Trainer
 Mugshot: Blue
 
 Wishiwashi
-Level: 60
 Ability: Schooling
 - Hydro Pump
 - Earthquake
@@ -12200,14 +10572,12 @@ Ability: Schooling
 - Endeavor
 
 Lanturn
-Level: 61
 - Scald
 - Thunderbolt
 - Ice Beam
 - Thunder Wave
 
 Araquanid @ Waterium Z
-Level: 62
 Ability: Water Bubble
 - Liquidation
 - Leech Life
@@ -12225,7 +10595,6 @@ AI: Smart Trainer
 Mugshot: Pink
 
 Golem-Alola
-Level: 61
 Ability: Galvanize
 - Double-Edge
 - Rock Slide
@@ -12233,7 +10602,6 @@ Ability: Galvanize
 - Stealth Rock
 
 Probopass
-Level: 61
 Ability: Sturdy
 - Power Gem
 - Flash Cannon
@@ -12241,14 +10609,12 @@ Ability: Sturdy
 - Thunder Wave
 
 Carbink
-Level: 61
 - Diamond Storm
 - Moonblast
 - Reflect
 - Light Screen
 
 Lycanroc-Midnight @ Rockium Z
-Level: 63
 Ability: No Guard
 - Stone Edge
 - Close Combat
@@ -12266,7 +10632,6 @@ AI: Smart Trainer
 Mugshot: Pink
 
 Klefki
-Level: 61
 Ability: Prankster
 - Play Rough
 - Flash Cannon
@@ -12274,7 +10639,6 @@ Ability: Prankster
 - Spikes
 
 Granbull
-Level: 61
 Ability: Intimidate
 - Play Rough
 - Crunch
@@ -12282,14 +10646,12 @@ Ability: Intimidate
 - Bulk Up
 
 Ribombee
-Level: 62
 - Moonblast
 - Bug Buzz
 - Quiver Dance
 - Psychic
 
 Wigglytuff @ Fairium Z
-Level: 63
 - Dazzling Gleam
 - Hyper Voice
 - Fire Blast
@@ -12307,7 +10669,6 @@ AI: Smart Trainer
 Mugshot: Yellow
 
 Lycanroc @ Rockium Z
-Level: 66
 Ability: Tough Claws
 - Stone Edge
 - Accelerock
@@ -12315,7 +10676,6 @@ Ability: Tough Claws
 - Fire Fang
 
 Incineroar
-Level: 66
 Ability: Intimidate
 - Flare Blitz
 - Darkest Lariat
@@ -12323,7 +10683,6 @@ Ability: Intimidate
 - Earthquake
 
 Braviary
-Level: 65
 - Brave Bird
 - Close Combat
 - Rock Slide
@@ -12341,7 +10700,6 @@ AI: Smart Trainer
 Mugshot: Purple
 
 Musharna @ Mental Herb
-Level: 65
 Ability: Telepathy
 - Trick Room
 - Helping Hand
@@ -12349,7 +10707,6 @@ Ability: Telepathy
 - Reflect
 
 Comfey @ Leftovers
-Level: 65
 Ability: Triage
 - Floral Healing
 - Helping Hand
@@ -12357,7 +10714,6 @@ Ability: Triage
 - Light Screen
 
 Ninetales-Alola
-Level: 65
 Ability: Snow Warning
 - Aurora Veil
 - Blizzard
@@ -12376,7 +10732,6 @@ AI: Smart Trainer
 Mugshot: Yellow
 
 Clefable @ Leftovers
-Level: 67
 Ability: Magic Guard
 - Moonblast
 - Flamethrower
@@ -12384,7 +10739,6 @@ Ability: Magic Guard
 - Moonlight
 
 Lilligant @ Focus Sash
-Level: 67
 Ability: Own Tempo
 - Quiver Dance
 - Petal Dance
@@ -12392,14 +10746,12 @@ Ability: Own Tempo
 - Hidden Power
 
 Mismagius
-Level: 67
 - Shadow Ball
 - Mystical Fire
 - Nasty Plot
 - Will-O-Wisp
 
 Bewear
-Level: 68
 Ability: Fluffy
 - Hammer Arm
 - Double-Edge
@@ -12407,7 +10759,6 @@ Ability: Fluffy
 - Swords Dance
 
 Milotic @ Psychium Z
-Level: 69
 Ability: Marvel Scale
 - Scald
 - Psychic
@@ -12426,28 +10777,24 @@ AI: Smart Trainer
 Mugshot: Purple
 
 Crobat
-Level: 64
 - Brave Bird
 - Cross Poison
 - U-turn
 - Roost
 
 Lucario
-Level: 64
 - Aura Sphere
 - Flash Cannon
 - Dark Pulse
 - Nasty Plot
 
 Zoroark
-Level: 65
 - Night Daze
 - Flamethrower
 - Focus Blast
 - Sludge Bomb
 
 Silvally @ Darkinium Z
-Level: 66
 - Crunch
 - Multi-Attack
 - Flamethrower
@@ -12464,7 +10811,6 @@ AI: Smart Trainer
 Mugshot: Yellow
 
 Smeargle
-Level: 60
 Ability: Own Tempo
 - Spore
 - Fake Out
@@ -12472,7 +10818,6 @@ Ability: Own Tempo
 - Sticky Web
 
 Komala
-Level: 61
 Ability: Comatose
 - Wood Hammer
 - Sucker Punch
@@ -12480,7 +10825,6 @@ Ability: Comatose
 - Rapid Spin
 
 Bewear
-Level: 61
 Ability: Fluffy
 - Double-Edge
 - Hammer Arm
@@ -12488,7 +10832,6 @@ Ability: Fluffy
 - Swords Dance
 
 Gumshoos @ Normalium Z
-Level: 63
 Ability: Stakeout
 - Hyper Fang
 - Crunch
@@ -12506,7 +10849,6 @@ AI: Smart Trainer
 Mugshot: Yellow
 
 Arcanine
-Level: 61
 Ability: Intimidate
 - Flare Blitz
 - Extreme Speed
@@ -12514,7 +10856,6 @@ Ability: Intimidate
 - Close Combat
 
 Turtonator
-Level: 61
 Ability: Shell Armor
 - Flamethrower
 - Dragon Pulse
@@ -12522,7 +10863,6 @@ Ability: Shell Armor
 - Shell Smash
 
 Salazzle
-Level: 61
 Ability: Corrosion
 - Flamethrower
 - Sludge Wave
@@ -12530,7 +10870,6 @@ Ability: Corrosion
 - Toxic
 
 Marowak-Alola @ Firium Z
-Level: 63
 Ability: Lightning Rod
 - Flare Blitz
 - Shadow Bone
@@ -12548,7 +10887,6 @@ AI: Smart Trainer
 Mugshot: Yellow
 
 Togedemaru
-Level: 60
 Ability: Sturdy
 - Zing Zap
 - Iron Head
@@ -12556,7 +10894,6 @@ Ability: Sturdy
 - Spiky Shield
 
 Raichu-Alola
-Level: 61
 Ability: Surge Surfer
 - Thunderbolt
 - Psychic
@@ -12564,7 +10901,6 @@ Ability: Surge Surfer
 - Nasty Plot
 
 Magnezone
-Level: 61
 Ability: Sturdy
 - Thunderbolt
 - Flash Cannon
@@ -12572,7 +10908,6 @@ Ability: Sturdy
 - Thunder Wave
 
 Vikavolt @ Electrium Z
-Level: 63
 Ability: Levitate
 - Thunderbolt
 - Bug Buzz
@@ -12591,7 +10926,6 @@ AI: Smart Trainer
 Mugshot: Blue
 
 Klefki
-Level: 65
 Ability: Prankster
 - Play Rough
 - Flash Cannon
@@ -12599,7 +10933,6 @@ Ability: Prankster
 - Reflect
 
 Bisharp
-Level: 65
 Ability: Defiant
 - Iron Head
 - Sucker Punch
@@ -12607,7 +10940,6 @@ Ability: Defiant
 - Swords Dance
 
 Metagross
-Level: 66
 Ability: Clear Body
 - Meteor Mash
 - Zen Headbutt
@@ -12615,7 +10947,6 @@ Ability: Clear Body
 - Bullet Punch
 
 Magnezone
-Level: 66
 Ability: Magnet Pull
 - Thunderbolt
 - Flash Cannon
@@ -12623,7 +10954,6 @@ Ability: Magnet Pull
 - Light Screen
 
 Dugtrio-Alola @ Steelium Z
-Level: 67
 Ability: Tangling Hair
 - Iron Head
 - Earthquake
@@ -12642,7 +10972,6 @@ AI: Smart Trainer
 Mugshot: Purple
 
 Skarmory
-Level: 66
 Ability: Sturdy
 - Brave Bird
 - Iron Head
@@ -12650,7 +10979,6 @@ Ability: Sturdy
 - Roost
 
 Crobat
-Level: 66
 Ability: Infiltrator
 - Cross Poison
 - Brave Bird
@@ -12658,7 +10986,6 @@ Ability: Infiltrator
 - Roost
 
 Oricorio
-Level: 66
 Ability: Dancer
 - Revelation Dance
 - Hurricane
@@ -12666,7 +10993,6 @@ Ability: Dancer
 - Roost
 
 Mandibuzz
-Level: 67
 Ability: Overcoat
 - Foul Play
 - Brave Bird
@@ -12674,7 +11000,6 @@ Ability: Overcoat
 - Roost
 
 Toucannon @ Flyinium Z
-Level: 68
 Ability: Skill Link
 - Beak Blast
 - Bullet Seed
