@@ -100,6 +100,8 @@ void BattleAI_SetupAIData(u8 defaultScoreMoves, enum BattlerId battler);
 void BattleAI_SetupItems(void);
 void BattleAI_SetupFlags(void);
 void ComputeAiBattlerDecisions(enum BattlerId battler);
+bool32 PrecognitiveShouldHoldAction(enum BattlerId battler);
+void ResolvePrecognitiveActions(void);
 enum MoveSlot BattleAI_ChooseMoveIndex(enum BattlerId battler);
 void Ai_InitPartyStruct(void);
 void Ai_UpdateSwitchInData(enum BattlerId battler);

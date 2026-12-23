@@ -3849,6 +3849,29 @@ enum
     STATE_SELECTION_SCRIPT_MAY_RUN
 };
 
+static bool32 PrecognitivePlayerActionsLocked(void)
+{
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        u8 state;
+
+        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+            continue;
+        if (gBattlerBattleController[battler] != BATTLE_CONTROLLER_PLAYER)
+            continue;
+        if (gAbsentBattlerFlags & (1u << battler))
+            continue;
+
+        state = gBattleCommunication[battler];
+        if (state != STATE_WAIT_ACTION_CONFIRMED_STANDBY && state != STATE_WAIT_ACTION_CONFIRMED)
+            return FALSE;
+        if (gChosenActionByBattler[battler] == B_ACTION_NONE)
+            return FALSE;
+    }
+
+    return TRUE;
+}
+
 static void HandleTurnActionSelectionState(void)
 {
     s32 i;
@@ -3870,6 +3893,12 @@ static void HandleTurnActionSelectionState(void)
             }
             [[fallthrough]];
         case STATE_BEFORE_ACTION_CHOSEN: // Choose an action.
+            if (PrecognitiveShouldHoldAction(battler))
+            {
+                if (!PrecognitivePlayerActionsLocked())
+                    break;
+                ResolvePrecognitiveActions();
+            }
             ShowWeatherIndicator(B_INSTANT_WEATHER_INDICATORS);
             gBattleStruct->monToSwitchIntoId[battler] = PARTY_SLOT_NONE;
             if (HasAnyBattleFlags(BATTLE_TYPE_MULTI)

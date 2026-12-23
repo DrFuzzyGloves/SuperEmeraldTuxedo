@@ -8,6 +8,7 @@
 #include "battle_ai_switch.h"
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
+#include "battle_util.h"
 #include "battle_stat_change.h"
 #include "battle_controllers.h"
 #include "battle_factory.h"
@@ -81,6 +82,7 @@ static bool32 ShouldTriggerPartnerAbility(enum BattlerId battlerAtk, enum Move m
 static s32 AI_PowerfulStatus(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
 static s32 AI_DynamicFunc(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
 static s32 AI_PredictSwitch(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
+static s32 AI_Precognitive(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
 static s32 AI_CheckPpStall(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score);
 
 static s32 (*const sBattleAiFuncTable[])(enum BattlerId, enum BattlerId, enum Move, s32) =
@@ -123,7 +125,7 @@ static s32 (*const sBattleAiFuncTable[])(enum BattlerId, enum BattlerId, enum Mo
     [35] = NULL,                     // AI_FLAG_ITEM_OMNISCIENCE
     [36] = NULL,                     // AI_FLAG_MOVE_OMNISCIENCE
     [37] = NULL,                     // AI_FLAG_DEEP_PARTNER_THINKING
-    [38] = NULL,                     // Unused
+    [38] = AI_Precognitive,          // AI_FLAG_PRECOGNITIVE
     [39] = NULL,                     // Unused
     [40] = NULL,                     // Unused
     [41] = NULL,                     // Unused
@@ -384,7 +386,7 @@ void SetupAIPredictionData(enum BattlerId battler, enum SwitchType switchType)
     gAiLogicData->aiPredictionInProgress = TRUE;
 
     // Switch prediction
-    if (IsAiFlagPresent(AI_FLAG_PREDICT_SWITCH))
+    if (IsAiFlagPresent(AI_FLAG_PREDICT_SWITCH) || IsAiFlagPresent(AI_FLAG_PRECOGNITIVE))
     {
         enum SwitchType switchType = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL; // Risky AI switches aggressively even mid battle
         gAiLogicData->mostSuitableMonId[battler] = GetMostSuitableMonToSwitchInto(battler, switchType);
@@ -394,7 +396,7 @@ void SetupAIPredictionData(enum BattlerId battler, enum SwitchType switchType)
     }
 
     // Move prediction
-    if (IsAiFlagPresent(AI_FLAG_PREDICT_MOVE))
+    if (IsAiFlagPresent(AI_FLAG_PREDICT_MOVE) || IsAiFlagPresent(AI_FLAG_PRECOGNITIVE))
     {
         gAiBattleData->chosenMoveIndex[battler] = BattleAI_ChooseMoveIndex(battler);
         gAiLogicData->predictedMove[battler] = gBattleMons[battler].moves[gAiBattleData->chosenMoveIndex[battler]];
@@ -402,6 +404,147 @@ void SetupAIPredictionData(enum BattlerId battler, enum SwitchType switchType)
     }
 
     gAiLogicData->aiPredictionInProgress = FALSE;
+}
+
+static bool32 PrecognitiveBattleAllowed(void)
+{
+    return !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK);
+}
+
+static bool32 BattlerHasPrecognitive(enum BattlerId battler)
+{
+    return PrecognitiveBattleAllowed()
+        && BattlerHasAi(battler)
+        && (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PRECOGNITIVE);
+}
+
+bool32 PrecognitiveShouldHoldAction(enum BattlerId battler)
+{
+    return BattlerHasPrecognitive(battler) && !gAiLogicData->precogResolved;
+}
+
+static enum Move GetLockedPlayerMove(enum BattlerId battler)
+{
+    if (gLockedMoves[battler] != MOVE_NONE
+     && (gBattleMons[battler].volatiles.multipleTurns || gBattleMons[battler].volatiles.rechargeTimer > 0))
+        return gLockedMoves[battler];
+    if (gBattleMons[battler].volatiles.encoredMove != MOVE_NONE)
+        return gBattleMons[battler].volatiles.encoredMove;
+    return GetBattlerChosenMove(battler);
+}
+
+static bool32 PrecognitivePredictionMatchesLockedActions(void)
+{
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        enum BattleAction action;
+        bool32 predictedSwitch;
+
+        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+            continue;
+        if (gBattlerBattleController[battler] != BATTLE_CONTROLLER_PLAYER)
+            continue;
+        if (gAbsentBattlerFlags & (1u << battler))
+            continue;
+
+        action = gChosenActionByBattler[battler];
+        if (action == B_ACTION_NOTHING_FAINTED)
+            continue;
+
+        predictedSwitch = gAiLogicData->predictingSwitch && (gAiLogicData->shouldSwitch & (1u << battler));
+
+        if (action == B_ACTION_SWITCH)
+        {
+            if (!predictedSwitch || gAiLogicData->mostSuitableMonId[battler] != gBattleStruct->monToSwitchIntoId[battler])
+                return FALSE;
+            continue;
+        }
+
+        if (action == B_ACTION_USE_MOVE)
+        {
+            enum Move lockedMove = GetLockedPlayerMove(battler);
+
+            if (predictedSwitch)
+                return FALSE;
+            if (!gAiLogicData->predictingMove || gAiLogicData->predictedMove[battler] != lockedMove)
+                return FALSE;
+            if (IsDoubleBattle()
+             && GetBattlerMoveSelectionTargetType(battler, lockedMove) == TARGET_SELECTED
+             && gAiBattleData->chosenTarget[battler] != gBattleStruct->moveTarget[battler])
+                return FALSE;
+            if (gBattleStruct->gimmick.toActivate & (1u << battler))
+                return FALSE;
+            continue;
+        }
+
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+static void ApplyLockedPlayerActionsToPrediction(void)
+{
+    gAiLogicData->predictingMove = TRUE;
+    gAiLogicData->predictingSwitch = TRUE;
+    gAiLogicData->precogLocked = TRUE;
+
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        enum BattleAction action;
+
+        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+            continue;
+        if (gBattlerBattleController[battler] != BATTLE_CONTROLLER_PLAYER)
+            continue;
+        if (gAbsentBattlerFlags & (1u << battler))
+            continue;
+
+        action = gChosenActionByBattler[battler];
+        if (action == B_ACTION_SWITCH)
+        {
+            gAiLogicData->shouldSwitch |= (1u << battler);
+            gAiLogicData->mostSuitableMonId[battler] = gBattleStruct->monToSwitchIntoId[battler];
+            gAiLogicData->predictedMove[battler] = MOVE_NONE;
+        }
+        else
+        {
+            gAiLogicData->shouldSwitch &= ~(1u << battler);
+            if (action == B_ACTION_USE_MOVE)
+            {
+                gAiLogicData->predictedMove[battler] = GetLockedPlayerMove(battler);
+                gAiBattleData->chosenTarget[battler] = gBattleStruct->moveTarget[battler];
+            }
+            else
+            {
+                gAiLogicData->predictedMove[battler] = MOVE_NONE;
+            }
+        }
+    }
+}
+
+void ResolvePrecognitiveActions(void)
+{
+    if (gAiLogicData->precogResolved || !IsAiFlagPresent(AI_FLAG_PRECOGNITIVE) || !PrecognitiveBattleAllowed())
+        return;
+
+    gAiLogicData->precogResolved = TRUE;
+
+    if (PrecognitivePredictionMatchesLockedActions())
+        return;
+
+    ApplyLockedPlayerActionsToPrediction();
+
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (!BattlerHasPrecognitive(battler))
+            continue;
+
+        gAiLogicData->shouldSwitch &= ~(1u << battler);
+        gAiLogicData->battlerMovesScored &= ~(1u << battler);
+        gBattleStruct->AI_monToSwitchIntoId[battler] = PARTY_SLOT_NONE;
+        ComputeAiBattlerDecisions(battler);
+    }
 }
 
 void ComputeAiBattlerDecisions(enum BattlerId battler)
@@ -414,9 +557,17 @@ void ComputeAiBattlerDecisions(enum BattlerId battler)
     BattleAI_SetupAIData(0xF, battler);
 
     // Determine whether AI will use predictions this turn
+    if (gAiLogicData->precogLocked)
+    {
+        // The locked player action is already stored as the prediction for this rerun.
+    }
+    else
+    {
+        bool32 precognitive = IsAiFlagPresent(AI_FLAG_PRECOGNITIVE) && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK);
 
-    gAiLogicData->predictingSwitch = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_SWITCH) ? RandomPercentage(RNG_AI_PREDICT_SWITCH, PREDICT_SWITCH_CHANCE) : FALSE;
-    gAiLogicData->predictingMove = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_MOVE) ? RandomPercentage(RNG_AI_PREDICT_MOVE, PREDICT_MOVE_CHANCE) : FALSE;
+        gAiLogicData->predictingSwitch = precognitive || ((gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_SWITCH) ? RandomPercentage(RNG_AI_PREDICT_SWITCH, PREDICT_SWITCH_CHANCE) : FALSE);
+        gAiLogicData->predictingMove = precognitive || ((gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_MOVE) ? RandomPercentage(RNG_AI_PREDICT_MOVE, PREDICT_MOVE_CHANCE) : FALSE);
+    }
 
     // AI's switching data
     enum SwitchType switchType = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL; // Risky AI switches aggressively even mid battle
@@ -976,7 +1127,7 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
     {
         if (flags & 1)
         {
-            if (IsBattlerPredictedToSwitch(battlerDef) && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREDICT_INCOMING_MON))
+            if (IsBattlerPredictedToSwitch(battlerDef) && (gAiThinkingStruct->aiFlags[battlerAtk] & (AI_FLAG_PREDICT_INCOMING_MON | AI_FLAG_PRECOGNITIVE)))
                 BattleAI_DoAIProcessing_PredictedSwitchin(gAiThinkingStruct, gAiLogicData, battlerAtk, battlerDef);
             else
                 BattleAI_DoAIProcessing(gAiThinkingStruct, battlerAtk, battlerDef);
@@ -6830,6 +6981,14 @@ bool32 DoesSideHaveDamagingHazards(enum BattleSide side)
         }
     }
     return FALSE;
+}
+
+static s32 AI_Precognitive(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
+{
+    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREDICT_SWITCH)
+        return score;
+
+    return AI_PredictSwitch(battlerAtk, battlerDef, move, score);
 }
 
 static s32 AI_PredictSwitch(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)

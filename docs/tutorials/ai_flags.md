@@ -226,6 +226,9 @@ AI will make smarter decisions about when to terastalize (over the default behav
 ## `AI_FLAG_PREDICT_MOVE`
 AI will predict what move the player is going to use based on what move it would use in the same situation. Generally works best if also using `AI_FLAG_OMNISCIENT`.
 
+## `AI_FLAG_PRECOGNITIVE`
+AI predicts the player's action by scoring the turn as if it were the player, using the information its other flags allow. It then waits until the player's action can no longer be canceled. If the locked action matches that prediction, the AI keeps the choice it already made. If the locked action is different, the AI stores the real action as the prediction and runs action selection again. Omniscience and the other scoring flags still decide how strong that choice is. This flag does not apply in link or recorded battles.
+
 ## `AI_FLAG_PP_STALL_PREVENTION`
 This flag aims to prevent the player from PP stalling the AI by switching between immunities. The AI mon's move scores will slowly decay for absorbed moves over time, eventually making its moves unpredictable. More detailed control for this behaviour can be customized in the `ai.h` config file.
 

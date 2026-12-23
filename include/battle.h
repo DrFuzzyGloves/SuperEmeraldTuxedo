@@ -272,7 +272,9 @@ struct AiLogicData
     u32 reverseBattlerLogicOrder:1;
     u32 dragonDartsHitsBothTarget:4;
     u32 battlerMovesScored:4; // Bitmask of battlers that have completed move scoring this turn, so a battler can check whether its ally has already committed to a chosen move regardless of AI processing order
-    u32 padding2:9;
+    u32 precogResolved:1; // Precognitive AI has already compared the locked player action this turn
+    u32 precogLocked:1; // Precognitive rerun is scoring against the player's locked action
+    u32 padding2:7;
 };
 
 struct AiThinkingStruct
