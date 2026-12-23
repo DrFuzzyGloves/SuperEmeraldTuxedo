@@ -716,14 +716,9 @@ struct MapHeader const *const GetDestinationWarpMapHeader(void)
     return Overworld_GetMapHeaderByGroupAndId(sWarpDestination.mapGroup, sWarpDestination.mapNum);
 }
 
-static void LoadCurrentMapData(void)
+// Super Emerald: remember the regions the player has set foot in (trainer card badges)
+static void RememberVisitedBadgeRegion(void)
 {
-    sLastMapSectionId = gMapHeader.regionMapSectionId;
-    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
-    gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
-    gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
-
-    // Super Emerald: remember the regions the player has set foot in (trainer card badges)
     switch (GetCurrentRegion())
     {
     case REGION_KANTO:  FlagSet(FLAG_SE_VISITED_KANTO);  break;
@@ -733,10 +728,20 @@ static void LoadCurrentMapData(void)
     }
 }
 
+static void LoadCurrentMapData(void)
+{
+    sLastMapSectionId = gMapHeader.regionMapSectionId;
+    gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+    gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
+    gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
+    RememberVisitedBadgeRegion();
+}
+
 static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
+    RememberVisitedBadgeRegion();
 }
 
 static void SetPlayerCoordsFromWarp(void)

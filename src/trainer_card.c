@@ -217,8 +217,7 @@ static const u32 sSinnohCardBadgesColor_Gfx[] = INCGFX_U32("graphics/trainer_car
 static const u8 sCardBadgePalSlots[NUM_BADGES] = {3, 5, 6, 7, 9, 10, 11, 12};
 
 // Super Emerald: the card shows the 8 badges of the region the player is in (Kanto also in the
-// Sevii Islands; Hoenn anywhere else). With L/R the player browses the badges of the other regions
-// they have set foot in, in the order Kanto, Johto, Hoenn, Sinnoh.
+// Sevii Islands; Hoenn anywhere else). L/R browses Kanto, Johto, Hoenn, and Sinnoh.
 static const enum Region sBadgeRegionOrder[] = {REGION_KANTO, REGION_JOHTO, REGION_HOENN, REGION_SINNOH};
 
 static enum Region GetMapBadgeRegion(void)
@@ -283,25 +282,13 @@ static u32 GetRegionFirstBadgeFlag(void)
     return GetFirstBadgeFlag(GetCardBadgeRegion());
 }
 
-// A region shows up once the player has set foot in it (older saves: or has one of its badges)
+// All four badge regions can be browsed. Obtained badges are read from that region's flags.
 static bool32 IsBadgeRegionVisible(enum Region region)
 {
-    u32 i, flag = GetFirstBadgeFlag(region);
-
-    if (region == REGION_HOENN || region == GetMapBadgeRegion())
-        return TRUE;
-    if (region == REGION_KANTO && FlagGet(FLAG_SE_VISITED_KANTO))
-        return TRUE;
-    if (region == REGION_JOHTO && FlagGet(FLAG_SE_VISITED_JOHTO))
-        return TRUE;
-    if (region == REGION_SINNOH && FlagGet(FLAG_SE_VISITED_SINNOH))
-        return TRUE;
-    for (i = 0; i < NUM_BADGES; i++)
-    {
-        if (FlagGet(flag + i))
-            return TRUE;
-    }
-    return FALSE;
+    return region == REGION_KANTO
+        || region == REGION_JOHTO
+        || region == REGION_HOENN
+        || region == REGION_SINNOH;
 }
 
 static bool32 CanSwitchBadgeRegion(void)
@@ -314,6 +301,31 @@ static bool32 CanSwitchBadgeRegion(void)
         n += IsBadgeRegionVisible(sBadgeRegionOrder[i]);
     return n > 1;
 }
+
+#if TESTING
+bool8 SE_TestIsBadgeRegionVisible(u8 region)
+{
+    return IsBadgeRegionVisible(region);
+}
+
+u8 SE_TestNextBadgeRegion(u8 current, s8 dir)
+{
+    s32 i, cur = 0, n = ARRAY_COUNT(sBadgeRegionOrder);
+
+    for (i = 0; i < n; i++)
+    {
+        if (sBadgeRegionOrder[i] == current)
+            cur = i;
+    }
+    for (i = 1; i < n; i++)
+    {
+        enum Region region = sBadgeRegionOrder[(cur + dir * i + n * 2) % n];
+        if (IsBadgeRegionVisible(region))
+            return region;
+    }
+    return current;
+}
+#endif
 
 static const struct BgTemplate sTrainerCardBgTemplates[4] =
 {

@@ -56,4 +56,9 @@ void ShowPlayerTrainerCard(void (*callback)(void));
 void ShowTrainerCardInLink(u8 cardId, void (*callback)(void));
 void TrainerCard_GenerateCardForLinkPlayer(struct TrainerCard *trainerCard);
 
+#if TESTING
+bool8 SE_TestIsBadgeRegionVisible(u8 region);
+u8 SE_TestNextBadgeRegion(u8 current, s8 dir);
+#endif
+
 #endif // GUARD_TRAINER_CARD_H
