@@ -412,6 +412,9 @@ void SetupAIPredictionData(enum BattlerId battler, enum SwitchType switchType)
 
 static bool32 PrecognitiveBattleAllowed(void)
 {
+    // Battle tests run as recorded battles, but they still need the live precog hold and rerun.
+    if (gTestRunnerEnabled)
+        return TRUE;
     return !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK);
 }
 
@@ -427,6 +430,17 @@ bool32 PrecognitiveShouldHoldAction(enum BattlerId battler)
     return BattlerHasPrecognitive(battler) && !gAiLogicData->precogResolved;
 }
 
+bool32 PrecognitivePlayerActionBattler(enum BattlerId battler)
+{
+    enum BattleController controller = gBattlerBattleController[battler];
+
+    // Battle tests play the player side back through recorded controllers.
+    return controller == BATTLE_CONTROLLER_PLAYER
+        || controller == BATTLE_CONTROLLER_RECORDED_PLAYER
+        || controller == BATTLE_CONTROLLER_PLAYER_PARTNER
+        || controller == BATTLE_CONTROLLER_RECORDED_PARTNER;
+}
+
 static enum Move GetLockedPlayerMove(enum BattlerId battler)
 {
     if (gLockedMoves[battler] != MOVE_NONE
@@ -435,56 +449,6 @@ static enum Move GetLockedPlayerMove(enum BattlerId battler)
     if (gBattleMons[battler].volatiles.encoredMove != MOVE_NONE)
         return gBattleMons[battler].volatiles.encoredMove;
     return GetBattlerChosenMove(battler);
-}
-
-static bool32 PrecognitivePredictionMatchesLockedActions(void)
-{
-    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
-    {
-        enum BattleAction action;
-        bool32 predictedSwitch;
-
-        if (GetBattlerSide(battler) != B_SIDE_PLAYER)
-            continue;
-        if (gBattlerBattleController[battler] != BATTLE_CONTROLLER_PLAYER)
-            continue;
-        if (gAbsentBattlerFlags & (1u << battler))
-            continue;
-
-        action = gChosenActionByBattler[battler];
-        if (action == B_ACTION_NOTHING_FAINTED)
-            continue;
-
-        predictedSwitch = gAiLogicData->predictingSwitch && (gAiLogicData->shouldSwitch & (1u << battler));
-
-        if (action == B_ACTION_SWITCH)
-        {
-            if (!predictedSwitch || gAiLogicData->mostSuitableMonId[battler] != gBattleStruct->monToSwitchIntoId[battler])
-                return FALSE;
-            continue;
-        }
-
-        if (action == B_ACTION_USE_MOVE)
-        {
-            enum Move lockedMove = GetLockedPlayerMove(battler);
-
-            if (predictedSwitch)
-                return FALSE;
-            if (!gAiLogicData->predictingMove || gAiLogicData->predictedMove[battler] != lockedMove)
-                return FALSE;
-            if (IsDoubleBattle()
-             && GetBattlerMoveSelectionTargetType(battler, lockedMove) == TARGET_SELECTED
-             && gAiBattleData->chosenTarget[battler] != gBattleStruct->moveTarget[battler])
-                return FALSE;
-            if (gBattleStruct->gimmick.toActivate & (1u << battler))
-                return FALSE;
-            continue;
-        }
-
-        return FALSE;
-    }
-
-    return TRUE;
 }
 
 static void ApplyLockedPlayerActionsToPrediction(void)
@@ -499,7 +463,7 @@ static void ApplyLockedPlayerActionsToPrediction(void)
 
         if (GetBattlerSide(battler) != B_SIDE_PLAYER)
             continue;
-        if (gBattlerBattleController[battler] != BATTLE_CONTROLLER_PLAYER)
+        if (!PrecognitivePlayerActionBattler(battler))
             continue;
         if (gAbsentBattlerFlags & (1u << battler))
             continue;
@@ -534,9 +498,8 @@ void ResolvePrecognitiveActions(void)
 
     gAiLogicData->precogResolved = TRUE;
 
-    if (PrecognitivePredictionMatchesLockedActions())
-        return;
-
+    // Always rescore from the locked action. A matching prediction can still have
+    // been scored before the switch-in, target, or move was the one that locked.
     ApplyLockedPlayerActionsToPrediction();
 
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
@@ -567,7 +530,7 @@ void ComputeAiBattlerDecisions(enum BattlerId battler)
     }
     else
     {
-        bool32 precognitive = IsAiFlagPresent(AI_FLAG_PRECOGNITIVE) && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK);
+        bool32 precognitive = IsAiFlagPresent(AI_FLAG_PRECOGNITIVE) && PrecognitiveBattleAllowed();
 
         gAiLogicData->predictingSwitch = precognitive || ((gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_SWITCH) ? RandomPercentage(RNG_AI_PREDICT_SWITCH, PREDICT_SWITCH_CHANCE) : FALSE);
         gAiLogicData->predictingMove = precognitive || ((gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_MOVE) ? RandomPercentage(RNG_AI_PREDICT_MOVE, PREDICT_MOVE_CHANCE) : FALSE);

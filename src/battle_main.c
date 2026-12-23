@@ -3858,7 +3858,7 @@ static bool32 PrecognitivePlayerActionsLocked(void)
 
         if (GetBattlerSide(battler) != B_SIDE_PLAYER)
             continue;
-        if (gBattlerBattleController[battler] != BATTLE_CONTROLLER_PLAYER)
+        if (!PrecognitivePlayerActionBattler(battler))
             continue;
         if (gAbsentBattlerFlags & (1u << battler))
             continue;
