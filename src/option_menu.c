@@ -368,7 +368,7 @@ static const u8 gText_Option[]             = _("Option");
 static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Slow");
 static const u8 gText_TextSpeedFast[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Fast");
 static const u8 gText_TextSpeedInstant[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Instant");
-static const u8 gText_BattleSceneOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
+static const u8 gText_BattleSceneOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}On");
 static const u8 gText_BattleSceneOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Off");
 static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Mono");
 static const u8 gText_SoundStereo[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Stereo");
@@ -378,7 +378,7 @@ static const u8 gText_ButtonTypeNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_ButtonTypeLR[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}LR");
 static const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L=A");
 static const u8 sText_Locked[]             = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}(Locked)");
-static const u8 sText_DescOn[]             = _("ON");
+static const u8 sText_DescOn[]             = _("On");
 static const u8 sText_DescOff[]            = _("Off");
 static const u8 sText_DescMono[]           = _("Mono");
 static const u8 sText_DescStereo[]         = _("Stereo");
@@ -463,7 +463,7 @@ static const u8 sText_HdrNuzFlow[]    = _("Run Flow");
 static const u8 sText_HdrGimmicks[]   = _("Gimmicks");
 static const u8 sText_HdrExitL[]      = _("L Exit");
 static const u8 sText_HdrExitSelect[] = _("Select Exit");
-static const u8 gText_MuteOn[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
+static const u8 gText_MuteOn[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}On");
 static const u8 gText_MuteOff[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Off");
 
 static const u8 *const sRootMenuNames[MENUITEM_ROOT_COUNT] =
@@ -528,7 +528,7 @@ static const u8 *const sDiffMenuNames[MENUITEM_DIFF_COUNT] =
 {
     [MENUITEM_DIFF_SHOP]  = COMPOUND_STRING("Shop Price"),
     [MENUITEM_DIFF_AI]    = COMPOUND_STRING("Trainer AI"),
-    [MENUITEM_DIFF_LEVEL] = COMPOUND_STRING("Trainer Level"),
+    [MENUITEM_DIFF_LEVEL] = COMPOUND_STRING("Enemy Level"),
     [MENUITEM_DIFF_ITEMS] = COMPOUND_STRING("Battle Items"),
 };
 
@@ -542,8 +542,8 @@ static const u8 *const sExpMenuNames[MENUITEM_EXP_COUNT] =
 {
     [MENUITEM_EXP_CAP]         = COMPOUND_STRING("XP Cap"),
     [MENUITEM_EXP_PLAYERLEVEL] = COMPOUND_STRING("Player Level"),
-    [MENUITEM_EXP_GRIND]       = COMPOUND_STRING("Grind"),
-    [MENUITEM_EXP_ENEMY_SCALE] = COMPOUND_STRING("Enemy Lvl Scale"),
+    [MENUITEM_EXP_GRIND]       = COMPOUND_STRING("Grind Type"),
+    [MENUITEM_EXP_ENEMY_SCALE] = COMPOUND_STRING("Lvl Scale From:"),
 };
 
 static const u8 *const sEncMenuNames[MENUITEM_ENC_COUNT] =
@@ -557,7 +557,7 @@ static const u8 *const sEncMenuNames[MENUITEM_ENC_COUNT] =
 static const u8 *const sDataMenuNames[MENUITEM_DATA_COUNT] =
 {
     [MENUITEM_DATA_STAT_EVOLVE] = COMPOUND_STRING("Stat & Evolve"),
-    [MENUITEM_DATA_GEN1TO]      = COMPOUND_STRING("Gen 1 TO"),
+    [MENUITEM_DATA_GEN1TO]      = COMPOUND_STRING("Gens 1 through"),
     [MENUITEM_DATA_PHYSPEC]     = COMPOUND_STRING("Phys/Spec Split"),
 };
 
@@ -752,12 +752,12 @@ static const u8 *const sAiDescs[] =
 };
 
 static const u8 sDesc_LvlCasual[] = _("Enemy levels are scaled well below the chosen base.");
-static const u8 sDesc_LvlRookie[] = _("Trainer levels are scaled to you, only much lower.");
-static const u8 sDesc_LvlNovice[] = _("Trainer levels are a scaled to you, only lower.");
-static const u8 sDesc_LvlAverage[] = _("Trainer levels are scaled to roughly your level.");
-static const u8 sDesc_LvlExperienced[] = _("Trainer levels are scaled to you, only a bit higher.");
-static const u8 sDesc_LvlVeteran[] = _("Trainer levels are scaled to you, only much higher.");
-static const u8 sDesc_LvlExpert[] = _("Trainer levels are scaled to you, only very high.");
+static const u8 sDesc_LvlRookie[] = _("Enemy levels are scaled to you, only much lower.");
+static const u8 sDesc_LvlNovice[] = _("Enemy levels are a scaled to you, only lower.");
+static const u8 sDesc_LvlAverage[] = _("Enemy levels are scaled to roughly your level.");
+static const u8 sDesc_LvlExperienced[] = _("Enemy levels are scaled to you, only a bit higher.");
+static const u8 sDesc_LvlVeteran[] = _("Enemy levels are scaled to you, only much higher.");
+static const u8 sDesc_LvlExpert[] = _("Enemy levels are scaled to you, only very high.");
 static const u8 sDesc_LvlImpossible[] = _("Enemy levels are scaled above the chosen base.");
 static const u8 *const sLevelDescs[] =
 {
@@ -793,12 +793,12 @@ static const u8 sDesc_XpFlat[] = _("Stock XP with no level scaling.");
 static const u8 *const sXpRateDescs[] = { sDesc_XpSmooth, sDesc_XpSteep, sDesc_XpClassic, sDesc_XpFlat };
 
 static const u8 sDesc_CapClassic[] = _("No Options hard cap. Uses the game's default level cap rules.");
-static const u8 sDesc_CapRookie[] = _("Hard cap at badge base plus 10, plus 4.");
-static const u8 sDesc_CapNovice[] = _("Hard cap at badge base plus 10, plus 3.");
-static const u8 sDesc_CapAverage[] = _("Hard cap at badge base plus 10, plus 2.");
-static const u8 sDesc_CapExperienced[] = _("Hard cap at badge base plus 10, plus 1.");
-static const u8 sDesc_CapVeteran[] = _("Hard cap at badge base plus 10.");
-static const u8 sDesc_CapExpert[] = _("Hard cap at badge base plus 10, minus 1.");
+static const u8 sDesc_CapRookie[] = _("Caps levels at 19 plus 6 per badge.");
+static const u8 sDesc_CapNovice[] = _("Caps levels at 18 plus 6 per badge.");
+static const u8 sDesc_CapAverage[] = _("Caps levels at 17 plus 6 per badge.");
+static const u8 sDesc_CapExperienced[] = _("Caps levels at 16 plus 6 per badge.");
+static const u8 sDesc_CapVeteran[] = _("Caps levels at 15 plus 6 per badge.");
+static const u8 sDesc_CapExpert[] = _("Caps levels at 14 plus 6 per badge.");
 static const u8 *const sXpCapDescs[] =
 {
     sDesc_CapClassic, sDesc_CapRookie, sDesc_CapNovice, sDesc_CapAverage,
@@ -814,7 +814,7 @@ static const u8 *const sPlayerLevelDescs[] = { sDesc_PlClassic, sDesc_PlFast, sD
 static const u8 sDesc_GrindClassic[] = _("Gain XP through battles.");
 static const u8 sDesc_GrindCandy[] = _("Rare Candy is always free in shops.");
 static const u8 sDesc_GrindCandyEv[] = _("Free Rare Candy, vitamins, and feathers always in shops.");
-static const u8 sDesc_GrindFreeTrain[] = _("Free Rare Candy, vitamins, feathers, mints, ability caps, and bottle caps always in shops.");
+static const u8 sDesc_GrindFreeTrain[] = _("Update stats in party menu, all train items free in shops.");
 static const u8 *const sGrindDescs[] =
 {
     sDesc_GrindClassic, sDesc_GrindCandy, sDesc_GrindCandyEv, sDesc_GrindFreeTrain,
@@ -1022,7 +1022,7 @@ static const u8 *const sGen1ToStrings[] =
 
 static const u8 sDesc_Gen1To[] = _("Allow this generation range for future encounters.");
 static const u8 sDesc_PhysSpecOn[] = _("Moves use their Physical or Special category.");
-static const u8 sDesc_PhysSpecOff[] = _("Category follows the move's type, Gen 1 to 3 style.");
+static const u8 sDesc_PhysSpecOff[] = _("Category follows the move's type, Gens 1 through 3 style.");
 static const u8 *const sPhysSpecDescs[] =
 {
     [PHYS_SPEC_OFF] = sDesc_PhysSpecOff,
@@ -1085,7 +1085,7 @@ static const u8 *const sXpShareStrings[] =
     sText_Lowest,
 };
 
-static const u8 sText_FollowerOn[] = _("ON");
+static const u8 sText_FollowerOn[] = _("On");
 static const u8 sText_FollowerSmart[] = _("Smart");
 static const u8 *const sFollowerStrings[] =
 {

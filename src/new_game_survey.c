@@ -208,12 +208,12 @@ static const u8 sText_GimmickMegaAsk[] = _("Mega Evolve?");
 static const u8 sText_GimmickDynamaxAsk[] = _("D/G Max?");
 static const u8 sText_GimmickTeraAsk[] = _("Terastalize?");
 static const u8 sText_GimmickOff[] = _("Off");
-static const u8 sText_GimmickOn[] = _("ON");
+static const u8 sText_GimmickOn[] = _("On");
 static const u8 sText_GimmickPermanent[] = _("Permanent");
 static const u8 sText_GimmickRefresh[] = _("Refresh");
 static const u8 sText_SettingsHint[] = _("You can visit Settings to change any of these later.");
 static const u8 sText_Yes[] = _("Yes");
-static const u8 sText_No[] = _("NO");
+static const u8 sText_No[] = _("No");
 
 // Option-menu wording (kept in sync with src/option_menu.c).
 static const u8 sDesc_SetUp[] = _("Answer each question to tune your run.");
@@ -225,7 +225,7 @@ static const u8 sDesc_HardCore[] = _("Strict nuzlocke rules for a hard-core run.
 static const u8 sDesc_GrindClassic[] = _("Gain XP through battles.");
 static const u8 sDesc_GrindCandy[] = _("Rare Candy is always free in shops.");
 static const u8 sDesc_GrindCandyEv[] = _("Free Rare Candy, vitamins, and feathers always in shops.");
-static const u8 sDesc_GrindFreeTrain[] = _("Free Candy, EV items, mints, ability and bottle caps always in shops.");
+static const u8 sDesc_GrindFreeTrain[] = _("Update stats in party menu, all train items free in shops.");
 static const u8 sDesc_AiRookie[] = _("Trainers play poorly.");
 static const u8 sDesc_AiNovice[] = _("Trainers play a bit softer.");
 static const u8 sDesc_AiAverage[] = _("Trainers use solid basic play.");
