@@ -37,6 +37,13 @@ bool32 IsCustomXpCapActive(void)
     return gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->xpCap != OPTIONS_XP_CAP_CLASSIC;
 }
 
+// Rare Candy and EXP Candy follow the Options XP Cap even when the stock
+// B_RARE_CANDY_CAP config is off.
+bool32 IsRareCandyLevelCapActive(void)
+{
+    return B_RARE_CANDY_CAP || IsCustomXpCapActive();
+}
+
 static u32 GetGymAceLevelCapBase(void)
 {
     u32 i;

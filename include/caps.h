@@ -23,6 +23,7 @@ u32 GetObedienceLevelCap(void); // - GGGG7 / obedience: next gym (or Options XP 
 u32 GetSoftLevelCapExpValue(u32 level, u32 expValue);
 u32 GetCurrentEVCap(void);
 bool32 IsCustomXpCapActive(void); // - GGGG7 -
+bool32 IsRareCandyLevelCapActive(void);
 struct Pokemon;
 void ApplyHardXpCapToReward(struct Pokemon *mon, s32 *expAmount);
 
