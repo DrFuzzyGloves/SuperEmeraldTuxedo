@@ -405,6 +405,7 @@ static const u8 sText_Experienced[] = _("Experienced");
 static const u8 sText_Veteran[]     = _("Veteran");
 static const u8 sText_Expert[]      = _("Expert");
 static const u8 sText_Custom[]      = _("Custom");
+static const u8 sText_SelfLoathing[] = _("Self Loathing");
 static const u8 sText_Highest[]     = _("Highest");
 static const u8 sText_Casual[]      = _("Casual");
 static const u8 sText_Impossible[]  = _("Impossible");
@@ -742,12 +743,12 @@ static const u8 sDesc_AiNovice[] = _("Trainers play a bit softer.");
 static const u8 sDesc_AiAverage[] = _("Trainers use solid basic play.");
 static const u8 sDesc_AiExperienced[] = _("Trainers play smarter.");
 static const u8 sDesc_AiVeteran[] = _("Trainers play very well.");
-static const u8 sDesc_AiExpert[] = _("Trainers play very smart. Wild pokemon also play smarter.");
-static const u8 sDesc_AiCustom[] = _("AI left as you set it here.");
+static const u8 sDesc_AiExpert[] = _("Trainers play very smart. Wild pokemon avoid bad moves.");
+static const u8 sDesc_AiSelfLoathing[] = _("Trainers read locked actions. Wilds and legendaries fight back.");
 static const u8 *const sAiDescs[] =
 {
     sDesc_AiClassic, sDesc_AiRookie, sDesc_AiNovice, sDesc_AiAverage,
-    sDesc_AiExperienced, sDesc_AiVeteran, sDesc_AiExpert, sDesc_AiCustom,
+    sDesc_AiExperienced, sDesc_AiVeteran, sDesc_AiExpert, sDesc_AiSelfLoathing,
 };
 
 static const u8 sDesc_LvlCasual[] = _("Enemy levels are scaled well below the chosen base.");
@@ -1137,6 +1138,18 @@ static const u8 *const sDifficultyStrings[] =
     sText_Custom
 };
 
+static const u8 *const sAiDifficultyStrings[] =
+{
+    sText_Classic,
+    sText_Rookie,
+    sText_Novice,
+    sText_Average,
+    sText_Experienced,
+    sText_Veteran,
+    sText_Expert,
+    sText_SelfLoathing
+};
+
 static const u8 *const sLevelStrings[] =
 {
     sText_Casual,
@@ -1427,7 +1440,7 @@ static const u8 *GetSelectedOptionLevelName(u8 taskId)
         case MENUITEM_DIFF_SHOP:
             return sShopPriceStrings[gTasks[taskId].tDiffShop];
         case MENUITEM_DIFF_AI:
-            return sDifficultyStrings[gTasks[taskId].tDiffAI];
+            return sAiDifficultyStrings[gTasks[taskId].tDiffAI];
         case MENUITEM_DIFF_LEVEL:
             return sLevelStrings[gTasks[taskId].tDiffLevel];
         case MENUITEM_DIFF_ITEMS:
@@ -2538,7 +2551,7 @@ static void Task_DifficultyMenuProcessInput(u8 taskId)
         break;
     }
     case MENUITEM_DIFF_AI:
-        if ((step > 0 && gTasks[taskId].tDiffAI < 6) || (step < 0 && gTasks[taskId].tDiffAI > 0))
+        if ((step > 0 && gTasks[taskId].tDiffAI < 7) || (step < 0 && gTasks[taskId].tDiffAI > 0))
         {
             gTasks[taskId].tDiffAI += step;
             DiffAI_DrawChoices(gTasks[taskId].tDiffAI);
@@ -3186,7 +3199,7 @@ static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
 }
 
 static void DiffShop_DrawChoices(u8 selection) { DrawDifficultyChoice(sShopPriceStrings[selection], (MENUITEM_DIFF_SHOP * 16) + 1); }
-static void DiffAI_DrawChoices(u8 selection) { DrawDifficultyChoice(sDifficultyStrings[selection], (MENUITEM_DIFF_AI * 16) + 1); }
+static void DiffAI_DrawChoices(u8 selection) { DrawDifficultyChoice(sAiDifficultyStrings[selection], (MENUITEM_DIFF_AI * 16) + 1); }
 static void DiffLevel_DrawChoices(u8 selection) { DrawDifficultyChoice(sLevelStrings[selection], (MENUITEM_DIFF_LEVEL * 16) + 1); }
 static void DiffStatEvolve_DrawChoices(u8 selection) { DrawDifficultyChoice(sStatEvolveStrings[selection], (MENUITEM_DATA_STAT_EVOLVE * 16) + 1); }
 static void Gen1To_DrawChoices(u8 selection) { DrawDifficultyChoice(sGen1ToStrings[selection], (MENUITEM_DATA_GEN1TO * 16) + 1); }

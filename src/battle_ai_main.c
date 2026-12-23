@@ -9,6 +9,7 @@
 #include "battle_ai_main.h"
 #include "battle_ai_record.h"
 #include "battle_util.h"
+#include "difficulty_ai.h"
 #include "battle_stat_change.h"
 #include "battle_controllers.h"
 #include "battle_factory.h"
@@ -255,7 +256,7 @@ static bool32 IsSmartBattle(void)
     if (IsSpecialTrainer(TRAINER_BATTLE_PARAM.opponentA))
         return FALSE; // Don't set flags for link battle unless Battle Tower link multi mode
 
-    return BattleTypeHasAi() || IsWildMonSmart();
+    return BattleTypeHasAi() || IsWildMonSmart() || DifficultyWildBattleHasAi();
 }
 
 u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
@@ -268,7 +269,10 @@ u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
     }
     if (trainerId == 0xFFFF)
     {
-        flags = GetWildAiFlags();
+        if (DifficultyWildBattleHasAi())
+            flags = GetDifficultyEncounterAiFlags();
+        else
+            flags = GetWildAiFlags();
     }
     else
     {
@@ -285,7 +289,7 @@ u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
         else if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE))
             flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT;
         else
-            flags = GetTrainerAIFlagsFromId(trainerId);
+            flags = TranslateDifficultyTrainerFlags(GetTrainerAIFlagsFromId(trainerId));
     }
 
     if (IsDoubleBattle() && flags != 0)
@@ -321,9 +325,9 @@ void BattleAI_SetupFlags(void)
         return;
     }
 
-    if (IsWildMonSmart() && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_TRAINER))
+    if ((IsWildMonSmart() || DifficultyWildBattleHasAi()) && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_TRAINER))
     {
-        // smart wild AI
+        // smart wild AI, or a difficulty row that gives this wild or legendary battle flags
         gAiThinkingStruct->aiFlags[B_BATTLER_1] = GetAiFlags(0xFFFF, B_BATTLER_1);
         gAiThinkingStruct->aiFlags[B_BATTLER_3] = GetAiFlags(0xFFFF, B_BATTLER_3);
 

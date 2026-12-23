@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_ai_switch.h"
 #include "battle_ai_util.h"
+#include "difficulty_ai.h"
 #include "constants/battle.h"
 #include "constants/battle_ai.h"
 #include "battle_anim.h"
@@ -429,7 +430,8 @@ static void OpponentHandleChooseAction(enum BattlerId battler)
 static void OpponentHandleChooseMove(enum BattlerId battler)
 {
     if (HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_SAFARI | BATTLE_TYPE_ROAMER)
-     || IsWildMonSmart())
+     || IsWildMonSmart()
+     || DifficultyWildBattleHasAi())
     {
         if (HasAnyBattleFlags(BATTLE_TYPE_PALACE))
         {
