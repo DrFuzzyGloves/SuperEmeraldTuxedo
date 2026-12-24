@@ -7,6 +7,7 @@
 // exclude       Channel vetoes (X_*). Family dropped if it shares any.
 // biome         Positive match; family needs at least one shared B_*.
 // climate       Hard climate gates (C_*). See FamilyFitsZone.
+//               At night a sunny zone is matched as dark.
 // A missing pointer means this map does not have that kind of battle.
 // Type masks are not part of a zone. A roll uses exclude, biome, and climate.
 struct WildZonePool

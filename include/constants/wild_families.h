@@ -23,6 +23,7 @@
 
 // Climate (hard filters after biome):
 // Wet xor Dry on both sides. Sunny and/or Dark on families; zone has one.
+// At night a sunny zone is treated as dark.
 // Hot xor Cold xor neither (mild). Zone Hot → Hot only; Cold → Cold only;
 // neither → family must have neither Hot nor Cold.
 #define C_NONE          0

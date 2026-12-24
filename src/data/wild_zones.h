@@ -8,6 +8,7 @@
 //               water: X_LAND; fishing: X_LAND|X_AIR; caves/interiors: +X_AIR.
 // biome         Prefer one B_* (Cave/Forest/Safari/Rocky/Water/Urban/Grass).
 // climate       C_WET xor C_DRY; C_SUNNY xor C_DARK; C_HOT or C_COLD or neither.
+//               At night a C_SUNNY map is treated as C_DARK.
 // encounterRate  unchanged.
 //
 #include "constants/wild_zones.h"

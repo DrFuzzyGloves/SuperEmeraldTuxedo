@@ -6,6 +6,7 @@
 #include "wild_encounter.h"
 #include "wild_families.h"
 #include "player_level.h"
+#include "rtc.h"
 #include "constants/wild_families.h"
 #include "constants/wild_zones.h"
 #include "constants/tuxedo_wild.h"
@@ -174,9 +175,21 @@ static bool8 FamilyLegendCaught(const struct WildFamilyInfo *family)
     return GetSetPokedexFlag(num, FLAG_GET_CAUGHT) != 0;
 }
 
+// Night uses the same clock that dims the scenery. A sunny map reads as dark until morning.
+static u8 EffectiveZoneClimate(u8 zoneClim)
+{
+    if ((zoneClim & C_SUNNY) && GetTimeOfDay() == TIME_NIGHT)
+    {
+        zoneClim &= ~C_SUNNY;
+        zoneClim |= C_DARK;
+    }
+
+    return zoneClim;
+}
+
 static bool8 FamilyMatchesClimate(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
 {
-    u8 zoneClim = pool->climate;
+    u8 zoneClim = EffectiveZoneClimate(pool->climate);
     u8 famClim = family->climate;
 
     // Wet xor Dry on the zone: family must share that bit.
