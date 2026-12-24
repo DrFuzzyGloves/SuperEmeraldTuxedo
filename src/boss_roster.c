@@ -475,10 +475,10 @@ static bool8 RegionalItemClaimsPlainEvolution(const struct Evolution *evolutions
     return FALSE;
 }
 
-// Habitat rolls can land on these evolved species. The pre-evolution is listed
-// here so a habitat wild can step backward without scanning every species.
-// Only level evolutions are listed. The current reverse check ignores friendship
-// and item evolutions, and this table does the same.
+// Habitat and random rolls can land on these evolved species. The pre-evolution
+// is listed here so the wild can start at the baby or base without scanning
+// every species. Only level evolutions are listed. Friendship and item
+// evolutions stay on the rolled species, matching the old reverse check.
 static const u16 sHabitatWildPreEvo[][2] =
 {
     { SPECIES_AVALUGG, SPECIES_BERGMITE },
@@ -589,28 +589,24 @@ static void DevolveWildBySpeciesScan(struct Pokemon *mon)
     }
 }
 
-static void DevolveHabitatWildByTable(struct Pokemon *mon)
+// Habitat and random rolls start at the baby or base of a level-evolution line.
+// Forward evolution is then the only stage check.
+static void StartHabitatWildAtBase(struct Pokemon *mon)
 {
     u16 currentSpecies = GetMonData(mon, MON_DATA_SPECIES);
-    u8 level = GetMonData(mon, MON_DATA_LEVEL);
-    bool8 devolved = TRUE;
+    bool8 stepped = TRUE;
 
-    while (devolved)
+    while (stepped)
     {
         u16 preEvo;
 
-        devolved = FALSE;
+        stepped = FALSE;
         preEvo = GetHabitatWildPreEvolution(currentSpecies);
-        if (preEvo != SPECIES_NONE)
+        if (preEvo != SPECIES_NONE && IsSpeciesEnabled(preEvo))
         {
-            u8 requiredLevel = GetRequiredEvolutionLevel(preEvo, currentSpecies);
-
-            if (requiredLevel > 0 && level < requiredLevel)
-            {
-                currentSpecies = preEvo;
-                SetWildEvolutionSpecies(mon, currentSpecies);
-                devolved = TRUE;
-            }
+            currentSpecies = preEvo;
+            SetWildEvolutionSpecies(mon, currentSpecies);
+            stepped = TRUE;
         }
     }
 }
@@ -776,11 +772,11 @@ void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
     ApplyForwardEvolution(mon, zeroEvoLevel);
 }
 
-// Habitat wilds skip the species-wide pre-evolution scan. The short table steps
-// a low-level evolved roll back, then only that wild's forward evolution is checked.
+// Habitat and random wilds skip the species-wide pre-evolution scan. The roll
+// starts at the base of a level-evolution line, then only forward evolution runs.
 void ApplyHabitatWildEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
 {
-    DevolveHabitatWildByTable(mon);
+    StartHabitatWildAtBase(mon);
     ApplyForwardEvolution(mon, zeroEvoLevel);
 }
 
