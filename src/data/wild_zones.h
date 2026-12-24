@@ -694,7 +694,7 @@ const struct WildZoneInfo gWildZones[] =
 { .map = MAP_ROUTE130, // gRoute130
 .land = ZONE(
 .exclude = X_UNDERWATER,
-.biome = B_GRASS,
+.biome = B_ROCKY,
 .climate = C_WET | C_SUNNY | C_HOT,
 .encounterRate = 20,
 ),
