@@ -320,16 +320,74 @@ static u32 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZ
     return tickets;
 }
 
+#define TIER_FAMILY_ID_MAX 640
+
+static EWRAM_DATA u16 sTierFamilyIds[TIER_FAMILY_ID_MAX] = {0};
+static EWRAM_DATA u16 sTierFamilyStart[T_7 + 1] = {0};
+static EWRAM_DATA u16 sTierFamilyCount[T_7 + 1] = {0};
+static EWRAM_DATA bool8 sTierFamilyListsReady = FALSE;
+static EWRAM_DATA bool8 sTierFamilyListsOverflow = FALSE;
+
+// Tier is rolled first. These lists hold only that tier, so the habitat,
+// species, and climate checks never walk families from the other tiers.
+static void EnsureTierFamilyLists(void)
+{
+    u16 i;
+    u8 tier;
+    u16 cursor = 0;
+
+    if (sTierFamilyListsReady)
+        return;
+
+    sTierFamilyListsOverflow = FALSE;
+    if (gWildFamilyCount > TIER_FAMILY_ID_MAX)
+    {
+        sTierFamilyListsOverflow = TRUE;
+        sTierFamilyListsReady = TRUE;
+        return;
+    }
+
+    for (tier = T_1; tier <= T_7; tier++)
+    {
+        sTierFamilyStart[tier] = cursor;
+        sTierFamilyCount[tier] = 0;
+        for (i = 0; i < gWildFamilyCount; i++)
+        {
+            if (gWildFamilies[i].tier != tier)
+                continue;
+            sTierFamilyIds[cursor++] = i;
+            sTierFamilyCount[tier]++;
+        }
+    }
+    sTierFamilyListsReady = TRUE;
+}
+
+static u16 TierScanCount(u8 tier)
+{
+    EnsureTierFamilyLists();
+    if (sTierFamilyListsOverflow || tier < T_1 || tier > T_7)
+        return gWildFamilyCount;
+    return sTierFamilyCount[tier];
+}
+
+static const struct WildFamilyInfo *TierScanFamily(u8 tier, u16 index)
+{
+    if (sTierFamilyListsOverflow || tier < T_1 || tier > T_7)
+        return &gWildFamilies[index];
+    return &gWildFamilies[sTierFamilyIds[sTierFamilyStart[tier] + index]];
+}
+
 static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
-    u32 i;
+    u16 i;
+    u16 count = TierScanCount(tier);
     u32 total = 0;
 
-    for (i = 0; i < gWildFamilyCount; i++)
+    for (i = 0; i < count; i++)
     {
-        const struct WildFamilyInfo *family = &gWildFamilies[i];
+        const struct WildFamilyInfo *family = TierScanFamily(tier, i);
 
-        if (family->tier != tier)
+        if (sTierFamilyListsOverflow && family->tier != tier)
             continue;
         if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
@@ -342,15 +400,16 @@ static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 igno
 
 static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, u32 total)
 {
-    u32 i;
+    u16 i;
+    u16 count = TierScanCount(tier);
     u32 roll = Random32() % total;
 
-    for (i = 0; i < gWildFamilyCount; i++)
+    for (i = 0; i < count; i++)
     {
-        const struct WildFamilyInfo *family = &gWildFamilies[i];
+        const struct WildFamilyInfo *family = TierScanFamily(tier, i);
         u32 tickets;
 
-        if (family->tier != tier)
+        if (sTierFamilyListsOverflow && family->tier != tier)
             continue;
         if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
@@ -412,26 +471,63 @@ static bool8 FamilyInMode(const struct WildFamilyInfo *family, const struct Wild
 // Random ignores habitat, so the ticket is the whole tier range.
 static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
-    u32 i;
+    u8 tier;
+    u16 i;
+    u16 count;
     u16 total = 0;
     u16 roll;
 
-    for (i = 0; i < gWildFamilyCount; i++)
+    EnsureTierFamilyLists();
+    if (sTierFamilyListsOverflow)
     {
-        if (FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate))
-            total++;
+        for (i = 0; i < gWildFamilyCount; i++)
+        {
+            if (FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate))
+                total++;
+        }
+    }
+    else
+    {
+        for (tier = T_1; tier <= maxTier; tier++)
+        {
+            count = sTierFamilyCount[tier];
+            for (i = 0; i < count; i++)
+            {
+                if (FamilyFitsZone(TierScanFamily(tier, i), pool, ignoreHabitat, ignoreClimate))
+                    total++;
+            }
+        }
     }
     if (total == 0)
         return NULL;
 
     roll = Random() % total;
-    for (i = 0; i < gWildFamilyCount; i++)
+    if (sTierFamilyListsOverflow)
     {
-        if (!FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate))
-            continue;
-        if (roll == 0)
-            return &gWildFamilies[i];
-        roll--;
+        for (i = 0; i < gWildFamilyCount; i++)
+        {
+            if (!FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate))
+                continue;
+            if (roll == 0)
+                return &gWildFamilies[i];
+            roll--;
+        }
+        return NULL;
+    }
+
+    for (tier = T_1; tier <= maxTier; tier++)
+    {
+        count = sTierFamilyCount[tier];
+        for (i = 0; i < count; i++)
+        {
+            const struct WildFamilyInfo *family = TierScanFamily(tier, i);
+
+            if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
+                continue;
+            if (roll == 0)
+                return family;
+            roll--;
+        }
     }
     return NULL;
 }
