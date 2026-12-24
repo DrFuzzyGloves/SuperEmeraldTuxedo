@@ -244,6 +244,7 @@ extern const struct BossRosterPool gBarryBossPool;
 
 bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Pokemon *enemyParty);
 void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel);
+void ApplyHabitatWildEvolution(struct Pokemon *mon, u8 zeroEvoLevel);
 void BossRoster_OnReset(void);
 bool8 BossRosterBattleAsksFormat(u16 trainerId);
 u8 BossRosterChosenBattleFormat(void);

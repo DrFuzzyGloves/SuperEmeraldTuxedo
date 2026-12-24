@@ -547,13 +547,26 @@ static u8 FieldEncounterRate(const struct WildPokemonInfo *wildMonInfo, enum Wil
     return wildMonInfo->encounterRate;
 }
 
-void CreateWildMon(enum Species species, u8 level)
+static void CreateWildMonInternal(enum Species species, u8 level, bool8 habitat)
 {
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
-    ApplyDynamicEvolution(&gParties[B_TRAINER_OPPONENT_A][0], EVO_ZERO_LEVEL_WILD);
+    if (habitat)
+        ApplyHabitatWildEvolution(&gParties[B_TRAINER_OPPONENT_A][0], EVO_ZERO_LEVEL_WILD);
+    else
+        ApplyDynamicEvolution(&gParties[B_TRAINER_OPPONENT_A][0], EVO_ZERO_LEVEL_WILD);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
+}
+
+void CreateWildMon(enum Species species, u8 level)
+{
+    CreateWildMonInternal(species, level, FALSE);
+}
+
+static void CreateHabitatWildMon(enum Species species, u8 level)
+{
+    CreateWildMonInternal(species, level, TRUE);
 }
 
 static bool8 TryGenerateFieldWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area, u8 flags)
@@ -573,7 +586,7 @@ static bool8 TryGenerateFieldWildMon(const struct WildPokemonInfo *wildMonInfo, 
             if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
                 return FALSE;
 
-            CreateWildMon(roll.species, level);
+            CreateHabitatWildMon(roll.species, level);
             ApplyWildStageForm(roll.family);
             if (!IsSpeciesEnabled(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))
                 return FALSE;
@@ -1186,7 +1199,7 @@ void PrepareFishingWildEncounter(u8 rod)
 
             if (result == WILD_ZONE_ROLLED)
             {
-                CreateWildMon(roll.species, ChooseZoneWildLevel());
+                CreateHabitatWildMon(roll.species, ChooseZoneWildLevel());
                 ApplyWildStageForm(roll.family);
                 species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
             }

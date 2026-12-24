@@ -475,22 +475,106 @@ static bool8 RegionalItemClaimsPlainEvolution(const struct Evolution *evolutions
     return FALSE;
 }
 
-// - KKKK22 - Boss evolution
-// - HHHH8 - Level Scaling - Boss evolve and devolve
-// zeroEvoLevel is the stand-in when the data lists 0. A real level uses its own number.
-void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
+// Habitat rolls can land on these evolved species. The pre-evolution is listed
+// here so a habitat wild can step backward without scanning every species.
+// Only level evolutions are listed. The current reverse check ignores friendship
+// and item evolutions, and this table does the same.
+static const u16 sHabitatWildPreEvo[][2] =
+{
+    { SPECIES_AVALUGG, SPECIES_BERGMITE },
+    { SPECIES_AVALUGG_HISUI, SPECIES_BERGMITE },
+    { SPECIES_BEAUTIFLY, SPECIES_SILCOON },
+    { SPECIES_BRAVIARY, SPECIES_RUFFLET },
+    { SPECIES_BRAVIARY_HISUI, SPECIES_RUFFLET },
+    { SPECIES_CASCOON, SPECIES_WURMPLE },
+    { SPECIES_COSMOEM, SPECIES_COSMOG },
+    { SPECIES_DARTRIX, SPECIES_ROWLET },
+    { SPECIES_DECIDUEYE, SPECIES_DARTRIX },
+    { SPECIES_DECIDUEYE_HISUI, SPECIES_DARTRIX },
+    { SPECIES_DEWOTT, SPECIES_OSHAWOTT },
+    { SPECIES_DUSTOX, SPECIES_CASCOON },
+    { SPECIES_ELECTABUZZ, SPECIES_ELEKID },
+    { SPECIES_FROGADIER, SPECIES_FROAKIE },
+    { SPECIES_GARDEVOIR, SPECIES_KIRLIA },
+    { SPECIES_GASTRODON_EAST, SPECIES_SHELLOS_EAST },
+    { SPECIES_GLALIE, SPECIES_SNORUNT },
+    { SPECIES_GOODRA, SPECIES_SLIGGOO },
+    { SPECIES_GOODRA_HISUI, SPECIES_SLIGGOO_HISUI },
+    { SPECIES_GRENINJA, SPECIES_FROGADIER },
+    { SPECIES_HITMONCHAN, SPECIES_TYROGUE },
+    { SPECIES_HITMONLEE, SPECIES_TYROGUE },
+    { SPECIES_HITMONTOP, SPECIES_TYROGUE },
+    { SPECIES_JYNX, SPECIES_SMOOCHUM },
+    { SPECIES_KIRLIA, SPECIES_RALTS },
+    { SPECIES_LUNALA, SPECIES_COSMOEM },
+    { SPECIES_LYCANROC_DUSK, SPECIES_ROCKRUFF_OWN_TEMPO },
+    { SPECIES_LYCANROC_MIDNIGHT, SPECIES_ROCKRUFF },
+    { SPECIES_MAGMAR, SPECIES_MAGBY },
+    { SPECIES_MAROWAK, SPECIES_CUBONE },
+    { SPECIES_MAROWAK_ALOLA, SPECIES_CUBONE },
+    { SPECIES_MAUSHOLD_FOUR, SPECIES_TANDEMAUS },
+    { SPECIES_MEOWSTIC_F, SPECIES_ESPURR },
+    { SPECIES_MOTHIM_SANDY, SPECIES_BURMY_SANDY },
+    { SPECIES_MOTHIM_TRASH, SPECIES_BURMY_TRASH },
+    { SPECIES_NIDORINA, SPECIES_NIDORAN_F },
+    { SPECIES_NIDORINO, SPECIES_NIDORAN_M },
+    { SPECIES_OINKOLOGNE_F, SPECIES_LECHONK },
+    { SPECIES_QUILAVA, SPECIES_CYNDAQUIL },
+    { SPECIES_SAMUROTT, SPECIES_DEWOTT },
+    { SPECIES_SAMUROTT_HISUI, SPECIES_DEWOTT },
+    { SPECIES_SAWSBUCK_AUTUMN, SPECIES_DEERLING_AUTUMN },
+    { SPECIES_SAWSBUCK_SUMMER, SPECIES_DEERLING_SUMMER },
+    { SPECIES_SAWSBUCK_WINTER, SPECIES_DEERLING_WINTER },
+    { SPECIES_SILCOON, SPECIES_WURMPLE },
+    { SPECIES_SLIGGOO, SPECIES_GOOMY },
+    { SPECIES_SLIGGOO_HISUI, SPECIES_GOOMY },
+    { SPECIES_SLOWBRO, SPECIES_SLOWPOKE },
+    { SPECIES_SOLGALEO, SPECIES_COSMOEM },
+    { SPECIES_TOXTRICITY_LOW_KEY, SPECIES_TOXEL },
+    { SPECIES_TYPHLOSION, SPECIES_QUILAVA },
+    { SPECIES_TYPHLOSION_HISUI, SPECIES_QUILAVA },
+    { SPECIES_WEEZING, SPECIES_KOFFING },
+    { SPECIES_WEEZING_GALAR, SPECIES_KOFFING },
+    { SPECIES_WOBBUFFET, SPECIES_WYNAUT },
+    { SPECIES_WORMADAM_SANDY, SPECIES_BURMY_SANDY },
+    { SPECIES_WORMADAM_TRASH, SPECIES_BURMY_TRASH },
+};
+
+static u16 GetHabitatWildPreEvolution(u16 species)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sHabitatWildPreEvo); i++)
+    {
+        if (sHabitatWildPreEvo[i][0] == species)
+            return sHabitatWildPreEvo[i][1];
+    }
+    return SPECIES_NONE;
+}
+
+static void SetWildEvolutionSpecies(struct Pokemon *mon, u16 species)
+{
+    u16 maxHP;
+
+    SetMonData(mon, MON_DATA_SPECIES, &species);
+    CalculateMonStats(mon);
+    maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+    SetMonData(mon, MON_DATA_HP, &maxHP);
+    SetMonData(mon, MON_DATA_NICKNAME, gSpeciesInfo[species].speciesName);
+}
+
+static void DevolveWildBySpeciesScan(struct Pokemon *mon)
 {
     u16 currentSpecies = GetMonData(mon, MON_DATA_SPECIES);
     u8 level = GetMonData(mon, MON_DATA_LEVEL);
-
-    // --- PART 1: DE-EVOLUTION ---
     bool8 devolved = TRUE;
+
     while (devolved)
     {
+        u16 preEvo;
+
         devolved = FALSE;
-
-        u16 preEvo = GetSpeciesPreEvolution(currentSpecies);
-
+        preEvo = GetSpeciesPreEvolution(currentSpecies);
         if (preEvo != SPECIES_NONE && preEvo != currentSpecies)
         {
             u8 requiredLevel = GetRequiredEvolutionLevel(preEvo, currentSpecies);
@@ -498,17 +582,46 @@ void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
             if (requiredLevel > 0 && level < requiredLevel)
             {
                 currentSpecies = preEvo;
-                SetMonData(mon, MON_DATA_SPECIES, &currentSpecies);
-
-                CalculateMonStats(mon);
-                u16 maxHP = GetMonData(mon, MON_DATA_MAX_HP);
-                SetMonData(mon, MON_DATA_HP, &maxHP);
-                SetMonData(mon, MON_DATA_NICKNAME, gSpeciesInfo[currentSpecies].speciesName);
-
+                SetWildEvolutionSpecies(mon, currentSpecies);
                 devolved = TRUE;
             }
         }
     }
+}
+
+static void DevolveHabitatWildByTable(struct Pokemon *mon)
+{
+    u16 currentSpecies = GetMonData(mon, MON_DATA_SPECIES);
+    u8 level = GetMonData(mon, MON_DATA_LEVEL);
+    bool8 devolved = TRUE;
+
+    while (devolved)
+    {
+        u16 preEvo;
+
+        devolved = FALSE;
+        preEvo = GetHabitatWildPreEvolution(currentSpecies);
+        if (preEvo != SPECIES_NONE)
+        {
+            u8 requiredLevel = GetRequiredEvolutionLevel(preEvo, currentSpecies);
+
+            if (requiredLevel > 0 && level < requiredLevel)
+            {
+                currentSpecies = preEvo;
+                SetWildEvolutionSpecies(mon, currentSpecies);
+                devolved = TRUE;
+            }
+        }
+    }
+}
+
+// - KKKK22 - Boss evolution
+// - HHHH8 - Level Scaling - Boss evolve and devolve
+// zeroEvoLevel is the stand-in when the data lists 0. A real level uses its own number.
+static void ApplyForwardEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
+{
+    u16 currentSpecies = GetMonData(mon, MON_DATA_SPECIES);
+    u8 level = GetMonData(mon, MON_DATA_LEVEL);
 
     // --- PART 2: FORWARD EVOLUTION ---
     bool8 evolved = TRUE;
@@ -655,6 +768,20 @@ void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
             }
         }
     }
+}
+
+void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
+{
+    DevolveWildBySpeciesScan(mon);
+    ApplyForwardEvolution(mon, zeroEvoLevel);
+}
+
+// Habitat wilds skip the species-wide pre-evolution scan. The short table steps
+// a low-level evolved roll back, then only that wild's forward evolution is checked.
+void ApplyHabitatWildEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
+{
+    DevolveHabitatWildByTable(mon);
+    ApplyForwardEvolution(mon, zeroEvoLevel);
 }
 
 
