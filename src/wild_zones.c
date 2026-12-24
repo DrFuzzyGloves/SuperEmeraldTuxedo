@@ -251,6 +251,90 @@ static u32 ClimateTicketMult(const struct WildFamilyInfo *family, const struct W
 
 static bool8 WildSpeciesCanAppear(enum Species species);
 
+#define NICHE_HEADBUTT_MAX 64
+#define NICHE_ROCK_MAX     32
+
+static EWRAM_DATA u16 sHeadbuttFamilyIds[NICHE_HEADBUTT_MAX] = {0};
+static EWRAM_DATA u16 sRockFamilyIds[NICHE_ROCK_MAX] = {0};
+static EWRAM_DATA u8 sHeadbuttFamilyCount = 0;
+static EWRAM_DATA u8 sRockFamilyCount = 0;
+static EWRAM_DATA bool8 sNicheFamilyListsReady = FALSE;
+static EWRAM_DATA bool8 sNicheFamilyListsOverflow = FALSE;
+
+// Headbutt and rock smash only ever pull flagged families. Build those short
+// lists once so those rolls do not walk the whole family sheet.
+static void EnsureNicheFamilyLists(void)
+{
+    u16 i;
+
+    if (sNicheFamilyListsReady)
+        return;
+
+    sHeadbuttFamilyCount = 0;
+    sRockFamilyCount = 0;
+    sNicheFamilyListsOverflow = FALSE;
+    for (i = 0; i < gWildFamilyCount; i++)
+    {
+        if (gWildFamilies[i].headbutt)
+        {
+            if (sHeadbuttFamilyCount >= NICHE_HEADBUTT_MAX)
+                sNicheFamilyListsOverflow = TRUE;
+            else
+                sHeadbuttFamilyIds[sHeadbuttFamilyCount++] = i;
+        }
+        if (gWildFamilies[i].rockSmash)
+        {
+            if (sRockFamilyCount >= NICHE_ROCK_MAX)
+                sNicheFamilyListsOverflow = TRUE;
+            else
+                sRockFamilyIds[sRockFamilyCount++] = i;
+        }
+    }
+    sNicheFamilyListsReady = TRUE;
+}
+
+struct FamilyScan
+{
+    const u16 *ids;
+    u16 count;
+    bool8 useList;
+};
+
+// Land, water, and fishing walk the family sheet. Headbutt and rock smash
+// walk only the families flagged for that encounter.
+static void BeginFamilyScan(enum WildPokemonArea area, struct FamilyScan *scan)
+{
+    scan->ids = NULL;
+    scan->count = gWildFamilyCount;
+    scan->useList = FALSE;
+
+    if (area != WILD_AREA_HEADBUTT && area != WILD_AREA_ROCKS)
+        return;
+
+    EnsureNicheFamilyLists();
+    if (sNicheFamilyListsOverflow)
+        return;
+
+    scan->useList = TRUE;
+    if (area == WILD_AREA_HEADBUTT)
+    {
+        scan->ids = sHeadbuttFamilyIds;
+        scan->count = sHeadbuttFamilyCount;
+    }
+    else
+    {
+        scan->ids = sRockFamilyIds;
+        scan->count = sRockFamilyCount;
+    }
+}
+
+static const struct WildFamilyInfo *ScanFamily(const struct FamilyScan *scan, u16 index)
+{
+    if (!scan->useList)
+        return &gWildFamilies[index];
+    return &gWildFamilies[scan->ids[index]];
+}
+
 static bool8 FamilyAllowedForArea(const struct WildFamilyInfo *family, enum WildPokemonArea area)
 {
     if (area == WILD_AREA_HEADBUTT)
@@ -262,6 +346,12 @@ static bool8 FamilyAllowedForArea(const struct WildFamilyInfo *family, enum Wild
 
 static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
 {
+    // Niche flag first. Land, water, and fishing skip this and never pay for it
+    // beyond the area test. Headbutt and rock smash reject other families before
+    // the species and habitat checks.
+    if ((area == WILD_AREA_HEADBUTT || area == WILD_AREA_ROCKS) && !FamilyAllowedForArea(family, area))
+        return FALSE;
+
     // Gen cap applies to habitat and random; classic/expanded tables ignore this path.
     if (!IsSpeciesAllowedByGenCap(family->spawn))
         return FALSE;
@@ -269,11 +359,6 @@ static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct Wi
         return FALSE;
 
     if (FamilyLegendCaught(family))
-        return FALSE;
-
-    // Headbutt and rock smash are niche pulls. The family flag is required even
-    // when the habitat filter is off.
-    if (!FamilyAllowedForArea(family, area))
         return FALSE;
 
     if (ignoreHabitat)
@@ -319,12 +404,14 @@ static u32 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZ
 
 static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
 {
-    u32 i;
+    struct FamilyScan scan;
+    u16 i;
     u32 total = 0;
 
-    for (i = 0; i < gWildFamilyCount; i++)
+    BeginFamilyScan(area, &scan);
+    for (i = 0; i < scan.count; i++)
     {
-        const struct WildFamilyInfo *family = &gWildFamilies[i];
+        const struct WildFamilyInfo *family = ScanFamily(&scan, i);
 
         if (family->tier != tier)
             continue;
@@ -339,12 +426,14 @@ static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 igno
 
 static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area, u32 total)
 {
-    u32 i;
+    struct FamilyScan scan;
+    u16 i;
     u32 roll = Random32() % total;
 
-    for (i = 0; i < gWildFamilyCount; i++)
+    BeginFamilyScan(area, &scan);
+    for (i = 0; i < scan.count; i++)
     {
-        const struct WildFamilyInfo *family = &gWildFamilies[i];
+        const struct WildFamilyInfo *family = ScanFamily(&scan, i);
         u32 tickets;
 
         if (family->tier != tier)
@@ -409,25 +498,29 @@ static bool8 FamilyInMode(const struct WildFamilyInfo *family, const struct Wild
 // Random ignores habitat, so the ticket is the whole tier range.
 static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
 {
-    u32 i;
+    struct FamilyScan scan;
+    u16 i;
     u16 total = 0;
     u16 roll;
 
-    for (i = 0; i < gWildFamilyCount; i++)
+    BeginFamilyScan(area, &scan);
+    for (i = 0; i < scan.count; i++)
     {
-        if (FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate, area))
+        if (FamilyInMode(ScanFamily(&scan, i), pool, maxTier, ignoreHabitat, ignoreClimate, area))
             total++;
     }
     if (total == 0)
         return NULL;
 
     roll = Random() % total;
-    for (i = 0; i < gWildFamilyCount; i++)
+    for (i = 0; i < scan.count; i++)
     {
-        if (!FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate, area))
+        const struct WildFamilyInfo *family = ScanFamily(&scan, i);
+
+        if (!FamilyInMode(family, pool, maxTier, ignoreHabitat, ignoreClimate, area))
             continue;
         if (roll == 0)
-            return &gWildFamilies[i];
+            return family;
         roll--;
     }
     return NULL;
