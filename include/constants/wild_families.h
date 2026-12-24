@@ -96,6 +96,8 @@ struct WildFamilyInfo
     u8 climate;
     u8 tier;
     u32 types;
+    u8 headbutt;  // TRUE if this family can be pulled by a headbutt roll.
+    u8 rockSmash; // TRUE if this family can be pulled by a rock smash roll.
     const struct WildFamilyForm *forms;
     const struct WildFamilyStageForms *stageForms;
 };

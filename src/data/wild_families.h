@@ -7,6 +7,8 @@
 // climate   C_WET xor C_DRY; C_SUNNY and/or C_DARK; C_HOT xor C_COLD xor neither (mild).
 // tier      T_1..T_7 rarity / legend bands.
 // types     Family type flags. Zone rolls do not filter by type.
+// headbutt  TRUE if a headbutt roll may pull this family. Omitted means FALSE.
+// rockSmash TRUE if a rock smash roll may pull this family. Omitted means FALSE.
 // forms / stageForms  unchanged.
 //
 #include "constants/wild_families.h"
@@ -44,6 +46,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_SUNNY,
         .tier = T_1,
         .types = F_BUG | F_FLYING, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_WEEDLE,
@@ -52,6 +55,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_DARK,
         .tier = T_1,
         .types = F_BUG | F_POISON, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_PIDGEY,
@@ -68,6 +72,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_SUNNY,
         .tier = T_1,
         .types = F_NORMAL, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_RATTATA_ALOLA,
@@ -92,6 +97,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_2,
         .types = F_POISON, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_PIKACHU,
@@ -239,6 +245,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_DARK,
         .tier = T_1,
         .types = F_BUG | F_POISON, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_DIGLETT,
@@ -353,6 +360,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_WET | C_SUNNY,
         .tier = T_2,
         .types = F_GRASS | F_POISON, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_TENTACOOL,
@@ -369,6 +377,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_DARK,
         .tier = T_2,
         .types = F_ROCK | F_GROUND, 
+        .rockSmash = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_GEODUDE_ALOLA,
@@ -525,6 +534,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_WET | C_SUNNY,
         .tier = T_2,
         .types = F_WATER, 
+        .rockSmash = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_VOLTORB,
@@ -549,6 +559,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_3,
         .types = F_GRASS | F_PSYCHIC | F_DRAGON, 
+        .headbutt = TRUE,
         .forms = NO_FORMS,
         .stageForms = STAGES(
             STAGE(SPECIES_EXEGGUTOR, FORMS(
@@ -695,6 +706,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_SUNNY,
         .tier = T_3,
         .types = F_BUG | F_FLYING | F_STEEL | F_ROCK, 
+        .headbutt = TRUE,
         .forms = NO_FORMS,
         .stageForms = STAGES(
         STAGE(SPECIES_SCIZOR, FORMS(
@@ -981,6 +993,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_SUNNY,
         .tier = T_1,
         .types = F_BUG | F_FLYING, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_SPINARAK,
@@ -989,6 +1002,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_DARK,
         .tier = T_1,
         .types = F_BUG | F_POISON, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_CHINCHOU,
@@ -1053,6 +1067,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_2,
         .types = F_NORMAL, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_SUNKERN,
@@ -1162,6 +1177,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_SUNNY,
         .tier = T_2,
         .types = F_BUG | F_STEEL, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_DUNSPARCE,
@@ -1214,6 +1230,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_WET | C_DARK,
         .tier = T_4,
         .types = F_BUG | F_ROCK, 
+        .rockSmash = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_HERACROSS,
@@ -1222,6 +1239,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_3,
         .types = F_BUG | F_FIGHTING, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_SNEASEL,
@@ -1348,6 +1366,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_DARK,
         .tier = T_1,
         .types = F_NORMAL, 
+        .headbutt = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_MILTANK,
@@ -1597,6 +1616,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .climate = C_DRY | C_DARK,
         .tier = T_4,
         .types = F_ROCK | F_STEEL, 
+        .rockSmash = TRUE,
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_SKITTY,
