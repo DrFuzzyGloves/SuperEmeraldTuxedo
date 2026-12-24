@@ -51,6 +51,7 @@
 #include "constants/rgb.h"
 #include "caps.h"
 #include "menu.h"
+#include "text_window.h"
 #include "pokemon_summary_screen.h"
 #include "type_icons.h"
 #include "pokedex.h"
@@ -1957,8 +1958,18 @@ static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
     u8 cat_start[] = _("{CLEAR_TO 3}");
     u8 pwr_start[] = _("{CLEAR_TO 56}");
     u8 acc_start[] = _("{CLEAR_TO 108}");
-    LoadMessageBoxAndBorderGfx();
-    DrawStdWindowFrame(B_WIN_MOVE_DESCRIPTION, FALSE);
+    // The overworld message box loads into palette 14 and 15, which the modern
+    // battle menu uses for the message frame and the PP panel.
+    if (SE_UseBattleCommandButtons())
+    {
+        LoadUserWindowBorderGfx(B_WIN_MOVE_DESCRIPTION, 0x294, BG_PLTT_ID(1));
+        DrawStdFrameWithCustomTileAndPalette(B_WIN_MOVE_DESCRIPTION, FALSE, 0x294, 1);
+    }
+    else
+    {
+        LoadMessageBoxAndBorderGfx();
+        DrawStdWindowFrame(B_WIN_MOVE_DESCRIPTION, FALSE);
+    }
     if (pwr < 2)
         StringCopy(pwr_num, gText_BattleSwitchWhich5);
     else
