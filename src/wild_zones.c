@@ -187,53 +187,64 @@ static u8 EffectiveZoneClimate(u8 zoneClim)
     return zoneClim;
 }
 
-static bool8 FamilyMatchesClimate(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
+// Biome bans run before climate weights.
+// Cave never takes a sunny-tagged family. Water never takes a dry-tagged family.
+static bool8 FamilyBlockedByBiomeClimate(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
+{
+    if ((pool->biome & B_CAVE) && (family->climate & C_SUNNY))
+        return TRUE;
+    if ((pool->biome & B_WATER) && (family->climate & C_DRY))
+        return TRUE;
+    return FALSE;
+}
+
+// Hot zones exclude cold-tagged families. Cold zones exclude hot-tagged families.
+// Wet, dry, sunny, dark, and mild zones do not exclude the opposite tag.
+static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
 {
     u8 zoneClim = EffectiveZoneClimate(pool->climate);
     u8 famClim = family->climate;
 
-    // Wet xor Dry on the zone: family must share that bit.
-    if (zoneClim & C_WET)
-    {
-        if (!(famClim & C_WET))
-            return FALSE;
-    }
-    else if (zoneClim & C_DRY)
-    {
-        if (!(famClim & C_DRY))
-            return FALSE;
-    }
+    if ((zoneClim & C_HOT) && (famClim & C_COLD))
+        return TRUE;
+    if ((zoneClim & C_COLD) && (famClim & C_HOT))
+        return TRUE;
+    return FALSE;
+}
 
-    // Sunny / Dark: zone has one; family must share it (family may have both).
-    if (zoneClim & C_SUNNY)
-    {
-        if (!(famClim & C_SUNNY))
-            return FALSE;
-    }
-    else if (zoneClim & C_DARK)
-    {
-        if (!(famClim & C_DARK))
-            return FALSE;
-    }
+// Each matching climate tag multiplies tickets by 8. A miss stays at 1x for that tag.
+static u32 ClimateTicketMult(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
+{
+    u8 zoneClim = EffectiveZoneClimate(pool->climate);
+    u8 famClim = family->climate;
+    u32 mult = 1;
 
-    // Hot / Cold / mild: zone Hot → Hot only; Cold → Cold only;
-    // neither → family must have neither (mild).
+    if ((zoneClim & C_WET) && (famClim & C_WET))
+        mult *= 8;
+    else if ((zoneClim & C_DRY) && (famClim & C_DRY))
+        mult *= 8;
+
+    if ((zoneClim & C_SUNNY) && (famClim & C_SUNNY))
+        mult *= 8;
+    else if ((zoneClim & C_DARK) && (famClim & C_DARK))
+        mult *= 8;
+
     if (zoneClim & C_HOT)
     {
-        if (!(famClim & C_HOT))
-            return FALSE;
+        if (famClim & C_HOT)
+            mult *= 8;
     }
     else if (zoneClim & C_COLD)
     {
-        if (!(famClim & C_COLD))
-            return FALSE;
+        if (famClim & C_COLD)
+            mult *= 8;
     }
-    else if (famClim & (C_HOT | C_COLD))
+    else if ((famClim & (C_HOT | C_COLD)) == 0)
     {
-        return FALSE;
+        mult *= 8;
     }
 
-    return TRUE;
+    return mult;
 }
 
 static bool8 WildSpeciesCanAppear(enum Species species);
@@ -260,17 +271,19 @@ static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct Wi
     if ((family->biome & pool->biome) == 0)
         return FALSE;
 
-    // 3) Climate hard match (dropped on full-tier miss)
-    if (!ignoreClimate && !FamilyMatchesClimate(family, pool))
+    // 3) Biome climate bans, then hot/cold exclusions. Other climate tags weight instead.
+    if (FamilyBlockedByBiomeClimate(family, pool))
+        return FALSE;
+    if (!ignoreClimate && FamilyBlockedByClimate(family, pool))
         return FALSE;
 
     // No type filter. An absent type list does not reject the family.
     return TRUE;
 }
 
-static u8 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat)
+static u32 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
-    u8 tickets;
+    u32 tickets;
 
     // Random mode: flat 1 ticket, no habitat or home-region bias.
     if (ignoreHabitat)
@@ -283,13 +296,15 @@ static u8 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZo
 
     // - OOOO7 - Home-region families (gen→region) get 3x tickets. Hoenn-only for now.
     tickets *= GetRegionHomeTicketMult(family->spawn);
+    if (!ignoreClimate)
+        tickets *= ClimateTicketMult(family, pool);
     return tickets;
 }
 
-static u16 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate)
+static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
     u32 i;
-    u16 total = 0;
+    u32 total = 0;
 
     for (i = 0; i < gWildFamilyCount; i++)
     {
@@ -300,28 +315,28 @@ static u16 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 igno
         if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
-        total += FamilyTickets(family, pool, ignoreHabitat);
+        total += FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
     }
 
     return total;
 }
 
-static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, u16 total)
+static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, u32 total)
 {
     u32 i;
-    u16 roll = Random() % total;
+    u32 roll = Random32() % total;
 
     for (i = 0; i < gWildFamilyCount; i++)
     {
         const struct WildFamilyInfo *family = &gWildFamilies[i];
-        u8 tickets;
+        u32 tickets;
 
         if (family->tier != tier)
             continue;
         if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
-        tickets = FamilyTickets(family, pool, ignoreHabitat);
+        tickets = FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
         if (roll < tickets)
             return family;
 
@@ -425,7 +440,7 @@ static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabita
     tier = RollWildTier(maxTier);
     while (tier != T_0)
     {
-        u16 total;
+        u32 total;
 
         tried |= 1 << tier;
         total = CountTierTickets(pool, tier, ignoreHabitat, ignoreClimate);
@@ -456,7 +471,7 @@ u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZo
     if (pool == NULL)
         return WILD_ZONE_NONE;
 
-    // Habitat modes: exclude → biome → climate → tiers; if empty, drop climate once.
+    // Habitat modes: exclude → biome → climate → tiers; if empty, drop hot/cold exclusions and climate weights once.
     result = TryRollWildZoneMon(pool, ignoreHabitat, FALSE, out);
     if (result != WILD_ZONE_EMPTY || ignoreHabitat)
         return result;

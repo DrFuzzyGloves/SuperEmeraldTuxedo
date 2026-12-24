@@ -21,11 +21,11 @@
 #define B_URBAN         (1 << 5)
 #define B_GRASS         (1 << 6)
 
-// Climate (hard filters after biome):
-// Wet xor Dry on both sides. Sunny and/or Dark on families; zone has one.
+// Climate (after biome):
+// Cave zones never include a sunny-tagged family. Water zones never include a dry-tagged family.
+// A matching wet, dry, sunny, dark, hot, cold, or mild tag multiplies tickets by 8.
+// Those tags do not exclude the opposite, except hot zones exclude cold and cold zones exclude hot.
 // At night a sunny zone is treated as dark.
-// Hot xor Cold xor neither (mild). Zone Hot → Hot only; Cold → Cold only;
-// neither → family must have neither Hot nor Cold.
 #define C_NONE          0
 #define C_WET           (1 << 0)
 #define C_DRY           (1 << 1)
