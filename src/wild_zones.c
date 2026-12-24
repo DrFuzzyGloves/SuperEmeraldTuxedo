@@ -251,107 +251,8 @@ static u32 ClimateTicketMult(const struct WildFamilyInfo *family, const struct W
 
 static bool8 WildSpeciesCanAppear(enum Species species);
 
-#define NICHE_HEADBUTT_MAX 64
-#define NICHE_ROCK_MAX     32
-
-static EWRAM_DATA u16 sHeadbuttFamilyIds[NICHE_HEADBUTT_MAX] = {0};
-static EWRAM_DATA u16 sRockFamilyIds[NICHE_ROCK_MAX] = {0};
-static EWRAM_DATA u8 sHeadbuttFamilyCount = 0;
-static EWRAM_DATA u8 sRockFamilyCount = 0;
-static EWRAM_DATA bool8 sNicheFamilyListsReady = FALSE;
-static EWRAM_DATA bool8 sNicheFamilyListsOverflow = FALSE;
-
-// Headbutt and rock smash only ever pull flagged families. Build those short
-// lists once so those rolls do not walk the whole family sheet.
-static void EnsureNicheFamilyLists(void)
+static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
-    u16 i;
-
-    if (sNicheFamilyListsReady)
-        return;
-
-    sHeadbuttFamilyCount = 0;
-    sRockFamilyCount = 0;
-    sNicheFamilyListsOverflow = FALSE;
-    for (i = 0; i < gWildFamilyCount; i++)
-    {
-        if (gWildFamilies[i].headbutt)
-        {
-            if (sHeadbuttFamilyCount >= NICHE_HEADBUTT_MAX)
-                sNicheFamilyListsOverflow = TRUE;
-            else
-                sHeadbuttFamilyIds[sHeadbuttFamilyCount++] = i;
-        }
-        if (gWildFamilies[i].rockSmash)
-        {
-            if (sRockFamilyCount >= NICHE_ROCK_MAX)
-                sNicheFamilyListsOverflow = TRUE;
-            else
-                sRockFamilyIds[sRockFamilyCount++] = i;
-        }
-    }
-    sNicheFamilyListsReady = TRUE;
-}
-
-struct FamilyScan
-{
-    const u16 *ids;
-    u16 count;
-    bool8 useList;
-};
-
-// Land, water, and fishing walk the family sheet. Headbutt and rock smash
-// walk only the families flagged for that encounter.
-static void BeginFamilyScan(enum WildPokemonArea area, struct FamilyScan *scan)
-{
-    scan->ids = NULL;
-    scan->count = gWildFamilyCount;
-    scan->useList = FALSE;
-
-    if (area != WILD_AREA_HEADBUTT && area != WILD_AREA_ROCKS)
-        return;
-
-    EnsureNicheFamilyLists();
-    if (sNicheFamilyListsOverflow)
-        return;
-
-    scan->useList = TRUE;
-    if (area == WILD_AREA_HEADBUTT)
-    {
-        scan->ids = sHeadbuttFamilyIds;
-        scan->count = sHeadbuttFamilyCount;
-    }
-    else
-    {
-        scan->ids = sRockFamilyIds;
-        scan->count = sRockFamilyCount;
-    }
-}
-
-static const struct WildFamilyInfo *ScanFamily(const struct FamilyScan *scan, u16 index)
-{
-    if (!scan->useList)
-        return &gWildFamilies[index];
-    return &gWildFamilies[scan->ids[index]];
-}
-
-static bool8 FamilyAllowedForArea(const struct WildFamilyInfo *family, enum WildPokemonArea area)
-{
-    if (area == WILD_AREA_HEADBUTT)
-        return family->headbutt;
-    if (area == WILD_AREA_ROCKS)
-        return family->rockSmash;
-    return TRUE;
-}
-
-static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
-{
-    // Niche flag first. Land, water, and fishing skip this and never pay for it
-    // beyond the area test. Headbutt and rock smash reject other families before
-    // the species and habitat checks.
-    if ((area == WILD_AREA_HEADBUTT || area == WILD_AREA_ROCKS) && !FamilyAllowedForArea(family, area))
-        return FALSE;
-
     // Gen cap applies to habitat and random; classic/expanded tables ignore this path.
     if (!IsSpeciesAllowedByGenCap(family->spawn))
         return FALSE;
@@ -402,20 +303,18 @@ static u32 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZ
     return tickets;
 }
 
-static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
+static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
-    struct FamilyScan scan;
-    u16 i;
+    u32 i;
     u32 total = 0;
 
-    BeginFamilyScan(area, &scan);
-    for (i = 0; i < scan.count; i++)
+    for (i = 0; i < gWildFamilyCount; i++)
     {
-        const struct WildFamilyInfo *family = ScanFamily(&scan, i);
+        const struct WildFamilyInfo *family = &gWildFamilies[i];
 
         if (family->tier != tier)
             continue;
-        if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area))
+        if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
         total += FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
@@ -424,21 +323,19 @@ static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 igno
     return total;
 }
 
-static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area, u32 total)
+static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, u32 total)
 {
-    struct FamilyScan scan;
-    u16 i;
+    u32 i;
     u32 roll = Random32() % total;
 
-    BeginFamilyScan(area, &scan);
-    for (i = 0; i < scan.count; i++)
+    for (i = 0; i < gWildFamilyCount; i++)
     {
-        const struct WildFamilyInfo *family = ScanFamily(&scan, i);
+        const struct WildFamilyInfo *family = &gWildFamilies[i];
         u32 tickets;
 
         if (family->tier != tier)
             continue;
-        if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area))
+        if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
         tickets = FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
@@ -487,46 +384,42 @@ static enum Species RollFormList(const struct WildFamilyForm *forms, enum Specie
     return enabledFallback;
 }
 
-static bool8 FamilyInMode(const struct WildFamilyInfo *family, const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
+static bool8 FamilyInMode(const struct WildFamilyInfo *family, const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
     if (family->tier < T_1 || family->tier > maxTier)
         return FALSE;
-    return FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area);
+    return FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate);
 }
 
 // Weights off: every family the mode allows is one ticket. Habitat still filters.
 // Random ignores habitat, so the ticket is the whole tier range.
-static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
+static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
-    struct FamilyScan scan;
-    u16 i;
+    u32 i;
     u16 total = 0;
     u16 roll;
 
-    BeginFamilyScan(area, &scan);
-    for (i = 0; i < scan.count; i++)
+    for (i = 0; i < gWildFamilyCount; i++)
     {
-        if (FamilyInMode(ScanFamily(&scan, i), pool, maxTier, ignoreHabitat, ignoreClimate, area))
+        if (FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate))
             total++;
     }
     if (total == 0)
         return NULL;
 
     roll = Random() % total;
-    for (i = 0; i < scan.count; i++)
+    for (i = 0; i < gWildFamilyCount; i++)
     {
-        const struct WildFamilyInfo *family = ScanFamily(&scan, i);
-
-        if (!FamilyInMode(family, pool, maxTier, ignoreHabitat, ignoreClimate, area))
+        if (!FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate))
             continue;
         if (roll == 0)
-            return family;
+            return &gWildFamilies[i];
         roll--;
     }
     return NULL;
 }
 
-static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area, struct WildZoneRoll *out)
+static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, struct WildZoneRoll *out)
 {
     u8 maxTier = WildEncounterMaxTier();
     u8 tier;
@@ -534,7 +427,7 @@ static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabita
 
     if (WildEncounterWeightsOff())
     {
-        const struct WildFamilyInfo *family = PickFlatFamily(pool, maxTier, ignoreHabitat, ignoreClimate, area);
+        const struct WildFamilyInfo *family = PickFlatFamily(pool, maxTier, ignoreHabitat, ignoreClimate);
 
         if (family == NULL)
             return WILD_ZONE_EMPTY;
@@ -552,10 +445,212 @@ static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabita
         u32 total;
 
         tried |= 1 << tier;
-        total = CountTierTickets(pool, tier, ignoreHabitat, ignoreClimate, area);
+        total = CountTierTickets(pool, tier, ignoreHabitat, ignoreClimate);
         if (total != 0)
         {
-            const struct WildFamilyInfo *family = PickTierFamily(pool, tier, ignoreHabitat, ignoreClimate, area, total);
+            const struct WildFamilyInfo *family = PickTierFamily(pool, tier, ignoreHabitat, ignoreClimate, total);
+
+            if (family != NULL)
+            {
+                out->family = family;
+                out->species = RollFormList(family->forms, family->spawn);
+                if (WildSpeciesCanAppear(out->species))
+                    return WILD_ZONE_ROLLED;
+            }
+        }
+
+        tier = NextWildTier(tier, tried, maxTier);
+    }
+
+    return WILD_ZONE_EMPTY;
+}
+
+#define NICHE_HEADBUTT_MAX 64
+#define NICHE_ROCK_MAX     32
+
+static EWRAM_DATA u16 sHeadbuttFamilyIds[NICHE_HEADBUTT_MAX] = {0};
+static EWRAM_DATA u16 sRockFamilyIds[NICHE_ROCK_MAX] = {0};
+static EWRAM_DATA u8 sHeadbuttFamilyCount = 0;
+static EWRAM_DATA u8 sRockFamilyCount = 0;
+static EWRAM_DATA bool8 sNicheFamilyListsReady = FALSE;
+static EWRAM_DATA bool8 sNicheFamilyListsOverflow = FALSE;
+
+// Built only when a headbutt or rock smash roll happens. Stock rolls never
+// read headbutt or rockSmash.
+static void EnsureNicheFamilyLists(void)
+{
+    u16 i;
+
+    if (sNicheFamilyListsReady)
+        return;
+
+    sHeadbuttFamilyCount = 0;
+    sRockFamilyCount = 0;
+    sNicheFamilyListsOverflow = FALSE;
+    for (i = 0; i < gWildFamilyCount; i++)
+    {
+        if (gWildFamilies[i].headbutt)
+        {
+            if (sHeadbuttFamilyCount >= NICHE_HEADBUTT_MAX)
+                sNicheFamilyListsOverflow = TRUE;
+            else
+                sHeadbuttFamilyIds[sHeadbuttFamilyCount++] = i;
+        }
+        if (gWildFamilies[i].rockSmash)
+        {
+            if (sRockFamilyCount >= NICHE_ROCK_MAX)
+                sNicheFamilyListsOverflow = TRUE;
+            else
+                sRockFamilyIds[sRockFamilyCount++] = i;
+        }
+    }
+    sNicheFamilyListsReady = TRUE;
+}
+
+static bool8 FamilyAllowedForNiche(const struct WildFamilyInfo *family, enum WildPokemonArea area)
+{
+    if (area == WILD_AREA_HEADBUTT)
+        return family->headbutt;
+    return family->rockSmash;
+}
+
+static bool8 NicheFamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
+{
+    if (!FamilyAllowedForNiche(family, area))
+        return FALSE;
+    return FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate);
+}
+
+static const struct WildFamilyInfo *NicheFamilyAt(enum WildPokemonArea area, u16 index, u16 *count)
+{
+    EnsureNicheFamilyLists();
+    if (sNicheFamilyListsOverflow)
+    {
+        *count = gWildFamilyCount;
+        return &gWildFamilies[index];
+    }
+    if (area == WILD_AREA_HEADBUTT)
+    {
+        *count = sHeadbuttFamilyCount;
+        return &gWildFamilies[sHeadbuttFamilyIds[index]];
+    }
+    *count = sRockFamilyCount;
+    return &gWildFamilies[sRockFamilyIds[index]];
+}
+
+static u32 CountNicheTierTickets(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
+{
+    u16 i;
+    u16 count = 0;
+    u32 total = 0;
+
+    NicheFamilyAt(area, 0, &count);
+    for (i = 0; i < count; i++)
+    {
+        const struct WildFamilyInfo *family = NicheFamilyAt(area, i, &count);
+
+        if (family->tier != tier)
+            continue;
+        if (!NicheFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area))
+            continue;
+
+        total += FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
+    }
+
+    return total;
+}
+
+static const struct WildFamilyInfo *PickNicheTierFamily(const struct WildZonePool *pool, u8 tier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area, u32 total)
+{
+    u16 i;
+    u16 count = 0;
+    u32 roll = Random32() % total;
+
+    NicheFamilyAt(area, 0, &count);
+    for (i = 0; i < count; i++)
+    {
+        const struct WildFamilyInfo *family = NicheFamilyAt(area, i, &count);
+        u32 tickets;
+
+        if (family->tier != tier)
+            continue;
+        if (!NicheFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area))
+            continue;
+
+        tickets = FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
+        if (roll < tickets)
+            return family;
+
+        roll -= tickets;
+    }
+
+    return NULL;
+}
+
+static const struct WildFamilyInfo *PickNicheFlatFamily(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
+{
+    u16 i;
+    u16 count = 0;
+    u16 total = 0;
+    u16 roll;
+
+    NicheFamilyAt(area, 0, &count);
+    for (i = 0; i < count; i++)
+    {
+        const struct WildFamilyInfo *family = NicheFamilyAt(area, i, &count);
+
+        if (family->tier >= T_1 && family->tier <= maxTier
+         && NicheFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area))
+            total++;
+    }
+    if (total == 0)
+        return NULL;
+
+    roll = Random() % total;
+    for (i = 0; i < count; i++)
+    {
+        const struct WildFamilyInfo *family = NicheFamilyAt(area, i, &count);
+
+        if (family->tier < T_1 || family->tier > maxTier)
+            continue;
+        if (!NicheFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area))
+            continue;
+        if (roll == 0)
+            return family;
+        roll--;
+    }
+    return NULL;
+}
+
+static u8 TryRollNicheWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area, struct WildZoneRoll *out)
+{
+    u8 maxTier = WildEncounterMaxTier();
+    u8 tier;
+    u8 tried = 0;
+
+    if (WildEncounterWeightsOff())
+    {
+        const struct WildFamilyInfo *family = PickNicheFlatFamily(pool, maxTier, ignoreHabitat, ignoreClimate, area);
+
+        if (family == NULL)
+            return WILD_ZONE_EMPTY;
+        out->family = family;
+        out->species = RollFormList(family->forms, family->spawn);
+        if (!WildSpeciesCanAppear(out->species))
+            return WILD_ZONE_EMPTY;
+        return WILD_ZONE_ROLLED;
+    }
+
+    tier = RollWildTier(maxTier);
+    while (tier != T_0)
+    {
+        u32 total;
+
+        tried |= 1 << tier;
+        total = CountNicheTierTickets(pool, tier, ignoreHabitat, ignoreClimate, area);
+        if (total != 0)
+        {
+            const struct WildFamilyInfo *family = PickNicheTierFamily(pool, tier, ignoreHabitat, ignoreClimate, area, total);
 
             if (family != NULL)
             {
@@ -576,16 +671,25 @@ u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZo
 {
     const struct WildZonePool *pool = GetZonePool(GetCurrentWildZone(), area);
     u8 result;
+    bool8 niche = (area == WILD_AREA_HEADBUTT || area == WILD_AREA_ROCKS);
 
     if (pool == NULL)
         return WILD_ZONE_NONE;
 
+    // Land, water, and fishing use the stock family walk. Headbutt and rock
+    // smash are the only rolls that read those family flags.
+    if (niche)
+        result = TryRollNicheWildZoneMon(pool, ignoreHabitat, FALSE, area, out);
+    else
+        result = TryRollWildZoneMon(pool, ignoreHabitat, FALSE, out);
+
     // Habitat modes: exclude → biome → climate → tiers; if empty, drop hot/cold exclusions and climate weights once.
-    result = TryRollWildZoneMon(pool, ignoreHabitat, FALSE, area, out);
     if (result != WILD_ZONE_EMPTY || ignoreHabitat)
         return result;
 
-    return TryRollWildZoneMon(pool, FALSE, TRUE, area, out);
+    if (niche)
+        return TryRollNicheWildZoneMon(pool, FALSE, TRUE, area, out);
+    return TryRollWildZoneMon(pool, FALSE, TRUE, out);
 }
 
 // - OOOO9 - Expanded runtime form roll
