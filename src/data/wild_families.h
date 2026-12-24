@@ -2,7 +2,7 @@
 // Wild family sheet (Exclude / Biome / Climate).
 //
 // spawn     Family namesake / default wild form.
-// exclude   X_LAND and/or X_AIR, or X_UNDERWATER (channel veto vs zone.exclude).
+// exclude   X_LAND and/or X_OUTDOOR, or X_UNDERWATER (channel veto vs zone.exclude).
 // biome     B_* positive tags; need ≥1 shared with the zone (ideally ≤3; prefer not B_GRASS).
 // climate   C_WET xor C_DRY; C_SUNNY and/or C_DARK; C_HOT xor C_COLD xor neither (mild).
 // tier      T_1..T_7 rarity / legend bands.
@@ -55,7 +55,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_PIDGEY,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST | B_SAFARI | B_URBAN,
         .climate = C_DRY | C_SUNNY,
         .tier = T_1,
@@ -79,7 +79,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS
     },
     { .spawn = SPECIES_SPEAROW,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_SAFARI | B_ROCKY,
         .climate = C_DRY | C_SUNNY,
         .tier = T_1,
@@ -432,7 +432,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_MAGNEMITE,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_CAVE | B_ROCKY | B_URBAN,
         .climate = C_DRY | C_DARK,
         .tier = T_4,
@@ -440,7 +440,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_FARFETCHD,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST | B_URBAN,
         .climate = C_WET | C_SUNNY,
         .tier = T_1,
@@ -837,7 +837,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_AERODACTYL,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_CAVE | B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_4,
@@ -861,7 +861,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS
     },
     { .spawn = SPECIES_ARTICUNO_GALAR,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_SUNNY | C_COLD,
         .tier = T_5,
@@ -869,7 +869,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS
     },
     { .spawn = SPECIES_ZAPDOS,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY | B_URBAN,
         .climate = C_DRY | C_SUNNY,
         .tier = T_5,
@@ -885,7 +885,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS
     },
     { .spawn = SPECIES_MOLTRES,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_CAVE | B_ROCKY,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_5,
@@ -893,7 +893,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS
     },
     { .spawn = SPECIES_MOLTRES_GALAR,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_DARK | C_COLD,
         .tier = T_5,
@@ -901,7 +901,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS
     },
     { .spawn = SPECIES_DRATINI,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_CAVE | B_WATER,
         .climate = C_WET | C_DARK,
         .tier = T_4,
@@ -917,7 +917,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_MEW,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_FOREST | B_ROCKY,
         .climate = C_DRY | C_SUNNY,
         .tier = T_7,
@@ -968,7 +968,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_HOOTHOOT,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_DARK,
         .tier = T_1,
@@ -1040,7 +1040,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_HOPPIP,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_SAFARI,
         .climate = C_DRY | C_SUNNY,
         .tier = T_1,
@@ -1064,7 +1064,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_YANMA,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_WET | C_SUNNY,
         .tier = T_4,
@@ -1088,7 +1088,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS
     },
     { .spawn = SPECIES_MURKROW,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST | B_URBAN,
         .climate = C_DRY | C_DARK,
         .tier = T_3,
@@ -1177,7 +1177,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         )
     },
     { .spawn = SPECIES_GLIGAR,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_CAVE | B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_4,
@@ -1311,7 +1311,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_SKARMORY,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_SAFARI | B_ROCKY,
         .climate = C_DRY | C_SUNNY,
         .tier = T_3,
@@ -1391,7 +1391,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_LUGIA,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_WATER,
         .climate = C_WET | C_DARK,
         .tier = T_6,
@@ -1399,7 +1399,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_HO_OH,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_6,
@@ -1510,7 +1510,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_TAILLOW,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_SUNNY,
         .tier = T_1,
@@ -1518,7 +1518,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_WINGULL,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_WATER,
         .climate = C_WET | C_SUNNY,
         .tier = T_1,
@@ -1544,7 +1544,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_SURSKIT,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_WATER,
         .climate = C_WET | C_SUNNY,
         .tier = T_2,
@@ -1752,7 +1752,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_SWABLU,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_SUNNY,
         .tier = T_2,
@@ -1840,7 +1840,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_CASTFORM,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_URBAN,
         .climate = C_WET | C_SUNNY | C_COLD,
         .tier = T_1,
@@ -1877,7 +1877,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_TROPIUS,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_2,
@@ -1885,7 +1885,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_CHIMECHO,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_ROCKY | B_URBAN,
         .climate = C_WET | C_SUNNY,
         .tier = T_1,
@@ -2001,7 +2001,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_LATIAS,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_WATER,
         .climate = C_WET | C_SUNNY,
         .tier = T_5,
@@ -2009,7 +2009,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_LATIOS,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_WATER,
         .climate = C_WET | C_SUNNY,
         .tier = T_5,
@@ -2033,7 +2033,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_RAYQUAZA,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_SUNNY,
         .tier = T_6,
@@ -2049,7 +2049,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_DEOXYS,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_7,
@@ -2091,7 +2091,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_STARLY,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST | B_SAFARI,
         .climate = C_DRY | C_SUNNY,
         .tier = T_2,
@@ -2170,7 +2170,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_COMBEE,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_SUNNY,
         .tier = T_1,
@@ -2226,7 +2226,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_DRIFLOON,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_URBAN,
         .climate = C_DRY | C_DARK,
         .tier = T_3,
@@ -2266,7 +2266,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_CHATOT,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_1,
@@ -2346,7 +2346,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_ROTOM,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_URBAN,
         .climate = C_DRY | C_DARK | C_HOT,
         .tier = T_4,
@@ -2434,7 +2434,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_CRESSELIA,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_FOREST | B_WATER,
         .climate = C_WET | C_DARK,
         .tier = T_6,
@@ -2477,7 +2477,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_ARCEUS,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_7,
@@ -2603,7 +2603,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_PIDOVE,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST | B_URBAN,
         .climate = C_DRY | C_SUNNY,
         .tier = T_2,
@@ -2627,7 +2627,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_WOOBAT,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_CAVE,
         .climate = C_DRY | C_DARK,
         .tier = T_1,
@@ -2792,7 +2792,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_SIGILYPH,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_4,
@@ -2824,7 +2824,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_ARCHEN,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_FOREST | B_ROCKY,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_4,
@@ -2880,7 +2880,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_DUCKLETT,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_WATER,
         .climate = C_WET | C_SUNNY,
         .tier = T_2,
@@ -2918,7 +2918,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_EMOLGA,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_SUNNY,
         .tier = T_2,
@@ -3094,7 +3094,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_RUFFLET,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_SAFARI | B_ROCKY,
         .climate = C_DRY | C_SUNNY | C_COLD,
         .tier = T_2,
@@ -3108,7 +3108,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_VULLABY,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_2,
@@ -3140,7 +3140,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_LARVESTA,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_CAVE,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_3,
@@ -3172,7 +3172,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_TORNADUS,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_WET | C_SUNNY,
         .tier = T_5,
@@ -3183,7 +3183,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_THUNDURUS,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_WET | C_SUNNY,
         .tier = T_5,
@@ -3194,7 +3194,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_RESHIRAM,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_6,
@@ -3202,7 +3202,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_ZEKROM,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY | B_URBAN,
         .climate = C_DRY | C_DARK,
         .tier = T_6,
@@ -3210,7 +3210,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_LANDORUS,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_SAFARI,
         .climate = C_DRY | C_SUNNY,
         .tier = T_5,
@@ -3313,7 +3313,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_FLETCHLING,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST | B_URBAN,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_3,
@@ -3576,7 +3576,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_HAWLUCHA,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST | B_ROCKY,
         .climate = C_DRY | C_SUNNY,
         .tier = T_4,
@@ -3670,7 +3670,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_NOIBAT,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_CAVE,
         .climate = C_DRY | C_DARK,
         .tier = T_3,
@@ -3689,7 +3689,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_YVELTAL,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_6,
@@ -3719,7 +3719,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_HOOPA,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_URBAN,
         .climate = C_DRY | C_DARK,
         .tier = T_7,
@@ -3743,7 +3743,7 @@ const struct WildFamilyInfo gWildFamilies[] =
 
     // Generation 7
     { .spawn = SPECIES_ROWLET,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_DARK,
         .tier = T_4,
@@ -3773,7 +3773,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_PIKIPEK,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_2,
@@ -3805,7 +3805,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_ORICORIO,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_URBAN,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_4,
@@ -3818,7 +3818,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_CUTIEFLY,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_SUNNY,
         .tier = T_2,
@@ -4003,7 +4003,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     }, // every form
     { .spawn = SPECIES_MINIOR,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_4,
@@ -4069,7 +4069,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_DRAMPA,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_FOREST | B_ROCKY,
         .climate = C_DRY | C_SUNNY | C_COLD,
         .tier = T_3,
@@ -4125,7 +4125,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_COSMOG,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_6,
@@ -4175,7 +4175,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_CELESTEELA,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_FOREST | B_ROCKY,
         .climate = C_DRY | C_SUNNY,
         .tier = T_5,
@@ -4199,7 +4199,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_NECROZMA,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_CAVE | B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_6,
@@ -4308,7 +4308,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_ROOKIDEE,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST | B_URBAN,
         .climate = C_DRY | C_SUNNY,
         .tier = T_3,
@@ -4410,7 +4410,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_CRAMORANT,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY | B_WATER,
         .climate = C_WET | C_SUNNY,
         .tier = T_4,
@@ -4649,7 +4649,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_ETERNATUS,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_CAVE | B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_6,
@@ -4733,7 +4733,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         ),
     },
     { .spawn = SPECIES_ENAMORUS,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST,
         .climate = C_DRY | C_SUNNY,
         .tier = T_5,
@@ -4849,7 +4849,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_SQUAWKABILLY,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST | B_URBAN,
         .climate = C_DRY | C_SUNNY,
         .tier = T_2,
@@ -4896,7 +4896,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_WATTREL,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_ROCKY | B_WATER,
         .climate = C_WET | C_SUNNY,
         .tier = T_3,
@@ -4984,7 +4984,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_BOMBIRDIER,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_ROCKY,
         .climate = C_DRY | C_SUNNY,
         .tier = T_3,
@@ -5046,7 +5046,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_FLAMIGO,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_WATER,
         .climate = C_WET | C_SUNNY,
         .tier = T_4,
@@ -5162,7 +5162,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_IRON_JUGULIS,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_CAVE | B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_5,
@@ -5170,7 +5170,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_IRON_MOTH,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_GRASS,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_5,
@@ -5240,7 +5240,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_ROARING_MOON,
-        .exclude = X_AIR,
+        .exclude = X_OUTDOOR,
         .biome = B_CAVE | B_ROCKY,
         .climate = C_DRY | C_DARK,
         .tier = T_5,
@@ -5264,7 +5264,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_MIRAIDON,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_ROCKY | B_URBAN,
         .climate = C_DRY | C_SUNNY,
         .tier = T_6,
@@ -5322,7 +5322,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_FEZANDIPITI,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_FOREST | B_URBAN,
         .climate = C_DRY | C_SUNNY,
         .tier = T_5,
@@ -5355,7 +5355,7 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_RAGING_BOLT,
-        .exclude = X_LAND | X_AIR,
+        .exclude = X_LAND | X_OUTDOOR,
         .biome = B_SAFARI | B_ROCKY,
         .climate = C_DRY | C_SUNNY,
         .tier = T_5,
