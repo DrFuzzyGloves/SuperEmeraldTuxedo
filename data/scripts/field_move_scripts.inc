@@ -96,7 +96,8 @@ EventScript_EndSmash::
 
 EventScript_RockSmashWildEncounter::
 	special RockSmashWildEncounter
-	goto_if_eq VAR_RESULT, FALSE, EventScript_EndSmash
+	goto_if_eq VAR_RESULT, FIELD_WILD_NONE, EventScript_EndSmash
+	goto_if_eq VAR_RESULT, FIELD_WILD_OVERWORLD, EventScript_EndSmash
 	waitstate
 	releaseall
 	end

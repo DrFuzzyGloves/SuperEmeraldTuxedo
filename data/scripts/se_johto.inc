@@ -1369,8 +1369,9 @@ SE_Text_KurtLevel:
 	.string "LEVEL BALL$"
 
 @ ---------------------------------------------------------------------------
-@ Headbutt trees (Johto): a POKéMON that knows HEADBUTT shakes the tree; wild
-@ POKéMON come from the map's rock smash table, as in Heart & Soul.
+@ Headbutt trees (Johto): a POKéMON that knows HEADBUTT shakes the tree.
+@ Habitat mode rolls the map's headbutt pool. Classic tables still use the
+@ rock-smash slot, which is where Heart & Soul stored headbutt encounters.
 SE_EventScript_Headbutt::
 	lockall
 	special SE_CheckPartyHeadbutt
@@ -1382,8 +1383,9 @@ SE_EventScript_Headbutt::
 	closemessage
 	playse SE_M_HEADBUTT
 	waitse
-	special RockSmashWildEncounter
-	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_HeadbuttNothing
+	special HeadbuttWildEncounter
+	goto_if_eq VAR_RESULT, FIELD_WILD_NONE, SE_EventScript_HeadbuttNothing
+	goto_if_eq VAR_RESULT, FIELD_WILD_OVERWORLD, SE_EventScript_HeadbuttEnd
 	waitstate
 	releaseall
 	end

@@ -47,6 +47,8 @@ static const struct WildZonePool *GetZonePool(const struct WildZoneInfo *zone, e
         return zone->fishing;
     case WILD_AREA_ROCKS:
         return zone->rock;
+    case WILD_AREA_HEADBUTT:
+        return zone->headbutt;
     default:
         return NULL;
     }

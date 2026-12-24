@@ -125,5 +125,10 @@ enum RockSmashResult {
     ROCK_SMASH_ITEM = 2,
 };
 
+// Result of a scripted rock-smash or headbutt encounter.
+#define FIELD_WILD_NONE       0
+#define FIELD_WILD_BATTLE     1
+#define FIELD_WILD_OVERWORLD  2
+
 
 #endif // GUARD_CONSTANTS_FIELD_SPECIALS_H

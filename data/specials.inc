@@ -768,3 +768,4 @@ gSpecials::
 	def_special Special_LegendHunt_Begin
 	def_special Special_LegendHunt_RegisterIan
 	def_special SE_TrySetProfessorRespawn
+	def_special HeadbuttWildEncounter

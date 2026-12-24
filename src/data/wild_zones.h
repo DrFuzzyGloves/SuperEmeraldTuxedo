@@ -4,8 +4,9 @@
 //
 // One block is one map. Hoenn, then FireRed, Johto, and Sinnoh. LeafGreen shares Kanto maps.
 //
-// exclude       X_* channel vetoes (required). Land/rock: X_UNDERWATER;
+// exclude       X_* channel vetoes (required). Land/rock/headbutt: X_UNDERWATER;
 //               water: X_LAND; fishing: X_LAND|X_OUTDOOR; caves/interiors: +X_OUTDOOR.
+//               Headbutt is an outdoor tree pool. Rock smash stays on rock.
 // biome         Prefer one B_* (Cave/Forest/Safari/Rocky/Water/Urban/Grass).
 // climate       C_WET xor C_DRY; C_SUNNY xor C_DARK; C_HOT or C_COLD or neither.
 //               Matching climate tags weigh 8x. Hot excludes cold, cold excludes hot.
@@ -2302,9 +2303,9 @@ const struct WildZoneInfo gWildZones[] =
 },
 // Johto
 { .map = MAP_AZALEA_TOWN_HNS, // MAP_AZALEA_TOWN_HNS
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -2370,9 +2371,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -2506,9 +2507,9 @@ const struct WildZoneInfo gWildZones[] =
 ),
 },
 { .map = MAP_GOLDENROD_CITY_HNS, // MAP_GOLDENROD_CITY_HNS
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -2572,9 +2573,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -2592,17 +2593,25 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST,
+.climate = C_WET | C_SUNNY,
+.encounterRate = 60,
+),
+},
+{ .map = MAP_LAKE_OF_RAGE_LOW_TIDE_HNS, // MAP_LAKE_OF_RAGE_LOW_TIDE_HNS
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST,
 .climate = C_WET | C_SUNNY,
 .encounterRate = 60,
 ),
 },
 { .map = MAP_MAHOGANYTOWN_HNS, // MAP_MAHOGANYTOWN_HNS
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -2794,9 +2803,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_DARK,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_ROCKY,
 .climate = C_DRY | C_DARK,
 .encounterRate = 60,
 ),
@@ -2820,9 +2829,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_DARK,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_ROCKY,
 .climate = C_DRY | C_DARK,
 .encounterRate = 60,
 ),
@@ -2870,9 +2879,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -2896,9 +2905,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -2950,9 +2959,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3002,9 +3011,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_ROCKY,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3028,11 +3037,11 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_ROCKY,
 .climate = C_DRY | C_SUNNY,
-.encounterRate = 20,
+.encounterRate = 60,
 ),
 },
 { .map = MAP_ROUTE29_HNS, // MAP_ROUTE29_HNS
@@ -3042,9 +3051,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 20,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3068,9 +3077,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3094,9 +3103,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3126,6 +3135,12 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
+.climate = C_DRY | C_SUNNY,
+.encounterRate = 60,
+),
 },
 { .map = MAP_ROUTE33_HNS, // MAP_ROUTE33_HNS
 .land = ZONE(
@@ -3134,9 +3149,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 20,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3160,9 +3175,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3186,9 +3201,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3200,9 +3215,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 20,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3228,9 +3243,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 20,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3242,9 +3257,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 20,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3261,6 +3276,18 @@ const struct WildZoneInfo gWildZones[] =
 .biome = B_WATER,
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
+),
+.rock = ZONE(
+.exclude = X_OUTDOOR | X_UNDERWATER,
+.biome = B_ROCKY,
+.climate = C_DRY | C_SUNNY,
+.encounterRate = 20,
+),
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST,
+.climate = C_DRY | C_SUNNY,
+.encounterRate = 60,
 ),
 },
 { .map = MAP_ROUTE41_HNS, // MAP_ROUTE41_HNS
@@ -3296,9 +3323,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3322,9 +3349,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3348,9 +3375,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3374,9 +3401,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_ROCKY,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3414,9 +3441,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_ROCKY,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3428,9 +3455,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 20,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3462,17 +3489,17 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_DARK,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN | B_SAFARI,
 .climate = C_DRY | C_DARK,
 .encounterRate = 60,
 ),
 },
 { .map = MAP_SAFARI_ZONE_GATE_HNS, // MAP_SAFARI_ZONE_GATE_HNS
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),
@@ -3483,6 +3510,12 @@ const struct WildZoneInfo gWildZones[] =
 .biome = B_SAFARI,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 20,
+),
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_SAFARI,
+.climate = C_DRY | C_SUNNY,
+.encounterRate = 60,
 ),
 },
 { .map = MAP_SAFARI_ZONE_LOW_MID_HNS, // MAP_SAFARI_ZONE_LOW_MID_HNS
@@ -3524,6 +3557,12 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_SAFARI,
+.climate = C_DRY | C_SUNNY,
+.encounterRate = 60,
+),
 },
 { .map = MAP_SAFARI_ZONE_TOP_LEFT_HNS, // MAP_SAFARI_ZONE_TOP_LEFT_HNS
 .land = ZONE(
@@ -3531,6 +3570,12 @@ const struct WildZoneInfo gWildZones[] =
 .biome = B_SAFARI,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 20,
+),
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_SAFARI,
+.climate = C_DRY | C_SUNNY,
+.encounterRate = 60,
 ),
 },
 { .map = MAP_SAFARI_ZONE_TOP_MID_HNS, // MAP_SAFARI_ZONE_TOP_MID_HNS
@@ -3552,6 +3597,12 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_SAFARI,
+.climate = C_DRY | C_SUNNY,
+.encounterRate = 60,
+),
 },
 { .map = MAP_SAFARI_ZONE_TOP_RIGHT_HNS, // MAP_SAFARI_ZONE_TOP_RIGHT_HNS
 .land = ZONE(
@@ -3571,6 +3622,12 @@ const struct WildZoneInfo gWildZones[] =
 .biome = B_WATER,
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
+),
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_SAFARI,
+.climate = C_DRY | C_SUNNY,
+.encounterRate = 60,
 ),
 },
 { .map = MAP_SLOWPOKE_WELL_B1F_HNS, // MAP_SLOWPOKE_WELL_B1F_HNS
@@ -3814,9 +3871,9 @@ const struct WildZoneInfo gWildZones[] =
 .climate = C_WET | C_SUNNY,
 .encounterRate = 30,
 ),
-.rock = ZONE(
-.exclude = X_OUTDOOR | X_UNDERWATER,
-.biome = B_ROCKY,
+.headbutt = ZONE(
+.exclude = X_UNDERWATER,
+.biome = B_FOREST | B_URBAN,
 .climate = C_DRY | C_SUNNY,
 .encounterRate = 60,
 ),

@@ -503,6 +503,7 @@ enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area
         wildMonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
         break;
     case WILD_AREA_ROCKS:
+    case WILD_AREA_HEADBUTT:
         wildMonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo;
         break;
     case WILD_AREA_FISHING:
@@ -580,11 +581,11 @@ static bool8 TryGenerateFieldWildMon(const struct WildPokemonInfo *wildMonInfo, 
         }
 
         if (wildMonInfo != NULL)
-            return TryGenerateWildMon(wildMonInfo, area, flags);
+            return TryGenerateWildMon(wildMonInfo, area == WILD_AREA_HEADBUTT ? WILD_AREA_ROCKS : area, flags);
         return FALSE;
     }
 
-    return TryGenerateWildMon(wildMonInfo, area, flags);
+    return TryGenerateWildMon(wildMonInfo, area == WILD_AREA_HEADBUTT ? WILD_AREA_ROCKS : area, flags);
 }
 
 #ifdef BUGFIX
@@ -915,11 +916,20 @@ void rockSmashRNG(struct ScriptContext *ctx)
     enum TimeOfDay timeOfDay;
     enum RockSmashResult rockSmashResult;
     u32 encounterChance = 0;
+    u8 zoneRate;
 
-    if (headerId != HEADER_NONE)
+    if (WildEncounterUsesZones() && TryGetZoneEncounterRate(WILD_AREA_ROCKS, &zoneRate))
     {
+        encounterChance = WildEncounterOdds(zoneRate, TRUE);
+    }
+    else if (headerId != HEADER_NONE)
+    {
+        const struct WildPokemonInfo *rockSmashMonsInfo;
+
         timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_ROCKS);
-        encounterChance = WildEncounterOdds(gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo->encounterRate, TRUE);
+        rockSmashMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo;
+        if (rockSmashMonsInfo != NULL)
+            encounterChance = WildEncounterOdds(rockSmashMonsInfo->encounterRate, TRUE);
     }
 
     if (OW_ROCK_SMASH_ITEMS >= GEN_6)
@@ -959,25 +969,76 @@ void rockSmashRNG(struct ScriptContext *ctx)
 
     gSpecialVar_Result = rockSmashResult;
 }
-void RockSmashWildEncounter(void)
+static const struct WildPokemonInfo *GetCurrentRockSmashInfo(void)
 {
     u32 headerId = GetCurrentMapWildMonHeaderId();
     enum TimeOfDay timeOfDay;
 
-    if (headerId != HEADER_NONE)
-    {
-        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_ROCKS);
+    if (headerId == HEADER_NONE)
+        return NULL;
 
-        const struct WildPokemonInfo *wildPokemonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo;
+    timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_ROCKS);
+    return gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo;
+}
 
-        gSpecialVar_Result = TryGenerateFieldWildMon(wildPokemonInfo, WILD_AREA_ROCKS, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE);
-        if (gSpecialVar_Result)
-            StartGeneratedWildBattle(wildPokemonInfo, WILD_AREA_ROCKS, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE);
-    }
-    else
+// Scripted rock smash and headbutt. VAR_RESULT tells the script whether to
+// wait for a battle, leave a spawned overworld wild, or treat the shake as empty.
+static void StartScriptedFieldEncounter(const struct WildPokemonInfo *wildPokemonInfo, enum WildPokemonArea area)
+{
+    if (!TryGenerateFieldWildMon(wildPokemonInfo, area, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE))
     {
-        gSpecialVar_Result = FALSE;
+        gSpecialVar_Result = FIELD_WILD_NONE;
+        return;
     }
+
+    if (OverworldWild_IsEnabled())
+    {
+        OverworldWild_NotifyEncounterOccurred();
+        if (OverworldWild_CanSpawnNow() && OverworldWild_TrySpawnFromPending(FALSE))
+        {
+            // The script is still locking the field, so the sprite is committed
+            // after the script releases. Do not waitstate: no battle started.
+            gSpecialVar_Result = FIELD_WILD_OVERWORLD;
+            return;
+        }
+
+        BattleSetup_StartWildBattle();
+        gSpecialVar_Result = FIELD_WILD_BATTLE;
+        return;
+    }
+
+    StartGeneratedWildBattle(wildPokemonInfo, area == WILD_AREA_HEADBUTT ? WILD_AREA_ROCKS : area, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE);
+    gSpecialVar_Result = FIELD_WILD_BATTLE;
+}
+
+void RockSmashWildEncounter(void)
+{
+    const struct WildPokemonInfo *wildPokemonInfo = GetCurrentRockSmashInfo();
+    u8 zoneRate;
+
+    if (wildPokemonInfo == NULL && !(WildEncounterUsesZones() && TryGetZoneEncounterRate(WILD_AREA_ROCKS, &zoneRate)))
+    {
+        gSpecialVar_Result = FIELD_WILD_NONE;
+        return;
+    }
+
+    StartScriptedFieldEncounter(wildPokemonInfo, WILD_AREA_ROCKS);
+}
+
+void HeadbuttWildEncounter(void)
+{
+    const struct WildPokemonInfo *wildPokemonInfo = GetCurrentRockSmashInfo();
+    u8 zoneRate;
+
+    // Stock headbutt tables are stored in the rock-smash slot. Habitat mode
+    // rolls the separate headbutt pool and only falls back to that table.
+    if (wildPokemonInfo == NULL && !(WildEncounterUsesZones() && TryGetZoneEncounterRate(WILD_AREA_HEADBUTT, &zoneRate)))
+    {
+        gSpecialVar_Result = FIELD_WILD_NONE;
+        return;
+    }
+
+    StartScriptedFieldEncounter(wildPokemonInfo, WILD_AREA_HEADBUTT);
 }
 
 bool8 SweetScentWildEncounter(void)

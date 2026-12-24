@@ -10,6 +10,8 @@
 //               At night a sunny zone is matched as dark.
 // A missing pointer means this map does not have that kind of battle.
 // Type masks are not part of a zone. A roll uses exclude, biome, and climate.
+// Rock smash uses rock. Headbutt uses headbutt. Stock Johto headbutt tables
+// live in the rock-smash slot, but the habitat pools are separate.
 struct WildZonePool
 {
     u8 exclude;
@@ -25,6 +27,7 @@ struct WildZoneInfo
     const struct WildZonePool *water;
     const struct WildZonePool *fishing;
     const struct WildZonePool *rock;
+    const struct WildZonePool *headbutt;
 };
 
 #define ZONE(...) &(const struct WildZonePool){ __VA_ARGS__ }

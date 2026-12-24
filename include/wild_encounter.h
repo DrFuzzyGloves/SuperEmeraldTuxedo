@@ -12,7 +12,8 @@ enum WildPokemonArea {
     WILD_AREA_WATER,
     WILD_AREA_ROCKS,
     WILD_AREA_FISHING,
-    WILD_AREA_HIDDEN
+    WILD_AREA_HIDDEN,
+    WILD_AREA_HEADBUTT
 };
 
 struct WildPokemon
@@ -74,6 +75,8 @@ bool8 TryGetZoneEncounterRate(enum WildPokemonArea area, u8 *encounterRate);
 u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area);
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior);
 bool8 SweetScentWildEncounter(void);
+void RockSmashWildEncounter(void);
+void HeadbuttWildEncounter(void);
 bool8 DoesCurrentMapHaveFishingMons(void);
 void PrepareFishingWildEncounter(u8 rod);
 void FishingWildEncounter(u8 rod);
