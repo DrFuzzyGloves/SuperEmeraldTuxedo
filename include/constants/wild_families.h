@@ -3,11 +3,11 @@
 
 // Three-layer wild tags. Join flags within a layer with |.
 //
-// Exclude (channel veto): land and/or outdoor, or underwater. Zones exclude the
+// Exclude (channel veto): land and/or open air, or underwater. Zones exclude the
 // opposite channel. Never a positive match bit.
 #define X_NONE          0
 #define X_LAND          (1 << 0)
-#define X_OUTDOOR       (1 << 1)
+#define X_OPENAIR       (1 << 1)
 #define X_UNDERWATER    (1 << 2)
 
 // Biome (positive match): family must share at least one with the zone.
