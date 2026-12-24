@@ -178,6 +178,10 @@ static bool8 FamilyLegendCaught(const struct WildFamilyInfo *family)
 }
 
 // Night uses the same clock that dims the scenery. A sunny map reads as dark until morning.
+// GetTimeOfDay reads the RTC, so a roll resolves this once and reuses it for every family.
+static EWRAM_DATA u8 sRollZoneClimate = 0;
+static EWRAM_DATA bool8 sRollZoneClimateReady = FALSE;
+
 static u8 EffectiveZoneClimate(u8 zoneClim)
 {
     if ((zoneClim & C_SUNNY) && GetTimeOfDay() == TIME_NIGHT)
@@ -187,6 +191,19 @@ static u8 EffectiveZoneClimate(u8 zoneClim)
     }
 
     return zoneClim;
+}
+
+static void BeginZoneClimateRoll(const struct WildZonePool *pool)
+{
+    sRollZoneClimate = EffectiveZoneClimate(pool->climate);
+    sRollZoneClimateReady = TRUE;
+}
+
+static u8 CurrentRollZoneClimate(const struct WildZonePool *pool)
+{
+    if (!sRollZoneClimateReady)
+        return EffectiveZoneClimate(pool->climate);
+    return sRollZoneClimate;
 }
 
 // Biome bans run before climate weights.
@@ -204,7 +221,7 @@ static bool8 FamilyBlockedByBiomeClimate(const struct WildFamilyInfo *family, co
 // Wet, dry, sunny, dark, and mild zones do not exclude the opposite tag.
 static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
 {
-    u8 zoneClim = EffectiveZoneClimate(pool->climate);
+    u8 zoneClim = CurrentRollZoneClimate(pool);
     u8 famClim = family->climate;
 
     if ((zoneClim & C_HOT) && (famClim & C_COLD))
@@ -217,7 +234,7 @@ static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family, const s
 // Each matching climate tag multiplies tickets by 8. A miss stays at 1x for that tag.
 static u32 ClimateTicketMult(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
 {
-    u8 zoneClim = EffectiveZoneClimate(pool->climate);
+    u8 zoneClim = CurrentRollZoneClimate(pool);
     u8 famClim = family->climate;
     u32 mult = 1;
 
@@ -425,6 +442,8 @@ static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabita
     u8 tier;
     u8 tried = 0;
 
+    BeginZoneClimateRoll(pool);
+
     if (WildEncounterWeightsOff())
     {
         const struct WildFamilyInfo *family = PickFlatFamily(pool, maxTier, ignoreHabitat, ignoreClimate);
@@ -627,6 +646,8 @@ static u8 TryRollNicheWildZoneMon(const struct WildZonePool *pool, bool8 ignoreH
     u8 maxTier = WildEncounterMaxTier();
     u8 tier;
     u8 tried = 0;
+
+    BeginZoneClimateRoll(pool);
 
     if (WildEncounterWeightsOff())
     {
