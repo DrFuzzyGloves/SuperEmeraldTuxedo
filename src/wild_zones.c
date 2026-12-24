@@ -178,13 +178,14 @@ static bool8 FamilyLegendCaught(const struct WildFamilyInfo *family)
 }
 
 // Night uses the same clock that dims the scenery. A sunny map reads as dark until morning.
-// GetTimeOfDay reads the RTC, so a roll resolves this once and reuses it for every family.
+// GetTimeOfDay reads the RTC, so a roll resolves the clock once and reuses it for every family.
 static EWRAM_DATA u8 sRollZoneClimate = 0;
+static EWRAM_DATA u8 sRollTimeOfDay = 0;
 static EWRAM_DATA bool8 sRollZoneClimateReady = FALSE;
 
-static u8 EffectiveZoneClimate(u8 zoneClim)
+static u8 EffectiveZoneClimateForTime(u8 zoneClim, u8 timeOfDay)
 {
-    if ((zoneClim & C_SUNNY) && GetTimeOfDay() == TIME_NIGHT)
+    if ((zoneClim & C_SUNNY) && timeOfDay == TIME_NIGHT)
     {
         zoneClim &= ~C_SUNNY;
         zoneClim |= C_DARK;
@@ -193,9 +194,15 @@ static u8 EffectiveZoneClimate(u8 zoneClim)
     return zoneClim;
 }
 
+static u8 EffectiveZoneClimate(u8 zoneClim)
+{
+    return EffectiveZoneClimateForTime(zoneClim, GetTimeOfDay());
+}
+
 static void BeginZoneClimateRoll(const struct WildZonePool *pool)
 {
-    sRollZoneClimate = EffectiveZoneClimate(pool->climate);
+    sRollTimeOfDay = GetTimeOfDay();
+    sRollZoneClimate = EffectiveZoneClimateForTime(pool->climate, sRollTimeOfDay);
     sRollZoneClimateReady = TRUE;
 }
 
@@ -204,6 +211,13 @@ static u8 CurrentRollZoneClimate(const struct WildZonePool *pool)
     if (!sRollZoneClimateReady)
         return EffectiveZoneClimate(pool->climate);
     return sRollZoneClimate;
+}
+
+static u8 CurrentRollTimeOfDay(void)
+{
+    if (!sRollZoneClimateReady)
+        return GetTimeOfDay();
+    return sRollTimeOfDay;
 }
 
 // Biome bans run before climate weights.
@@ -231,11 +245,14 @@ static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family, const s
     return FALSE;
 }
 
-// Each matching climate tag multiplies tickets by 8. A miss stays at 1x for that tag.
+// Wet, dry, hot, cold, and mild matches multiply tickets by 8. A miss stays at 1x for that tag.
+// A sunny zone keeps that 8x for sunny families by day, drops it to 2x in the evening,
+// and gives sunny and dark families the same weight in the morning. Night treats the zone as dark.
 static u32 ClimateTicketMult(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
 {
     u8 zoneClim = CurrentRollZoneClimate(pool);
     u8 famClim = family->climate;
+    u8 timeOfDay = CurrentRollTimeOfDay();
     u32 mult = 1;
 
     if ((zoneClim & C_WET) && (famClim & C_WET))
@@ -243,10 +260,22 @@ static u32 ClimateTicketMult(const struct WildFamilyInfo *family, const struct W
     else if ((zoneClim & C_DRY) && (famClim & C_DRY))
         mult *= 8;
 
-    if ((zoneClim & C_SUNNY) && (famClim & C_SUNNY))
-        mult *= 8;
+    if (zoneClim & C_SUNNY)
+    {
+        if (timeOfDay == TIME_EVENING)
+        {
+            if (famClim & C_SUNNY)
+                mult *= 2;
+        }
+        else if (timeOfDay != TIME_MORNING && (famClim & C_SUNNY))
+        {
+            mult *= 8;
+        }
+    }
     else if ((zoneClim & C_DARK) && (famClim & C_DARK))
+    {
         mult *= 8;
+    }
 
     if (zoneClim & C_HOT)
     {

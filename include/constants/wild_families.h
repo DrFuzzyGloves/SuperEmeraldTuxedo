@@ -23,7 +23,9 @@
 
 // Climate (after biome):
 // Cave zones never include a sunny-tagged family. Water zones never include a dry-tagged family.
-// A matching wet, dry, sunny, dark, hot, cold, or mild tag multiplies tickets by 8.
+// A matching wet, dry, dark, hot, cold, or mild tag multiplies tickets by 8.
+// A sunny zone multiplies sunny families by 8 by day and by 2 in the evening.
+// In the morning a sunny zone gives sunny and dark families the same weight.
 // Those tags do not exclude the opposite, except hot zones exclude cold and cold zones exclude hot.
 // At night a sunny zone is treated as dark.
 #define C_NONE          0

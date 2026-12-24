@@ -7,7 +7,8 @@
 // exclude       Channel vetoes (X_*). Family dropped if it shares any.
 // biome         Positive match; family needs at least one shared B_*.
 // climate       Climate weights and the remaining exclusions. See FamilyFitsZone.
-//               At night a sunny zone is matched as dark.
+//               A sunny zone weighs sunny families 8x by day and 2x in the evening.
+//               Morning gives sunny and dark families the same weight. Night matches dark.
 // A missing pointer means this map does not have that kind of battle.
 // Type masks are not part of a zone. A roll uses exclude, biome, and climate.
 // Rock smash uses rock. Headbutt uses headbutt. Stock Johto headbutt tables

@@ -11,7 +11,8 @@
 // climate       C_WET xor C_DRY; C_SUNNY xor C_DARK; C_HOT or C_COLD or neither.
 //               Matching climate tags weigh 8x. Hot excludes cold, cold excludes hot.
 //               Cave excludes sunny-tagged families. Water excludes dry-tagged families.
-//               At night a C_SUNNY map is treated as C_DARK.
+//               A C_SUNNY map weighs sunny families 8x by day and 2x in the evening.
+//               Morning weighs sunny and dark families equally. Night treats C_SUNNY as C_DARK.
 // encounterRate  unchanged.
 //
 #include "constants/wild_zones.h"
