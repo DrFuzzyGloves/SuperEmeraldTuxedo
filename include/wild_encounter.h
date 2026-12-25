@@ -69,6 +69,7 @@ struct WildZoneRoll
     enum Species species;
 };
 u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZoneRoll *out);
+u8 RollWildFishingZoneMon(u8 rod, bool8 ignoreHabitat, struct WildZoneRoll *out);
 void ApplyWildStageForm(const struct WildFamilyInfo *family);
 bool8 TryGetZoneEncounterRate(enum WildPokemonArea area, u8 *encounterRate);
 

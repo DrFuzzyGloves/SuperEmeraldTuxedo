@@ -10,6 +10,7 @@
 #include "constants/wild_families.h"
 #include "constants/wild_zones.h"
 #include "constants/tuxedo_wild.h"
+#include "constants/items.h"
 #include "constants/pokedex.h"
 #include "data/wild_zones.h"
 
@@ -125,20 +126,60 @@ static u8 RollLegendTier(u8 maxTier)
     return T_7;
 }
 
+static u8 FinishWildTierRoll(u16 roll, u16 t1End, u16 t2End, u16 t3End, u8 maxTier)
+{
+    if (roll <= t1End)
+        return T_1;
+    if (roll <= t2End)
+        return T_2;
+    if (roll <= t3End)
+        return T_3;
+    if (maxTier <= T_4)
+        return T_4;
+    return RollLegendTier(maxTier);
+}
+
 // - OOOO2 - Wild tables - Tier roll
 static u8 RollWildTier(u8 maxTier)
 {
     u16 roll = Random() & WILD_FORM_LAST;
 
-    if (roll <= LuckAdjustedThreshold(WILD_TIER_1_END))
-        return T_1;
-    if (roll <= LuckAdjustedThreshold(WILD_TIER_2_END))
-        return T_2;
-    if (roll <= LuckAdjustedThreshold(WILD_TIER_3_END))
-        return T_3;
-    if (maxTier <= T_4)
-        return T_4;
-    return RollLegendTier(maxTier);
+    return FinishWildTierRoll(roll,
+                              LuckAdjustedThreshold(WILD_TIER_1_END),
+                              LuckAdjustedThreshold(WILD_TIER_2_END),
+                              LuckAdjustedThreshold(WILD_TIER_3_END),
+                              maxTier);
+}
+
+// Rod tier roll for Habitat and Random while weighting is on.
+// The rod ranges are the stated 0-1023 spreads.
+static u8 RollRodWildTier(u8 rod, u8 maxTier)
+{
+    u16 roll = Random() & WILD_FORM_LAST;
+    u16 t1End;
+    u16 t2End;
+    u16 t3End;
+
+    switch (rod)
+    {
+    case OLD_ROD:
+        t1End = WILD_OLD_ROD_T1_END;
+        t2End = WILD_OLD_ROD_T2_END;
+        t3End = WILD_OLD_ROD_T3_END;
+        break;
+    case GOOD_ROD:
+        t1End = WILD_GOOD_ROD_T1_END;
+        t2End = WILD_GOOD_ROD_T2_END;
+        t3End = WILD_GOOD_ROD_T3_END;
+        break;
+    default:
+        t1End = WILD_SUPER_ROD_T1_END;
+        t2End = WILD_SUPER_ROD_T2_END;
+        t3End = WILD_SUPER_ROD_T3_END;
+        break;
+    }
+
+    return FinishWildTierRoll(roll, t1End, t2End, t3End, maxTier);
 }
 
 // - OOOO4 - Wild tables - Empty tier walks down, then up through the mode's max tier.
@@ -561,7 +602,7 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
     return NULL;
 }
 
-static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, struct WildZoneRoll *out)
+static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, u8 rod, struct WildZoneRoll *out)
 {
     u8 maxTier = WildEncounterMaxTier();
     u8 tier;
@@ -583,7 +624,10 @@ static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabita
     }
 
     // - OOOO2 - Wild tables - Tier first, then the roster for that tier
-    tier = RollWildTier(maxTier);
+    if (rod != 0xFF)
+        tier = RollRodWildTier(rod, maxTier);
+    else
+        tier = RollWildTier(maxTier);
     while (tier != T_0)
     {
         u32 total;
@@ -813,7 +857,7 @@ static u8 TryRollNicheWildZoneMon(const struct WildZonePool *pool, bool8 ignoreH
     return WILD_ZONE_EMPTY;
 }
 
-u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZoneRoll *out)
+static u8 RollWildZoneMonWithRod(enum WildPokemonArea area, bool8 ignoreHabitat, u8 rod, struct WildZoneRoll *out)
 {
     const struct WildZonePool *pool = GetZonePool(GetCurrentWildZone(), area);
     u8 result;
@@ -827,7 +871,7 @@ u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZo
     if (niche)
         result = TryRollNicheWildZoneMon(pool, ignoreHabitat, FALSE, area, out);
     else
-        result = TryRollWildZoneMon(pool, ignoreHabitat, FALSE, out);
+        result = TryRollWildZoneMon(pool, ignoreHabitat, FALSE, rod, out);
 
     // Habitat modes: exclude → biome → climate → tiers; if empty, drop hot/cold exclusions and climate weights once.
     if (result != WILD_ZONE_EMPTY || ignoreHabitat)
@@ -835,7 +879,17 @@ u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZo
 
     if (niche)
         return TryRollNicheWildZoneMon(pool, FALSE, TRUE, area, out);
-    return TryRollWildZoneMon(pool, FALSE, TRUE, out);
+    return TryRollWildZoneMon(pool, FALSE, TRUE, rod, out);
+}
+
+u8 RollWildFishingZoneMon(u8 rod, bool8 ignoreHabitat, struct WildZoneRoll *out)
+{
+    return RollWildZoneMonWithRod(WILD_AREA_FISHING, ignoreHabitat, rod, out);
+}
+
+u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZoneRoll *out)
+{
+    return RollWildZoneMonWithRod(area, ignoreHabitat, 0xFF, out);
 }
 
 // - OOOO9 - Expanded runtime form roll

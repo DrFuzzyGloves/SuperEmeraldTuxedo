@@ -14,6 +14,17 @@
 #define WILD_TIER_1_END         475
 #define WILD_TIER_2_END         825
 #define WILD_TIER_3_END         975
+
+// Habitat and Random rod tiers while wild weighting is on. Rolls are 0-1023.
+#define WILD_OLD_ROD_T1_END     750
+#define WILD_OLD_ROD_T2_END     975
+#define WILD_OLD_ROD_T3_END     1020
+#define WILD_GOOD_ROD_T1_END    600
+#define WILD_GOOD_ROD_T2_END    875
+#define WILD_GOOD_ROD_T3_END    1000
+#define WILD_SUPER_ROD_T1_END   400
+#define WILD_SUPER_ROD_T2_END   700
+#define WILD_SUPER_ROD_T3_END   900
 #define WILD_LEGEND_T4_END      750
 #define WILD_LEGEND_T5_END      950
 #define WILD_ALL_T4_END         700

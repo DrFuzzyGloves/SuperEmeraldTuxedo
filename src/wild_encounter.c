@@ -1195,7 +1195,7 @@ void PrepareFishingWildEncounter(u8 rod)
         if (WildEncounterUsesZones())
         {
             struct WildZoneRoll roll;
-            u8 result = RollWildZoneMon(WILD_AREA_FISHING, WildEncounterIgnoresHabitat(), &roll);
+            u8 result = RollWildFishingZoneMon(rod, WildEncounterIgnoresHabitat(), &roll);
 
             if (result == WILD_ZONE_ROLLED)
             {
