@@ -19,6 +19,7 @@
 #include "decoration_inventory.h"
 #include "agb_flash.h"
 #include "event_data.h"
+#include "overworld_wild.h"
 #include "constants/event_objects.h"
 
 static void ApplyNewEncryptionKeyToAllEncryptedData(u32 encryptionKey);
@@ -220,6 +221,10 @@ void SaveObjectEvents(void)
         // To avoid crash on vanilla, save follower as inactive
         if (gObjectEvents[i].localId == OBJ_EVENT_ID_FOLLOWER)
             gSaveBlock1Ptr->objectEvents[i].active = FALSE;
+        // OW wild battle data lives in RAM only. Saving the sprite leaves a
+        // frozen wild on continue, and interacting with it has no script.
+        if (IsOwWildLocalId(gObjectEvents[i].localId))
+            gSaveBlock1Ptr->objectEvents[i].active = FALSE;
     }
 }
 
@@ -245,6 +250,7 @@ void LoadObjectEvents(void)
             gObjectEvents[i].graphicsId & OBJ_EVENT_MON)
             gObjectEvents[i].active = TRUE;
     }
+    OverworldWild_DiscardLoaded();
     SetMinimumOWESpawnTimer();
 }
 

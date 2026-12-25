@@ -311,7 +311,13 @@ static u16 GetPlayerCurMetatileBehavior(int runningState)
 
 static bool8 TryStartInteractionScript(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
 {
-    const u8 *script = GetInteractionScript(position, metatileBehavior, direction);
+    u8 objectEventId = GetObjectEventIdByPosition(position->x, position->y, position->elevation);
+    const u8 *script;
+
+    if (objectEventId != OBJECT_EVENTS_COUNT && OverworldWild_TryInteract(objectEventId))
+        return TRUE;
+
+    script = GetInteractionScript(position, metatileBehavior, direction);
     if (script == NULL || Script_HasNoEffect(script))
         return FALSE;
 

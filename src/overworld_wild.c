@@ -104,6 +104,8 @@ struct OwWildStagedSpawn
 
 static EWRAM_DATA struct OwWildStagedSpawn sOwWildStaged;
 
+static bool8 TryStartOwWildBattle(u8 slot, u8 partnerSlot, u8 queuedSlot);
+
 static u16 GetOwWildGraphicsId(struct Pokemon *mon, bool8 allowShinyGfx)
 {
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
@@ -601,6 +603,58 @@ static void ResetIdleTimer(void)
 void OverworldWild_NotifyEncounterOccurred(void)
 {
     ResetIdleTimer();
+}
+
+void OverworldWild_DiscardLoaded(void)
+{
+    u8 i;
+
+    // Continue restores object events before field sprites exist. Clearing the
+    // slot RAM is enough: inactive saved wilds are not spawned, and a leftover
+    // slot must not respawn a wild whose Pokemon was never saved.
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+    {
+        memset(&sOwWildSlots[i], 0, sizeof(sOwWildSlots[i]));
+        sOwWildSlots[i].state = OW_WILD_STATE_NONE;
+    }
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (IsOwWildLocalId(gObjectEvents[i].localId))
+            memset(&gObjectEvents[i], 0, sizeof(gObjectEvents[i]));
+    }
+
+    sOwWildPaused = FALSE;
+    sOwWildEngagedSlot = OW_WILD_SLOT_NONE;
+    sOwWildQueuedSlot = OW_WILD_SLOT_NONE;
+    sOwWildPendingCry = SPECIES_NONE;
+    sOwWildCryThisFrame = FALSE;
+    memset(&sOwWildStaged, 0, sizeof(sOwWildStaged));
+    sOwPopulateRemaining = 0;
+    sOwPopulateTimer = 0;
+    sOwMapTrackValid = FALSE;
+    ResetIdleTimer();
+}
+
+bool8 OverworldWild_TryInteract(u8 objectEventId)
+{
+    u8 slot;
+    u8 localId;
+
+    if (objectEventId >= OBJECT_EVENTS_COUNT)
+        return FALSE;
+
+    localId = gObjectEvents[objectEventId].localId;
+    if (!gObjectEvents[objectEventId].active || !IsOwWildLocalId(localId))
+        return FALSE;
+
+    slot = localId - OBJ_EVENT_ID_OW_WILD_FIRST;
+    if (slot < OW_WILD_MAX_SLOTS && sOwWildSlots[slot].state == OW_WILD_STATE_ACTIVE)
+        TryStartOwWildBattle(slot, OW_WILD_SLOT_NONE, OW_WILD_SLOT_NONE);
+
+    // Handled either way. These local IDs have no map script, and looking one
+    // up freezes the field.
+    return TRUE;
 }
 
 void OverworldWild_Clear(void)
