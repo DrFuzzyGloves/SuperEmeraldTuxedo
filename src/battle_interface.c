@@ -3039,7 +3039,7 @@ static const struct SpriteTemplate sSpriteTemplate_StageInfo =
 #define LAST_BALL_WIN_X_F       (LAST_USED_BALL_X_F - 0)
 #define LAST_BALL_WIN_X_0       (LAST_USED_BALL_X_0 - 0)
 #define LAST_USED_WIN_Y         (LAST_USED_BALL_Y - 8)
-#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 43 - (IsDoubleBattle() ? 8 : 0)) // singles stay; doubles sit 8 pixels higher
+#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 43 - (IsDoubleBattle() ? 12 : 0)) // singles stay; doubles sit 12 pixels higher
 #define STAGE_INFO_X_0          (LAST_BALL_WIN_X_0 + 16) // 64-wide prompt keeps the old left edge
 #define STAGE_INFO_X_F          (LAST_BALL_WIN_X_F + 16)
 #define BATTLE_SPRITE_HINT_X_F  (LAST_BALL_WIN_X_F + 32)
