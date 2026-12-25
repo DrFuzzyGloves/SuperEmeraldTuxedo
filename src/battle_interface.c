@@ -3008,10 +3008,10 @@ static const struct OamData sOamData_StageInfo =
     .objMode = 0,
     .mosaic = 0,
     .bpp = 0,
-    .shape = SPRITE_SHAPE(32x32),
+    .shape = SPRITE_SHAPE(64x32),
     .x = 0,
     .matrixNum = 0,
-    .size = SPRITE_SIZE(32x32),
+    .size = SPRITE_SIZE(64x32),
     .tileNum = 0,
     .priority = 1,
     .paletteNum = 0,
@@ -3039,7 +3039,9 @@ static const struct SpriteTemplate sSpriteTemplate_StageInfo =
 #define LAST_BALL_WIN_X_F       (LAST_USED_BALL_X_F - 0)
 #define LAST_BALL_WIN_X_0       (LAST_USED_BALL_X_0 - 0)
 #define LAST_USED_WIN_Y         (LAST_USED_BALL_Y - 8)
-#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 36) // final singles nudge
+#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 43) // 7 pixels below the previous placement
+#define STAGE_INFO_X_0          (LAST_BALL_WIN_X_0 + 16) // 64-wide prompt keeps the old left edge
+#define STAGE_INFO_X_F          (LAST_BALL_WIN_X_F + 16)
 #define BATTLE_SPRITE_HINT_X_F  (LAST_BALL_WIN_X_F + 32)
 #define BATTLE_SPRITE_HINT_X_0  LAST_BALL_WIN_X_0
 #define BATTLE_SPRITE_HINT_Y    STAGE_INFO_Y
@@ -3167,6 +3169,9 @@ void TryToHideMoveInfoWindow(void)
 
 void TryToAddBattleStatusHint(void)
 {
+    // The left battle status window is not shown.
+    return;
+
     if (!B_INFO_ENABLED)
         return;
 
@@ -3226,7 +3231,7 @@ void TryAddStageInfoSprite(void)
         LoadSpritePalette(&sSpritePalette_StageInfo);
 
     gBattleStruct->stageInfoSpriteId = CreateSprite(&sSpriteTemplate_StageInfo,
-                                                    LAST_BALL_WIN_X_0,
+                                                    STAGE_INFO_X_0,
                                                     STAGE_INFO_Y,
                                                     6);
     if (gBattleStruct->stageInfoSpriteId == MAX_SPRITES)
@@ -3324,15 +3329,15 @@ static void SpriteCB_StageInfo(struct Sprite *sprite)
 {
     if (sprite->sHide)
     {
-        if (sprite->x != LAST_BALL_WIN_X_0)
+        if (sprite->x != STAGE_INFO_X_0)
             sprite->x--;
 
-        if (sprite->x == LAST_BALL_WIN_X_0)
+        if (sprite->x == STAGE_INFO_X_0)
             DestroyStageInfoGfx(sprite);
     }
     else
     {
-        if (sprite->x != LAST_BALL_WIN_X_F)
+        if (sprite->x != STAGE_INFO_X_F)
             sprite->x++;
     }
 }

@@ -63,9 +63,9 @@ $(UNUSEDGFXDIR)/redyellowgreen_frame.bin: $(UNUSEDGFXDIR)/red_frame.bin \
 $(BATINTGFXDIR)/ability_pop_up.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 4
 
-# Stage info prompt (32x32); flatten tile order like other battle UI sheets.
+# Stage info prompt (64x32); flatten tile order like other battle UI sheets.
 $(BATINTGFXDIR)/stage_info.4bpp: %.4bpp: %.png
-	$(GFX) $< $@ -mwidth 4 -mheight 4
+	$(GFX) $< $@ -mwidth 8 -mheight 4
 
 # Stagebox overlays are authored like healthbox_singles_player (128x64 = two 64x64 halves).
 $(BATINTGFXDIR)/stage_box/stagebox_singles.4bpp: %.4bpp: %.png
