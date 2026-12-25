@@ -1918,8 +1918,10 @@ static void ShowMonSkillsInfo(u8 taskId, s16 mode)
 
 void ExtractMonSkillStatsData(struct Pokemon *mon, struct PokeSummary *sum)
 {
-    sum->nature = GetNature(mon);
-    sum->mintNature = GetMonData(mon, MON_DATA_HIDDEN_NATURE);
+    // GetNature reads the personality. Mints and trait changes store the shown
+    // nature in MON_DATA_HIDDEN_NATURE, which is also what stats use.
+    sum->nature = GetMonData(mon, MON_DATA_HIDDEN_NATURE);
+    sum->mintNature = sum->nature;
     sum->currentHP = GetMonData(mon, MON_DATA_HP);
     sum->maxHP = GetMonData(mon, MON_DATA_MAX_HP);
     sum->atk = GetMonData(mon, MON_DATA_ATK);
