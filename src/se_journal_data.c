@@ -314,7 +314,7 @@ static void Main_Sinnoh(struct JournalBuilder *b)
     }
 }
 
-static void Main_RocketCase(struct JournalBuilder *b)
+static void UNUSED Main_RocketCase(struct JournalBuilder *b)
 {
     struct JournalEntry *e;
     u32 stage = VarGet(VAR_SE_ROCKET_QUEST);
@@ -362,7 +362,7 @@ static void Main_RocketCase(struct JournalBuilder *b)
     }
 }
 
-static void Main_GalacticCase(struct JournalBuilder *b)
+static void UNUSED Main_GalacticCase(struct JournalBuilder *b)
 {
     struct JournalEntry *e;
     u32 stage = VarGet(VAR_SE_GALACTIC_QUEST);
@@ -767,10 +767,11 @@ u32 SE_Journal_Build(struct JournalEntry *entries, u32 max)
     Main_Epilogue(&b);
     Main_Hoenn(&b);
     Main_Johto(&b);
-    Main_RocketCase(&b);
+    // Team activity off. See team_activity_calls.txt.
+    // Main_RocketCase(&b);
     Main_Kanto(&b);
     Main_Sinnoh(&b);
-    Main_GalacticCase(&b);
+    // Main_GalacticCase(&b);
     SE_Journal_BuildSide(&b);
     SE_Journal_BuildHelp(&b);
     SE_Journal_BuildActivities(&b);

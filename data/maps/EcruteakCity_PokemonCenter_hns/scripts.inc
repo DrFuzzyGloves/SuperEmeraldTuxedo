@@ -9,7 +9,9 @@ EcruteakCity_PokemonCenter_hns_OnTransition:
 EcruteakCity_PokemonCenter_EventScript_Nerd::
 	lock
 	faceplayer
-	goto_if_ne VAR_SE_ROCKET_QUEST, 1, SE_EcruteakPC_RadioCalm_Script
+	@ Team activity off: keep the calm line. See team_activity_calls.txt.
+	@ goto_if_ne VAR_SE_ROCKET_QUEST, 1, SE_EcruteakPC_RadioCalm_Script
+	goto SE_EcruteakPC_RadioCalm_Script
 	msgbox EcruteakCity_PokemonCenter1F_Text_GymGuide, MSGBOX_DEFAULT
 	closemessage
 	release

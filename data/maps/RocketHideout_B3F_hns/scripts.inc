@@ -6,7 +6,8 @@ RocketHideout_B3F_hns_MapScripts::
 @ It opens once the OFFICER sends the player to the hideout (ROCKET quest stage 4), so the
 @ Archer and Ariana double battle behind it can be reached; it stays open afterwards.
 RocketHideout_B3F_OnLoad::
-	goto_if_ge VAR_SE_ROCKET_QUEST, 4, RocketHideout_B3F_EventScript_OpenDoor
+	@ Team activity off: the password door stays closed. See team_activity_calls.txt.
+	@ goto_if_ge VAR_SE_ROCKET_QUEST, 4, RocketHideout_B3F_EventScript_OpenDoor
 	end
 
 RocketHideout_B3F_EventScript_OpenDoor::
@@ -43,7 +44,8 @@ RocketHideout_B3F_Text_B3FLockedDoorNeedsPassword::
     .string "It needs two passwords to open.$"
 
 SE_J_RocketHideout_B3F_hns_RocketHideout_B3F_EventScript_Door::
-	goto_if_ge VAR_SE_ROCKET_QUEST, 4, RocketHideout_B3F_EventScript_DoorOpen
+	@ Team activity off: the password door stays closed. See team_activity_calls.txt.
+	@ goto_if_ge VAR_SE_ROCKET_QUEST, 4, RocketHideout_B3F_EventScript_DoorOpen
 	msgbox RocketHideout_B3F_Text_B3FLockedDoorNeedsPassword, MSGBOX_SIGN
 	end
 

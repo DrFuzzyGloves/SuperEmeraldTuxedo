@@ -11,8 +11,10 @@ FiveIsland_EventScript_IslandSign::
 	end
 
 FiveIsland_EventScript_BugCatcher::
-	goto_if_ge VAR_SE_ROCKET_QUEST, 6, FiveIsland_EventScript_BugCatcherAfterQuest
-	goto_if_lt VAR_SE_ROCKET_QUEST, 5, FiveIsland_EventScript_BugCatcherBeforeQuest
+	@ Team activity off: keep the empty-warehouse line. See team_activity_calls.txt.
+	@ goto_if_ge VAR_SE_ROCKET_QUEST, 6, FiveIsland_EventScript_BugCatcherAfterQuest
+	@ goto_if_lt VAR_SE_ROCKET_QUEST, 5, FiveIsland_EventScript_BugCatcherBeforeQuest
+	goto FiveIsland_EventScript_BugCatcherBeforeQuest
 	msgbox FiveIsland_Text_WeirdBuildingInMeadow, MSGBOX_NPC
 	end
 
@@ -37,8 +39,10 @@ FiveIsland_Text_MeadowIsQuietAgain::
 FiveIsland_EventScript_Fisher::
 	lock
 	faceplayer
-	goto_if_ge VAR_SE_ROCKET_QUEST, 6, FiveIsland_EventScript_FisherAfterQuest
-	goto_if_lt VAR_SE_ROCKET_QUEST, 5, FiveIsland_EventScript_FisherBeforeQuest
+	@ Team activity off: keep the quiet fishing line. See team_activity_calls.txt.
+	@ goto_if_ge VAR_SE_ROCKET_QUEST, 6, FiveIsland_EventScript_FisherAfterQuest
+	@ goto_if_lt VAR_SE_ROCKET_QUEST, 5, FiveIsland_EventScript_FisherBeforeQuest
+	goto FiveIsland_EventScript_FisherBeforeQuest
 	msgbox FiveIsland_Text_BeenGettingBusierAroundHere, MSGBOX_DEFAULT
 	goto FiveIsland_EventScript_FisherCoveHint
 

@@ -1,0 +1,122 @@
+Team activity call list
+=======================
+
+Team activity here is Team Rocket's Return and Looker's Last Case
+(Team Galactic). It is off for now so it can be hooked back later.
+Quest scripts in data/scripts/se_quests2.inc and se_quests4.inc are
+still in the ROM. The characters stay hidden, and each area uses the
+state from before that activity starts.
+
+Map objects
+-----------
+These object events call the team scripts. They stay in map.json so
+local ids do not shift. IsObjectTemplateHidden now always hides them.
+
+GoldenrodCity_hns
+  officer, SE_EventScript_RocketOfficer, FLAG_SE_QUEST_ROCKET_OFFICER
+SlowpokeWell_B1F_hns
+  Proton, SE_EventScript_Proton, FLAG_SE_QUEST_PROTON
+LakeOfRage_hns
+  Petrel, SE_EventScript_Petrel, FLAG_SE_QUEST_PETREL
+GoldenrodCity_UndergroundStorage_hns
+  Ariana, SE_EventScript_Ariana, FLAG_SE_QUEST_ARIANA
+GoldenrodCity_RadioTower_5F_hns
+  Archer, SE_EventScript_Archer, FLAG_SE_QUEST_ARCHER
+RocketHideout_B1F_hns
+  grunt, SE_EventScript_MahoganyGrunt1, FLAG_SE_QUEST_MAHOGANY
+RocketHideout_B2F_hns
+  grunt, SE_EventScript_MahoganyGrunt2, FLAG_SE_QUEST_MAHOGANY
+RocketHideout_B3F_hns
+  grunt, SE_EventScript_MahoganyGrunt3, FLAG_SE_QUEST_MAHOGANY
+  Archer and Ariana, SE_EventScript_RocketFinal, FLAG_SE_QUEST_MAHOGANY
+RocketHideout_B1F_Frlg
+  grunt, SE_EventScript_CeladonGrunt1, FLAG_SE_QUEST_CELADON
+RocketHideout_B2F_Frlg
+  grunt, SE_EventScript_CeladonGrunt2, FLAG_SE_QUEST_CELADON
+RocketHideout_B3F_Frlg
+  grunt, SE_EventScript_CeladonGrunt3, FLAG_SE_QUEST_CELADON
+RocketHideout_B4F_Frlg
+  Giovanni, SE_EventScript_GiovanniFinal, FLAG_SE_QUEST_CELADON
+VeilstoneCity_sinnoh
+  Looker, SE_EventScript_LookerCase, FLAG_SE_QUEST_LOOKER
+LakeVerity_sinnoh
+  Mars, SE_EventScript_Mars, FLAG_SE_QUEST_MARS
+LakeAcuity_sinnoh
+  Jupiter, SE_EventScript_Jupiter, FLAG_SE_QUEST_JUPITER
+LakeValor_sinnoh
+  Saturn, SE_EventScript_Saturn, FLAG_SE_QUEST_SATURN
+VeilstoneCity_GalacticWarehouse_sinnoh
+  Charon, SE_EventScript_Charon, FLAG_SE_QUEST_CHARON
+EternaCity_GalacticBuilding_1F_sinnoh
+  grunt, SE_EventScript_EternaGrunt1, FLAG_SE_QUEST_ETERNA
+EternaCity_GalacticBuilding_2F_sinnoh
+  grunt, SE_EventScript_EternaGrunt2, FLAG_SE_QUEST_ETERNA
+EternaCity_GalacticBuilding_4F_sinnoh
+  scientist, SE_EventScript_EternaScientist, FLAG_SE_QUEST_ETERNA
+GalacticHQ_4F_sinnoh
+  Cyrus, SE_EventScript_CyrusFinal, FLAG_SE_QUEST_CYRUS
+
+Five Island Rocket Warehouse scripts SE_EventScript_WarehouseGrunt1-3
+and SE_EventScript_WarehouseProton exist, and FLAG_SE_QUEST_WAREHOUSE
+is in the hide table, but no map object currently places them.
+
+Area state kept at the pre-activity state
+-----------------------------------------
+GoldenrodCity_hns scripts.inc
+  cooltrainer rumor at VAR_SE_ROCKET_QUEST 0
+NewBarkTown_Lab_hns scripts.inc
+  Elm Slowpoke Well hint
+EcruteakCity_PokemonCenter_hns scripts.inc
+  radio rumor at quest 1
+LakeOfRage_House2_hns scripts.inc
+  men in black at quest 1
+MahoganyTown_House1_hns scripts.inc
+  radio laughter at quest 1
+MahoganyTown_PokemonCenter_hns scripts.inc
+  Rocket return rumor at quest 1
+GoldenrodCity_RadioTower_3F_hns scripts.inc
+  Archer warning at quest 3
+GoldenrodCity_UndergroundTunnel_hns scripts.inc
+  door opens at quest 2 or later
+MahoganyTown_Shop_hns scripts.inc
+  hideout stairs open at quest 4 or later
+RocketHideout_B3F_hns scripts.inc
+  password door opens at quest 4 or later
+FiveIsland_Frlg scripts.inc
+  bug catcher and fisher lines for quest 5 and 6+
+FiveIsland_House2_Frlg scripts.inc
+  old man lines for quest 5 and 6+
+FiveIsland_RocketWarehouse_Frlg scripts.inc
+  re-entry arrows at quest 6 or later
+FourIsland_LoreleisHouse_Frlg scripts.inc
+  Lorelei lines for quest 5, 6, and 7
+SilphCo_11F_Frlg scripts.inc
+  president line after Giovanni, quest 7
+CelesticTown_Ruins_sinnoh scripts.inc
+  Cynthia appears after VAR_SE_GALACTIC_QUEST 9
+
+Journal, PokéNav, and later gates
+---------------------------------
+src/se_journal_data.c
+  Main_RocketCase and Main_GalacticCase calls
+src/pokenav_region_map.c
+  Johto Rocket hints, Sinnoh Galactic hints, Sevii Rocket hints
+  Hoenn Norman hint still waits for both cases to be closed
+
+Left in place because they only unlock after the cases finish
+-------------------------------------------------------------
+data/scripts/se_johto.inc
+  Norman journey epilogue waits for both cases
+src/se_journal_data.c
+  Journey's End and Echoes of Mt. Coronet wait for the cases
+src/se_zquest.c
+  Gladion stays hidden until the Rocket case is closed
+data/scripts/se_quests4.inc
+  Silph president gift waits for the Rocket case
+  Giovanni reward and Cyrus reward stay on their quest scripts
+
+To hook team activity back in
+-----------------------------
+Remove the always-hide check in IsObjectTemplateHidden, restore the
+commented branches listed above, and turn the journal and PokéNav
+case hints back on.

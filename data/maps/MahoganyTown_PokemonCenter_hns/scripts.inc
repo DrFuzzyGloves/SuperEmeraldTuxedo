@@ -8,7 +8,9 @@ MahoganyTown_PokemonCenter_hns_OnTransition:
 
 
 MahoganyTown_PokemonCenter_EventScript_Hiker::
-	goto_if_ne VAR_SE_ROCKET_QUEST, 1, SE_MahoganyPC_HikerCalm_Script
+	@ Team activity off: keep the calm line. See team_activity_calls.txt.
+	@ goto_if_ne VAR_SE_ROCKET_QUEST, 1, SE_MahoganyPC_HikerCalm_Script
+	goto SE_MahoganyPC_HikerCalm_Script
 	msgbox MahoganyTown_PokemonCenter_Text_PokefanM, MSGBOX_NPC
 	end
 

@@ -42,7 +42,8 @@ SE_J_NewBarkTown_Lab_hns_NewBarkTown_Lab_EventScript_Elm::
 
 @ Super Emerald: after the JOHTO LEAGUE, ELM passes on PROF. BIRCH's message (CANALAVE TICKET)
 NewBarkTown_Lab_EventScript_ElmBirch::
-	call_if_eq VAR_SE_ROCKET_QUEST, 0, NewBarkTown_Lab_EventScript_ElmRocket
+	@ Team activity off. See team_activity_calls.txt.
+	@ call_if_eq VAR_SE_ROCKET_QUEST, 0, NewBarkTown_Lab_EventScript_ElmRocket
 	goto_if_set FLAG_SE_RECEIVED_CANALAVE_TICKET, NewBarkTown_Lab_EventScript_ElmTalk
 	msgbox NewBarkTown_Lab_Text_ElmBirch, MSGBOX_DEFAULT
 	release

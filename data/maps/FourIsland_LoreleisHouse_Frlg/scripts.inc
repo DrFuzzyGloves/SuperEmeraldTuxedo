@@ -9,9 +9,10 @@ FourIsland_LoreleisHouse_OnTransition::
 FourIsland_LoreleisHouse_EventScript_Lorelei::
 	lock
 	faceplayer
-	goto_if_ge VAR_SE_ROCKET_QUEST, 7, FourIsland_LoreleisHouse_EventScript_LoreleiAfterGiovanni
-	goto_if_eq VAR_SE_ROCKET_QUEST, 6, FourIsland_LoreleisHouse_EventScript_LoreleiAfterProton
-	goto_if_eq VAR_SE_ROCKET_QUEST, 5, FourIsland_LoreleisHouse_EventScript_LoreleiRocketsBack
+	@ Team activity off: keep Lorelei's pre-return dialogue. See team_activity_calls.txt.
+	@ goto_if_ge VAR_SE_ROCKET_QUEST, 7, FourIsland_LoreleisHouse_EventScript_LoreleiAfterGiovanni
+	@ goto_if_eq VAR_SE_ROCKET_QUEST, 6, FourIsland_LoreleisHouse_EventScript_LoreleiAfterProton
+	@ goto_if_eq VAR_SE_ROCKET_QUEST, 5, FourIsland_LoreleisHouse_EventScript_LoreleiRocketsBack
 	goto_if_set FLAG_TALKED_TO_LORELEI_AFTER_WAREHOUSE, FourIsland_LoreleisHouse_EventScript_Lorelei3
 	goto_if_set FLAG_DEFEATED_ROCKETS_IN_WAREHOUSE, FourIsland_LoreleisHouse_EventScript_Lorelei2
 	msgbox FourIsland_LoreleisHouse_Text_IfAnythingWereToHappenToIsland

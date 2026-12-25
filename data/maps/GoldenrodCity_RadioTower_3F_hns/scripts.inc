@@ -14,7 +14,9 @@ GoldenrodCity_RadioTower_3F_Text_CooltrainerFPleaseSave::
 	.string "room. Please hurry!$"
 
 SE_J_GoldenrodCity_RadioTower_3F_hns_GoldenrodCity_RadioTower_3F_EventScript_Cooltrainer::
-	goto_if_ne VAR_SE_ROCKET_QUEST, 3, SE_RadioTower3F_Calm_Script
+	@ Team activity off: keep the calm line. See team_activity_calls.txt.
+	@ goto_if_ne VAR_SE_ROCKET_QUEST, 3, SE_RadioTower3F_Calm_Script
+	goto SE_RadioTower3F_Calm_Script
 	msgbox GoldenrodCity_RadioTower_3F_Text_CooltrainerFPleaseSave, MSGBOX_NPC
 	end
 

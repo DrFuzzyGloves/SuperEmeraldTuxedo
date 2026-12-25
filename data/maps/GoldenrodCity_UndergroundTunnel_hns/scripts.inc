@@ -128,7 +128,8 @@ GoldenrodCity_UndergroundTunnel_EventScript_Door::
 	goto_if_eq VAR_RESULT, TRUE, GoldenrodCity_UndergroundTunnel_EventScript_OpenDoor
 	@ Super Emerald: ARIANA's men use this door, so it's open for the ROCKET quest even without
 	@ the BASEMENT KEY (WATTSON's key is optional in HOENN, and the basement way needs a CARD KEY)
-	goto_if_ge VAR_SE_ROCKET_QUEST, 2, GoldenrodCity_UndergroundTunnel_EventScript_RocketsLeftItOpen
+	@ Team activity off: the door stays locked without the key. See team_activity_calls.txt.
+	@ goto_if_ge VAR_SE_ROCKET_QUEST, 2, GoldenrodCity_UndergroundTunnel_EventScript_RocketsLeftItOpen
 	msgbox GoldenrodUnderground_Text_DoorsLocked, MSGBOX_DEFAULT
 	closemessage
 	release

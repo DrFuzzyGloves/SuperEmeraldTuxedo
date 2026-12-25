@@ -3271,8 +3271,37 @@ void SE_RemoveHiddenSavedLegends(void)
     }
 }
 
+static bool32 IsTeamActivityObject(u16 flagId)
+{
+    switch (flagId)
+    {
+    case FLAG_SE_QUEST_ROCKET_OFFICER:
+    case FLAG_SE_QUEST_PROTON:
+    case FLAG_SE_QUEST_PETREL:
+    case FLAG_SE_QUEST_ARIANA:
+    case FLAG_SE_QUEST_ARCHER:
+    case FLAG_SE_QUEST_LOOKER:
+    case FLAG_SE_QUEST_MARS:
+    case FLAG_SE_QUEST_JUPITER:
+    case FLAG_SE_QUEST_SATURN:
+    case FLAG_SE_QUEST_CHARON:
+    case FLAG_SE_QUEST_MAHOGANY:
+    case FLAG_SE_QUEST_WAREHOUSE:
+    case FLAG_SE_QUEST_CELADON:
+    case FLAG_SE_QUEST_ETERNA:
+    case FLAG_SE_QUEST_CYRUS:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 static bool32 IsObjectTemplateHidden(u16 flagId)
 {
+    // Team activity is off for now. See team_activity_calls.txt.
+    if (IsTeamActivityObject(flagId))
+        return TRUE;
+
     if ((flagId >= FLAG_SE_QUEST_OBJ_START && flagId <= FLAG_SE_QUEST_OBJ_END)
      || (flagId >= FLAG_SE_QUEST2_OBJ_START && flagId <= FLAG_SE_QUEST2_OBJ_END))
     {

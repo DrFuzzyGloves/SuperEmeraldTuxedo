@@ -2,8 +2,10 @@ FiveIsland_House2_Frlg_MapScripts::
 	.byte 0
 
 FiveIsland_House2_EventScript_OldMan::
-	goto_if_ge VAR_SE_ROCKET_QUEST, 6, FiveIsland_House2_EventScript_OldManAfterQuest
-	goto_if_lt VAR_SE_ROCKET_QUEST, 5, FiveIsland_House2_EventScript_OldManBeforeQuest
+	@ Team activity off: keep the empty-warehouse line. See team_activity_calls.txt.
+	@ goto_if_ge VAR_SE_ROCKET_QUEST, 6, FiveIsland_House2_EventScript_OldManAfterQuest
+	@ goto_if_lt VAR_SE_ROCKET_QUEST, 5, FiveIsland_House2_EventScript_OldManBeforeQuest
+	goto FiveIsland_House2_EventScript_OldManBeforeQuest
 	msgbox FiveIsland_House2_Text_MeadowBelongedToFamily, MSGBOX_NPC
 	end
 

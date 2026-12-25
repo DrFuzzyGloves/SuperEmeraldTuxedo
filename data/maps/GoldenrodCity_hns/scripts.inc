@@ -84,7 +84,8 @@ GoldenrodCity_Text_CooltrainerF1::
 	.string "How silly!$"
 
 GoldenrodCity_EventScript_CooltrainerFCleared::
-	goto_if_eq VAR_SE_ROCKET_QUEST, 0, SE_GoldenrodCooltrainer_Rumor_Script
+	@ Team activity off: keep the cleared line. See team_activity_calls.txt.
+	@ goto_if_eq VAR_SE_ROCKET_QUEST, 0, SE_GoldenrodCooltrainer_Rumor_Script
 	msgbox GoldenrodCity_Text_CooltrainerF1_Cleared, MSGBOX_NPC
 	end
 

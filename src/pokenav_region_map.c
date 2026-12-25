@@ -808,6 +808,9 @@ static const u8 *GetWorldHint(u32 region)
             return COMPOUND_STRING("After the Hoenn League, visit Norman\nat Petalburg Gym for the Johto Ticket.");
         if (!FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED))
             return COMPOUND_STRING("Earn Johto's eight Gym Badges.\nThen challenge the Indigo League.");
+        // Team activity off. See team_activity_calls.txt.
+        return COMPOUND_STRING("Kanto is open from Olivine Port.");
+        /*
         switch (VarGet(VAR_SE_ROCKET_QUEST))
         {
         case 0: return COMPOUND_STRING("Kanto is open from Olivine Port.\nCheck Slowpoke Well for Team Rocket.");
@@ -825,6 +828,7 @@ static const u8 *GetWorldHint(u32 region)
                 return COMPOUND_STRING("The Rocket case is closed. Visit the\nSilph Co. president in Saffron City.");
             return COMPOUND_STRING("Team Rocket is gone for good. Sail\nto Kanto or Sinnoh to explore more.");
         }
+        */
     case WORLD_KANTO:
         if (!SeIsShipRouteOpen(SE_PORT_OLIVINE, SE_PORT_VERMILION))
             return COMPOUND_STRING("Win the Johto League first. Then sail\nfrom Olivine to Vermilion.");
@@ -848,6 +852,9 @@ static const u8 *GetWorldHint(u32 region)
             return COMPOUND_STRING("Sail to Canalave, then visit Prof.\nRowan in Sandgem Town.");
         if (!FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED))
             return COMPOUND_STRING("Earn Sinnoh's eight Gym Badges.\nThen challenge the Pokémon League.");
+        // Team activity off. See team_activity_calls.txt.
+        return COMPOUND_STRING("You are the champion of Sinnoh.\nVisit the Battle Zone or Pal Park.");
+        /*
         switch (VarGet(VAR_SE_GALACTIC_QUEST))
         {
         case 0: return COMPOUND_STRING("Meet Looker in Veilstone City.");
@@ -864,15 +871,17 @@ static const u8 *GetWorldHint(u32 region)
                 return COMPOUND_STRING("Looker has your reward.\nFind him in Veilstone City.");
             return COMPOUND_STRING("The Galactic case is closed.\nVisit the Battle Zone or Pal Park.");
         }
+        */
     default:
         if (!SeIsShipRouteOpen(SE_PORT_OLIVINE, SE_PORT_VERMILION))
             return COMPOUND_STRING("Reach Kanto after the Johto League\nto unlock the ferry to the islands.");
         if (!SeIsShipRouteOpen(SE_PORT_VERMILION, SE_PORT_SEVII))
             return COMPOUND_STRING("Ask Bill for a Rainbow Pass at\nCerulean Cape, north of Cerulean.");
-        if (VarGet(VAR_SE_ROCKET_QUEST) == 5)
-            return COMPOUND_STRING("Look for Proton in the old\nRocket Warehouse on Five Island.");
-        if (VarGet(VAR_SE_ROCKET_QUEST) == 6)
-            return COMPOUND_STRING("Take the ferry back to Vermilion.\nGiovanni is hiding in Celadon.");
+        // Team activity off. See team_activity_calls.txt.
+        // if (VarGet(VAR_SE_ROCKET_QUEST) == 5)
+        //     return COMPOUND_STRING("Look for Proton in the old\nRocket Warehouse on Five Island.");
+        // if (VarGet(VAR_SE_ROCKET_QUEST) == 6)
+        //     return COMPOUND_STRING("Take the ferry back to Vermilion.\nGiovanni is hiding in Celadon.");
         return COMPOUND_STRING("The Seagallop leaves from Vermilion.\nChoose an island at the harbor.");
     }
 }

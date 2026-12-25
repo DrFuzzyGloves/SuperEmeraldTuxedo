@@ -5,8 +5,10 @@ CelesticTown_Ruins_sinnoh_MapScripts::
 SE_Coronet_OnTransition:
 	setflag FLAG_SE_HIDE_CORONET_CYNTHIA
 	goto_if_unset FLAG_SE_SINNOH_LEAGUE_CLEARED, SE_Coronet_TransitionEnd
-	goto_if_lt VAR_SE_GALACTIC_QUEST, 9, SE_Coronet_TransitionEnd
-	clearflag FLAG_SE_HIDE_CORONET_CYNTHIA
+	@ Team activity off: Cynthia stays hidden. See team_activity_calls.txt.
+	@ goto_if_lt VAR_SE_GALACTIC_QUEST, 9, SE_Coronet_TransitionEnd
+	goto SE_Coronet_TransitionEnd
+	@ clearflag FLAG_SE_HIDE_CORONET_CYNTHIA
 SE_Coronet_TransitionEnd:
 	end
 

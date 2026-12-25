@@ -11,7 +11,8 @@ FiveIsland_RocketWarehouse_OnTransition::
 	end
 
 FiveIsland_RocketWarehouse_OnLoad::
-	goto_if_ge VAR_SE_ROCKET_QUEST, 6, FiveIsland_RocketWarehouse_OnLoadReEntry
+	@ Team activity off: do not apply the post-quest arrows. See team_activity_calls.txt.
+	@ goto_if_ge VAR_SE_ROCKET_QUEST, 6, FiveIsland_RocketWarehouse_OnLoadReEntry
 	call_if_defeated TRAINER_TEAM_ROCKET_ADMIN, FiveIsland_RocketWarehouse_EventScript_SetArrowsForReEntry
 	end
 

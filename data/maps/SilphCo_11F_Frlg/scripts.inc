@@ -38,7 +38,8 @@ SilphCo_11F_EventScript_NoRoomForMasterBall::
 	end
 
 SilphCo_11F_EventScript_AlreadyGotMasterBall::
-	goto_if_ge VAR_SE_ROCKET_QUEST, 7, SilphCo_11F_EventScript_AfterGiovanni
+	@ Team activity off: keep the pre-Giovanni welcome. See team_activity_calls.txt.
+	@ goto_if_ge VAR_SE_ROCKET_QUEST, 7, SilphCo_11F_EventScript_AfterGiovanni
 	msgbox SilphCo_11F_Text_WelcomeBack
 	release
 	end

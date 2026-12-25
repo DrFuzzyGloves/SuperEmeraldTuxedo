@@ -8,7 +8,9 @@ MahoganyRedGyaradosHouse_Text_Teacher_Rockets::
     .string "It's creepy.$"
 
 SE_J_MahoganyTown_House1_hns_MahoganyTown_House1_EventScript_Teacher::
-	goto_if_ne VAR_SE_ROCKET_QUEST, 1, SE_MahoganyHouse1_Radio_Script
+	@ Team activity off: keep the calm line. See team_activity_calls.txt.
+	@ goto_if_ne VAR_SE_ROCKET_QUEST, 1, SE_MahoganyHouse1_Radio_Script
+	goto SE_MahoganyHouse1_Radio_Script
 	msgbox MahoganyRedGyaradosHouse_Text_Teacher_Rockets, MSGBOX_NPC
 	end
 
