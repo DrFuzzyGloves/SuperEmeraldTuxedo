@@ -65,6 +65,7 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *, u8, enum Dire
 static const u8 *GetInteractedWaterScript(struct MapPosition *, u8, enum Direction);
 static bool32 TrySetupDiveDownScript(void);
 static bool32 TrySetupDiveEmergeScript(void);
+static bool8 TryStartAutoSurfOrWaterfall(u8 metatileBehavior, enum Direction direction);
 static bool8 CheckStandardWildEncounter(u16);
 static bool8 TryArrowWarp(struct MapPosition *, u16, enum Direction);
 static bool8 IsWarpMetatileBehavior(u16);
@@ -231,6 +232,8 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
 
     if (input->heldDirection2 && input->dpadDirection == playerDirection)
     {
+        if (TryStartAutoSurfOrWaterfall(metatileBehavior, playerDirection) == TRUE)
+            return TRUE;
         if (TryDoorWarp(&position, metatileBehavior, playerDirection) == TRUE)
             return TRUE;
     }
@@ -689,6 +692,34 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metati
             return EventScript_CannotUseWaterfall;
     }
     return NULL;
+}
+
+// Walking into water starts Surf, and surfing north into a waterfall climbs it,
+// when the party can use that HM. Cut and the other HMs still ask on interact.
+static bool8 TryStartAutoSurfOrWaterfall(u8 metatileBehavior, enum Direction direction)
+{
+    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
+     && IsFieldMoveUnlocked(FIELD_MOVE_SURF)
+     && PartyHasMonWithSurf()
+     && IsPlayerFacingSurfableFishableWater()
+     && CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF))
+    {
+        ScriptContext_SetupScript(EventScript_UseSurf);
+        return TRUE;
+    }
+
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
+     && direction == DIR_NORTH
+     && MetatileBehavior_IsWaterfall(metatileBehavior)
+     && IsFieldMoveUnlocked(FIELD_MOVE_WATERFALL)
+     && FindFieldMoveUser(FIELD_MOVE_WATERFALL) < PARTY_SIZE
+     && CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_WATERFALL))
+    {
+        ScriptContext_SetupScript(EventScript_UseWaterfall);
+        return TRUE;
+    }
+
+    return FALSE;
 }
 
 static bool32 TrySetupDiveDownScript(void)
