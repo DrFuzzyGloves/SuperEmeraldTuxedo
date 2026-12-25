@@ -6,6 +6,73 @@
 #include "data.h"
 #include "wild_families.h"
 #include "constants/wild_families.h"
+#include "constants/maps.h"
+#include "constants/pokemon.h"
+
+struct GymRosterType
+{
+    u8 mapGroup;
+    u8 mapNum;
+    enum Type type;
+};
+
+// Gym trainers stay on the leader's primary type under seeded and dynamic rosters.
+static const struct GymRosterType sGymRosterTypes[] =
+{
+    { MAP_GROUP(MAP_RUSTBORO_CITY_GYM), MAP_NUM(MAP_RUSTBORO_CITY_GYM), TYPE_ROCK },
+    { MAP_GROUP(MAP_DEWFORD_TOWN_GYM), MAP_NUM(MAP_DEWFORD_TOWN_GYM), TYPE_FIGHTING },
+    { MAP_GROUP(MAP_MAUVILLE_CITY_GYM), MAP_NUM(MAP_MAUVILLE_CITY_GYM), TYPE_ELECTRIC },
+    { MAP_GROUP(MAP_LAVARIDGE_TOWN_GYM_1F), MAP_NUM(MAP_LAVARIDGE_TOWN_GYM_1F), TYPE_FIRE },
+    { MAP_GROUP(MAP_LAVARIDGE_TOWN_GYM_B1F), MAP_NUM(MAP_LAVARIDGE_TOWN_GYM_B1F), TYPE_FIRE },
+    { MAP_GROUP(MAP_PETALBURG_CITY_GYM), MAP_NUM(MAP_PETALBURG_CITY_GYM), TYPE_NORMAL },
+    { MAP_GROUP(MAP_FORTREE_CITY_GYM), MAP_NUM(MAP_FORTREE_CITY_GYM), TYPE_FLYING },
+    { MAP_GROUP(MAP_MOSSDEEP_CITY_GYM), MAP_NUM(MAP_MOSSDEEP_CITY_GYM), TYPE_PSYCHIC },
+    { MAP_GROUP(MAP_SOOTOPOLIS_CITY_GYM_1F), MAP_NUM(MAP_SOOTOPOLIS_CITY_GYM_1F), TYPE_WATER },
+    { MAP_GROUP(MAP_SOOTOPOLIS_CITY_GYM_B1F), MAP_NUM(MAP_SOOTOPOLIS_CITY_GYM_B1F), TYPE_WATER },
+
+    { MAP_GROUP(MAP_VIOLET_CITY_GYM_HNS), MAP_NUM(MAP_VIOLET_CITY_GYM_HNS), TYPE_FLYING },
+    { MAP_GROUP(MAP_AZALEA_TOWN_GYM_HNS), MAP_NUM(MAP_AZALEA_TOWN_GYM_HNS), TYPE_BUG },
+    { MAP_GROUP(MAP_GOLDENROD_CITY_GYM_HNS), MAP_NUM(MAP_GOLDENROD_CITY_GYM_HNS), TYPE_NORMAL },
+    { MAP_GROUP(MAP_ECRUTEAK_CITY_GYM_HNS), MAP_NUM(MAP_ECRUTEAK_CITY_GYM_HNS), TYPE_GHOST },
+    { MAP_GROUP(MAP_CIANWOOD_GYM_HNS), MAP_NUM(MAP_CIANWOOD_GYM_HNS), TYPE_FIGHTING },
+    { MAP_GROUP(MAP_OLIVINE_CITY_GYM_HNS), MAP_NUM(MAP_OLIVINE_CITY_GYM_HNS), TYPE_STEEL },
+    { MAP_GROUP(MAP_MAHOGANY_TOWN_GYM_HNS), MAP_NUM(MAP_MAHOGANY_TOWN_GYM_HNS), TYPE_ICE },
+    { MAP_GROUP(MAP_BLACKTHORN_CITY_GYM_HNS), MAP_NUM(MAP_BLACKTHORN_CITY_GYM_HNS), TYPE_DRAGON },
+
+    { MAP_GROUP(MAP_PEWTER_CITY_GYM), MAP_NUM(MAP_PEWTER_CITY_GYM), TYPE_ROCK },
+    { MAP_GROUP(MAP_CERULEAN_CITY_GYM), MAP_NUM(MAP_CERULEAN_CITY_GYM), TYPE_WATER },
+    { MAP_GROUP(MAP_VERMILION_CITY_GYM), MAP_NUM(MAP_VERMILION_CITY_GYM), TYPE_ELECTRIC },
+    { MAP_GROUP(MAP_CELADON_CITY_GYM), MAP_NUM(MAP_CELADON_CITY_GYM), TYPE_GRASS },
+    { MAP_GROUP(MAP_FUCHSIA_CITY_GYM), MAP_NUM(MAP_FUCHSIA_CITY_GYM), TYPE_POISON },
+    { MAP_GROUP(MAP_SAFFRON_CITY_GYM), MAP_NUM(MAP_SAFFRON_CITY_GYM), TYPE_PSYCHIC },
+    { MAP_GROUP(MAP_CINNABAR_ISLAND_GYM), MAP_NUM(MAP_CINNABAR_ISLAND_GYM), TYPE_FIRE },
+    { MAP_GROUP(MAP_VIRIDIAN_CITY_GYM), MAP_NUM(MAP_VIRIDIAN_CITY_GYM), TYPE_GROUND },
+
+    { MAP_GROUP(MAP_OREBURGH_CITY_GYM_SINNOH), MAP_NUM(MAP_OREBURGH_CITY_GYM_SINNOH), TYPE_ROCK },
+    { MAP_GROUP(MAP_ETERNA_CITY_GYM_SINNOH), MAP_NUM(MAP_ETERNA_CITY_GYM_SINNOH), TYPE_GRASS },
+    { MAP_GROUP(MAP_VEILSTONE_CITY_GYM_SINNOH), MAP_NUM(MAP_VEILSTONE_CITY_GYM_SINNOH), TYPE_FIGHTING },
+    { MAP_GROUP(MAP_PASTORIA_CITY_GYM_SINNOH), MAP_NUM(MAP_PASTORIA_CITY_GYM_SINNOH), TYPE_WATER },
+    { MAP_GROUP(MAP_HEARTHOME_CITY_GYM_SINNOH), MAP_NUM(MAP_HEARTHOME_CITY_GYM_SINNOH), TYPE_GHOST },
+    { MAP_GROUP(MAP_CANALAVE_CITY_GYM_SINNOH), MAP_NUM(MAP_CANALAVE_CITY_GYM_SINNOH), TYPE_STEEL },
+    { MAP_GROUP(MAP_SNOWPOINT_CITY_GYM_1F_SINNOH), MAP_NUM(MAP_SNOWPOINT_CITY_GYM_1F_SINNOH), TYPE_ICE },
+    { MAP_GROUP(MAP_SNOWPOINT_CITY_GYM_B1F_SINNOH), MAP_NUM(MAP_SNOWPOINT_CITY_GYM_B1F_SINNOH), TYPE_ICE },
+    { MAP_GROUP(MAP_SUNYSHORE_CITY_GYM_SINNOH), MAP_NUM(MAP_SUNYSHORE_CITY_GYM_SINNOH), TYPE_ELECTRIC },
+};
+
+static enum Type GetCurrentGymPrimaryType(void)
+{
+    u8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
+    u8 mapNum = gSaveBlock1Ptr->location.mapNum;
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sGymRosterTypes); i++)
+    {
+        if (sGymRosterTypes[i].mapGroup == mapGroup && sGymRosterTypes[i].mapNum == mapNum)
+            return sGymRosterTypes[i].type;
+    }
+
+    return TYPE_NONE;
+}
 
   //================================================================//
  // - VVVV - Enemy Rosters                                          //
@@ -157,7 +224,7 @@ static enum Species PickFromFamilies(const u16 *indices, u8 count, u8 mode, cons
     return gWildFamilies[indices[count - 1]].spawn;
 }
 
-static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const enum Species *used, u8 usedCount)
+static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const enum Species *used, u8 usedCount, enum Type gymType)
 {
     u16 exact[ENEMY_ROSTER_POOL_MAX];
     u16 near[ENEMY_ROSTER_POOL_MAX];
@@ -184,8 +251,16 @@ static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const en
     }
 
     srcFamily = FindFamilyForSpecies(stock);
-    primary = GetSpeciesType(stock, 0);
-    secondary = GetSpeciesType(stock, 1);
+    if (gymType != TYPE_NONE)
+    {
+        primary = gymType;
+        secondary = gymType;
+    }
+    else
+    {
+        primary = GetSpeciesType(stock, 0);
+        secondary = GetSpeciesType(stock, 1);
+    }
     if (srcFamily != NULL)
         tier = srcFamily->tier;
     else
@@ -245,6 +320,7 @@ void TryApplyEnemyRosters(struct Pokemon *party, u16 trainerId, u8 partySize)
     enum Species used[PARTY_SIZE];
     u8 usedCount = 0;
     u8 i;
+    enum Type gymType = TYPE_NONE;
 
     // - VVVV1 - Classic bypass
     if (mode == ENEMY_ROSTERS_CLASSIC)
@@ -261,6 +337,10 @@ void TryApplyEnemyRosters(struct Pokemon *party, u16 trainerId, u8 partySize)
     if (mode == ENEMY_ROSTERS_SEEDED)
         InitEnemyRosterSeed(trainerId);
 
+    // Seeded and dynamic gym trainers use the leader's type, not the stock party's types.
+    if (mode == ENEMY_ROSTERS_SEEDED || mode == ENEMY_ROSTERS_DYNAMIC)
+        gymType = GetCurrentGymPrimaryType();
+
     for (i = 0; i < partySize; i++)
     {
         enum Species stock = GetMonData(&party[i], MON_DATA_SPECIES);
@@ -270,7 +350,7 @@ void TryApplyEnemyRosters(struct Pokemon *party, u16 trainerId, u8 partySize)
             continue;
 
         // - VVVV3 - Species pick by type+tier (or T1-T4 for Random)
-        pick = PickReplacementSpecies(stock, mode, used, usedCount);
+        pick = PickReplacementSpecies(stock, mode, used, usedCount, gymType);
         if (pick != SPECIES_NONE)
         {
             ReplacePartyMonSpecies(&party[i], pick);
