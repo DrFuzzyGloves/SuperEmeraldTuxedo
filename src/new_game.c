@@ -203,6 +203,47 @@ static void ClearFrontierRecord(void)
 
 static EWRAM_DATA u8 sChosenStartRegion;
 
+void MarkRegionObedienceOff(u8 region)
+{
+    switch (region)
+    {
+    case REGION_KANTO:
+        FlagSet(FLAG_SE_OBEDIENCE_OFF_KANTO);
+        break;
+    case REGION_JOHTO:
+        FlagSet(FLAG_SE_OBEDIENCE_OFF_JOHTO);
+        break;
+    case REGION_SINNOH:
+        FlagSet(FLAG_SE_OBEDIENCE_OFF_SINNOH);
+        break;
+    case REGION_HOENN:
+    default:
+        FlagSet(FLAG_SE_OBEDIENCE_OFF_HOENN);
+        break;
+    }
+}
+
+bool8 RegionObedienceIsOff(void)
+{
+    switch (GetCurrentRegion())
+    {
+    case REGION_KANTO:
+        return FlagGet(FLAG_SE_OBEDIENCE_OFF_KANTO);
+    case REGION_JOHTO:
+        return FlagGet(FLAG_SE_OBEDIENCE_OFF_JOHTO);
+    case REGION_SINNOH:
+        return FlagGet(FLAG_SE_OBEDIENCE_OFF_SINNOH);
+    case REGION_HOENN:
+    default:
+        return FlagGet(FLAG_SE_OBEDIENCE_OFF_HOENN);
+    }
+}
+
+void Special_MarkCurrentRegionFreshStart(void)
+{
+    MarkRegionObedienceOff(GetCurrentRegion());
+}
+
 void SetChosenStartRegion(u8 region)
 {
     if (region == REGION_KANTO || region == REGION_JOHTO || region == REGION_HOENN || region == REGION_SINNOH)
@@ -474,7 +515,10 @@ void ResetPlusInitData(void)
 
     BankPlayerXpForReset();
     if (sResetPlusRun)
+    {
         FlagSet(FLAG_RESET_PLUS_RUN);
+        MarkRegionObedienceOff(sResetStartRegion);
+    }
 
     if (sResetStartRegion == REGION_KANTO)
     {

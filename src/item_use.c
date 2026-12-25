@@ -21,6 +21,7 @@
 #include "fieldmap.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
+#include "field_specials.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
 #include "fishing.h"
@@ -746,6 +747,19 @@ void ItemUseOutOfBattle_PokemonBoxLink(u8 taskId)
 {
     sItemUseOnFieldCB = Task_AccessPokemonBoxLink;
     SetUpItemUseOnFieldCallback(taskId);
+}
+
+static const u8 sText_PortablePcBlocked[] = _("The PC can't be reached from here.");
+
+void ItemUseOutOfBattle_PortablePC(u8 taskId)
+{
+    SE_CanUsePortablePC();
+    if (gSpecialVar_Result == FALSE)
+    {
+        DisplayItemMessage(taskId, FONT_NORMAL, sText_PortablePcBlocked, CloseItemMessage);
+        return;
+    }
+    ItemUseOutOfBattle_PokemonBoxLink(taskId);
 }
 
 static void Task_AccessPokemonBoxLink(u8 taskId)

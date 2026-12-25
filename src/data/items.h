@@ -16433,6 +16433,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_Bicycle,
         .iconPalette = gItemIconPalette_Bicycle,
     },
+
+    [ITEM_PORTABLE_PC] =
+    {
+        .name = ITEM_NAME("Portable PC"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A pocket link to\n"
+            "the PC. Also opens\n"
+            "from the L menu."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_PortablePC,
+        .iconPic = gItemIcon_PokemonBoxLink,
+        .iconPalette = gItemIconPalette_PokemonBoxLink,
+    },
 };
 
 #undef ITEM_NAME

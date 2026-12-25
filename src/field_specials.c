@@ -5954,7 +5954,8 @@ void SE_CanUsePortablePC(void)
     u32 mapsec = gMapHeader.regionMapSectionId;
 
     gSpecialVar_Result = TRUE;
-    if (mapsec == MAPSEC_BATTLE_FRONTIER || mapsec == MAPSEC_TRAINER_HILL
+    if (!CheckBagHasItem(ITEM_PORTABLE_PC, 1)
+     || mapsec == MAPSEC_BATTLE_FRONTIER || mapsec == MAPSEC_TRAINER_HILL
      || InBattlePyramid() || InBattlePike() || InTrainerHill() || GetSafariZoneFlag()
      || InUnionRoom() || InSlateportBattleTent() || InBattleFactory())
         gSpecialVar_Result = FALSE;

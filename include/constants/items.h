@@ -1064,6 +1064,7 @@ enum __attribute__((packed)) Item
     ITEM_GS_BALL = 884, // Super Emerald: Ruins of Alph reward, wakes Celebi at the Ilex Forest shrine
     ITEM_PASS = 885, // Super Emerald: Magnet Train pass, from Prof. Elm after the Johto League
     ITEM_COMBINED_BIKE = 886, // Super Emerald: Rydel's bike with Mach and Acro modes (A switches)
+    ITEM_PORTABLE_PC = 887, // Super Emerald: opens the PC from the bag or the L menu
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

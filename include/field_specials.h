@@ -42,5 +42,6 @@ bool8 CutMoveRuinValleyCheck(void);
 void CutMoveOpenDottedHoleDoor(void);
 
 bool8 SeBufferStarterMegaStone(void); // Super Emerald
+void SE_CanUsePortablePC(void); // Super Emerald
 
 #endif // GUARD_FIELD_SPECIALS_H

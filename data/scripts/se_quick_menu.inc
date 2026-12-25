@@ -30,6 +30,8 @@ SE_EventScript_QuickMenuShowList::
 	end
 
 SE_EventScript_QuickMenuPC::
+	checkitem ITEM_PORTABLE_PC
+	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_QuickMenuNeedPC
 	special SE_CanUsePortablePC
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_QuickMenuNoPC
 	playse SE_PC_LOGIN
@@ -44,6 +46,11 @@ SE_EventScript_QuickMenuFly::
 
 SE_EventScript_QuickMenuNoPC::
 	msgbox SE_Text_QuickMenuNoPC, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SE_EventScript_QuickMenuNeedPC::
+	msgbox SE_Text_QuickMenuNeedPC, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -94,6 +101,8 @@ SE_Text_QuickMenuExit:
 	.string "EXIT$"
 SE_Text_QuickMenuNoPC:
 	.string "The PC can't be reached from here.$"
+SE_Text_QuickMenuNeedPC:
+	.string "You need the Portable PC\nto open the boxes from here.$"
 SE_Text_QuickMenuRunEnabled:
 	.string "Auto Run is on.\nHold B to walk.$"
 SE_Text_QuickMenuRunDisabled:

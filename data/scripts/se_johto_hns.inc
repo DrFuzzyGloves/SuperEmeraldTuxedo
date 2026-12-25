@@ -7,7 +7,7 @@ Route7_Text_LockedDoor::
 
 EventScript_Whirlpool::
 	lockall
-	goto_if_unset FLAG_JOHTO_BADGE7_GET, EventScript_CantWhirlpool
+	@ Super Emerald: Whirlpool is no longer gated by the Glacier Badge.
 	@checkpartymove MOVE_WHIRLPOOL @checkpartymove doesn't work for the 8th hm i guess.
 	@goto_if_eq VAR_RESULT, FALSE, EventScript_CantWhirlpool
 	playse SE_M_WATERFALL

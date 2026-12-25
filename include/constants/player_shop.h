@@ -55,6 +55,7 @@ enum PlayerShopSub
     PSHOP_SUB_TM_120_159,
     PSHOP_SUB_TM_160_199,
     PSHOP_SUB_TM_200_239,
+    PSHOP_SUB_HM,
 
     PSHOP_SUB_COUNT,
 };
