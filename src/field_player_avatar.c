@@ -1824,27 +1824,50 @@ void SetPlayerAvatarStateMask(u8 flags)
     gPlayerAvatar.flags |= flags;
 }
 
+static u8 GetSharedSpriteTransitionFromTile(void)
+{
+    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u16 metatileBehavior = MapGridGetMetatileBehaviorAt(playerObjEvent->currentCoords.x, playerObjEvent->currentCoords.y);
+
+    if (GetCurrentMapType() == MAP_TYPE_UNDERWATER)
+        return PLAYER_AVATAR_FLAG_UNDERWATER;
+    if (MetatileBehavior_IsSurfableInSeafoamIslands(metatileBehavior))
+        return PLAYER_AVATAR_FLAG_ON_FOOT;
+    if (MetatileBehavior_IsSurfableWaterOrUnderwater(metatileBehavior))
+        return PLAYER_AVATAR_FLAG_SURFING;
+    return PLAYER_AVATAR_FLAG_ON_FOOT;
+}
+
 static u8 GetPlayerAvatarStateTransitionByGraphicsId(u16 graphicsId, u8 gender)
 {
     u8 state;
+    u16 normalId = GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, gender);
 
     for (state = 0; state < PLAYER_AVATAR_STATE_FISHING; state++)
     {
-        if (GetPlayerAvatarGraphicsIdByStateIdAndGender(state, gender) == graphicsId)
+        if (GetPlayerAvatarGraphicsIdByStateIdAndGender(state, gender) != graphicsId)
+            continue;
+
+        // Surf and underwater reuse the standing sprite for the new appearances.
+        // That graphics id also matches the normal state, so the tile decides.
+        if (graphicsId == normalId
+         && (state == PLAYER_AVATAR_STATE_SURFING || state == PLAYER_AVATAR_STATE_UNDERWATER))
+            continue;
+
+        switch (state)
         {
-            switch (state)
-            {
-            case PLAYER_AVATAR_STATE_MACH_BIKE:
-                return PLAYER_AVATAR_FLAG_MACH_BIKE;
-            case PLAYER_AVATAR_STATE_ACRO_BIKE:
-                return PLAYER_AVATAR_FLAG_ACRO_BIKE;
-            case PLAYER_AVATAR_STATE_SURFING:
-                return PLAYER_AVATAR_FLAG_SURFING;
-            case PLAYER_AVATAR_STATE_UNDERWATER:
-                return PLAYER_AVATAR_FLAG_UNDERWATER;
-            default:
-                return PLAYER_AVATAR_FLAG_ON_FOOT;
-            }
+        case PLAYER_AVATAR_STATE_MACH_BIKE:
+            return PLAYER_AVATAR_FLAG_MACH_BIKE;
+        case PLAYER_AVATAR_STATE_ACRO_BIKE:
+            return PLAYER_AVATAR_FLAG_ACRO_BIKE;
+        case PLAYER_AVATAR_STATE_SURFING:
+            return PLAYER_AVATAR_FLAG_SURFING;
+        case PLAYER_AVATAR_STATE_UNDERWATER:
+            return PLAYER_AVATAR_FLAG_UNDERWATER;
+        default:
+            if (graphicsId == normalId)
+                return GetSharedSpriteTransitionFromTile();
+            return PLAYER_AVATAR_FLAG_ON_FOOT;
         }
     }
     return PLAYER_AVATAR_FLAG_ON_FOOT;
