@@ -8790,8 +8790,17 @@ bool8 MovementAction_WaitSpriteAnim(struct ObjectEvent *objectEvent, struct Spri
 
 static void InitJumpSpecial(struct ObjectEvent *objectEvent, struct Sprite *sprite, enum Direction direction)
 {
+    u8 appearance = GetPlayerAppearance();
+
     InitJump(objectEvent, sprite, direction, JUMP_DISTANCE_NORMAL, JUMP_TYPE_HIGH);
-    StartSpriteAnim(sprite, GetJumpSpecialDirectionAnimNum(direction));
+    // The get-on-surf anim lives on the surf sheet. Standing sprites reuse those
+    // anim numbers for running, so the new appearances hop with a facing frame.
+    if (objectEvent == &gObjectEvents[gPlayerAvatar.objectEventId]
+     && appearance != PLAYER_APPEARANCE_BRENDAN
+     && appearance != PLAYER_APPEARANCE_MAY)
+        StartSpriteAnim(sprite, GetFaceDirectionAnimNum(direction));
+    else
+        StartSpriteAnim(sprite, GetJumpSpecialDirectionAnimNum(direction));
 }
 
 bool8 MovementAction_JumpSpecialDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)

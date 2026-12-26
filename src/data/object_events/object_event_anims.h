@@ -181,6 +181,30 @@ static const union AnimCmd sAnim_FaceSouth[] =
     ANIMCMD_JUMP(0),
 };
 
+static const union AnimCmd sAnim_StandFieldMoveSouth[] =
+{
+    ANIMCMD_FRAME(0, 16),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_StandFieldMoveNorth[] =
+{
+    ANIMCMD_FRAME(1, 16),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_StandFieldMoveWest[] =
+{
+    ANIMCMD_FRAME(2, 16),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_StandFieldMoveEast[] =
+{
+    ANIMCMD_FRAME(2, 16, .hFlip = TRUE),
+    ANIMCMD_END,
+};
+
 static const union AnimCmd sAnim_FaceNorth[] =
 {
     ANIMCMD_FRAME(1, 16),
@@ -1459,6 +1483,11 @@ static const union AnimCmd *const sAnimTable_BrendanMayNormal[] = {
     [ANIM_SPIN_NORTH] = sAnim_SpinNorth,
     [ANIM_SPIN_WEST] = sAnim_SpinWest,
     [ANIM_SPIN_EAST] = sAnim_SpinEast,
+    [ANIM_SHAKE_HEAD_OR_WALK_IN_PLACE] = sAnim_FaceSouth,
+    [ANIM_STAND_FIELD_MOVE_SOUTH] = sAnim_StandFieldMoveSouth,
+    [ANIM_STAND_FIELD_MOVE_NORTH] = sAnim_StandFieldMoveNorth,
+    [ANIM_STAND_FIELD_MOVE_WEST] = sAnim_StandFieldMoveWest,
+    [ANIM_STAND_FIELD_MOVE_EAST] = sAnim_StandFieldMoveEast,
 };
 
 // Gold, Kris, Lucas, and Dawn keep run frames in walking order: one facing

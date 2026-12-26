@@ -1914,11 +1914,35 @@ void SetPlayerInvisibility(bool8 invisible)
         gSprites[gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId].invisible = invisible;
 }
 
+static u8 GetStandFieldMoveAnimNum(enum Direction direction)
+{
+    switch (direction)
+    {
+    case DIR_NORTH:
+        return ANIM_STAND_FIELD_MOVE_NORTH;
+    case DIR_WEST:
+        return ANIM_STAND_FIELD_MOVE_WEST;
+    case DIR_EAST:
+        return ANIM_STAND_FIELD_MOVE_EAST;
+    case DIR_SOUTH:
+    default:
+        return ANIM_STAND_FIELD_MOVE_SOUTH;
+    }
+}
+
 void SetPlayerAvatarFieldMove(void)
 {
+    u8 appearance = GetPlayerAppearance();
+
     EndORASDowsing();
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_FIELD_MOVE));
-    StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], ANIM_FIELD_MOVE);
+    // Brendan and May have a field-move sheet whose pose animation ends.
+    // The other appearances stay on the standing sprite, whose face anims loop.
+    // Surf and the other field moves wait for that pose to finish before handing control back.
+    if (appearance == PLAYER_APPEARANCE_BRENDAN || appearance == PLAYER_APPEARANCE_MAY)
+        StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], ANIM_FIELD_MOVE);
+    else
+        StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetStandFieldMoveAnimNum(GetPlayerFacingDirection()));
 }
 
 void SetPlayerAvatarFishing(enum Direction direction)

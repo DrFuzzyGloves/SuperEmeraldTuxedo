@@ -353,6 +353,12 @@
 
 #define ANIM_FIELD_MOVE 0
 
+// Standing-sprite field move poses. These end, unlike the looping face anims.
+#define ANIM_STAND_FIELD_MOVE_SOUTH 29
+#define ANIM_STAND_FIELD_MOVE_NORTH 30
+#define ANIM_STAND_FIELD_MOVE_WEST  31
+#define ANIM_STAND_FIELD_MOVE_EAST  32
+
 #define ANIM_STAY_STILL      0
 #define ANIM_REMOVE_OBSTACLE 1
 
