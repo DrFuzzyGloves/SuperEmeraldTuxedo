@@ -1,0 +1,100 @@
+Player sheet cut report
+
+f_kris
+  source: Kris_RichardPT.png
+  wrote: walking.png, running.png, mach_bike.png, acro_bike.png, fishing.png
+  skipped: surfing.png, underwater.png
+  note: acro_bike.png repeats the mach bike cycle; wheelie and hop poses were not on the sheet
+  note: south and north surf frames are on the sheet, but west and east surf frames are not; surfing.png was skipped
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
+
+f_leaf
+  source: Leaf_RichardPT.png
+  wrote: walking.png, running.png, mach_bike.png, acro_bike.png, fishing.png
+  skipped: surfing.png, underwater.png
+  note: acro_bike.png repeats the mach bike cycle; wheelie and hop poses were not on the sheet
+  note: south and north surf frames are on the sheet, but west and east surf frames are not; surfing.png was skipped
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
+
+f_xy_g
+  source: XYG_RichardPT.png
+  wrote: walking.png, running.png, mach_bike.png, acro_bike.png, fishing.png
+  skipped: surfing.png, underwater.png
+  note: acro_bike.png repeats the mach bike cycle; wheelie and hop poses were not on the sheet
+  note: south and north surf frames are on the sheet, but west and east surf frames are not; surfing.png was skipped
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
+
+m_gold
+  source: Gold_RichardPT.png
+  wrote: walking.png, running.png, mach_bike.png, acro_bike.png, fishing.png
+  skipped: surfing.png, underwater.png
+  note: acro_bike.png repeats the mach bike cycle; wheelie and hop poses were not on the sheet
+  note: south and north surf frames are on the sheet, but west and east surf frames are not; surfing.png was skipped
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
+
+m_h_ash
+  source: HoenAsh_RichardPT.png
+  wrote: walking.png, running.png, mach_bike.png, acro_bike.png, fishing.png
+  skipped: surfing.png, underwater.png
+  note: acro_bike.png repeats the mach bike cycle; wheelie and hop poses were not on the sheet
+  note: south and north surf frames are on the sheet, but west and east surf frames are not; surfing.png was skipped
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
+
+m_lucas
+  source: X_DPB_RichardPT.png
+  wrote: walking.png, running.png, mach_bike.png, acro_bike.png, fishing.png
+  skipped: surfing.png, underwater.png
+  note: acro_bike.png repeats the mach bike cycle; wheelie and hop poses were not on the sheet
+  note: south and north surf frames are on the sheet, but west and east surf frames are not; surfing.png was skipped
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
+
+m_red
+  source: X_Red_RichardPT.png
+  wrote: walking.png, running.png, mach_bike.png, acro_bike.png, fishing.png
+  skipped: surfing.png, underwater.png
+  note: acro_bike.png repeats the mach bike cycle; wheelie and hop poses were not on the sheet
+  note: south and north surf frames are on the sheet, but west and east surf frames are not; surfing.png was skipped
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
+
+m_richard
+  source: BWB_RichardPT.png
+  wrote: walking.png, running.png, fishing.png
+  skipped: mach_bike.png, acro_bike.png, surfing.png, underwater.png
+  note: bike rows were missing or incomplete
+  note: surf frames were not on the sheet
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
+
+m_s_ash
+  source: SinnohAsh_RichardPt.png
+  wrote: walking.png, running.png, mach_bike.png, acro_bike.png, fishing.png
+  skipped: surfing.png, underwater.png
+  note: acro_bike.png repeats the mach bike cycle; wheelie and hop poses were not on the sheet
+  note: south and north surf frames are on the sheet, but west and east surf frames are not; surfing.png was skipped
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
+
+m_xy_b
+  source: XYB_RichardPT.png
+  wrote: walking.png, running.png, mach_bike.png, acro_bike.png, fishing.png
+  skipped: surfing.png, underwater.png
+  note: acro_bike.png repeats the mach bike cycle; wheelie and hop poses were not on the sheet
+  note: south and north surf frames are on the sheet, but west and east surf frames are not; surfing.png was skipped
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
+
+m_sun_b
+  source: SunB_RichardPT.png
+  wrote: walking.png, running.png, mach_bike.png, acro_bike.png, fishing.png
+  skipped: surfing.png, underwater.png
+  note: acro_bike.png repeats the mach bike cycle; wheelie and hop poses were not on the sheet
+  note: south and north surf frames are on the sheet, but west and east surf frames are not; surfing.png was skipped
+  note: underwater frames were not on the sheet
+  note: skipped field_move.png, watering.png, and decorating.png
