@@ -2201,12 +2201,14 @@ static void LoadTrainerPic(u16 whichPic, u16 tileOffset)
         u8 picHeight = 12;
         u8 picY = 2;
         u8 tileCount = 0x60;
+        u8 appearance = GetPlayerAppearance();
 
-        // Brendan and May still use the original 64x96 portraits.
+        // Brendan, May, and Hoenn Ash use 64x96 portraits.
         // The other appearances are the unscaled 64x64 stance slots.
         if (whichPic == PLAYER_PIC
-         && GetPlayerAppearance() != PLAYER_APPEARANCE_BRENDAN
-         && GetPlayerAppearance() != PLAYER_APPEARANCE_MAY)
+         && appearance != PLAYER_APPEARANCE_BRENDAN
+         && appearance != PLAYER_APPEARANCE_MAY
+         && appearance != PLAYER_APPEARANCE_H_ASH)
         {
             picHeight = 8;
             picY = 6;
