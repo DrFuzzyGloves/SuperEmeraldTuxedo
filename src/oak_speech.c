@@ -2197,11 +2197,28 @@ static void LoadTrainerPic(u16 whichPic, u16 tileOffset)
         return;
     }
 
-    sOakSpeechResources->trainerPicTilemap = AllocZeroed(0x60);
-    for (i = 0; i < 0x60; i++)
-        ((u8 *)sOakSpeechResources->trainerPicTilemap)[i] = i;
-    FillBgTilemapBufferRect(2, 0, 0, 0, 32, 32, 16);
-    CopyRectToBgTilemapBufferRect(2, sOakSpeechResources->trainerPicTilemap, 0, 0, 8, 12, 11, 2, 8, 12, 16, (tileOffset / 64) + 24, 0);
+    {
+        u8 picHeight = 12;
+        u8 picY = 2;
+        u8 tileCount = 0x60;
+
+        // Brendan and May still use the original 64x96 portraits.
+        // The other appearances are the unscaled 64x64 stance slots.
+        if (whichPic == PLAYER_PIC
+         && GetPlayerAppearance() != PLAYER_APPEARANCE_BRENDAN
+         && GetPlayerAppearance() != PLAYER_APPEARANCE_MAY)
+        {
+            picHeight = 8;
+            picY = 6;
+            tileCount = 0x40;
+        }
+
+        sOakSpeechResources->trainerPicTilemap = AllocZeroed(tileCount);
+        for (i = 0; i < tileCount; i++)
+            ((u8 *)sOakSpeechResources->trainerPicTilemap)[i] = i;
+        FillBgTilemapBufferRect(2, 0, 0, 0, 32, 32, 16);
+        CopyRectToBgTilemapBufferRect(2, sOakSpeechResources->trainerPicTilemap, 0, 0, 8, picHeight, 11, picY, 8, picHeight, 16, (tileOffset / 64) + 24, 0);
+    }
     CopyBgTilemapBufferToVram(2);
     Free(sOakSpeechResources->trainerPicTilemap);
     sOakSpeechResources->trainerPicTilemap = 0;
