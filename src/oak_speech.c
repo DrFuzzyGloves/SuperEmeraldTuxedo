@@ -58,20 +58,29 @@ struct OakSpeechResources
 };
 
 static EWRAM_DATA struct OakSpeechResources *sOakSpeechResources = NULL;
-static EWRAM_DATA u8 sAppearanceSpriteIds[8] = {0};
+static EWRAM_DATA u8 sAppearanceSpriteIds[10] = {0};
 static EWRAM_DATA u8 sAppearanceArrowId = 0;
 static EWRAM_DATA u8 sAppearanceIndex = 0;
 
-static const u16 sAppearanceGraphicsIds[8] =
+#define APPEARANCE_COLUMNS 5
+#define APPEARANCE_COUNT 10
+#define APPEARANCE_START_X 24
+#define APPEARANCE_STEP_X 48
+#define APPEARANCE_START_Y 52
+#define APPEARANCE_STEP_Y 56
+
+static const u16 sAppearanceGraphicsIds[APPEARANCE_COUNT] =
 {
-    OBJ_EVENT_GFX_RED_NORMAL,
-    OBJ_EVENT_GFX_GOLD_NORMAL_HNS,
-    OBJ_EVENT_GFX_BRENDAN_NORMAL,
-    OBJ_EVENT_GFX_SINNOH_LUCAS,
-    OBJ_EVENT_GFX_GREEN_NORMAL,
-    OBJ_EVENT_GFX_SE_KRIS,
+    OBJ_EVENT_GFX_PLAYER_LEAF_NORMAL,
+    OBJ_EVENT_GFX_PLAYER_KRIS_NORMAL,
     OBJ_EVENT_GFX_MAY_NORMAL,
-    OBJ_EVENT_GFX_SINNOH_DAWN,
+    OBJ_EVENT_GFX_PLAYER_XY_G_NORMAL,
+    OBJ_EVENT_GFX_PLAYER_S_ASH_NORMAL,
+    OBJ_EVENT_GFX_PLAYER_RED_NORMAL,
+    OBJ_EVENT_GFX_PLAYER_GOLD_NORMAL,
+    OBJ_EVENT_GFX_BRENDAN_NORMAL,
+    OBJ_EVENT_GFX_PLAYER_LUCAS_NORMAL,
+    OBJ_EVENT_GFX_PLAYER_H_ASH_NORMAL,
 };
 
 static const u32 sPlatformPicTilesRed[] = INCGFX_U32("graphics/oak_speech/appearance/gen1_m.png", ".8bpp.smol");
@@ -82,6 +91,9 @@ static const u32 sPlatformPicTilesBrendan[] = INCGFX_U32("graphics/oak_speech/ap
 static const u32 sPlatformPicTilesMay[] = INCGFX_U32("graphics/oak_speech/appearance/gen3_f.png", ".8bpp.smol");
 static const u32 sPlatformPicTilesLucas[] = INCGFX_U32("graphics/oak_speech/appearance/gen4_m.png", ".8bpp.smol");
 static const u32 sPlatformPicTilesDawn[] = INCGFX_U32("graphics/oak_speech/appearance/gen4_f.png", ".8bpp.smol");
+static const u32 sPlatformPicTilesXyG[] = INCGFX_U32("graphics/oak_speech/appearance/xy_g.png", ".8bpp.smol");
+static const u32 sPlatformPicTilesSAsh[] = INCGFX_U32("graphics/oak_speech/appearance/s_ash.png", ".8bpp.smol");
+static const u32 sPlatformPicTilesHAsh[] = INCGFX_U32("graphics/oak_speech/appearance/h_ash.png", ".8bpp.smol");
 
 static const u16 sPlatformPicPalRed[] = INCGFX_U16("graphics/oak_speech/appearance/gen1_m.png", ".gbapal");
 static const u16 sPlatformPicPalLeaf[] = INCGFX_U16("graphics/oak_speech/appearance/gen1_f.png", ".gbapal");
@@ -91,17 +103,22 @@ static const u16 sPlatformPicPalBrendan[] = INCGFX_U16("graphics/oak_speech/appe
 static const u16 sPlatformPicPalMay[] = INCGFX_U16("graphics/oak_speech/appearance/gen3_f.png", ".gbapal");
 static const u16 sPlatformPicPalLucas[] = INCGFX_U16("graphics/oak_speech/appearance/gen4_m.png", ".gbapal");
 static const u16 sPlatformPicPalDawn[] = INCGFX_U16("graphics/oak_speech/appearance/gen4_f.png", ".gbapal");
+static const u16 sPlatformPicPalXyG[] = INCGFX_U16("graphics/oak_speech/appearance/xy_g.png", ".gbapal");
+static const u16 sPlatformPicPalSAsh[] = INCGFX_U16("graphics/oak_speech/appearance/s_ash.png", ".gbapal");
+static const u16 sPlatformPicPalHAsh[] = INCGFX_U16("graphics/oak_speech/appearance/h_ash.png", ".gbapal");
 
-static const u8 sAppearanceValues[8] =
+static const u8 sAppearanceValues[APPEARANCE_COUNT] =
 {
+    PLAYER_APPEARANCE_LEAF,
+    PLAYER_APPEARANCE_KRIS,
+    PLAYER_APPEARANCE_MAY,
+    PLAYER_APPEARANCE_XY_G,
+    PLAYER_APPEARANCE_S_ASH,
     PLAYER_APPEARANCE_RED,
     PLAYER_APPEARANCE_GOLD,
     PLAYER_APPEARANCE_BRENDAN,
     PLAYER_APPEARANCE_LUCAS,
-    PLAYER_APPEARANCE_LEAF,
-    PLAYER_APPEARANCE_KRIS,
-    PLAYER_APPEARANCE_MAY,
-    PLAYER_APPEARANCE_DAWN,
+    PLAYER_APPEARANCE_H_ASH,
 };
 
 static void Task_NewGameScene(u8);
@@ -1326,14 +1343,14 @@ static void Task_OakSpeech_ShowGenderOptions(u8 taskId)
 
 static void UpdateAppearanceArrow(void)
 {
-    u8 col = sAppearanceIndex % 4;
-    u8 row = sAppearanceIndex / 4;
+    u8 col = sAppearanceIndex % APPEARANCE_COLUMNS;
+    u8 row = sAppearanceIndex / APPEARANCE_COLUMNS;
     u8 i;
 
-    gSprites[sAppearanceArrowId].x = 36 + col * 56;
-    gSprites[sAppearanceArrowId].y = 28 + row * 56;
+    gSprites[sAppearanceArrowId].x = APPEARANCE_START_X + col * APPEARANCE_STEP_X;
+    gSprites[sAppearanceArrowId].y = 28 + row * APPEARANCE_STEP_Y;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < APPEARANCE_COUNT; i++)
     {
         if (i == sAppearanceIndex)
             StartSpriteAnim(&gSprites[sAppearanceSpriteIds[i]], ANIM_RUN_SOUTH);
@@ -1346,7 +1363,7 @@ static void DestroyAppearanceChoices(void)
 {
     u8 i;
 
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < APPEARANCE_COUNT; i++)
     {
         if (sAppearanceSpriteIds[i] < MAX_SPRITES)
             DestroySpriteAndFreeResources(&gSprites[sAppearanceSpriteIds[i]]);
@@ -1376,22 +1393,22 @@ static void Task_OakSpeech_ShowAppearanceChoices(u8 taskId)
     DestroyPikachuOrPlatformSprites(taskId, SPRITE_TYPE_PLATFORM);
 
     sAppearanceIndex = 0;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < APPEARANCE_COUNT; i++)
     {
-        u8 col = i % 4;
-        u8 row = i / 4;
-        sAppearanceSpriteIds[i] = CreateObjectGraphicsSprite(sAppearanceGraphicsIds[i], SpriteCallbackDummy, 36 + col * 56, 52 + row * 56, 0);
+        u8 col = i % APPEARANCE_COLUMNS;
+        u8 row = i / APPEARANCE_COLUMNS;
+        sAppearanceSpriteIds[i] = CreateObjectGraphicsSprite(sAppearanceGraphicsIds[i], SpriteCallbackDummy, APPEARANCE_START_X + col * APPEARANCE_STEP_X, APPEARANCE_START_Y + row * APPEARANCE_STEP_Y, 0);
         gSprites[sAppearanceSpriteIds[i]].oam.priority = 0;
     }
-    sAppearanceArrowId = CreateTextCursorSprite(0, 36, 28, 0, 0);
+    sAppearanceArrowId = CreateTextCursorSprite(0, APPEARANCE_START_X, 28, 0, 0);
     UpdateAppearanceArrow();
     gTasks[taskId].func = Task_OakSpeech_HandleAppearanceInput;
 }
 
 static void Task_OakSpeech_HandleAppearanceInput(u8 taskId)
 {
-    u8 col = sAppearanceIndex % 4;
-    u8 row = sAppearanceIndex / 4;
+    u8 col = sAppearanceIndex % APPEARANCE_COLUMNS;
+    u8 row = sAppearanceIndex / APPEARANCE_COLUMNS;
     bool8 moved = FALSE;
 
     if (JOY_NEW(DPAD_LEFT) && col > 0)
@@ -1399,19 +1416,19 @@ static void Task_OakSpeech_HandleAppearanceInput(u8 taskId)
         sAppearanceIndex--;
         moved = TRUE;
     }
-    else if (JOY_NEW(DPAD_RIGHT) && col < 3)
+    else if (JOY_NEW(DPAD_RIGHT) && col < APPEARANCE_COLUMNS - 1)
     {
         sAppearanceIndex++;
         moved = TRUE;
     }
     else if (JOY_NEW(DPAD_UP) && row > 0)
     {
-        sAppearanceIndex -= 4;
+        sAppearanceIndex -= APPEARANCE_COLUMNS;
         moved = TRUE;
     }
     else if (JOY_NEW(DPAD_DOWN) && row < 1)
     {
-        sAppearanceIndex += 4;
+        sAppearanceIndex += APPEARANCE_COLUMNS;
         moved = TRUE;
     }
 
@@ -1431,7 +1448,7 @@ static void Task_OakSpeech_HandleAppearanceInput(u8 taskId)
         if (appearance == PLAYER_APPEARANCE_LEAF
          || appearance == PLAYER_APPEARANCE_KRIS
          || appearance == PLAYER_APPEARANCE_MAY
-         || appearance == PLAYER_APPEARANCE_DAWN)
+         || appearance == PLAYER_APPEARANCE_XY_G)
             gSaveBlock2Ptr->playerGender = FEMALE;
         else
             gSaveBlock2Ptr->playerGender = MALE;
@@ -2157,8 +2174,17 @@ static void LoadTrainerPic(u16 whichPic, u16 tileOffset)
             tiles = sPlatformPicTilesLucas;
             break;
         case PLAYER_APPEARANCE_DAWN:
-            pal = sPlatformPicPalDawn;
-            tiles = sPlatformPicTilesDawn;
+        case PLAYER_APPEARANCE_XY_G:
+            pal = sPlatformPicPalXyG;
+            tiles = sPlatformPicTilesXyG;
+            break;
+        case PLAYER_APPEARANCE_S_ASH:
+            pal = sPlatformPicPalSAsh;
+            tiles = sPlatformPicTilesSAsh;
+            break;
+        case PLAYER_APPEARANCE_H_ASH:
+            pal = sPlatformPicPalHAsh;
+            tiles = sPlatformPicTilesHAsh;
             break;
         default:
             break;

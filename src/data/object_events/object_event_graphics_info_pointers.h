@@ -687,6 +687,41 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SEDreamer;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SEHoneyTree;
 // Super Emerald: Sinnoh end
 
+
+// Super Emerald: selectable player appearances
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerLeafNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerLeafMachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerLeafAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerLeafFishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerKrisNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerKrisMachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerKrisAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerKrisFishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerXyGNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerXyGMachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerXyGAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerXyGFishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerSAshNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerSAshMachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerSAshAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerSAshFishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerRedNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerRedMachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerRedAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerRedFishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerGoldNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerGoldMachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerGoldAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerGoldFishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerLucasNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerLucasMachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerLucasAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerLucasFishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerHAshNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerHAshMachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerHAshAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PlayerHAshFishing;
+
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     // Super Emerald: Sinnoh begin
     [OBJ_EVENT_GFX_SINNOH_AARON] = &gObjectEventGraphicsInfo_SinnohAaron,
@@ -1360,7 +1395,39 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DEOXYS_A]                 = &gObjectEventGraphicsInfo_DeoxysA,
     [OBJ_EVENT_GFX_DEOXYS_N]                 = &gObjectEventGraphicsInfo_DeoxysN,
     [OBJ_EVENT_GFX_SS_ANNE]                  = &gObjectEventGraphicsInfo_BrendanNormal,
-
+    // Super Emerald: selectable player appearances
+    [OBJ_EVENT_GFX_PLAYER_LEAF_NORMAL] = &gObjectEventGraphicsInfo_PlayerLeafNormal,
+    [OBJ_EVENT_GFX_PLAYER_LEAF_MACH_BIKE] = &gObjectEventGraphicsInfo_PlayerLeafMachBike,
+    [OBJ_EVENT_GFX_PLAYER_LEAF_ACRO_BIKE] = &gObjectEventGraphicsInfo_PlayerLeafAcroBike,
+    [OBJ_EVENT_GFX_PLAYER_LEAF_FISHING] = &gObjectEventGraphicsInfo_PlayerLeafFishing,
+    [OBJ_EVENT_GFX_PLAYER_KRIS_NORMAL] = &gObjectEventGraphicsInfo_PlayerKrisNormal,
+    [OBJ_EVENT_GFX_PLAYER_KRIS_MACH_BIKE] = &gObjectEventGraphicsInfo_PlayerKrisMachBike,
+    [OBJ_EVENT_GFX_PLAYER_KRIS_ACRO_BIKE] = &gObjectEventGraphicsInfo_PlayerKrisAcroBike,
+    [OBJ_EVENT_GFX_PLAYER_KRIS_FISHING] = &gObjectEventGraphicsInfo_PlayerKrisFishing,
+    [OBJ_EVENT_GFX_PLAYER_XY_G_NORMAL] = &gObjectEventGraphicsInfo_PlayerXyGNormal,
+    [OBJ_EVENT_GFX_PLAYER_XY_G_MACH_BIKE] = &gObjectEventGraphicsInfo_PlayerXyGMachBike,
+    [OBJ_EVENT_GFX_PLAYER_XY_G_ACRO_BIKE] = &gObjectEventGraphicsInfo_PlayerXyGAcroBike,
+    [OBJ_EVENT_GFX_PLAYER_XY_G_FISHING] = &gObjectEventGraphicsInfo_PlayerXyGFishing,
+    [OBJ_EVENT_GFX_PLAYER_S_ASH_NORMAL] = &gObjectEventGraphicsInfo_PlayerSAshNormal,
+    [OBJ_EVENT_GFX_PLAYER_S_ASH_MACH_BIKE] = &gObjectEventGraphicsInfo_PlayerSAshMachBike,
+    [OBJ_EVENT_GFX_PLAYER_S_ASH_ACRO_BIKE] = &gObjectEventGraphicsInfo_PlayerSAshAcroBike,
+    [OBJ_EVENT_GFX_PLAYER_S_ASH_FISHING] = &gObjectEventGraphicsInfo_PlayerSAshFishing,
+    [OBJ_EVENT_GFX_PLAYER_RED_NORMAL] = &gObjectEventGraphicsInfo_PlayerRedNormal,
+    [OBJ_EVENT_GFX_PLAYER_RED_MACH_BIKE] = &gObjectEventGraphicsInfo_PlayerRedMachBike,
+    [OBJ_EVENT_GFX_PLAYER_RED_ACRO_BIKE] = &gObjectEventGraphicsInfo_PlayerRedAcroBike,
+    [OBJ_EVENT_GFX_PLAYER_RED_FISHING] = &gObjectEventGraphicsInfo_PlayerRedFishing,
+    [OBJ_EVENT_GFX_PLAYER_GOLD_NORMAL] = &gObjectEventGraphicsInfo_PlayerGoldNormal,
+    [OBJ_EVENT_GFX_PLAYER_GOLD_MACH_BIKE] = &gObjectEventGraphicsInfo_PlayerGoldMachBike,
+    [OBJ_EVENT_GFX_PLAYER_GOLD_ACRO_BIKE] = &gObjectEventGraphicsInfo_PlayerGoldAcroBike,
+    [OBJ_EVENT_GFX_PLAYER_GOLD_FISHING] = &gObjectEventGraphicsInfo_PlayerGoldFishing,
+    [OBJ_EVENT_GFX_PLAYER_LUCAS_NORMAL] = &gObjectEventGraphicsInfo_PlayerLucasNormal,
+    [OBJ_EVENT_GFX_PLAYER_LUCAS_MACH_BIKE] = &gObjectEventGraphicsInfo_PlayerLucasMachBike,
+    [OBJ_EVENT_GFX_PLAYER_LUCAS_ACRO_BIKE] = &gObjectEventGraphicsInfo_PlayerLucasAcroBike,
+    [OBJ_EVENT_GFX_PLAYER_LUCAS_FISHING] = &gObjectEventGraphicsInfo_PlayerLucasFishing,
+    [OBJ_EVENT_GFX_PLAYER_H_ASH_NORMAL] = &gObjectEventGraphicsInfo_PlayerHAshNormal,
+    [OBJ_EVENT_GFX_PLAYER_H_ASH_MACH_BIKE] = &gObjectEventGraphicsInfo_PlayerHAshMachBike,
+    [OBJ_EVENT_GFX_PLAYER_H_ASH_ACRO_BIKE] = &gObjectEventGraphicsInfo_PlayerHAshAcroBike,
+    [OBJ_EVENT_GFX_PLAYER_H_ASH_FISHING] = &gObjectEventGraphicsInfo_PlayerHAshFishing,
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {

@@ -1615,18 +1615,29 @@ u16 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
     return sRivalAvatarGfxIds[state][gender];
 }
 
+static bool8 AppearanceIsFemale(u8 appearance)
+{
+    return appearance == PLAYER_APPEARANCE_LEAF
+        || appearance == PLAYER_APPEARANCE_KRIS
+        || appearance == PLAYER_APPEARANCE_MAY
+        || appearance == PLAYER_APPEARANCE_XY_G
+        || appearance == PLAYER_APPEARANCE_DAWN;
+}
+
 u8 GetPlayerAppearance(void)
 {
     u8 appearance = gSaveBlock2Ptr->playerAppearance;
 
-    if (appearance == PLAYER_APPEARANCE_DEFAULT || appearance > PLAYER_APPEARANCE_DAWN)
+    if (appearance == PLAYER_APPEARANCE_DAWN)
+        return PLAYER_APPEARANCE_XY_G;
+    if (appearance == PLAYER_APPEARANCE_DEFAULT || appearance > PLAYER_APPEARANCE_H_ASH)
         return (gSaveBlock2Ptr->playerGender == FEMALE) ? PLAYER_APPEARANCE_MAY : PLAYER_APPEARANCE_BRENDAN;
     return appearance;
 }
 
 void SetPlayerAppearance(u8 appearance)
 {
-    if (appearance >= PLAYER_APPEARANCE_RED && appearance <= PLAYER_APPEARANCE_DAWN)
+    if (appearance >= PLAYER_APPEARANCE_RED && appearance <= PLAYER_APPEARANCE_H_ASH)
         gSaveBlock2Ptr->playerAppearance = appearance;
 }
 
@@ -1635,22 +1646,44 @@ u16 GetPlayerAppearanceGraphicsId(u8 appearance)
     switch (appearance)
     {
     case PLAYER_APPEARANCE_RED:
-        return OBJ_EVENT_GFX_RED_NORMAL;
+        return OBJ_EVENT_GFX_PLAYER_RED_NORMAL;
     case PLAYER_APPEARANCE_LEAF:
-        return OBJ_EVENT_GFX_GREEN_NORMAL;
+        return OBJ_EVENT_GFX_PLAYER_LEAF_NORMAL;
     case PLAYER_APPEARANCE_GOLD:
-        return OBJ_EVENT_GFX_GOLD_NORMAL_HNS;
+        return OBJ_EVENT_GFX_PLAYER_GOLD_NORMAL;
     case PLAYER_APPEARANCE_KRIS:
-        return OBJ_EVENT_GFX_SE_KRIS;
+        return OBJ_EVENT_GFX_PLAYER_KRIS_NORMAL;
     case PLAYER_APPEARANCE_MAY:
         return OBJ_EVENT_GFX_MAY_NORMAL;
     case PLAYER_APPEARANCE_LUCAS:
-        return OBJ_EVENT_GFX_SINNOH_LUCAS;
+        return OBJ_EVENT_GFX_PLAYER_LUCAS_NORMAL;
+    case PLAYER_APPEARANCE_XY_G:
     case PLAYER_APPEARANCE_DAWN:
-        return OBJ_EVENT_GFX_SINNOH_DAWN;
+        return OBJ_EVENT_GFX_PLAYER_XY_G_NORMAL;
+    case PLAYER_APPEARANCE_S_ASH:
+        return OBJ_EVENT_GFX_PLAYER_S_ASH_NORMAL;
+    case PLAYER_APPEARANCE_H_ASH:
+        return OBJ_EVENT_GFX_PLAYER_H_ASH_NORMAL;
     case PLAYER_APPEARANCE_BRENDAN:
     default:
         return OBJ_EVENT_GFX_BRENDAN_NORMAL;
+    }
+}
+
+static u16 GetCutAppearanceGraphicsIdByState(u8 state, u16 normalId, u16 machId, u16 acroId, u16 fishId)
+{
+    switch (state)
+    {
+    case PLAYER_AVATAR_STATE_MACH_BIKE:
+        return machId;
+    case PLAYER_AVATAR_STATE_ACRO_BIKE:
+        return acroId;
+    case PLAYER_AVATAR_STATE_FISHING:
+        return fishId;
+    default:
+        // Surf, underwater, HM use, watering, decorating, and the VS Seeker
+        // have no cut poses, so those states keep the standing sprite.
+        return normalId;
     }
 }
 
@@ -1661,59 +1694,36 @@ static u16 GetAppearanceGraphicsIdByState(u8 state, u8 appearance)
 
     switch (appearance)
     {
-    case PLAYER_APPEARANCE_RED:
-        switch (state)
-        {
-        case PLAYER_AVATAR_STATE_MACH_BIKE:
-        case PLAYER_AVATAR_STATE_ACRO_BIKE:
-            return OBJ_EVENT_GFX_RED_BIKE;
-        case PLAYER_AVATAR_STATE_SURFING:
-        case PLAYER_AVATAR_STATE_UNDERWATER:
-            return OBJ_EVENT_GFX_RED_SURF;
-        case PLAYER_AVATAR_STATE_FIELD_MOVE:
-        case PLAYER_AVATAR_STATE_WATERING:
-        case PLAYER_AVATAR_STATE_VSSEEKER:
-            return OBJ_EVENT_GFX_RED_FIELD_MOVE;
-        case PLAYER_AVATAR_STATE_FISHING:
-            return OBJ_EVENT_GFX_RED_FISH;
-        }
-        break;
-    case PLAYER_APPEARANCE_LEAF:
-        switch (state)
-        {
-        case PLAYER_AVATAR_STATE_MACH_BIKE:
-        case PLAYER_AVATAR_STATE_ACRO_BIKE:
-            return OBJ_EVENT_GFX_GREEN_BIKE;
-        case PLAYER_AVATAR_STATE_SURFING:
-        case PLAYER_AVATAR_STATE_UNDERWATER:
-            return OBJ_EVENT_GFX_GREEN_SURF;
-        case PLAYER_AVATAR_STATE_FIELD_MOVE:
-        case PLAYER_AVATAR_STATE_WATERING:
-        case PLAYER_AVATAR_STATE_VSSEEKER:
-            return OBJ_EVENT_GFX_GREEN_FIELD_MOVE;
-        case PLAYER_AVATAR_STATE_FISHING:
-            return OBJ_EVENT_GFX_GREEN_FISH;
-        }
-        break;
     case PLAYER_APPEARANCE_MAY:
         return sPlayerAvatarGfxIds[state][FEMALE];
     case PLAYER_APPEARANCE_BRENDAN:
         return sPlayerAvatarGfxIds[state][MALE];
+    case PLAYER_APPEARANCE_RED:
+        return GetCutAppearanceGraphicsIdByState(state, OBJ_EVENT_GFX_PLAYER_RED_NORMAL, OBJ_EVENT_GFX_PLAYER_RED_MACH_BIKE, OBJ_EVENT_GFX_PLAYER_RED_ACRO_BIKE, OBJ_EVENT_GFX_PLAYER_RED_FISHING);
+    case PLAYER_APPEARANCE_LEAF:
+        return GetCutAppearanceGraphicsIdByState(state, OBJ_EVENT_GFX_PLAYER_LEAF_NORMAL, OBJ_EVENT_GFX_PLAYER_LEAF_MACH_BIKE, OBJ_EVENT_GFX_PLAYER_LEAF_ACRO_BIKE, OBJ_EVENT_GFX_PLAYER_LEAF_FISHING);
+    case PLAYER_APPEARANCE_GOLD:
+        return GetCutAppearanceGraphicsIdByState(state, OBJ_EVENT_GFX_PLAYER_GOLD_NORMAL, OBJ_EVENT_GFX_PLAYER_GOLD_MACH_BIKE, OBJ_EVENT_GFX_PLAYER_GOLD_ACRO_BIKE, OBJ_EVENT_GFX_PLAYER_GOLD_FISHING);
+    case PLAYER_APPEARANCE_KRIS:
+        return GetCutAppearanceGraphicsIdByState(state, OBJ_EVENT_GFX_PLAYER_KRIS_NORMAL, OBJ_EVENT_GFX_PLAYER_KRIS_MACH_BIKE, OBJ_EVENT_GFX_PLAYER_KRIS_ACRO_BIKE, OBJ_EVENT_GFX_PLAYER_KRIS_FISHING);
+    case PLAYER_APPEARANCE_LUCAS:
+        return GetCutAppearanceGraphicsIdByState(state, OBJ_EVENT_GFX_PLAYER_LUCAS_NORMAL, OBJ_EVENT_GFX_PLAYER_LUCAS_MACH_BIKE, OBJ_EVENT_GFX_PLAYER_LUCAS_ACRO_BIKE, OBJ_EVENT_GFX_PLAYER_LUCAS_FISHING);
+    case PLAYER_APPEARANCE_XY_G:
+    case PLAYER_APPEARANCE_DAWN:
+        return GetCutAppearanceGraphicsIdByState(state, OBJ_EVENT_GFX_PLAYER_XY_G_NORMAL, OBJ_EVENT_GFX_PLAYER_XY_G_MACH_BIKE, OBJ_EVENT_GFX_PLAYER_XY_G_ACRO_BIKE, OBJ_EVENT_GFX_PLAYER_XY_G_FISHING);
+    case PLAYER_APPEARANCE_S_ASH:
+        return GetCutAppearanceGraphicsIdByState(state, OBJ_EVENT_GFX_PLAYER_S_ASH_NORMAL, OBJ_EVENT_GFX_PLAYER_S_ASH_MACH_BIKE, OBJ_EVENT_GFX_PLAYER_S_ASH_ACRO_BIKE, OBJ_EVENT_GFX_PLAYER_S_ASH_FISHING);
+    case PLAYER_APPEARANCE_H_ASH:
+        return GetCutAppearanceGraphicsIdByState(state, OBJ_EVENT_GFX_PLAYER_H_ASH_NORMAL, OBJ_EVENT_GFX_PLAYER_H_ASH_MACH_BIKE, OBJ_EVENT_GFX_PLAYER_H_ASH_ACRO_BIKE, OBJ_EVENT_GFX_PLAYER_H_ASH_FISHING);
     default:
-        // Gold, Kris, Lucas, and Dawn only have walking sprites.
-        return sPlayerAvatarGfxIds[state][(appearance == PLAYER_APPEARANCE_KRIS || appearance == PLAYER_APPEARANCE_DAWN) ? FEMALE : MALE];
+        return GetPlayerAppearanceGraphicsId(appearance);
     }
-
-    return GetPlayerAppearanceGraphicsId(appearance);
 }
 
 u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 {
     u8 appearance = GetPlayerAppearance();
-    u8 appearanceGender = (appearance == PLAYER_APPEARANCE_LEAF
-                        || appearance == PLAYER_APPEARANCE_KRIS
-                        || appearance == PLAYER_APPEARANCE_MAY
-                        || appearance == PLAYER_APPEARANCE_DAWN) ? FEMALE : MALE;
+    u8 appearanceGender = AppearanceIsFemale(appearance) ? FEMALE : MALE;
 
     if (appearanceGender != gender)
         return sPlayerAvatarGfxIds[state][gender];
@@ -1756,6 +1766,18 @@ enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     case OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE:
     case OBJ_EVENT_GFX_SE_KRIS:
     case OBJ_EVENT_GFX_SINNOH_DAWN:
+    case OBJ_EVENT_GFX_PLAYER_LEAF_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_LEAF_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_LEAF_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_LEAF_FISHING:
+    case OBJ_EVENT_GFX_PLAYER_KRIS_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_KRIS_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_KRIS_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_KRIS_FISHING:
+    case OBJ_EVENT_GFX_PLAYER_XY_G_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_XY_G_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_XY_G_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_XY_G_FISHING:
         return FEMALE;
     default:
         return MALE;

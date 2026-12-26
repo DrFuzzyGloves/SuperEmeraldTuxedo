@@ -4459,3 +4459,101 @@ static const struct SpriteFrameImage sPicTable_Youngster_hns[] = {
     overworld_frame(gObjectEventPic_Youngster_hns, 2, 4, 7),
     overworld_frame(gObjectEventPic_Youngster_hns, 2, 4, 8),
 };
+
+// Super Emerald: selectable player appearances
+static const struct SpriteFrameImage sPicTable_PlayerLeafNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerLeafNormal, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerLeafMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerLeafMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerLeafAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerLeafAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerLeafFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerLeafFishing, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerKrisNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerKrisNormal, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerKrisMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerKrisMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerKrisAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerKrisAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerKrisFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerKrisFishing, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerXyGNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerXyGNormal, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerXyGMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerXyGMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerXyGAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerXyGAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerXyGFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerXyGFishing, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerSAshNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerSAshNormal, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerSAshMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerSAshMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerSAshAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerSAshAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerSAshFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerSAshFishing, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerRedNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerRedNormal, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerRedMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerRedMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerRedAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerRedAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerRedFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerRedFishing, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerGoldNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerGoldNormal, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerGoldMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerGoldMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerGoldAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerGoldAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerGoldFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerGoldFishing, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerLucasNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerLucasNormal, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerLucasMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerLucasMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerLucasAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerLucasAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerLucasFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerLucasFishing, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerHAshNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerHAshNormal, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerHAshMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerHAshMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerHAshAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerHAshAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_PlayerHAshFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_PlayerHAshFishing, 4, 4),
+};

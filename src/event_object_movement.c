@@ -832,6 +832,14 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPaletteEmotes,             OBJ_EVENT_PAL_TAG_EMOTES},
     {gObjectEventPaletteNeonLight,          OBJ_EVENT_PAL_TAG_NEON_LIGHT},
     {gObjectEventPaletteTrainerIcons,       OBJ_EVENT_PAL_TAG_TRAINER_ICONS},
+    {gObjectEventPal_PlayerLeaf,                  OBJ_EVENT_PAL_TAG_LEAF},
+    {gObjectEventPal_PlayerKris,                  OBJ_EVENT_PAL_TAG_KRIS},
+    {gObjectEventPal_PlayerXyG,                   OBJ_EVENT_PAL_TAG_XY_G},
+    {gObjectEventPal_PlayerSAsh,                  OBJ_EVENT_PAL_TAG_S_ASH},
+    {gObjectEventPal_PlayerRed,                   OBJ_EVENT_PAL_TAG_RED},
+    {gObjectEventPal_PlayerGold,                  OBJ_EVENT_PAL_TAG_GOLD},
+    {gObjectEventPal_PlayerLucas,                 OBJ_EVENT_PAL_TAG_LUCAS},
+    {gObjectEventPal_PlayerHAsh,                  OBJ_EVENT_PAL_TAG_H_ASH},
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE}, // Super Emerald: proper terminator
 };
 

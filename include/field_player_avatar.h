@@ -57,6 +57,9 @@ enum PlayerAppearance
     PLAYER_APPEARANCE_MAY,
     PLAYER_APPEARANCE_LUCAS,
     PLAYER_APPEARANCE_DAWN,
+    PLAYER_APPEARANCE_XY_G,
+    PLAYER_APPEARANCE_S_ASH,
+    PLAYER_APPEARANCE_H_ASH,
 };
 void SetPlayerAvatarFieldMove(void);
 u16 GetPlayerAvatarGraphicsIdByCurrentState(void);
