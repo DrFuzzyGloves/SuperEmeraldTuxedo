@@ -10,6 +10,7 @@
 #define GEN1_TO_9   6
 #define GEN1_TO_10  7
 
+#define GEN1_TO_MENU_MIN  GEN1_TO_4
 #define GEN1_TO_MENU_MAX  GEN1_TO_9
 
 #define PHYS_SPEC_OFF  0

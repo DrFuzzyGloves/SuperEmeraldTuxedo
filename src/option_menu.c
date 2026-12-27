@@ -978,7 +978,7 @@ static const u8 sWildEncounterOrder[] =
 
 static const u8 sDesc_WildClassic[] = _("Stock wild encounter tables for each area.");
 static const u8 sDesc_WildExpanded[] = _("Expanded wild encounter tables for each area. Gens 1-9.");
-static const u8 sDesc_WildHabitat[] = _("Zone rolls smart based on habitats. No legends or mythics.");
+static const u8 sDesc_WildHabitat[] = _("Any Pokemon appears in a sensible zone.");
 static const u8 sDesc_WildRandom[] = _("Any family can roll. No legends or mythics.");
 static const u8 sDesc_WildHabLegend[] = _("Habitat system. No mythical.");
 static const u8 sDesc_WildHabAll[] = _("Habitat system. All Pokemon.");
@@ -1004,7 +1004,6 @@ static const u8 *const sWildWeightDescs[] =
     sDesc_WeightsOff,
 };
 
-static const u8 sText_GenNum3[] = _("3");
 static const u8 sText_GenNum4[] = _("4");
 static const u8 sText_GenNum5[] = _("5");
 static const u8 sText_GenNum6[] = _("6");
@@ -1013,7 +1012,7 @@ static const u8 sText_GenNum8[] = _("8");
 static const u8 sText_GenNum9[] = _("9");
 static const u8 *const sGen1ToStrings[] =
 {
-    [GEN1_TO_3] = sText_GenNum3,
+    [GEN1_TO_3] = sText_GenNum4,
     [GEN1_TO_4] = sText_GenNum4,
     [GEN1_TO_5] = sText_GenNum5,
     [GEN1_TO_6] = sText_GenNum6,
@@ -1872,6 +1871,8 @@ void CB2_InitOptionMenu(void)
         sGen1To = gSaveBlock3Ptr->gen1To;
         if (sGen1To > GEN1_TO_MENU_MAX)
             sGen1To = GEN1_TO_9;
+        else if (sGen1To < GEN1_TO_MENU_MIN)
+            sGen1To = GEN1_TO_MENU_MIN;
         sPhysSpecSplit = gSaveBlock3Ptr->physSpecSplit;
         sBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
         if (sBattleStyle > OPTIONS_BATTLE_STYLE_SET)
@@ -2823,7 +2824,7 @@ static void Task_DataMenuProcessInput(u8 taskId)
         break;
     case MENUITEM_DATA_GEN1TO:
         if ((step > 0 && sGen1To < GEN1_TO_MENU_MAX)
-         || (step < 0 && sGen1To > GEN1_TO_3))
+         || (step < 0 && sGen1To > GEN1_TO_MENU_MIN))
         {
             sGen1To += step;
             Gen1To_DrawChoices(sGen1To);

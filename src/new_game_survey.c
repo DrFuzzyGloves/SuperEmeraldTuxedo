@@ -171,7 +171,7 @@ static const u8 sText_GrindAsk[] = _("How would you like to train?");
 static const u8 sText_Candy[] = _("Candy");
 static const u8 sText_CandyEv[] = _("Candy + EV");
 static const u8 sText_FreeTrain[] = _("Free Train");
-static const u8 sText_ExperienceAsk[] = _("How experienced are you in battle?");
+static const u8 sText_ExperienceAsk[] = _("How experienced are you with Pokemon?");
 static const u8 sText_Rookie[] = _("Rookie");
 static const u8 sText_Novice[] = _("Novice");
 static const u8 sText_Average[] = _("Average");
@@ -181,8 +181,7 @@ static const u8 sText_Expert[] = _("Expert");
 static const u8 sText_Legendary[] = _("Legendary");
 static const u8 sText_LockAsk[] = _("Lock settings until Champion for a card mark?");
 static const u8 sText_LockConfirm[] = _("Confirm lock? You won't be able to change them.");
-static const u8 sText_GenAsk[] = _("What generations are you interested in experiencing?");
-static const u8 sText_Gen13[] = _("1-3");
+static const u8 sText_GenAsk[] = _("What generations do you want to experience?");
 static const u8 sText_Gen14[] = _("1-4");
 static const u8 sText_Gen15[] = _("1-5");
 static const u8 sText_Gen16[] = _("1-6");
@@ -198,10 +197,10 @@ static const u8 sText_HabAll[] = _("Habitat All");
 static const u8 sText_Random[] = _("Random");
 static const u8 sText_RndLegend[] = _("Rnd + Legend");
 static const u8 sText_RndAll[] = _("Random All");
-static const u8 sText_WeightAsk[] = _("Do you want wild encounters weighted or independent of strength?");
+static const u8 sText_WeightAsk[] = _("How would you like wild encounters?");
 static const u8 sText_Weighted[] = _("Weighted");
 static const u8 sText_Independent[] = _("Independent");
-static const u8 sText_StatsAsk[] = _("Do you want classic POKéMON stats or rebalanced?");
+static const u8 sText_StatsAsk[] = _("Would you like classic stats or rebalanced?");
 static const u8 sText_Rebalanced[] = _("Rebalanced");
 static const u8 sText_GimmickAsk[] = _("Would you like to play with gimmicks?");
 static const u8 sText_GimmickZAsk[] = _("Z Moves?");
@@ -227,13 +226,13 @@ static const u8 sDesc_GrindClassic[] = _("Gain XP through battles.");
 static const u8 sDesc_GrindCandy[] = _("Rare Candy is always free in shops.");
 static const u8 sDesc_GrindCandyEv[] = _("Free Rare Candy, vitamins, and feathers always in shops.");
 static const u8 sDesc_GrindFreeTrain[] = _("Update stats in party menu, all train items free in shops.");
-static const u8 sDesc_AiRookie[] = _("Trainers play poorly.");
-static const u8 sDesc_AiNovice[] = _("Trainers play a bit softer.");
-static const u8 sDesc_AiAverage[] = _("Trainers use solid basic play.");
-static const u8 sDesc_AiExperienced[] = _("Trainers play smarter.");
-static const u8 sDesc_AiVeteran[] = _("Trainers play very well.");
-static const u8 sDesc_AiExpert[] = _("Trainers play very smart. Wild pokemon also play smarter.");
-static const u8 sDesc_AiLegendary[] = _("Trainers and wild pokemon play at the highest level.");
+static const u8 sDesc_AiRookie[] = _("None or very little experience.");
+static const u8 sDesc_AiNovice[] = _("A little experience.");
+static const u8 sDesc_AiAverage[] = _("Casually played before.");
+static const u8 sDesc_AiExperienced[] = _("A lot of experience.");
+static const u8 sDesc_AiVeteran[] = _("A lot of experience over time.");
+static const u8 sDesc_AiExpert[] = _("Extensive understanding of mechanics.");
+static const u8 sDesc_AiLegendary[] = _("Arceus fears me.");
 static const u8 sDesc_LockYes[] = _("Lock difficulty settings until you become Champion.");
 static const u8 sDesc_LockNo[] = _("Keep difficulty settings changeable in the menu.");
 static const u8 sDesc_LockConfirmYes[] = _("Lock them now. You won't be able to change them.");
@@ -241,7 +240,7 @@ static const u8 sDesc_LockConfirmNo[] = _("Do not lock. You can still change the
 static const u8 sDesc_Gen1To[] = _("Allow this generation range for future encounters.");
 static const u8 sDesc_WildClassic[] = _("Stock wild encounter tables for each area.");
 static const u8 sDesc_WildExpanded[] = _("Expanded wild encounter tables for each area. Gens 1-9.");
-static const u8 sDesc_WildHabitat[] = _("Zone rolls smart based on habitats. No legends or mythics.");
+static const u8 sDesc_WildHabitat[] = _("Any Pokemon appears in a sensible zone.");
 static const u8 sDesc_WildRandom[] = _("Any family can roll. No legends or mythics.");
 static const u8 sDesc_WildHabLegend[] = _("Habitat system. No mythical.");
 static const u8 sDesc_WildHabAll[] = _("Habitat system. All Pokemon.");
@@ -308,11 +307,9 @@ static const u8 *const sGenLabels[] =
     sText_Gen16,
     sText_Gen15,
     sText_Gen14,
-    sText_Gen13,
 };
 static const u8 *const sGenDescs[] =
 {
-    sDesc_Gen1To,
     sDesc_Gen1To,
     sDesc_Gen1To,
     sDesc_Gen1To,
@@ -454,6 +451,8 @@ static void Survey_DrawChrome(void)
 
 static u8 Survey_RowHeight(void)
 {
+    if (sSurveyStep == SURVEY_STEP_EXPERIENCE)
+        return 16;
     return (sSurveyChoiceCount > 6) ? 12 : 16;
 }
 
@@ -511,6 +510,8 @@ static void Survey_UpdateDesc(void)
 // 2+3 (letter). Swap them so the face is dark and the letter is cream.
 static u8 Survey_RemapKeypadColor(u8 c)
 {
+    if (c == 0)
+        return 1;
     if (c == 1)
         return 2;
     if (c == 2 || c == 3)
@@ -549,8 +550,13 @@ static void Survey_SwapKeypadIconColors(u8 windowId, u16 x, u16 y, u16 width, u1
 // Same glyph + color swap as shop.c BuyMenuDrawPlayerShopHints ({B_BUTTON}).
 static void Survey_DrawBBackHint(u8 windowId, u8 x, u8 y)
 {
-    u8 iconW = DrawKeypadIcon(windowId, CHAR_B_BUTTON, x, y);
-    Survey_SwapKeypadIconColors(windowId, x, y, iconW, GetKeypadIconHeight(CHAR_B_BUTTON));
+    u8 iconW = GetKeypadIconWidth(CHAR_B_BUTTON);
+    u8 iconH = GetKeypadIconHeight(CHAR_B_BUTTON);
+
+    // Clear to 0 first so the white background (index 1) is not remapped as the button face.
+    FillWindowPixelRect(windowId, PIXEL_FILL(0), x, y, iconW, iconH);
+    DrawKeypadIcon(windowId, CHAR_B_BUTTON, x, y);
+    Survey_SwapKeypadIconColors(windowId, x, y, iconW, iconH);
     // Shop keeps a 2px gap between the icon and BACK.
     AddTextPrinterParameterized4(windowId, FONT_SMALL, x + iconW + 2, y, 0, 0,
                                   sSurveyColorNormal, TEXT_SKIP_DRAW, sText_BackWord);

@@ -15,7 +15,7 @@ u8 GetMaxAllowedGeneration(void)
 {
     switch (gSaveBlock3Ptr->gen1To)
     {
-    case GEN1_TO_3: return 3;
+    case GEN1_TO_3:
     case GEN1_TO_4: return 4;
     case GEN1_TO_5: return 5;
     case GEN1_TO_6: return 6;
