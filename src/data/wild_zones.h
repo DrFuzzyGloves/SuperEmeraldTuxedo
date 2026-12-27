@@ -1387,13 +1387,13 @@ const struct WildZoneInfo gWildZones[] =
 .water = ZONE(
 .exclude = X_LAND,
 .biome = B_WATER,
-.climate = C_WET | C_SUNNY,
+.climate = C_WET | C_DARK,
 .encounterRate = 1,
 ),
 .fishing = ZONE(
 .exclude = X_LAND | X_OPENAIR,
 .biome = B_WATER,
-.climate = C_WET | C_SUNNY,
+.climate = C_WET | C_DARK,
 .encounterRate = 10,
 ),
 },
@@ -5623,8 +5623,8 @@ const struct WildZoneInfo gWildZones[] =
 { .map = MAP_VALLEY_WINDWORKS_SINNOH, // MAP_VALLEY_WINDWORKS_SINNOH
 .land = ZONE(
 .exclude = X_UNDERWATER,
-.biome = B_GRASS,
-.climate = C_DRY | C_SUNNY,
+.biome = B_URBAN,
+.climate = C_WET | C_SUNNY,
 .encounterRate = 20,
 ),
 .water = ZONE(
