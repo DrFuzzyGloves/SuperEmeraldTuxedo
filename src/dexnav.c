@@ -2560,7 +2560,8 @@ bool32 TryFindHiddenPokemon(void)
             || sDexNavSearchDataPtr != NULL // Super Emerald: upstream had == NULL, so no hidden Pokémon was ever found
             || !FlagGet(DN_FLAG_DETECTOR_MODE)
             || FlagGet(DN_FLAG_SEARCHING)
-            || GetFlashLevel() > 0)
+            || GetFlashLevel() > 0
+            || WildEncounterUsesZones()) // Habitat and random rolls do not use the DexNav hidden list
     {
         if (stepPtr != NULL)
             (*stepPtr) = 0;
