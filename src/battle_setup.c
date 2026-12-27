@@ -2479,6 +2479,45 @@ void ApplySeTrainerLevelBonus(struct Pokemon *party, u16 trainerNum)
     }
 }
 
+static bool8 TrainerMovesMatchDefault(struct Pokemon *mon)
+{
+    struct Pokemon copy = *mon;
+    u16 moves[MAX_MON_MOVES];
+    u8 i;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        moves[i] = GetMonData(mon, MON_DATA_MOVE1 + i);
+
+    GiveMonInitialMoveset(&copy);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (moves[i] != GetMonData(&copy, MON_DATA_MOVE1 + i))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// - HHHH9 - Level Scaling - Regular trainer evolution
+// Runs after the fight level is set, same evolve/devolve pass as wilds and bosses.
+static void ApplyDynamicTrainerEvolution(struct Pokemon *party)
+{
+    u8 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        bool8 refreshMoves;
+
+        if (GetMonData(&party[i], MON_DATA_SPECIES) == SPECIES_NONE
+         || GetMonData(&party[i], MON_DATA_IS_EGG))
+            continue;
+
+        refreshMoves = TrainerMovesMatchDefault(&party[i]);
+        ApplyDynamicEvolution(&party[i], EVO_ZERO_LEVEL_TRAINER);
+        if (refreshMoves)
+            GiveMonInitialMoveset(&party[i]);
+    }
+}
+
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u8 partySize;
@@ -2500,6 +2539,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         TryApplyEnemyRosters(party, trainerNum, partySize);
         ApplyDynamicTrainerScaling(party, trainerNum);
         ApplySeTrainerLevelBonus(party, trainerNum);
+        ApplyDynamicTrainerEvolution(party);
         return;
     }
 
@@ -2519,6 +2559,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     TryApplyEnemyRosters(party, trainerNum, partySize);
     ApplyDynamicTrainerScaling(party, trainerNum);
     ApplySeTrainerLevelBonus(party, trainerNum);
+    ApplyDynamicTrainerEvolution(party);
 }
 
 void CreateTrainerPartyForPlayer(void)
