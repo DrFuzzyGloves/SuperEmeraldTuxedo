@@ -13,24 +13,27 @@
 // - UUUU9 - Skills / XP dialog
 
 // Total XP required to reach each level. Index 0 unused; level 1 starts at 0.
+// Level 2 costs 20, and each later level costs 8 more than the one before.
 static const u16 sPlayerLevelTotalXp[PLAYER_LEVEL_MAX + 1] =
 {
     [1]  = 0,
-    [2]  = 10,
-    [3]  = 24,
-    [4]  = 42,
-    [5]  = 64,
-    [6]  = 90,
-    [7]  = 120,
-    [8]  = 154,
-    [9]  = 192,
-    [10] = 234,
-    [11] = 280,
-    [12] = 330,
-    [13] = 384,
-    [14] = 442,
-    [15] = 504,
+    [2]  = 20,
+    [3]  = 48,
+    [4]  = 84,
+    [5]  = 128,
+    [6]  = 180,
+    [7]  = 240,
+    [8]  = 308,
+    [9]  = 384,
+    [10] = 468,
+    [11] = 560,
+    [12] = 660,
+    [13] = 768,
+    [14] = 884,
+    [15] = 1008,
 };
+
+#define PLAYER_XP_CAP 1008
 
 // Catch overwrite rank: 1%..10% at levels 6..15 (TryPlayerCatchBoostOverwrite).
 static const u8 sCatchBoostByLevel[PLAYER_LEVEL_MAX + 1] =
@@ -166,6 +169,7 @@ u8 GetPlayerLevel(void)
 {
     if (gSaveBlock2Ptr == NULL)
         return PLAYER_LEVEL_MIN;
+    RecalculatePlayerLevel();
     if (gSaveBlock2Ptr->playerLevel < PLAYER_LEVEL_MIN)
         return PLAYER_LEVEL_MIN;
     if (gSaveBlock2Ptr->playerLevel > PLAYER_LEVEL_MAX)
@@ -199,8 +203,8 @@ void BankPlayerXpForReset(void)
         return;
 
     banked = (u32)gSaveBlock3Ptr->bankedPlayerXp + gSaveBlock2Ptr->playerXp;
-    if (banked > 511)
-        banked = 511;
+    if (banked > PLAYER_XP_CAP)
+        banked = PLAYER_XP_CAP;
     gSaveBlock3Ptr->bankedPlayerXp = banked;
     gSaveBlock2Ptr->playerXp = 0;
     gSaveBlock2Ptr->playerLevel = PLAYER_LEVEL_MIN;
@@ -216,8 +220,8 @@ void RestoreBankedPlayerXp(void)
         return;
 
     xp = (u32)gSaveBlock2Ptr->playerXp + gSaveBlock3Ptr->bankedPlayerXp;
-    if (xp > 511)
-        xp = 511;
+    if (xp > PLAYER_XP_CAP)
+        xp = PLAYER_XP_CAP;
     gSaveBlock2Ptr->playerXp = xp;
     gSaveBlock3Ptr->bankedPlayerXp = 0;
     RecalculatePlayerLevel();
@@ -319,7 +323,7 @@ u16 AwardPlayerXp(u16 amount)
         return 0;
     if (gSaveBlock2Ptr->playerLevelMode == OPTIONS_PLAYER_LEVEL_CLASSIC)
         return 0;
-    // Max level: no more XP awards or messages (cap sits under 511).
+    // Max level: no more XP awards or messages.
     if (GetPlayerLevel() >= PLAYER_LEVEL_MAX)
         return 0;
 
@@ -328,8 +332,8 @@ u16 AwardPlayerXp(u16 amount)
 
     oldLevel = GetPlayerLevel();
     xp = gSaveBlock2Ptr->playerXp + amount;
-    if (xp > 511)
-        xp = 511;
+    if (xp > PLAYER_XP_CAP)
+        xp = PLAYER_XP_CAP;
     gSaveBlock2Ptr->playerXp = xp;
     RecalculatePlayerLevel();
     sLastAwardedPlayerXp = amount;
