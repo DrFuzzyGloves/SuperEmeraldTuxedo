@@ -50,6 +50,7 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
     {
     case 0:
         ScanlineEffect_Clear();
+        FreeTrainerBackPicBuffers();
         BattleInitBgsAndWindows();
         AllocateBattleGfxResources();
         SetBgAttribute(1, BG_ATTR_CHARBASEINDEX, 0);
@@ -193,6 +194,7 @@ static void CB2_ReshowBlankBattleScreenAfterMenu(void)
     {
     case 0:
         ScanlineEffect_Clear();
+        FreeTrainerBackPicBuffers();
         BattleInitBgsAndWindows();
         SetBgAttribute(1, BG_ATTR_CHARBASEINDEX, 0);
         SetBgAttribute(2, BG_ATTR_CHARBASEINDEX, 0);

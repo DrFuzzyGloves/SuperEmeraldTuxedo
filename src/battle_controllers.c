@@ -30,6 +30,7 @@
 #include "text.h"
 #include "trainer.h"
 #include "util.h"
+#include "pokemon.h"
 #include "wild_encounter.h"
 #include "constants/abilities.h"
 #include "constants/item_effects.h"
@@ -2170,10 +2171,15 @@ static void Controller_HandleTrainerSlideBack(enum BattlerId battler)
 {
     if (gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].callback == SpriteCallbackDummy)
     {
+        u8 spriteId = gBattleStruct->trainerSlideSpriteIds[battler];
+
         if (!IsOnPlayerSide(battler))
-            FreeTrainerFrontPicPalette(gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.affineParam);
-        FreeSpriteOamMatrix(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]]);
-        DestroySprite(&gSprites[gBattleStruct->trainerSlideSpriteIds[battler]]);
+            FreeTrainerFrontPicPalette(gSprites[spriteId].oam.affineParam);
+        FreeSpriteOamMatrix(&gSprites[spriteId]);
+        DestroySprite(&gSprites[spriteId]);
+        // Safari keeps this sprite on screen. Other battles only need the throw frames during the intro.
+        if (IsOnPlayerSide(battler) && gBattlerSpriteIds[battler] != spriteId)
+            FreeTrainerBackPicBuffer(GetBattlerPosition(battler));
         BtlController_Complete(battler);
     }
 }

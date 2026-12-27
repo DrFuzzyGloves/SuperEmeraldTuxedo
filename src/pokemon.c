@@ -613,6 +613,12 @@ void FreeTrainerBackPicBuffers(void)
         TRY_FREE_AND_SET_NULL(sTrainerBackPicBuffers[i]);
 }
 
+void FreeTrainerBackPicBuffer(enum BattlerPosition position)
+{
+    if ((u32)position < MAX_BATTLERS_COUNT)
+        TRY_FREE_AND_SET_NULL(sTrainerBackPicBuffers[position]);
+}
+
 static void LoadTrainerBackPicGfx(enum TrainerPicID trainerPicId, enum BattlerPosition position)
 {
     TRY_FREE_AND_SET_NULL(sTrainerBackPicBuffers[position]);

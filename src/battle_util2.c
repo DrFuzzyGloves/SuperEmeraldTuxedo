@@ -30,6 +30,7 @@ static void FreeBattleGfxResources(void)
 
 void CloseMainBattleScreen(void)
 {
+    FreeTrainerBackPicBuffers();
     FreeBattleGfxResources();
     FreeAllWindowBuffers();
     HideWeatherIndicator(TRUE);
