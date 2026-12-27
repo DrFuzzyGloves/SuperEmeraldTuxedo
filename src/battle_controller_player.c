@@ -543,6 +543,8 @@ void HandleInputChooseTarget(enum BattlerId battler)
         DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
         DoBounceEffect(battler, BOUNCE_MON, 7, 1);
         EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
+        gMultiUsePlayerCursor = 0xFF;
+        MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
     }
     else if (JOY_NEW(DPAD_LEFT | DPAD_UP))
     {
@@ -690,6 +692,8 @@ void HandleInputShowEntireFieldTargets(enum BattlerId battler)
         gBattlerControllerFuncs[battler] = HandleInputChooseMove;
         DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
         DoBounceEffect(battler, BOUNCE_MON, 7, 1);
+        gMultiUsePlayerCursor = 0xFF;
+        MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
     }
 }
 
@@ -719,6 +723,8 @@ void HandleInputShowTargets(enum BattlerId battler)
         gBattlerControllerFuncs[battler] = HandleInputChooseMove;
         DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
         DoBounceEffect(battler, BOUNCE_MON, 7, 1);
+        gMultiUsePlayerCursor = 0xFF;
+        MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
     }
 }
 
@@ -1167,6 +1173,7 @@ void HandleMoveSwitching(enum BattlerId battler)
         else
             gBattlerControllerFuncs[battler] = HandleInputChooseMove;
         gMoveSelectionCursor[battler] = (enum MoveSlot)gMultiUsePlayerCursor;
+        gMultiUsePlayerCursor = 0xFF;
         MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
         if (B_SHOW_EFFECTIVENESS)
             MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
@@ -1180,6 +1187,7 @@ void HandleMoveSwitching(enum BattlerId battler)
     {
         PlaySE(SE_SELECT);
         MoveSelectionDestroyCursorAt(gMultiUsePlayerCursor);
+        gMultiUsePlayerCursor = 0xFF;
         MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
 
         if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
@@ -2005,6 +2013,10 @@ void MoveSelectionCreateCursorAt(enum MoveSlot cursorPosition, u8 baseTileNum)
         return;
 
     if (baseTileNum == 0 && SE_HighlightBattleMoveCard(cursorPosition))
+        return;
+
+    // Modern move cards use the highlight. The classic arrow is only for the old layout.
+    if (baseTileNum == 0 && SE_UseBattleCommandButtons())
         return;
 
     u16 src[2];

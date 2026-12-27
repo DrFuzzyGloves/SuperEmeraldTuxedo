@@ -202,17 +202,18 @@ const struct OamData sOamData_TypeIcons =
     .priority = 1,
 };
 
+// Both sheets are 8x160 4bpp strips: ten 8x16 icons, 64 bytes each.
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons2 =
 {
     .data = gBattleIcons_Gfx2,
-    .size = (8*16) * 9,
+    .size = (8 * 16 * 10) / 2,
     .tag = TYPE_ICON_TAG_2,
 };
 
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons1 =
 {
     .data = gBattleIcons_Gfx1,
-    .size = (8*16) * 10,
+    .size = (8 * 16 * 10) / 2,
     .tag = TYPE_ICON_TAG,
 };
 
