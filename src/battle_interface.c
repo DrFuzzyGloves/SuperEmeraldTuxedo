@@ -36,6 +36,7 @@
 #include "constants/items.h"
 #include "caps.h"
 #include "stagebox.h"
+#include "type_icons.h"
 
 #define HEALTHBOX_BG_INDEX 2
 
@@ -787,6 +788,7 @@ void SetHealthboxSpriteInvisible(u8 healthboxSpriteId)
     gSprites[gSprites[healthboxSpriteId].hMain_HealthBarSpriteId].invisible = TRUE;
     gSprites[gSprites[healthboxSpriteId].oam.affineParam].invisible = TRUE;
     UpdateIndicatorVisibilityAndType(healthboxSpriteId, TRUE);
+    SyncBattleTypeIcons();
 }
 
 void SetHealthboxSpriteVisible(u8 healthboxSpriteId)
@@ -795,6 +797,7 @@ void SetHealthboxSpriteVisible(u8 healthboxSpriteId)
     gSprites[gSprites[healthboxSpriteId].hMain_HealthBarSpriteId].invisible = FALSE;
     gSprites[gSprites[healthboxSpriteId].oam.affineParam].invisible = FALSE;
     UpdateIndicatorVisibilityAndType(healthboxSpriteId, FALSE);
+    SyncBattleTypeIcons();
 }
 
 static void UpdateSpritePos(u8 spriteId, s16 x, s16 y)
@@ -822,6 +825,7 @@ static void TryToggleHealboxVisibility(u32 priority, u32 healthboxLeftSpriteId, 
     gSprites[healthbarSpriteId].invisible = invisible;
 
     UpdateIndicatorVisibilityAndType(healthboxLeftSpriteId, invisible);
+    SyncBattleTypeIcons();
 }
 
 void UpdateOamPriorityInAllHealthboxes(u8 priority, bool32 hideHPBoxes)
