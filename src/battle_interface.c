@@ -3049,6 +3049,7 @@ static const struct SpriteTemplate sSpriteTemplate_StageInfo =
 #define LAST_BALL_WIN_X_F       (LAST_USED_BALL_X_F - 0)
 #define LAST_BALL_WIN_X_0       (LAST_USED_BALL_X_0 - 0)
 #define LAST_USED_WIN_Y         (LAST_USED_BALL_Y - 8)
+#define MOVE_INFO_WIN_Y         (LAST_USED_WIN_Y + 32 + (IsDoubleBattle() ? 3 : 5)) // singles down 5, doubles down 3
 #define STAGE_INFO_Y            (LAST_USED_WIN_Y + 43 - (IsDoubleBattle() ? 4 : 0)) // singles stay; doubles sit 4 pixels higher
 #define STAGE_INFO_X_0          (LAST_BALL_WIN_X_0 + 16) // 64-wide prompt keeps the old left edge
 #define STAGE_INFO_X_F          (LAST_BALL_WIN_X_F + 16)
@@ -3167,7 +3168,7 @@ void TryToAddMoveInfoWindow(void)
 
     if (gBattleStruct->moveInfoSpriteId == MAX_SPRITES)
     {
-        gBattleStruct->moveInfoSpriteId = CreateSprite(&sSpriteTemplate_MoveInfoWindow, LAST_BALL_WIN_X_0, LAST_USED_WIN_Y + 32, 6);
+        gBattleStruct->moveInfoSpriteId = CreateSprite(&sSpriteTemplate_MoveInfoWindow, LAST_BALL_WIN_X_0, MOVE_INFO_WIN_Y, 6);
         gSprites[gBattleStruct->moveInfoSpriteId].sHide = FALSE;
     }
 }
