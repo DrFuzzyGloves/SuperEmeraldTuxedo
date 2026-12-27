@@ -2518,3 +2518,33 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Moonblast
 - Hypnosis
 - Dream Eater
+
+=== TRAINER_SE_OLIVINE_MIKI ===
+Name: Miki
+Class: Cooltrainer Frlg
+Pic: Cooltrainer F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Check Bad Move
+
+Magnemite
+
+Skarmory
+
+Mawile
+
+=== TRAINER_SE_OLIVINE_HOWARD ===
+Name: Howard
+Class: Gentleman Frlg
+Pic: Gentleman
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Pineco
+
+Onix
+
+Magnemite

@@ -19,17 +19,23 @@ SE_J_OlivineCity_Gym_hns_OlivineCity_Gym_EventScript_Jasmine::
 	end
 
 OlivineCity_Gym_EventScript_Lass::
-	lock
-	faceplayer
+	trainerbattle_single TRAINER_SE_OLIVINE_MIKI, OlivineCity_Gym_Text_LassSeen, OlivineCity_Gym_Text_LassBeaten
 	goto_if_set FLAG_JOHTO_BADGE6_GET, OlivineCity_Gym_EventScript_Lass2
-	msgbox OlivineCity_Gym_Text_Lass, MSGBOX_DEFAULT
-	closemessage
-	release
+	msgbox OlivineCity_Gym_Text_LassAfter, MSGBOX_AUTOCLOSE
 	end
 
-OlivineCity_Gym_Text_Lass::
-	.string "Jasmine is so gentle outside the gym.\n"
-	.string "Wait until you see her battle!$"
+OlivineCity_Gym_Text_LassSeen::
+	.string "Jasmine is waiting up ahead.\p"
+	.string "She's gentle, but her STEEL-type\n"
+	.string "Pokémon won't go easy on you.\l"
+	.string "You'll have to get past me first!$"
+
+OlivineCity_Gym_Text_LassBeaten::
+	.string "You're ready to face her…$"
+
+OlivineCity_Gym_Text_LassAfter::
+	.string "Jasmine is so gentle, but wait\n"
+	.string "until you see her battle!$"
 
 OlivineCity_Gym_EventScript_Lass2::
 	msgbox OlivineCity_Gym_Text_Lass2, MSGBOX_DEFAULT
@@ -44,16 +50,22 @@ OlivineCity_Gym_Text_Lass2::
 	.string "Have you been to Mahogany Town?$"
 
 OlivineCity_Gym_EventScript_Gent::
-	lock
-	faceplayer
+	trainerbattle_single TRAINER_SE_OLIVINE_HOWARD, OlivineCity_Gym_Text_GentSeen, OlivineCity_Gym_Text_GentBeaten
 	goto_if_set FLAG_JOHTO_BADGE6_GET, OlivineCity_Gym_EventScript_Gent2
-	msgbox OlivineCity_Gym_Text_Gent, MSGBOX_DEFAULT
-	closemessage
-	release
+	msgbox OlivineCity_Gym_Text_GentAfter, MSGBOX_AUTOCLOSE
 	end
 
-OlivineCity_Gym_Text_Gent::
-	.string "Listen carefully when Jasmine speaks.\p"
+OlivineCity_Gym_Text_GentSeen::
+	.string "Jasmine is in the gym today.\p"
+	.string "Listen carefully when she speaks.\n"
+	.string "Her voice is soft, but her Pokémon\l"
+	.string "never miss a command.\p"
+	.string "Show me you can handle that!$"
+
+OlivineCity_Gym_Text_GentBeaten::
+	.string "Go on. She's waiting.$"
+
+OlivineCity_Gym_Text_GentAfter::
 	.string "Her voice is soft, but her Pokémon\n"
 	.string "never miss a command.$"
 
