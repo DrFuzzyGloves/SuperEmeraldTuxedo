@@ -5739,7 +5739,7 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
 
     {
-        u8 badgeCount = GetCurrentRegionBadgeCount();
+        u8 badgeCount = GetObedienceBadgeCount();
 
         if (badgeCount >= 8)
             return OBEYS;

@@ -24,13 +24,13 @@ static u8 ClampLevel(s16 level)
     return (u8)level;
 }
 
-u8 GetCurrentRegionBadgeCount(void)
+static u8 CountRegionBadges(enum Region region)
 {
     u8 count = 0;
     u8 i;
     u16 firstFlag;
 
-    switch (GetCurrentRegion())
+    switch (region)
     {
     case REGION_KANTO:
         firstFlag = FLAG_BADGE09_GET;
@@ -53,6 +53,33 @@ u8 GetCurrentRegionBadgeCount(void)
             count++;
     }
     return count;
+}
+
+u8 GetCurrentRegionBadgeCount(void)
+{
+    return CountRegionBadges(GetCurrentRegion());
+}
+
+bool8 IsKantoJohtoObedienceArea(void)
+{
+    u16 section = gMapHeader.regionMapSectionId;
+
+    return section == MAPSEC_KANTO_VICTORY_ROAD
+        || section == MAPSEC_INDIGO_PLATEAU
+        || section == MAPSEC_POKEMON_LEAGUE;
+}
+
+u8 GetObedienceBadgeCount(void)
+{
+    u8 kanto;
+    u8 johto;
+
+    if (!IsKantoJohtoObedienceArea())
+        return GetCurrentRegionBadgeCount();
+
+    kanto = CountRegionBadges(REGION_KANTO);
+    johto = CountRegionBadges(REGION_JOHTO);
+    return kanto > johto ? kanto : johto;
 }
 
 u8 GetBadgeLevelBase(void)
