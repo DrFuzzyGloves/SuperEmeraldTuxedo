@@ -20,6 +20,7 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 	@ 5: Received pokedex
 
 LittlerootTown_ProfessorBirchsLab_OnTransition:
+	call SE_EventScript_ArmProfessorPrompt
 	special SE_TrySetProfessorRespawn
 	call SE_StartLab_EventScript_HideBallsIfPutAway
 	call Common_EventScript_SetupRivalGfxId
@@ -95,6 +96,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters::
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnFrame:
+	map_script_2 VAR_SE_PROFESSOR_PROMPT, 1, SE_EventScript_ProfessorChallenge
 	map_script_2 VAR_SE_START_LAB_STATE, 0, SE_StartLab_EventScript_Intro
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
 	map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
@@ -470,7 +472,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
 	goto_if_le VAR_SE_START_LAB_STATE, 2, SE_StartLab_EventScript_ProfessorTalk
 	lock
 	faceplayer
-	call SE_EventScript_BirchCanalaveTicket @ Super Emerald: ticket to Sinnoh after the Johto League
+	@ Region Ticket replaces Birch's Canalave Ticket.
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GrassyPatchWaiting
 	goto_if_unset FLAG_HAS_MATCH_CALL, LittlerootTown_ProfessorBirchsLab_EventScript_OfferHealThenIdle

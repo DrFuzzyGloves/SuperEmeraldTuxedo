@@ -885,6 +885,7 @@ SE_SinnohHallOfFame_Enter::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	msgbox SE_Text_CynthiaHallOfFame, MSGBOX_DEFAULT
+	call SE_EventScript_AwardRegionTicket
 	closemessage
 	applymovement LOCALID_SN_HOF_CYNTHIA, Common_Movement_WalkInPlaceFasterUp
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp

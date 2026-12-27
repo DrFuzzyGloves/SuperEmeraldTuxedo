@@ -171,6 +171,7 @@ enum
     MENUITEM_DATA_STAT_EVOLVE,
     MENUITEM_DATA_GEN1TO,
     MENUITEM_DATA_PHYSPEC,
+    MENUITEM_DATA_BATTLE_STYLE,
     MENUITEM_DATA_COUNT,
 };
 
@@ -316,6 +317,7 @@ static void DiffLevel_DrawChoices(u8 selection);
 static void DiffStatEvolve_DrawChoices(u8 selection);
 static void Gen1To_DrawChoices(u8 selection);
 static void PhysSpec_DrawChoices(u8 selection);
+static void BattleStyle_DrawChoices(u8 selection);
 static void DiffBoss_DrawChoices(u8 selection);
 static void DiffWild_DrawChoices(u8 selection);
 static void EnemyRosters_DrawChoices(u8 selection);
@@ -358,6 +360,7 @@ EWRAM_DATA static u8 sBattleItems = 0;
 EWRAM_DATA static u8 sWildWeightsOff = 0;
 EWRAM_DATA static u8 sGen1To = 0;
 EWRAM_DATA static u8 sPhysSpecSplit = 0;
+EWRAM_DATA static u8 sBattleStyle = 0;
 EWRAM_DATA static u8 sNuzSelection = 0;
 EWRAM_DATA static u8 sExitHintButtonMode = 0;
 EWRAM_DATA static u8 sDescMenu = DESC_MENU_NONE;
@@ -405,10 +408,10 @@ static const u8 sText_Experienced[] = _("Experienced");
 static const u8 sText_Veteran[]     = _("Veteran");
 static const u8 sText_Expert[]      = _("Expert");
 static const u8 sText_Custom[]      = _("Custom");
-static const u8 sText_SelfLoathing[] = _("Self Loathing");
+static const u8 sText_Legendary[] = _("Legendary");
 static const u8 sText_Highest[]     = _("Highest");
 static const u8 sText_Casual[]      = _("Casual");
-static const u8 sText_Impossible[]  = _("Impossible");
+static const u8 sText_LevelLegendary[] = _("Legendary");
 static const u8 sText_PartyAvg[]    = _("Party Avg");
 static const u8 sText_Badges[]      = _("Badges");
 static const u8 sText_Seeded[]      = _("Seeded");
@@ -559,6 +562,7 @@ static const u8 *const sDataMenuNames[MENUITEM_DATA_COUNT] =
     [MENUITEM_DATA_STAT_EVOLVE] = COMPOUND_STRING("Stat & Evolve"),
     [MENUITEM_DATA_GEN1TO]      = COMPOUND_STRING("Gens 1 through"),
     [MENUITEM_DATA_PHYSPEC]     = COMPOUND_STRING("Phys/Spec Split"),
+    [MENUITEM_DATA_BATTLE_STYLE] = COMPOUND_STRING("Battle Style"),
 };
 
 static const u8 *const sNuzMenuNames[MENUITEM_NUZ_COUNT] =
@@ -758,11 +762,11 @@ static const u8 sDesc_LvlAverage[] = _("Enemy levels are scaled to roughly your 
 static const u8 sDesc_LvlExperienced[] = _("Enemy levels are scaled to you, only a bit higher.");
 static const u8 sDesc_LvlVeteran[] = _("Enemy levels are scaled to you, only much higher.");
 static const u8 sDesc_LvlExpert[] = _("Enemy levels are scaled to you, only very high.");
-static const u8 sDesc_LvlImpossible[] = _("Enemy levels are scaled above the chosen base.");
+static const u8 sDesc_LvlLegendary[] = _("Enemy levels are scaled above the chosen base.");
 static const u8 *const sLevelDescs[] =
 {
     sDesc_LvlCasual, sDesc_LvlRookie, sDesc_LvlNovice, sDesc_LvlAverage,
-    sDesc_LvlExperienced, sDesc_LvlVeteran, sDesc_LvlExpert, sDesc_LvlImpossible,
+    sDesc_LvlExperienced, sDesc_LvlVeteran, sDesc_LvlExpert, sDesc_LvlLegendary,
 };
 
 static const u8 sDesc_ScalePartyAvg[] = _("Uses the average party level.");
@@ -1023,6 +1027,11 @@ static const u8 *const sGen1ToStrings[] =
 static const u8 sDesc_Gen1To[] = _("Allow this generation range for future encounters.");
 static const u8 sDesc_PhysSpecOn[] = _("Moves use their Physical or Special category.");
 static const u8 sDesc_PhysSpecOff[] = _("Category follows the move's type, Gens 1 through 3 style.");
+static const u8 sText_Shift[] = _("Shift");
+static const u8 sText_Set[] = _("Set");
+static const u8 sDesc_BattleStyleShift[] = _("You may switch POKéMON after a foe faints.");
+static const u8 sDesc_BattleStyleSet[] = _("You keep the same POKéMON after a foe faints.");
+static const u8 *const sBattleStyleDescs[] = { sDesc_BattleStyleShift, sDesc_BattleStyleSet };
 static const u8 *const sPhysSpecDescs[] =
 {
     [PHYS_SPEC_OFF] = sDesc_PhysSpecOff,
@@ -1147,7 +1156,7 @@ static const u8 *const sAiDifficultyStrings[] =
     sText_Experienced,
     sText_Veteran,
     sText_Expert,
-    sText_SelfLoathing
+    sText_Legendary
 };
 
 static const u8 *const sLevelStrings[] =
@@ -1159,7 +1168,7 @@ static const u8 *const sLevelStrings[] =
     sText_Experienced,
     sText_Veteran,
     sText_Expert,
-    sText_Impossible
+    sText_LevelLegendary
 };
 
 static const u8 *const sEnemyScaleStrings[] =
@@ -1330,6 +1339,7 @@ static const u8 *TryGetOptionDescription(u8 menu, u8 item, u8 level)
         case MENUITEM_DATA_STAT_EVOLVE: return DescFrom(sStatEvolveDescs, ARRAY_COUNT(sStatEvolveDescs), level);
         case MENUITEM_DATA_GEN1TO: return sDesc_Gen1To;
         case MENUITEM_DATA_PHYSPEC: return DescFrom(sPhysSpecDescs, ARRAY_COUNT(sPhysSpecDescs), level);
+        case MENUITEM_DATA_BATTLE_STYLE: return DescFrom(sBattleStyleDescs, ARRAY_COUNT(sBattleStyleDescs), level);
         }
         break;
     case DESC_MENU_GIMMICKS:
@@ -1516,6 +1526,8 @@ static const u8 *GetSelectedOptionLevelName(u8 taskId)
             return sGen1ToStrings[GEN1_TO_9];
         case MENUITEM_DATA_PHYSPEC:
             return sPhysSpecSplit ? sText_DescOn : sText_DescOff;
+        case MENUITEM_DATA_BATTLE_STYLE:
+            return sBattleStyle ? sText_Set : sText_Shift;
         }
         break;
     case DESC_MENU_GIMMICKS:
@@ -1646,6 +1658,8 @@ static u8 GetSelectedOptionLevelIndex(u8 taskId)
             return sGen1To;
         case MENUITEM_DATA_PHYSPEC:
             return sPhysSpecSplit;
+        case MENUITEM_DATA_BATTLE_STYLE:
+            return sBattleStyle;
         }
         break;
     }
@@ -1861,6 +1875,9 @@ void CB2_InitOptionMenu(void)
         if (sGen1To > GEN1_TO_MENU_MAX)
             sGen1To = GEN1_TO_9;
         sPhysSpecSplit = gSaveBlock3Ptr->physSpecSplit;
+        sBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
+        if (sBattleStyle > OPTIONS_BATTLE_STYLE_SET)
+            sBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
         sXpRate = gSaveBlock2Ptr->xpRate;
         sXpCap = gSaveBlock2Ptr->xpCap;
         EnsureEnemyLvlScale();
@@ -2063,6 +2080,7 @@ static void Task_ShowDataMenu(u8 taskId)
     DiffStatEvolve_DrawChoices(gTasks[taskId].tDiffStatEvolve);
     Gen1To_DrawChoices(sGen1To);
     PhysSpec_DrawChoices(sPhysSpecSplit);
+    BattleStyle_DrawChoices(sBattleStyle);
     gTasks[taskId].tMenuSelection = 0;
     HighlightOptionMenuItem(0);
     DrawOptionDescription(taskId);
@@ -2823,6 +2841,15 @@ static void Task_DataMenuProcessInput(u8 taskId)
             redrawn = TRUE;
         }
         break;
+    case MENUITEM_DATA_BATTLE_STYLE:
+        if ((step > 0 && sBattleStyle == OPTIONS_BATTLE_STYLE_SHIFT)
+         || (step < 0 && sBattleStyle == OPTIONS_BATTLE_STYLE_SET))
+        {
+            sBattleStyle ^= 1;
+            BattleStyle_DrawChoices(sBattleStyle);
+            redrawn = TRUE;
+        }
+        break;
     }
 
     if (redrawn)
@@ -3141,10 +3168,10 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->wildWeightsOff = sWildWeightsOff;
     gSaveBlock3Ptr->gen1To = sGen1To;
     gSaveBlock3Ptr->physSpecSplit = sPhysSpecSplit;
+    gSaveBlock2Ptr->optionsBattleStyle = sBattleStyle;
     ApplyOptionsSoundLive();
     gSaveBlock2Ptr->diffShop = gTasks[taskId].tDiffShop;
     gSaveBlock2Ptr->diffAI = gTasks[taskId].tDiffAI;
-    ApplyBattleStyleFromAiDifficulty();
     gSaveBlock2Ptr->diffLevel = gTasks[taskId].tDiffLevel;
     gSaveBlock2Ptr->diffBossRosters = gTasks[taskId].tDiffBossRosters;
     SetWildEncounterMode(gTasks[taskId].tWildEncounter);
@@ -3204,6 +3231,7 @@ static void DiffLevel_DrawChoices(u8 selection) { DrawDifficultyChoice(sLevelStr
 static void DiffStatEvolve_DrawChoices(u8 selection) { DrawDifficultyChoice(sStatEvolveStrings[selection], (MENUITEM_DATA_STAT_EVOLVE * 16) + 1); }
 static void Gen1To_DrawChoices(u8 selection) { DrawDifficultyChoice(sGen1ToStrings[selection], (MENUITEM_DATA_GEN1TO * 16) + 1); }
 static void PhysSpec_DrawChoices(u8 selection) { DrawDifficultyChoice(selection ? sText_DescOn : sText_DescOff, (MENUITEM_DATA_PHYSPEC * 16) + 1); }
+static void BattleStyle_DrawChoices(u8 selection) { DrawDifficultyChoice(selection ? sText_Set : sText_Shift, (MENUITEM_DATA_BATTLE_STYLE * 16) + 1); }
 static void DiffBoss_DrawChoices(u8 selection) { DrawDifficultyChoice(sBossRosterStrings[selection], (MENUITEM_ENC_BOSS * 16) + 1); }
 static void DiffWild_DrawChoices(u8 selection) { DrawDifficultyChoice(sWildEncounterStrings[selection], (MENUITEM_ENC_WILD * 16) + 1); }
 static void EnemyRosters_DrawChoices(u8 selection) { DrawDifficultyChoice(sEnemyRosterStrings[selection], (MENUITEM_ENC_ENEMY * 16) + 1); }
@@ -3749,25 +3777,20 @@ void SetInitialDifficulty(void)
 {
     u16 choice = VarGet(VAR_0x8004);
     u8 diffVal = 0;
-    u8 shopVal = 0;
-    u8 rosterVal = 0;
 
     switch (choice)
     {
-        case 0: diffVal = 1; shopVal = 1; rosterVal = 1; break;
-        case 1: diffVal = 2; shopVal = 2; rosterVal = 1; break;
-        case 2: diffVal = 3; shopVal = 0; rosterVal = 1; break;
-        case 3: diffVal = 4; shopVal = 3; rosterVal = 2; break;
-        case 4: diffVal = 5; shopVal = 4; rosterVal = 2; break;
-        case 5: diffVal = 6; shopVal = 6; rosterVal = 2; break;
-        default: diffVal = 0; shopVal = 0; rosterVal = 0; break;
+        case 0: diffVal = 1; break;
+        case 1: diffVal = 2; break;
+        case 2: diffVal = 3; break;
+        case 3: diffVal = 4; break;
+        case 4: diffVal = 5; break;
+        case 5: diffVal = 6; break;
+        case 6: diffVal = 7; break;
+        default: diffVal = 3; break;
     }
 
-    gSaveBlock2Ptr->diffShop = shopVal;
-    gSaveBlock2Ptr->diffAI = diffVal;
-    ApplyBattleStyleFromAiDifficulty();
-    gSaveBlock2Ptr->diffLevel = diffVal;
-    gSaveBlock2Ptr->diffBossRosters = rosterVal;
+    ApplyDifficultyPreset(diffVal);
     gSaveBlock2Ptr->isDifficultyLocked = FALSE;
 }
 
@@ -3797,6 +3820,7 @@ void AwardLockedClearMark(void)
     case 4: rank = 1; break;
     case 5: rank = 2; break;
     case 6: rank = 3; break;
+    case 7: rank = 4; break;
     default: return;
     }
 

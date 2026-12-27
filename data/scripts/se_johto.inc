@@ -3,8 +3,6 @@
 @ ---------------------------------------------------------------------------
 @ Petalburg Gym: Norman gives the Johto Ticket after the Hoenn League
 SE_EventScript_NormanTickets::
-	checkitem ITEM_JOHTO_TICKET
-	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_NormanJohtoTicket
 	call_if_set FLAG_SE_KANTO_CHAMPION, SE_EventScript_NormanCheckJourney
 	@ farewell once per visit to the Gym, until the player first reaches JOHTO
 	goto_if_set FLAG_SE_JOHTO_INITIALIZED, Common_EventScript_NopReturn

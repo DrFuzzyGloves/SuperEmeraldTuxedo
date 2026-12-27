@@ -11,6 +11,8 @@
 #include "tv.h"
 #include "pokedex.h"
 #include "constants/heal_locations.h"
+#include "reset_system.h"
+#include "option_menu.h"
 
 // Super Emerald: a legendary that runs away, or makes the player black out, is back the next time
 // the player enters its map. One that was knocked out comes back after the next HALL OF FAME entry
@@ -98,6 +100,13 @@ int GameClear(void)
     SetContinueGameWarpStatus();
     FlagClear(FLAG_RESET_PLUS_RUN);
     RestoreBankedPlayerXp();
+    ReleaseResetArchive();
+    if (gSaveBlock2Ptr->isDifficultyLocked || FlagGet(FLAG_DIFF_LOCKED))
+    {
+        AwardLockedClearMark();
+        UnlockDifficulty();
+        FlagClear(FLAG_DIFF_LOCKED);
+    }
 
     if (gSaveBlock2Ptr->playerGender == MALE)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
@@ -179,6 +188,13 @@ bool8 EnterHallOfFame(void)
     SetContinueGameWarpStatus();
     FlagClear(FLAG_RESET_PLUS_RUN);
     RestoreBankedPlayerXp();
+    ReleaseResetArchive();
+    if (gSaveBlock2Ptr->isDifficultyLocked || FlagGet(FLAG_DIFF_LOCKED))
+    {
+        AwardLockedClearMark();
+        UnlockDifficulty();
+        FlagClear(FLAG_DIFF_LOCKED);
+    }
     // Super Emerald: continue where the League script set the respawn (SE_EventScript_HallOfFameRespawn):
     // NEW BARK after the first JOHTO LEAGUE win, PALLET after the KANTO rematch
     gSaveBlock1Ptr->continueGameWarp = gSaveBlock1Ptr->lastHealLocation;

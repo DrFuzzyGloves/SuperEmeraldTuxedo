@@ -85,6 +85,7 @@ SE_EventScript_CruiseDisembark::
 	setvar VAR_SE_CRUISE_STATE, 0
 	playse SE_EXIT
 	fadescreen FADE_TO_BLACK
+	goto_if_ne VAR_SE_PROFESSOR_TRAVEL, 0, SE_EventScript_CruiseDisembarkProfessor
 	switch VAR_SE_CRUISE_DEST
 	case 1, SE_EventScript_CruiseExitOlivine
 	case 2, SE_EventScript_CruiseExitSlateport

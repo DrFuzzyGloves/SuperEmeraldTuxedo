@@ -16434,6 +16434,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Bicycle,
     },
 
+    [ITEM_REGION_TICKET] =
+    {
+        .name = ITEM_NAME("Region Ticket"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A ticket for ships\n"
+            "between Vermilion,\n"
+            "Olivine, Slateport,\n"
+            "and Canalave."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SSTicket,
+        .iconPalette = gItemIconPalette_SSTicket,
+    },
+
     [ITEM_PORTABLE_PC] =
     {
         .name = ITEM_NAME("Portable PC"),

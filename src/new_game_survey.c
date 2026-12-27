@@ -178,6 +178,7 @@ static const u8 sText_Average[] = _("Average");
 static const u8 sText_Experienced[] = _("Experienced");
 static const u8 sText_Veteran[] = _("Veteran");
 static const u8 sText_Expert[] = _("Expert");
+static const u8 sText_Legendary[] = _("Legendary");
 static const u8 sText_LockAsk[] = _("Lock settings until Champion for a card mark?");
 static const u8 sText_LockConfirm[] = _("Confirm lock? You won't be able to change them.");
 static const u8 sText_GenAsk[] = _("What generations are you interested in experiencing?");
@@ -232,6 +233,7 @@ static const u8 sDesc_AiAverage[] = _("Trainers use solid basic play.");
 static const u8 sDesc_AiExperienced[] = _("Trainers play smarter.");
 static const u8 sDesc_AiVeteran[] = _("Trainers play very well.");
 static const u8 sDesc_AiExpert[] = _("Trainers play very smart. Wild pokemon also play smarter.");
+static const u8 sDesc_AiLegendary[] = _("Trainers and wild pokemon play at the highest level.");
 static const u8 sDesc_LockYes[] = _("Lock difficulty settings until you become Champion.");
 static const u8 sDesc_LockNo[] = _("Keep difficulty settings changeable in the menu.");
 static const u8 sDesc_LockConfirmYes[] = _("Lock them now. You won't be able to change them.");
@@ -285,6 +287,7 @@ static const u8 *const sExperienceLabels[] =
     sText_Experienced,
     sText_Veteran,
     sText_Expert,
+    sText_Legendary,
 };
 static const u8 *const sExperienceDescs[] =
 {
@@ -294,6 +297,7 @@ static const u8 *const sExperienceDescs[] =
     sDesc_AiExperienced,
     sDesc_AiVeteran,
     sDesc_AiExpert,
+    sDesc_AiLegendary,
 };
 
 static const u8 *const sGenLabels[] =
@@ -795,9 +799,9 @@ void ApplyStagedNewGameSurvey(void)
         ApplyNuzlockeSchoolPreset();
     }
 
+    ApplyDifficultyPreset(sSurveyStaging.diffLevel);
     gSaveBlock2Ptr->diffAI = sSurveyStaging.diffAI;
     gSaveBlock2Ptr->diffLevel = sSurveyStaging.diffLevel;
-    ApplyBattleStyleFromAiDifficulty();
     gSaveBlock3Ptr->grindMode = sSurveyStaging.grindMode;
     gSaveBlock3Ptr->gen1To = sSurveyStaging.gen1To;
     SetWildEncounterMode(sSurveyStaging.wildMode);

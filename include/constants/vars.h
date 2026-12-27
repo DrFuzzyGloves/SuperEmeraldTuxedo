@@ -209,10 +209,12 @@
 #define VAR_TRICK_HOUSE_ENTER_FROM_CORRIDOR              0x40B5
 #define VAR_TRICK_HOUSE_PUZZLE_7_STATE_2                 0x40B6 // Leftover from RS, never set
 #define VAR_SLATEPORT_FAN_CLUB_STATE                     0x40B7
-#define VAR_UNUSED_0x40B8                                0x40B8 // Unused Var
+#define VAR_SE_PROFESSOR_TRAVEL                          0x40B8 // Port to warp from after a professor sail: 1 Olivine, 2 Slateport, 3 Vermilion, 4 Canalave
+#define VAR_UNUSED_0x40B8                                VAR_SE_PROFESSOR_TRAVEL
 #define VAR_MT_PYRE_STATE                                0x40B9
 #define VAR_NEW_MAUVILLE_STATE                           0x40BA
-#define VAR_UNUSED_0x40BB                                0x40BB // Unused Var
+#define VAR_SE_PROFESSOR_PROMPT                          0x40BB // 1 = professor challenge prompt is waiting in the lab
+#define VAR_UNUSED_0x40BB                                VAR_SE_PROFESSOR_PROMPT
 #define VAR_BRAVO_TRAINER_BATTLE_TOWER_ON                0x40BC
 #define VAR_JAGGED_PASS_ASH_WEATHER                      0x40BD
 #define VAR_GLASS_WORKSHOP_STATE                         0x40BE

@@ -60,6 +60,12 @@
 #include "constants/items.h"
 #include "difficulty.h"
 #include "follower_npc.h"
+#include "wild_encounter.h"
+#include "constants/nuzlocke.h"
+#include "constants/enemy_rosters.h"
+#include "constants/gameplay_data.h"
+#include "constants/tuxedo_wild.h"
+#include "constants/vars.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
@@ -73,6 +79,7 @@ static void ResetDexNav(void);
 
 static EWRAM_DATA u8 sResetStartRegion;
 static EWRAM_DATA bool8 sResetPlusRun;
+static EWRAM_DATA bool8 sProfessorStartOver;
 static EWRAM_DATA u8 sRegionTravelLabReturn;
 
 void Special_SetResetStartHoenn(void)
@@ -442,7 +449,6 @@ void Special_MarkResetPlusRun(void)
 void SyncDifficultyToSaveBlock(void)
 {
     u16 difficultyChoice = VarGet(VAR_0x8004);
-    u8 shopVal;
 
     if (gSaveBlock2Ptr->preserveOptions)
     {
@@ -450,29 +456,7 @@ void SyncDifficultyToSaveBlock(void)
         return;
     }
 
-    gSaveBlock2Ptr->diffAI = difficultyChoice;
-    gSaveBlock2Ptr->diffLevel = difficultyChoice;
-    ApplyBattleStyleFromAiDifficulty();
-
-    switch (difficultyChoice)
-    {
-    case 1: shopVal = 1; break;
-    case 2: shopVal = 2; break;
-    case 3: shopVal = 0; break;
-    case 4: shopVal = 3; break;
-    case 5: shopVal = 4; break;
-    case 6: shopVal = 6; break;
-    default: shopVal = 0; break;
-    }
-    gSaveBlock2Ptr->diffShop = shopVal;
-
-    if (difficultyChoice == 0)
-        gSaveBlock2Ptr->diffBossRosters = 0;
-    else if (difficultyChoice >= 1 && difficultyChoice <= 3)
-        gSaveBlock2Ptr->diffBossRosters = 1;
-    else if (difficultyChoice >= 4)
-        gSaveBlock2Ptr->diffBossRosters = 2;
-
+    ApplyDifficultyPreset(difficultyChoice);
     gSaveBlock2Ptr->isDifficultyLocked = FlagGet(FLAG_DIFF_LOCKED);
 }
 
@@ -523,7 +507,8 @@ void ResetPlusInitData(void)
     if (sResetPlusRun)
     {
         FlagSet(FLAG_RESET_PLUS_RUN);
-        MarkRegionObedienceOff(sResetStartRegion);
+        if (!sProfessorStartOver)
+            MarkRegionObedienceOff(sResetStartRegion);
     }
 
     if (sResetStartRegion == REGION_KANTO)
@@ -584,10 +569,165 @@ void ResetPlusInitData(void)
 
 void ApplyBattleStyleFromAiDifficulty(void)
 {
-    if (gSaveBlock2Ptr->diffAI >= 3)
-        gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;
-    else
-        gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
+    // Battle Style is its own option. Presets set it; later AI changes leave it alone.
+}
+
+void ApplyDifficultyPreset(u8 level)
+{
+    u8 shop = 0;
+    u8 items = NUZ_ITEMS_CLASSIC;
+    u8 playerLevel = OPTIONS_PLAYER_LEVEL_NORMAL;
+    u8 rosters = ENEMY_ROSTERS_SEEDED;
+    u8 style = OPTIONS_BATTLE_STYLE_SHIFT;
+
+    if (level < 1 || level > 7)
+        level = 3;
+
+    gSaveBlock2Ptr->xpCap = OPTIONS_XP_CAP_CLASSIC;
+    gSaveBlock3Ptr->grindMode = OPTIONS_GRIND_CLASSIC;
+    gSaveBlock2Ptr->enemyLvlScale = ENEMY_LVL_WEIGHTED;
+    gSaveBlock3Ptr->enemyLvlScaleSet = TRUE;
+    SetWildEncounterMode(WILD_ENCOUNTER_HABITAT);
+    gSaveBlock2Ptr->wildWeightsOff = FALSE;
+    gSaveBlock2Ptr->diffStatEvolve = 1;
+    gSaveBlock3Ptr->gen1To = GEN1_TO_9;
+    gSaveBlock3Ptr->physSpecSplit = PHYS_SPEC_ON;
+    gSaveBlock2Ptr->gimmickZMoves = FALSE;
+    gSaveBlock2Ptr->gimmickMega = FALSE;
+    gSaveBlock3Ptr->gimmickMegaPermanent = FALSE;
+    gSaveBlock2Ptr->gimmickDynamax = FALSE;
+    gSaveBlock2Ptr->gimmickTera = FALSE;
+    gSaveBlock3Ptr->gimmickTeraRefresh = FALSE;
+
+    switch (level)
+    {
+    case 1:
+        shop = 1;
+        playerLevel = OPTIONS_PLAYER_LEVEL_FAST;
+        break;
+    case 2:
+        shop = 2;
+        playerLevel = OPTIONS_PLAYER_LEVEL_FAST;
+        break;
+    case 3:
+        shop = 0;
+        break;
+    case 4:
+        shop = 3;
+        style = OPTIONS_BATTLE_STYLE_SET;
+        break;
+    case 5:
+        shop = 4;
+        style = OPTIONS_BATTLE_STYLE_SET;
+        break;
+    case 6:
+        shop = 5;
+        items = NUZ_ITEMS_ONE;
+        rosters = ENEMY_ROSTERS_DYNAMIC;
+        style = OPTIONS_BATTLE_STYLE_SET;
+        break;
+    case 7:
+        shop = 6;
+        items = NUZ_ITEMS_OFF;
+        rosters = ENEMY_ROSTERS_DYNAMIC;
+        style = OPTIONS_BATTLE_STYLE_SET;
+        break;
+    }
+
+    gSaveBlock2Ptr->diffShop = shop;
+    gSaveBlock2Ptr->diffAI = level;
+    gSaveBlock2Ptr->diffLevel = level;
+    gSaveBlock2Ptr->battleItems = items;
+    gSaveBlock2Ptr->playerLevelMode = playerLevel;
+    gSaveBlock2Ptr->enemyRosters = rosters;
+    gSaveBlock2Ptr->diffBossRosters = rosters;
+    gSaveBlock2Ptr->optionsBattleStyle = style;
+}
+
+void Special_ApplyDifficultyPreset(void)
+{
+    ApplyDifficultyPreset(VarGet(VAR_0x8004));
+}
+
+void Special_BeginProfessorStartOver(void)
+{
+    sProfessorStartOver = TRUE;
+    sResetStartRegion = VarGet(VAR_0x8004);
+    sResetPlusRun = TRUE;
+}
+
+void Special_FinishProfessorStartOver(void)
+{
+    SetMoney(&gSaveBlock1Ptr->money, 3000);
+    gSaveBlock2Ptr->playerXp = 0;
+    gSaveBlock2Ptr->playerLevel = PLAYER_LEVEL_MIN;
+    FlagClear(FLAG_SE_OBEY_HIGHEST_BADGES);
+    FlagClear(FLAG_SE_PROFESSOR_CHALLENGE);
+    FlagSet(FLAG_SE_RECEIVED_SINNOH_STARTER);
+    FlagSet(FLAG_SFR_RECEIVED_SINNOH_STARTER);
+    VarSet(VAR_SE_KANTO_ARRIVAL, 2);
+    VarSet(VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6);
+    VarSet(VAR_SE_PROFESSOR_TRAVEL, 0);
+    VarSet(VAR_SE_PROFESSOR_PROMPT, 0);
+    RunScriptImmediately(EventScript_SE_SetupStartLab);
+    VarSet(VAR_SE_START_LAB_STATE, 1);
+    sProfessorStartOver = FALSE;
+}
+
+void Special_PrepareProfessorLabArrival(void)
+{
+    u16 dest = VarGet(VAR_SE_PROFESSOR_TRAVEL);
+
+    if (dest == 1)
+        gSaveBlock2Ptr->playerRegion = REGION_JOHTO;
+    else if (dest == 2)
+        gSaveBlock2Ptr->playerRegion = REGION_HOENN;
+    else if (dest == 3)
+        gSaveBlock2Ptr->playerRegion = REGION_KANTO;
+    else if (dest == 4)
+        gSaveBlock2Ptr->playerRegion = REGION_SINNOH;
+
+    if (dest == 3)
+        VarSet(VAR_SE_KANTO_ARRIVAL, 2);
+    if (dest == 4)
+        VarSet(VAR_SE_SINNOH_ARRIVAL, 2);
+    FlagSet(FLAG_SE_PROFESSOR_CHALLENGE);
+    VarSet(VAR_SE_PROFESSOR_PROMPT, 1);
+    VarSet(VAR_SE_PROFESSOR_TRAVEL, 0);
+}
+
+void Special_ArmProfessorPrompt(void)
+{
+    if (FlagGet(FLAG_SE_PROFESSOR_CHALLENGE))
+        VarSet(VAR_SE_PROFESSOR_PROMPT, 1);
+}
+
+void Special_MigrateRegionTicket(void)
+{
+    if (CheckBagHasItem(ITEM_REGION_TICKET, 1))
+        return;
+    if (CheckBagHasItem(ITEM_JOHTO_TICKET, 1) || CheckBagHasItem(ITEM_CANALAVE_TICKET, 1))
+        AddBagItem(ITEM_REGION_TICKET, 1);
+}
+
+void Special_TryAwardRegionTicket(void)
+{
+    if (CheckBagHasItem(ITEM_REGION_TICKET, 1))
+    {
+        FlagClear(FLAG_SE_REGION_TICKET_PENDING);
+        gSpecialVar_Result = 2;
+        return;
+    }
+
+    if (AddBagItem(ITEM_REGION_TICKET, 1))
+    {
+        FlagClear(FLAG_SE_REGION_TICKET_PENDING);
+        gSpecialVar_Result = 1;
+        return;
+    }
+
+    FlagSet(FLAG_SE_REGION_TICKET_PENDING);
+    gSpecialVar_Result = 0;
 }
 
 static void ResetMiniGamesRecords(void)

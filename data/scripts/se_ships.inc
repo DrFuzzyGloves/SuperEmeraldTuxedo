@@ -151,9 +151,11 @@ SE_EventScript_ShipFirstSinnoh::
 
 @ Sailors at Olivine, Vermilion and Canalave
 SE_EventScript_ShipSailor::
+	call SE_EventScript_RetryRegionTicket
 	call SE_EventScript_ShipChooseDest
 	call SE_EventScript_ShipCheckCancel
 	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_ShipDeclined
+	call SE_EventScript_AskProfessorTravel
 SE_EventScript_ShipSailorGo::
 	msgbox SFR_Text_VermilionSailorAllAboard, MSGBOX_DEFAULT
 	closemessage
@@ -173,12 +175,14 @@ SE_EventScript_ShipDeclined::
 
 @ Slateport harbor: the ferry clerk's one menu, HOENN trips and the other regions together
 SE_EventScript_SlateportShips::
+	call SE_EventScript_RetryRegionTicket
 	setvar VAR_0x8008, 2
 	call SE_EventScript_ShipChooseDestNoMsg
 	goto_if_eq VAR_RESULT, 6, SlateportCity_Harbor_EventScript_Lilycove
 	goto_if_eq VAR_RESULT, 7, SlateportCity_Harbor_EventScript_BattleFrontier
 	call SE_EventScript_ShipCheckCancel
 	goto_if_eq VAR_RESULT, TRUE, SlateportCity_Harbor_EventScript_CancelDestinationSelect
+	call SE_EventScript_AskProfessorTravel
 	call_if_eq VAR_SE_CRUISE_DEST, 3, SE_EventScript_InitKantoPostgame
 	call SlateportCity_Harbor_EventScript_BoardFerry
 	goto SE_EventScript_ShipBoard

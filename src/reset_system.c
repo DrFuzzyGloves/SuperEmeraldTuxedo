@@ -10,9 +10,27 @@
 #include "boss_roster.h"
 
 #define RESET_ARCHIVE_MAGIC 0x52534554u // 'RSET'
-#define RESET_ARCHIVE_VERSION 1
+#define RESET_ARCHIVE_VERSION 2
+#define RESET_ARCHIVE_VERSION_LEGACY 1
 
 struct ResetArchive
+{
+    u32 magic;
+    u32 money;
+    u16 registeredItem;
+    u8 pending;
+    u8 version;
+    struct ItemSlot bagItems[SE_BAG_ITEMS_COUNT];
+    struct ItemSlot keyItems[SE_BAG_KEYITEMS_COUNT];
+    struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
+    struct ItemSlot tmhms[SE_BAG_TMHM_COUNT];
+    struct ItemSlot berries[BAG_BERRIES_COUNT];
+    struct ItemSlot pcItems[PC_ITEMS_COUNT];
+};
+
+// Version 1 stored the old 30/30/64 pockets. A pending archive from that build
+// still has to come back, so the restore path reads this layout when version is 1.
+struct ResetArchiveLegacy
 {
     u32 magic;
     u32 money;
@@ -194,10 +212,10 @@ void Special_ArchiveResetPlusInventory(void)
     archive->pending = TRUE;
     archive->money = GetMoney(&gSaveBlock1Ptr->money);
     archive->registeredItem = gSaveBlock1Ptr->registeredItem;
-    CopyItemList(archive->bagItems, gSaveBlock1Ptr->bag.items, BAG_ITEMS_COUNT);
-    CopyItemList(archive->keyItems, gSaveBlock1Ptr->bag.keyItems, BAG_KEYITEMS_COUNT);
+    CopyItemList(archive->bagItems, gSaveBlock1Ptr->seItems, SE_BAG_ITEMS_COUNT);
+    CopyItemList(archive->keyItems, gSaveBlock1Ptr->seKeyItems, SE_BAG_KEYITEMS_COUNT);
     CopyItemList(archive->pokeBalls, gSaveBlock1Ptr->bag.pokeBalls, BAG_POKEBALLS_COUNT);
-    CopyItemList(archive->tmhms, gSaveBlock1Ptr->bag.TMsHMs, BAG_TMHM_COUNT);
+    CopyItemList(archive->tmhms, gSaveBlock3Ptr->seTMsHMs, SE_BAG_TMHM_COUNT);
     CopyItemList(archive->berries, gSaveBlock1Ptr->bag.berries, BAG_BERRIES_COUNT);
     CopyItemList(archive->pcItems, gSaveBlock1Ptr->pcItems, PC_ITEMS_COUNT);
 
@@ -267,12 +285,26 @@ void ReleaseResetArchive(void)
     registeredItem = archive->registeredItem;
 
     AddMoney(&gSaveBlock1Ptr->money, archive->money);
-    PourStoredList(FALSE, archive->bagItems, BAG_ITEMS_COUNT);
-    PourStoredList(FALSE, archive->keyItems, BAG_KEYITEMS_COUNT);
-    PourStoredList(FALSE, archive->pokeBalls, BAG_POKEBALLS_COUNT);
-    PourStoredList(FALSE, archive->tmhms, BAG_TMHM_COUNT);
-    PourStoredList(FALSE, archive->berries, BAG_BERRIES_COUNT);
-    PourStoredList(TRUE, archive->pcItems, PC_ITEMS_COUNT);
+    if (archive->version == RESET_ARCHIVE_VERSION_LEGACY)
+    {
+        struct ResetArchiveLegacy *legacy = (struct ResetArchiveLegacy *)archive;
+
+        PourStoredList(FALSE, legacy->bagItems, BAG_ITEMS_COUNT);
+        PourStoredList(FALSE, legacy->keyItems, BAG_KEYITEMS_COUNT);
+        PourStoredList(FALSE, legacy->pokeBalls, BAG_POKEBALLS_COUNT);
+        PourStoredList(FALSE, legacy->tmhms, BAG_TMHM_COUNT);
+        PourStoredList(FALSE, legacy->berries, BAG_BERRIES_COUNT);
+        PourStoredList(TRUE, legacy->pcItems, PC_ITEMS_COUNT);
+    }
+    else
+    {
+        PourStoredList(FALSE, archive->bagItems, SE_BAG_ITEMS_COUNT);
+        PourStoredList(FALSE, archive->keyItems, SE_BAG_KEYITEMS_COUNT);
+        PourStoredList(FALSE, archive->pokeBalls, BAG_POKEBALLS_COUNT);
+        PourStoredList(FALSE, archive->tmhms, SE_BAG_TMHM_COUNT);
+        PourStoredList(FALSE, archive->berries, BAG_BERRIES_COUNT);
+        PourStoredList(TRUE, archive->pcItems, PC_ITEMS_COUNT);
+    }
 
     if (registeredItem != ITEM_NONE && CheckBagHasItem(registeredItem, 1))
         gSaveBlock1Ptr->registeredItem = registeredItem;
@@ -322,5 +354,5 @@ void Special_GetPlayerGender(void)
 
 void Special_HasRegionTicket(void)
 {
-    gSpecialVar_Result = FALSE;
+    gSpecialVar_Result = CheckBagHasItem(ITEM_REGION_TICKET, 1);
 }

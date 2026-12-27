@@ -478,8 +478,10 @@
 #define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
 #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
-#define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
-#define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
+#define FLAG_SE_OBEY_HIGHEST_BADGES          0x1AA // Continue a region challenge; obedience uses the highest badge count
+#define FLAG_UNUSED_0x1AA                    FLAG_SE_OBEY_HIGHEST_BADGES
+#define FLAG_SE_PROFESSOR_CHALLENGE          0x1AB // Arrived at a professor lab and still need to talk
+#define FLAG_UNUSED_0x1AB                    FLAG_SE_PROFESSOR_CHALLENGE
 
 #define FLAG_DEFEATED_DEOXYS                 0x1AC
 #define FLAG_BATTLED_DEOXYS                  0x1AD
@@ -534,7 +536,8 @@
 #define FLAG_DEFEATED_HO_OH                  0x1DC
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
-#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
+#define FLAG_SE_REGION_TICKET_PENDING        0x1DE // Hall of Fame ticket could not fit in the bag
+#define FLAG_UNUSED_0x1DE                    FLAG_SE_REGION_TICKET_PENDING
 #define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
 #define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
 #define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag

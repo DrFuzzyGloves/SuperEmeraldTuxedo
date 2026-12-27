@@ -43,7 +43,7 @@ static bool32 PlaceIs(const struct JournalEntry *e, const u8 *place)
 static void SetUpJohtoLeagueCleared(void)
 {
     FlagSet(FLAG_SYS_GAME_CLEAR);
-    AddBagItem(ITEM_JOHTO_TICKET, 1);
+    AddBagItem(ITEM_REGION_TICKET, 1);
     FlagSet(FLAG_SE_RECEIVED_JOHTO_TICKET);
     FlagSet(FLAG_SE_JOHTO_INITIALIZED);
     VarSet(VAR_SE_JOHTO_ARRIVAL, 2);
@@ -55,7 +55,7 @@ TEST("SE journal: the Rocket case appears with Elm's news, and the officer stops
     SetUpJohtoLeagueCleared();
     EXPECT(FindEntry(COMPOUND_STRING("Team Rocket's Return")) == NULL);
     EXPECT(FindEntry(COMPOUND_STRING("Kanto")) == NULL);
-    EXPECT(FindEntry(COMPOUND_STRING("Sinnoh")) == NULL);
+    EXPECT(FindEntry(COMPOUND_STRING("Sinnoh")) != NULL);
 
     AddBagItem(ITEM_PASS, 1); // Prof. Elm after the League
     EXPECT(PlaceIs(FindEntry(COMPOUND_STRING("Team Rocket's Return")), COMPOUND_STRING("JOHTO · GOLDENROD CITY")));

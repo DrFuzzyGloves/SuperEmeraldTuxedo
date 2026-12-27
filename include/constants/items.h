@@ -1065,6 +1065,7 @@ enum __attribute__((packed)) Item
     ITEM_PASS = 885, // Super Emerald: Magnet Train pass, from Prof. Elm after the Johto League
     ITEM_COMBINED_BIKE = 886, // Super Emerald: Rydel's bike with Mach and Acro modes (A switches)
     ITEM_PORTABLE_PC = 887, // Super Emerald: opens the PC from the bag or the L menu
+    ITEM_REGION_TICKET = 888, // Super Emerald: sail among Vermilion, Olivine, Slateport, and Canalave
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

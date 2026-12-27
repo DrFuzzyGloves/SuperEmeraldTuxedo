@@ -4,6 +4,7 @@ SandgemTown_RowansLab_sinnoh_MapScripts::
 	.byte 0
 
 SandgemTown_RowansLab_OnTransition::
+	call SE_EventScript_ArmProfessorPrompt
 	special SE_TrySetProfessorRespawn
 	call SE_StartLab_EventScript_HideBallsIfPutAway
 	goto_if_ne VAR_SE_START_LAB_STATE, 0, SandgemTown_RowansLab_OnTransitionDone
@@ -15,6 +16,7 @@ SandgemTown_RowansLab_OnTransitionDone::
 	end
 
 SandgemTown_RowansLab_OnFrame::
+	map_script_2 VAR_SE_PROFESSOR_PROMPT, 1, SE_EventScript_ProfessorChallenge
 	map_script_2 VAR_SE_START_LAB_STATE, 0, SE_StartLab_EventScript_Intro
 	.2byte 0
 

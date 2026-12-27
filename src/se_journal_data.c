@@ -147,7 +147,7 @@ static void Main_Hoenn(struct JournalBuilder *b)
     else if (m < 9 && !FlagGet(FLAG_SYS_GAME_CLEAR))
         SET(e, "HOENN · EVER GRANDE CITY", "Challenge the Pokémon League. Surf\nto Ever Grande City on Route 128\nand cross Victory Road.");
     else if (!SeIsShipRouteOpen(SE_PORT_SLATEPORT, SE_PORT_OLIVINE))
-        SET(e, "HOENN · PETALBURG CITY", "Visit Norman at the Petalburg City\nGym. He wants to talk to the new\nchampion.");
+        SET(e, "HOENN · EVER GRANDE CITY", "The Hall of Fame gives the Region\nTicket. Sailors at the four ports\naccept it.");
     else
     {
         SET(e, "HOENN", "You are the champion of Hoenn.");
@@ -295,7 +295,7 @@ static void Main_Sinnoh(struct JournalBuilder *b)
 
     if (!open && e->progress == 0)
     {
-        SET(e, "HOENN · LITTLEROOT TOWN", "You need the Canalave Ticket. Get it\nfrom Prof. Birch at his lab in\nLittleroot Town.");
+        SET(e, "HOENN · EVER GRANDE CITY", "You need the Region Ticket. It is\nawarded in the Hall of Fame after\nany League.");
         e->status = JOURNAL_STATUS_DISCOVERED;
     }
     else if (VarGet(VAR_SE_SINNOH_ARRIVAL) == 0 && e->progress == 0)

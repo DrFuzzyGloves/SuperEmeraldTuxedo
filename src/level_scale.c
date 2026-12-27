@@ -75,6 +75,21 @@ u8 GetObedienceBadgeCount(void)
     u8 kanto;
     u8 johto;
 
+    if (FlagGet(FLAG_SE_OBEY_HIGHEST_BADGES))
+    {
+        u8 best = 0;
+        u8 region;
+        u8 count;
+
+        for (region = REGION_KANTO; region <= REGION_SINNOH; region++)
+        {
+            count = CountRegionBadges(region);
+            if (count > best)
+                best = count;
+        }
+        return best;
+    }
+
     if (!IsKantoJohtoObedienceArea())
         return GetCurrentRegionBadgeCount();
 

@@ -22,16 +22,15 @@ bool32 SeIsShipRouteOpen(u32 from, u32 to)
     switch (to)
     {
     case SE_PORT_OLIVINE:
-        return HasItem(ITEM_JOHTO_TICKET) || VarGet(VAR_SE_JOHTO_ARRIVAL) != 0;
+    case SE_PORT_VERMILION:
+    case SE_PORT_CANALAVE:
+        return HasItem(ITEM_REGION_TICKET);
     case SE_PORT_SLATEPORT:
         if (from == SE_PORT_LILYCOVE)
             return hoennLeague;
-        return TRUE;
-    case SE_PORT_VERMILION:
-        // The Rainbow Pass comes from Kanto and also recovers the route for older saves.
-        return FlagGet(FLAG_SE_KANTO_INITIALIZED) || FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED) || HasItem(ITEM_RAINBOW_PASS);
-    case SE_PORT_CANALAVE:
-        return HasItem(ITEM_CANALAVE_TICKET) || VarGet(VAR_SE_SINNOH_ARRIVAL) != 0;
+        if (from == SE_PORT_SLATEPORT)
+            return TRUE;
+        return HasItem(ITEM_REGION_TICKET);
     case SE_PORT_SEVII:
         return HasItem(ITEM_RAINBOW_PASS);
     case SE_PORT_LILYCOVE:
@@ -109,18 +108,19 @@ const u8 *SeGetShipRequirement(u32 from, u32 to)
 {
     switch (to)
     {
-    case SE_PORT_OLIVINE:   return COMPOUND_STRING("Ask Norman");
-    case SE_PORT_VERMILION: return COMPOUND_STRING("After JOHTO LEAGUE");
+    case SE_PORT_OLIVINE:
+    case SE_PORT_VERMILION:
     case SE_PORT_CANALAVE:
-        if (FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED))
-            return COMPOUND_STRING("Ask Prof. Birch");
-        return COMPOUND_STRING("After JOHTO LEAGUE");
+        return COMPOUND_STRING("Need REGION TICKET");
     case SE_PORT_SEVII:     return COMPOUND_STRING("Pass from Bill");
     case SE_PORT_FRONTIER:
         if (FlagGet(FLAG_SYS_GAME_CLEAR))
             return COMPOUND_STRING("Meet Scott aboard"); // the card adds "the S.S. Tidal"
         return COMPOUND_STRING("After HOENN LEAGUE");
     case SE_PORT_SLATEPORT:
+        if (from != SE_PORT_LILYCOVE && from != SE_PORT_SLATEPORT && !HasItem(ITEM_REGION_TICKET))
+            return COMPOUND_STRING("Need REGION TICKET");
+        return COMPOUND_STRING("After HOENN LEAGUE");
     case SE_PORT_LILYCOVE:  return COMPOUND_STRING("After HOENN LEAGUE");
     }
     return gText_EmptyString2;

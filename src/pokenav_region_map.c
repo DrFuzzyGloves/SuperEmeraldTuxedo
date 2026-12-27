@@ -799,13 +799,13 @@ static const u8 *GetWorldHint(u32 region)
          && HasTrainerBeenFought(TRAINER_SE_RED))
             return COMPOUND_STRING("Visit Norman in Petalburg. He wants\nto hear about your journey.");
         if (!SeIsShipRouteOpen(SE_PORT_SLATEPORT, SE_PORT_OLIVINE))
-            return COMPOUND_STRING("Ask Norman at Petalburg Gym\nfor a ticket to Olivine.");
+            return COMPOUND_STRING("The Hall of Fame gives the Region\nTicket for ships to Olivine.");
         if (FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED))
             return COMPOUND_STRING("Visit the Battle Frontier, or sail\nfrom Slateport to another region.");
         return COMPOUND_STRING("Sail from Slateport Harbor to Johto.\nAsk the sailor for Olivine.");
     case WORLD_JOHTO:
         if (!SeIsShipRouteOpen(SE_PORT_SLATEPORT, SE_PORT_OLIVINE))
-            return COMPOUND_STRING("After the Hoenn League, visit Norman\nat Petalburg Gym for the Johto Ticket.");
+            return COMPOUND_STRING("After a League win, the Hall of Fame\ngives the Region Ticket.");
         if (!FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED))
             return COMPOUND_STRING("Earn Johto's eight Gym Badges.\nThen challenge the Indigo League.");
         // Team activity off. See team_activity_calls.txt.
@@ -847,7 +847,7 @@ static const u8 *GetWorldHint(u32 region)
         if (!FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED) && !SeIsShipRouteOpen(SE_PORT_OLIVINE, SE_PORT_CANALAVE))
             return COMPOUND_STRING("Win the Johto League to unlock\nProf. Birch's invitation to Sinnoh.");
         if (!SeIsShipRouteOpen(SE_PORT_OLIVINE, SE_PORT_CANALAVE))
-            return COMPOUND_STRING("Ask Prof. Birch at his Littleroot lab\nfor the Canalave Ticket.");
+            return COMPOUND_STRING("The Hall of Fame gives the Region\nTicket for ships to Canalave.");
         if (!FlagGet(FLAG_SE_RECEIVED_SINNOH_STARTER))
             return COMPOUND_STRING("Sail to Canalave, then visit Prof.\nRowan in Sandgem Town.");
         if (!FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED))

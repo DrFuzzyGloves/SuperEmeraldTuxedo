@@ -4,11 +4,13 @@ NewBarkTown_Lab_hns_MapScripts::
 	.byte 0
 
 NewBarkTown_Lab_hns_OnTransition:
+	call SE_EventScript_ArmProfessorPrompt
 	call SE_StartLab_EventScript_HideBallsIfPutAway
 	special SE_TrySetProfessorRespawn
 	end
 
 NewBarkTown_Lab_hns_OnFrame:
+	map_script_2 VAR_SE_PROFESSOR_PROMPT, 1, SE_EventScript_ProfessorChallenge
 	map_script_2 VAR_SE_START_LAB_STATE, 0, SE_StartLab_EventScript_Intro
 	.2byte 0
 

@@ -31,6 +31,7 @@ VermilionCity_EventScript_OldMan1::
 VermilionCity_EventScript_FerrySailor::
 	lock
 	faceplayer
+	call SE_EventScript_RetryRegionTicket
 VermilionCity_EventScript_FerryGreet::
 	checkitem ITEM_RAINBOW_PASS
 	call_if_eq VAR_RESULT, FALSE, VermilionCity_EventScript_FerryNoPassHint
@@ -40,6 +41,7 @@ VermilionCity_EventScript_FerryMenu::
 	goto_if_eq VAR_RESULT, 5, VermilionCity_EventScript_FerrySevii
 	call SE_EventScript_ShipCheckCancel
 	goto_if_eq VAR_RESULT, TRUE, EventScript_CancelSail
+	call SE_EventScript_AskProfessorTravel
 	goto SE_EventScript_ShipSailorGo
 	end
 
