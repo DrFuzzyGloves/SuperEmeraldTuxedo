@@ -225,8 +225,9 @@ void MarkRegionObedienceOff(u8 region)
 
 bool8 RegionObedienceIsOff(void)
 {
-    // Victory Road, Indigo Plateau, and the Pokemon League can be reached from
-    // either Kanto or Johto. Obedience stays on unless both regions have it off.
+    // Route 23, Victory Road, Indigo Plateau, and the Pokemon League can be
+    // reached from either Kanto or Johto. Obedience stays on unless both
+    // regions have it off.
     if (IsKantoJohtoObedienceArea())
         return FlagGet(FLAG_SE_OBEDIENCE_OFF_KANTO) && FlagGet(FLAG_SE_OBEDIENCE_OFF_JOHTO);
 

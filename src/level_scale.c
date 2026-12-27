@@ -65,6 +65,7 @@ bool8 IsKantoJohtoObedienceArea(void)
     u16 section = gMapHeader.regionMapSectionId;
 
     return section == MAPSEC_KANTO_VICTORY_ROAD
+        || section == MAPSEC_ROUTE_23
         || section == MAPSEC_INDIGO_PLATEAU
         || section == MAPSEC_POKEMON_LEAGUE;
 }
