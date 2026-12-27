@@ -2989,11 +2989,17 @@ static const struct SpriteSheet sSpriteSheet_MoveInfoWindow =
 };
 
 static const u32 sStageInfoGfx[] = INCBIN_U32("graphics/battle_interface/stage_info.4bpp");
+static const u32 sStageInfoDoubleGfx[] = INCBIN_U32("graphics/battle_interface/stage_info_double.4bpp");
 static const u16 sStageInfoPal[] = INCBIN_U16("graphics/battle_interface/stage_info.gbapal");
 
 static const struct SpriteSheet sSpriteSheet_StageInfo =
 {
     sStageInfoGfx, sizeof(sStageInfoGfx), TAG_STAGE_INFO
+};
+
+static const struct SpriteSheet sSpriteSheet_StageInfoDouble =
+{
+    sStageInfoDoubleGfx, sizeof(sStageInfoDoubleGfx), TAG_STAGE_INFO
 };
 
 static const struct SpritePalette sSpritePalette_StageInfo =
@@ -3039,7 +3045,7 @@ static const struct SpriteTemplate sSpriteTemplate_StageInfo =
 #define LAST_BALL_WIN_X_F       (LAST_USED_BALL_X_F - 0)
 #define LAST_BALL_WIN_X_0       (LAST_USED_BALL_X_0 - 0)
 #define LAST_USED_WIN_Y         (LAST_USED_BALL_Y - 8)
-#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 43 - (IsDoubleBattle() ? 12 : 0)) // singles stay; doubles sit 12 pixels higher
+#define STAGE_INFO_Y            (LAST_USED_WIN_Y + 43 - (IsDoubleBattle() ? 4 : 0)) // singles stay; doubles sit 4 pixels higher
 #define STAGE_INFO_X_0          (LAST_BALL_WIN_X_0 + 16) // 64-wide prompt keeps the old left edge
 #define STAGE_INFO_X_F          (LAST_BALL_WIN_X_F + 16)
 #define BATTLE_SPRITE_HINT_X_F  (LAST_BALL_WIN_X_F + 32)
@@ -3226,7 +3232,12 @@ void TryAddStageInfoSprite(void)
         return;
 
     if (GetSpriteTileStartByTag(TAG_STAGE_INFO) == 0xFFFF)
-        LoadSpriteSheet(&sSpriteSheet_StageInfo);
+    {
+        if (IsDoubleBattle())
+            LoadSpriteSheet(&sSpriteSheet_StageInfoDouble);
+        else
+            LoadSpriteSheet(&sSpriteSheet_StageInfo);
+    }
     if (IndexOfSpritePaletteTag(TAG_STAGE_INFO) == 0xFF)
         LoadSpritePalette(&sSpritePalette_StageInfo);
 
