@@ -290,7 +290,7 @@ static u32 BuildBoxMonRibbonList(s32 state)
     s32 boxCount = 0;
     struct PokenavMonListItem item;
 
-    while (boxId < TOTAL_BOXES_COUNT)
+    while (boxId < PLAYER_BOXES_COUNT)
     {
         while (monId < IN_BOX_COUNT)
         {
@@ -357,7 +357,7 @@ static bool32 UNUSED PlayerHasRibbonsMon(void)
             return TRUE;
     }
 
-    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    for (i = 0; i < PLAYER_BOXES_COUNT; i++)
     {
         for (j = 0; j < IN_BOX_COUNT; j++)
         {

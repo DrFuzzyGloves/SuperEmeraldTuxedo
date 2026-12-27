@@ -55,7 +55,7 @@ static void HealPlayerBoxes(void)
     int boxId, boxPosition;
     struct BoxPokemon *boxMon;
 
-    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    for (boxId = 0; boxId < PLAYER_BOXES_COUNT; boxId++)
     {
         for (boxPosition = 0; boxPosition < IN_BOX_COUNT; boxPosition++)
         {

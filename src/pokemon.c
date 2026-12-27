@@ -3078,7 +3078,7 @@ u8 CopyMonToPC(struct Pokemon *mon)
         }
 
         boxNo++;
-        if (boxNo == TOTAL_BOXES_COUNT)
+        if (boxNo == PLAYER_BOXES_COUNT)
             boxNo = 0;
     } while (boxNo != StorageGetCurrentBox());
 
@@ -3257,7 +3257,7 @@ bool8 IsPokemonStorageFull(void)
 {
     s32 i, j;
 
-    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    for (i = 0; i < PLAYER_BOXES_COUNT; i++)
         for (j = 0; j < IN_BOX_COUNT; j++)
             if (GetBoxMonDataAt(i, j, MON_DATA_SPECIES) == SPECIES_NONE)
                 return FALSE;
@@ -7318,7 +7318,7 @@ void UnlockAllBoxedPokemon(void)
 {
     u32 box, pos;
 
-    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    for (box = 0; box < PLAYER_BOXES_COUNT; box++)
     {
         for (pos = 0; pos < IN_BOX_COUNT; pos++)
             gPokemonStoragePtr->boxes[box][pos].isResetLocked = FALSE;

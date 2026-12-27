@@ -420,7 +420,7 @@ static bool32 AnyMonHasRibbon(void)
         }
     }
 
-    for (j = 0; j < TOTAL_BOXES_COUNT; j++)
+    for (j = 0; j < PLAYER_BOXES_COUNT; j++)
     {
         for (i = 0; i < IN_BOX_COUNT; i++)
         {

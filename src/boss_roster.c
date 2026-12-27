@@ -847,7 +847,7 @@ static bool8 PlayerOwnsStarterLine(const u16 *line, u8 count)
         if (SpeciesIsOneOf(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES), line, count))
             return TRUE;
     }
-    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    for (box = 0; box < PLAYER_BOXES_COUNT; box++)
     {
         for (slot = 0; slot < IN_BOX_COUNT; slot++)
         {

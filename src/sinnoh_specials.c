@@ -329,7 +329,7 @@ void SinnohUnownFormsCount(void)
         u32 l = UnownLetterOf(sp, GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_PERSONALITY));
         if (l < 32) seen |= 1u << l;
     }
-    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    for (box = 0; box < PLAYER_BOXES_COUNT; box++)
     {
         for (pos = 0; pos < IN_BOX_COUNT; pos++)
         {
@@ -354,7 +354,7 @@ void SinnohCountAllMons(void)
     for (i = 0; i < PARTY_SIZE; i++)
         if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE)
             n++;
-    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    for (box = 0; box < PLAYER_BOXES_COUNT; box++)
         for (pos = 0; pos < IN_BOX_COUNT; pos++)
             if (GetBoxMonDataAt(box, pos, MON_DATA_SPECIES) != SPECIES_NONE)
                 n++;

@@ -1881,14 +1881,14 @@ static void ChooseBoxMenu_DestroySprites(void)
 
 static void ChooseBoxMenu_MoveRight(void)
 {
-    if (++sChooseBoxMenu->curBox >= TOTAL_BOXES_COUNT)
+    if (++sChooseBoxMenu->curBox >= PLAYER_BOXES_COUNT)
         sChooseBoxMenu->curBox = 0;
     ChooseBoxMenu_PrintInfo();
 }
 
 static void ChooseBoxMenu_MoveLeft(void)
 {
-    sChooseBoxMenu->curBox = (sChooseBoxMenu->curBox == 0 ? TOTAL_BOXES_COUNT - 1 : sChooseBoxMenu->curBox - 1);
+    sChooseBoxMenu->curBox = (sChooseBoxMenu->curBox == 0 ? PLAYER_BOXES_COUNT - 1 : sChooseBoxMenu->curBox - 1);
     ChooseBoxMenu_PrintInfo();
 }
 
@@ -2298,7 +2298,7 @@ static void Task_PokeStorageMain(u8 taskId)
         case INPUT_SCROLL_RIGHT:
             PlaySE(SE_SELECT);
             sStorage->newCurrBoxId = StorageGetCurrentBox() + 1;
-            if (sStorage->newCurrBoxId >= TOTAL_BOXES_COUNT)
+            if (sStorage->newCurrBoxId >= PLAYER_BOXES_COUNT)
                 sStorage->newCurrBoxId = 0;
             if (sStorage->boxOption != OPTION_MOVE_ITEMS)
             {
@@ -2315,7 +2315,7 @@ static void Task_PokeStorageMain(u8 taskId)
             PlaySE(SE_SELECT);
             sStorage->newCurrBoxId = StorageGetCurrentBox() - 1;
             if (sStorage->newCurrBoxId < 0)
-                sStorage->newCurrBoxId = TOTAL_BOXES_COUNT - 1;
+                sStorage->newCurrBoxId = PLAYER_BOXES_COUNT - 1;
             if (sStorage->boxOption != OPTION_MOVE_ITEMS)
             {
                 SetUpScrollToBox(sStorage->newCurrBoxId);
@@ -5458,11 +5458,11 @@ static s8 DetermineBoxScrollDirection(u8 boxId)
     for (i = 0; currentBox != boxId; i++)
     {
         currentBox++;
-        if (currentBox >= TOTAL_BOXES_COUNT)
+        if (currentBox >= PLAYER_BOXES_COUNT)
             currentBox = 0;
     }
 
-    return (i < TOTAL_BOXES_COUNT / 2) ? 1 : -1;
+    return (i < PLAYER_BOXES_COUNT / 2) ? 1 : -1;
 }
 
 
@@ -6771,7 +6771,7 @@ static bool32 AtLeastThreeUsableMons(void)
         return TRUE;
 
     // Check PC for usable Pokémon
-    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    for (i = 0; i < PLAYER_BOXES_COUNT; i++)
     {
         for (j = 0; j < IN_BOX_COUNT; j++)
         {
@@ -6847,7 +6847,7 @@ static s8 RunCanReleaseMon(void)
             if (++sStorage->releaseCheckBoxPos >= IN_BOX_COUNT)
             {
                 sStorage->releaseCheckBoxPos = 0;
-                if (++sStorage->releaseCheckBoxId >= TOTAL_BOXES_COUNT)
+                if (++sStorage->releaseCheckBoxId >= PLAYER_BOXES_COUNT)
                 {
                     // Checked every Pokémon in the PC, release Pokémon is
                     // the sole owner of at least one restricted move.
@@ -9618,12 +9618,14 @@ static void SpriteCB_ItemIcon_HideParty(struct Sprite *sprite)
 // Functions here are general utility functions.
 u8 StorageGetCurrentBox(void)
 {
+    if (gPokemonStoragePtr->currentBox >= PLAYER_BOXES_COUNT)
+        gPokemonStoragePtr->currentBox = 0;
     return gPokemonStoragePtr->currentBox;
 }
 
 static void SetCurrentBox(u8 boxId)
 {
-    if (boxId < TOTAL_BOXES_COUNT)
+    if (boxId < PLAYER_BOXES_COUNT)
         gPokemonStoragePtr->currentBox = boxId;
 }
 
@@ -9691,12 +9693,12 @@ void SetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request, const void *value)
 
 u32 GetCurrentBoxMonData(u8 boxPosition, s32 request)
 {
-    return GetBoxMonDataAt(gPokemonStoragePtr->currentBox, boxPosition, request);
+    return GetBoxMonDataAt(StorageGetCurrentBox(), boxPosition, request);
 }
 
 void SetCurrentBoxMonData(u8 boxPosition, s32 request, const void *value)
 {
-    SetBoxMonDataAt(gPokemonStoragePtr->currentBox, boxPosition, request, value);
+    SetBoxMonDataAt(StorageGetCurrentBox(), boxPosition, request, value);
 }
 
 u32 GetAndCopyBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request, void *dst)
@@ -9789,7 +9791,7 @@ bool8 CheckFreePokemonStorageSpace(void)
 {
     s32 i, j;
 
-    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    for (i = 0; i < PLAYER_BOXES_COUNT; i++)
     {
         for (j = 0; j < IN_BOX_COUNT; j++)
         {
@@ -9818,7 +9820,7 @@ u32 CountStorageNonEggMons(void)
     s32 i, j;
     u32 count = 0;
 
-    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    for (i = 0; i < PLAYER_BOXES_COUNT; i++)
     {
         for (j = 0; j < IN_BOX_COUNT; j++)
         {
@@ -9836,7 +9838,7 @@ bool32 AnyStorageMonWithMove(enum Move move)
     enum Move moves[] = {move, MOVES_COUNT};
     s32 i, j;
 
-    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    for (i = 0; i < PLAYER_BOXES_COUNT; i++)
     {
         for (j = 0; j < IN_BOX_COUNT; j++)
         {

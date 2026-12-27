@@ -33,7 +33,7 @@ void RevertMegaFormsInPartyAndBoxes(void)
             TryFormChange(&gPlayerParty[i], FORM_CHANGE_END_BATTLE, B_TRAINER_PLAYER);
     }
 
-    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
+    for (boxId = 0; boxId < PLAYER_BOXES_COUNT; boxId++)
     {
         for (slot = 0; slot < IN_BOX_COUNT; slot++)
         {

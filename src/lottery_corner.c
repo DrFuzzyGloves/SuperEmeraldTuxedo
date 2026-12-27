@@ -81,7 +81,7 @@ void PickLotteryCornerTicket(void)
         }
     }
 
-    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    for (i = 0; i < PLAYER_BOXES_COUNT; i++)
     {
         for (j = 0; j < IN_BOX_COUNT; j++)
         {

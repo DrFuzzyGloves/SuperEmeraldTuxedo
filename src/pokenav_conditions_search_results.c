@@ -310,7 +310,7 @@ static u32 BuildBoxMonSearchResults(s32 state)
     s32 boxCount = 0;
     struct PokenavMonListItem item;
 
-    while (boxId < TOTAL_BOXES_COUNT)
+    while (boxId < PLAYER_BOXES_COUNT)
     {
         while (monId < IN_BOX_COUNT)
         {

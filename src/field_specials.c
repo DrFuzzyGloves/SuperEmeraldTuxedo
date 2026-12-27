@@ -1566,7 +1566,7 @@ bool8 ScriptHasRoomForThreeMons(void)
     u32 free = PARTY_SIZE - CalculatePlayerPartyCount();
     u32 box, pos;
 
-    for (box = 0; box < TOTAL_BOXES_COUNT && free < 3; box++)
+    for (box = 0; box < PLAYER_BOXES_COUNT && free < 3; box++)
     {
         for (pos = 0; pos < IN_BOX_COUNT && free < 3; pos++)
         {
@@ -3510,6 +3510,8 @@ void SetDeoxysRockPalette(void)
 
 void SetPCBoxToSendMon(u8 boxId)
 {
+    if (boxId >= PLAYER_BOXES_COUNT)
+        boxId = 0;
     sPCBoxToSendMon = boxId;
 }
 
@@ -3522,7 +3524,10 @@ bool8 ShouldShowBoxWasFullMessage(void)
 {
     if (!FlagGet(FLAG_SHOWN_BOX_WAS_FULL_MESSAGE))
     {
-        if (StorageGetCurrentBox() != VarGet(VAR_PC_BOX_TO_SEND_MON))
+        u8 boxToSend = VarGet(VAR_PC_BOX_TO_SEND_MON);
+        if (boxToSend >= PLAYER_BOXES_COUNT)
+            boxToSend = 0;
+        if (StorageGetCurrentBox() != boxToSend)
         {
             FlagSet(FLAG_SHOWN_BOX_WAS_FULL_MESSAGE);
             return TRUE;
@@ -3550,7 +3555,7 @@ bool8 IsDestinationBoxFull(void)
             }
         }
 
-        if (++box == TOTAL_BOXES_COUNT)
+        if (++box == PLAYER_BOXES_COUNT)
             box = 0;
     } while (box != StorageGetCurrentBox());
     return FALSE;
