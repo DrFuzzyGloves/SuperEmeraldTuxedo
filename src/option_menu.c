@@ -233,12 +233,10 @@ enum
     DESC_MENU_NUZ_FLOW,
 };
 
-#define OPTION_DESC_Y 65          // row 4 of 7 (16px rows)
-#define OPTION_DESC_HEIGHT 48     // 3 rows
-#define OPTION_DESC_MAX_WIDTH 180 // ~3 lines of FONT_NORMAL in the desc panel
-#define OPTION_DESC_MAX_LINES 3
-// FONT_NORMAL is 15px tall. Spacing 0 -> 15px line step so 3 lines fit
-// (middle up 4px, bottom up 8px vs the old spacing of 4).
+#define OPTION_DESC_Y 81          // row 5 of 7, leaving row 4 blank under the settings
+#define OPTION_DESC_HEIGHT 32     // 2 rows
+#define OPTION_DESC_MAX_WIDTH 180 // ~2 lines of FONT_NORMAL in the desc panel
+#define OPTION_DESC_MAX_LINES 2
 #define OPTION_DESC_LINE_SPACING 0
 
 static void Task_OptionMenuFadeIn(u8 taskId);

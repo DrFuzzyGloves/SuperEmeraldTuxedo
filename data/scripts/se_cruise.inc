@@ -1,22 +1,28 @@
 @ ---------------------------------------------------------------------------
-@ Super Emerald: ship trips between regions are made aboard the ship.
-@ The S.S. TIDAL links Hoenn with Johto and Sinnoh, the S.S. AQUA links
-@ Olivine City and Vermilion City. Walk around (or rest in a cabin bed) until
-@ the ship arrives, then talk to the sailor at the exit.
+@ Super Emerald: ship trips between regions arrive at once.
+@ Lilycove still boards the S.S. TIDAL. Regional trips skip the ship interior.
 @ VAR_SE_CRUISE_DEST: 1 Olivine, 2 Slateport, 3 Vermilion, 4 Canalave
 @ VAR_SE_CRUISE_STATE: 0 none, 1 boarding, 2 sailing, 3 arrived
 
 SE_EventScript_BoardTidal::
-	setvar VAR_SS_TIDAL_STATE, 0
-	setvar VAR_SE_CRUISE_STATE, 1
-	warp MAP_SS_TIDAL_CORRIDOR, 1, 10
-	waitstate
+	goto SE_EventScript_CruiseArriveNow
 	end
 
 SE_EventScript_BoardAqua::
-	setvar VAR_SE_CRUISE_STATE, 1
-	warp MAP_SSAQUA_1F_HNS, 28, 3
+	goto SE_EventScript_CruiseArriveNow
+	end
+
+SE_EventScript_CruiseArriveNow::
+	setvar VAR_SE_CRUISE_STATE, 0
+	goto_if_ne VAR_SE_PROFESSOR_TRAVEL, 0, SE_EventScript_CruiseDisembarkProfessor
+	switch VAR_SE_CRUISE_DEST
+	case 1, SE_EventScript_CruiseExitOlivine
+	case 2, SE_EventScript_CruiseExitSlateport
+	case 3, SE_EventScript_CruiseExitVermilion
+	case 4, SE_EventScript_CruiseExitCanalave
+	warp MAP_SLATEPORT_CITY_HARBOR, 8, 11
 	waitstate
+	release
 	end
 
 SE_EventScript_CruiseDepart::
