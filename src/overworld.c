@@ -1080,9 +1080,9 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER)
         TransitionMapMusic();
 
-    OverworldWild_Clear();
     ApplyCurrentWarp();
     LoadCurrentMapData();
+    OverworldWild_OnMapConnection();
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
     ClearTempFieldEventData();

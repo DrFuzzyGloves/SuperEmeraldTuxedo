@@ -11,6 +11,7 @@ bool8 OverworldWild_StartRevealedBattle(void); // start battle from a revealed O
 bool8 OverworldWild_OnPlayerStep(void);
 void OverworldWild_Update(void); // per-frame wander + idle spawn timer
 void OverworldWild_Clear(void);
+void OverworldWild_OnMapConnection(void); // keep on-screen wilds across a camera map change
 void OverworldWild_DiscardLoaded(void); // drop saved OW wild sprites; their battle data is not in the save
 bool8 OverworldWild_TryInteract(u8 objectEventId); // A-button battle, or ignore a wild with no slot
 void OverworldWild_Pause(void);

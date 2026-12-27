@@ -105,6 +105,7 @@ struct OwWildStagedSpawn
 static EWRAM_DATA struct OwWildStagedSpawn sOwWildStaged;
 
 static bool8 TryStartOwWildBattle(u8 slot, u8 partnerSlot, u8 queuedSlot);
+static void ClearStagedOwWildSpawn(void);
 
 static u16 GetOwWildGraphicsId(struct Pokemon *mon, bool8 allowShinyGfx)
 {
@@ -706,6 +707,50 @@ static void SyncOwWildCoordsFromObject(u8 slot, struct ObjectEvent *objectEvent)
         return;
     RememberOwWildCoords(slot, objectEvent->currentCoords.x, objectEvent->currentCoords.y);
     sOwWildSlots[slot].reflective = TileCausesObjectReflection(objectEvent->currentCoords.x, objectEvent->currentCoords.y);
+}
+
+void OverworldWild_OnMapConnection(void)
+{
+    u8 i;
+    struct ObjectEvent *objectEvent;
+
+    // Camera transitions remap coordinates after this call. Screen checks here
+    // would use the new player position against the old wild coordinates.
+    // Off-screen wilds are cleared on the next update, after that remap.
+    ClearStagedOwWildSpawn();
+    sOwWildOccupancyValid = FALSE;
+    sOwMapTrackValid = FALSE;
+    ResetIdleTimer();
+
+    for (i = 0; i < OW_WILD_MAX_SLOTS; i++)
+    {
+        if (sOwWildSlots[i].state == OW_WILD_STATE_NONE)
+            continue;
+
+        objectEvent = GetOwWildObject(i);
+        if (objectEvent == NULL)
+            continue;
+
+        objectEvent->mapNum = gSaveBlock1Ptr->location.mapNum;
+        objectEvent->mapGroup = gSaveBlock1Ptr->location.mapGroup;
+        RememberOwWildCoords(i, objectEvent->currentCoords.x, objectEvent->currentCoords.y);
+    }
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        u8 slot;
+
+        if (!gObjectEvents[i].active || !IsOwWildLocalId(gObjectEvents[i].localId))
+            continue;
+
+        slot = gObjectEvents[i].localId - OBJ_EVENT_ID_OW_WILD_FIRST;
+        if (slot < OW_WILD_MAX_SLOTS && sOwWildSlots[slot].state != OW_WILD_STATE_NONE)
+            continue;
+
+        gObjectEvents[i].hasReflection = FALSE;
+        DestroyObjectEventReflectionSprites(&gObjectEvents[i]);
+        RemoveObjectEvent(&gObjectEvents[i]);
+    }
 }
 
 static bool8 TryRestoreOwWildObject(u8 slot)
