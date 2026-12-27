@@ -296,7 +296,7 @@ static void RecordedPlayerHandleDrawTrainerPic(enum BattlerId battler)
         else
             gender = gLinkPlayers[0].gender;
 
-        trainerPicId = GetPlayerTrainerPic(gender, GAME_VERSION);
+        trainerPicId = HasAnyBattleFlags(BATTLE_TYPE_RECORDED_LINK) ? GetPlayerTrainerPic(gender, GAME_VERSION) : GetLocalPlayerTrainerPic();
         if (HasAnyBattleFlags(BATTLE_TYPE_MULTI))
         {
             if ((GetBattlerPosition(battler) & BIT_FLANK) != 0) // second mon
@@ -421,7 +421,7 @@ static void RecordedPlayerHandleIntroTrainerBallThrow(enum BattlerId battler)
     else
         gender = gSaveBlock2Ptr->playerGender;
 
-    trainerPicId = GetPlayerTrainerPic(gender, GAME_VERSION);
+    trainerPicId = HasAnyBattleFlags(BATTLE_TYPE_RECORDED_LINK) ? GetPlayerTrainerPic(gender, GAME_VERSION) : GetLocalPlayerTrainerPic();
     trainerPal = GetTrainerBackPicPalette(trainerPicId);
     BtlController_HandleIntroTrainerBallThrow(battler, 0xD6F9, trainerPal, 24, Intro_TryShinyAnimShowHealthbox);
 }

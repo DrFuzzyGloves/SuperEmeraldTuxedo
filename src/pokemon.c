@@ -16,6 +16,7 @@
 #include "battle_z_move.h"
 #include "caps.h"
 #include "data.h"
+#include "decompress.h"
 #include "daycare.h"
 #include "dexnav.h"
 #include "event_data.h"
@@ -598,6 +599,31 @@ static const struct SpriteTemplate sTrainerBackSpriteTemplate =
     .affineAnims = gAffineAnims_BattleSpritePlayerSide,
     .callback = SpriteCB_BattleSpriteStartSlideLeft,
 };
+
+// Red and Leaf use 5 frames. Other trainer backs use 4.
+#define TRAINER_BACK_PIC_BUFFER_SIZE (TRAINER_PIC_SIZE * 5)
+static EWRAM_DATA u8 *sTrainerBackPicBuffers[MAX_BATTLERS_COUNT] = {};
+static EWRAM_DATA struct SpriteFrameImage sTrainerBackPicImages[MAX_BATTLERS_COUNT] = {};
+
+void FreeTrainerBackPicBuffers(void)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        TRY_FREE_AND_SET_NULL(sTrainerBackPicBuffers[i]);
+}
+
+static void LoadTrainerBackPicGfx(enum TrainerPicID trainerPicId, enum BattlerPosition position)
+{
+    TRY_FREE_AND_SET_NULL(sTrainerBackPicBuffers[position]);
+    sTrainerBackPicBuffers[position] = AllocZeroed(TRAINER_BACK_PIC_BUFFER_SIZE);
+    if (sTrainerBackPicBuffers[position] != NULL)
+        DecompressDataWithHeaderWram((const u32 *)GetTrainerBackPicImage(trainerPicId)->data, sTrainerBackPicBuffers[position]);
+
+    sTrainerBackPicImages[position].data = sTrainerBackPicBuffers[position];
+    sTrainerBackPicImages[position].size = TRAINER_PIC_SIZE;
+    sTrainerBackPicImages[position].relativeFrames = TRUE;
+}
 
 #define NUM_SECRET_BASE_CLASSES 5
 static const u8 sSecretBaseFacilityClasses[GENDER_COUNT][NUM_SECRET_BASE_CLASSES] =
@@ -1898,7 +1924,8 @@ void SetMultiuseSpriteTemplateToTrainerBack(enum TrainerPicID trainerPicId, enum
     if (battlerPosition == B_POSITION_PLAYER_LEFT || battlerPosition == B_POSITION_PLAYER_RIGHT)
     {
         gMultiuseSpriteTemplate = sTrainerBackSpriteTemplate;
-        gMultiuseSpriteTemplate.images = GetTrainerBackPicImage(trainerPicId);
+        LoadTrainerBackPicGfx(trainerPicId, battlerPosition);
+        gMultiuseSpriteTemplate.images = &sTrainerBackPicImages[battlerPosition];
         gMultiuseSpriteTemplate.anims = GetTrainerBackPicAnims(trainerPicId);
     }
     else
@@ -5849,10 +5876,8 @@ enum TrainerPicID FacilityClassToPicIndex(u16 facilityClass)
 
 enum TrainerPicID PlayerGenderToFrontTrainerPicId(enum Gender playerGender)
 {
-    if (playerGender != MALE)
-        return FacilityClassToPicIndex(FALSE /* Super Emerald: was IS_FRLG */ ? FACILITY_CLASS_LEAF : FACILITY_CLASS_MAY);
-    else
-        return FacilityClassToPicIndex(FALSE /* Super Emerald: was IS_FRLG */ ? FACILITY_CLASS_RED : FACILITY_CLASS_BRENDAN);
+    (void)playerGender;
+    return GetLocalPlayerTrainerPic();
 }
 
 void HandleSetPokedexFlag(enum NationalDexOrder nationalNum, u8 caseId, u32 personality)

@@ -31,6 +31,7 @@
 #include "constants/battle_anim.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
+#include "trainer.h"
 #include "test/battle.h"
 
 static void RecordedOpponentHandleDrawTrainerPic(enum BattlerId battler);
@@ -306,7 +307,7 @@ static void RecordedOpponentHandleDrawTrainerPic(enum BattlerId battler)
         }
         else
         {
-            trainerPicId = PlayerGenderToFrontTrainerPicId(GetBattlerLinkPlayerGender(battler));
+            trainerPicId = GetPlayerTrainerPic(gLinkPlayers[GetBattlerMultiplayerId(battler)].gender, gLinkPlayers[GetBattlerMultiplayerId(battler)].version & 0xFF);
         }
     }
     else
@@ -318,7 +319,7 @@ static void RecordedOpponentHandleDrawTrainerPic(enum BattlerId battler)
         }
         else
         {
-            trainerPicId = PlayerGenderToFrontTrainerPicId(gLinkPlayers[gRecordedBattleMultiplayerId ^ BIT_SIDE].gender);
+            trainerPicId = GetPlayerTrainerPic(gLinkPlayers[gRecordedBattleMultiplayerId ^ BIT_SIDE].gender, gLinkPlayers[gRecordedBattleMultiplayerId ^ BIT_SIDE].version & 0xFF);
         }
     }
 

@@ -1407,6 +1407,7 @@ void AllocateMonSpritesGfx(void)
 
 void FreeMonSpritesGfx(void)
 {
+    FreeTrainerBackPicBuffers();
     if (gMonSpritesGfxPtr == NULL)
         return;
 
