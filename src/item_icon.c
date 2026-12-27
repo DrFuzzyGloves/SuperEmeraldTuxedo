@@ -7,6 +7,9 @@
 #include "malloc.h"
 #include "move.h"
 #include "sprite.h"
+#include "party_menu.h"
+#include "player_level.h"
+#include "player_level_tms.h"
 #include "constants/items.h"
 
 // EWRAM vars
@@ -177,7 +180,7 @@ const u16 *GetItemIconPalette(enum Item itemId)
     if (itemId >= ITEMS_COUNT)
         return gItemsInfo[0].iconPalette;
     if (gItemsInfo[itemId].pocket == POCKET_TM_HM)
-        return gTypesInfo[GetMoveType(GetItemTMHMMoveId(itemId))].paletteTMHM;
+        return gTypesInfo[GetMoveType(ItemIdToBattleMoveId(itemId))].paletteTMHM;
 
     return gItemsInfo[itemId].iconPalette;
 }

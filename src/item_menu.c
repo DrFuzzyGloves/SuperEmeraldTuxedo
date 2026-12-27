@@ -49,6 +49,7 @@
 #include "window.h"
 #include "apprentice.h"
 #include "battle_pike.h"
+#include "player_level.h"
 #include "player_level_tms.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
@@ -3034,8 +3035,8 @@ static s32 CompareItemsAlphabetically(enum Pocket pocketId, struct ItemSlot item
 
     if (pocketId == POCKET_TM_HM)
     {
-        name1 = GetMoveName(GetTMHMMoveId(GetItemTMHMIndex(item1.itemId)));
-        name2 = GetMoveName(GetTMHMMoveId(GetItemTMHMIndex(item2.itemId)));
+        name1 = GetMoveName(ItemIdToBattleMoveId(item1.itemId));
+        name2 = GetMoveName(ItemIdToBattleMoveId(item2.itemId));
     }
     else
     {
@@ -3096,8 +3097,21 @@ static s32 CompareItemsByIndex(enum Pocket pocketId, struct ItemSlot item1, stru
     switch (pocketId)
     {
     case POCKET_TM_HM:
-        index1 = GetItemTMHMIndex(item1.itemId);
-        index2 = GetItemTMHMIndex(item2.itemId);
+        if (IsPlayerLevelSystemActive() && IsPlayerLevelTmItem(item1.itemId))
+            index1 = GetPlayerLevelTmNumber(item1.itemId);
+        else
+            index1 = GetItemTMHMIndex(item1.itemId);
+        if (IsPlayerLevelSystemActive() && IsPlayerLevelTmItem(item2.itemId))
+            index2 = GetPlayerLevelTmNumber(item2.itemId);
+        else
+            index2 = GetItemTMHMIndex(item2.itemId);
+        if (IsPlayerLevelSystemActive())
+        {
+            if (!IsPlayerLevelTmItem(item1.itemId))
+                index1 += PLAYER_LEVEL_TM_COUNT;
+            if (!IsPlayerLevelTmItem(item2.itemId))
+                index2 += PLAYER_LEVEL_TM_COUNT;
+        }
         break;
     case POCKET_BERRIES: // To do - requires #7305
         index1 = item1.itemId;
