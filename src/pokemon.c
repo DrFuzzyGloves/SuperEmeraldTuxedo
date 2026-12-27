@@ -901,8 +901,26 @@ void CreateMonWithIVs(struct Pokemon *mon, enum Species species, u8 level, u32 p
     CalculateMonStats(mon);
 }
 
+u16 GetEffectiveShinyOdds(void)
+{
+    switch (gSaveBlock3Ptr->shinyOdds)
+    {
+    case OPTIONS_SHINY_8X:
+        return SHINY_ODDS * 8;
+    case OPTIONS_SHINY_32X:
+        return SHINY_ODDS * 32;
+    case OPTIONS_SHINY_128X:
+        return SHINY_ODDS * 128;
+    case OPTIONS_SHINY_CLASSIC:
+    default:
+        return SHINY_ODDS;
+    }
+}
+
 bool32 ComputePlayerShinyOdds(u32 personality, u32 value)
 {
+    u16 shinyOdds;
+
     if (FlagGet(P_FLAG_FORCE_NO_SHINY))
         return FALSE;
 
@@ -914,6 +932,8 @@ bool32 ComputePlayerShinyOdds(u32 personality, u32 value)
 
     if (P_NO_SHINIES_WITHOUT_POKEBALLS && !HasAtLeastOnePokeBall() && FlagGet(FLAG_SYS_POKEDEX_GET))
         return FALSE;
+
+    shinyOdds = GetEffectiveShinyOdds();
 
     u32 totalRerolls = 0;
 
@@ -928,13 +948,13 @@ bool32 ComputePlayerShinyOdds(u32 personality, u32 value)
     if (gDexNavSpecies)
         totalRerolls += CalculateDexNavShinyRolls();
 
-    while (GET_SHINY_VALUE(value, personality) >= SHINY_ODDS && totalRerolls > 0)
+    while (GET_SHINY_VALUE(value, personality) >= shinyOdds && totalRerolls > 0)
     {
         personality = Random32();
         totalRerolls--;
     }
 
-    return GET_SHINY_VALUE(value, personality) < SHINY_ODDS;
+    return GET_SHINY_VALUE(value, personality) < shinyOdds;
 }
 
 void SetBoxMonIVs(struct BoxPokemon *mon, u8 fixedIV)
