@@ -189,6 +189,7 @@ static void GetObjectEventMovingCameraOffset(s16 *, s16 *);
 const struct ObjectEventTemplate *GetObjectEventTemplateByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup);
 static void RemoveObjectEventIfOutsideView(struct ObjectEvent *);
 static void SpawnObjectEventOnReturnToField(u8, s16, s16);
+static void RestorePlayerGraphicsAfterFishing(void);
 static void SetPlayerAvatarObjectEventIdAndObjectId(u8, u8);
 static u8 UpdateSpritePalette(const struct SpritePalette *spritePalette, struct Sprite *sprite);
 static void ResetObjectEventFldEffData(struct ObjectEvent *);
@@ -3434,10 +3435,34 @@ static void RemoveObjectEventIfOutsideView(struct ObjectEvent *objectEvent)
     RemoveObjectEvent(objectEvent);
 }
 
+static bool8 IsPlayerFishingGraphicsId(u16 graphicsId)
+{
+    enum Gender gender = GetPlayerAvatarGenderByGraphicsId(graphicsId);
+
+    return graphicsId == GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_FISHING, gender);
+}
+
+// Fishing swaps the player sprite, then restores it before the battle.
+// If that restore did not stick, rebuild the field from the current avatar state.
+static void RestorePlayerGraphicsAfterFishing(void)
+{
+    struct ObjectEvent *playerObject;
+
+    if (gPlayerAvatar.objectEventId >= OBJECT_EVENTS_COUNT)
+        return;
+
+    playerObject = &gObjectEvents[gPlayerAvatar.objectEventId];
+    if (!playerObject->active || !playerObject->isPlayer)
+        return;
+    if (IsPlayerFishingGraphicsId(playerObject->graphicsId))
+        playerObject->graphicsId = GetPlayerAvatarGraphicsIdByCurrentState();
+}
+
 void SpawnObjectEventsOnReturnToField(s16 x, s16 y)
 {
     u32 i;
 
+    RestorePlayerGraphicsAfterFishing();
     ClearPlayerAvatarInfo();
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
@@ -3498,18 +3523,24 @@ static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
         sprite->x += 8;
         sprite->y += 16 + sprite->centerToCornerVecY;
         sprite->images = graphicsInfo->images;
+        sprite->sObjEventId = objectEventId;
+        objectEvent->spriteId = i;
         if (objectEvent->movementType == MOVEMENT_TYPE_PLAYER)
         {
+            // The avatar transition changes graphics through objectEvent->spriteId,
+            // so the rebuilt sprite has to be stored before that transition runs.
             SetPlayerAvatarObjectEventIdAndObjectId(objectEventId, i);
             objectEvent->warpArrowSpriteId = CreateWarpArrowSprite();
+            graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
+            subspriteTables = graphicsInfo->subspriteTables;
+            sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+            sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
         }
         if (subspriteTables != NULL)
             SetSubspriteTables(sprite, subspriteTables);
 
         sprite->coordOffsetEnabled = TRUE;
-        sprite->sObjEventId = objectEventId;
-        objectEvent->spriteId = i;
-        if (!objectEvent->inanimate && objectEvent->movementType != MOVEMENT_TYPE_PLAYER)
+        if (!objectEvent->inanimate)
             StartSpriteAnim(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
 
         ResetObjectEventFldEffData(objectEvent);
@@ -3578,7 +3609,10 @@ static void ObjectEventSetGraphics(struct ObjectEvent *objectEvent, const struct
 
     // If frame size changes, we need to reallocate tiles.
     if (OW_LARGE_OW_SUPPORT && OW_GFX_COMPRESS != OGC_SMALL && graphicsInfo->images->size != sprite->images->size)
-        ReallocSpriteTiles(sprite, graphicsInfo->images->size);
+    {
+        if (ReallocSpriteTiles(sprite, graphicsInfo->images->size) < 0)
+            return;
+    }
 
     #if OW_GFX_COMPRESS == OGC_SMALL
     LoadSheetGraphicsInfo(graphicsInfo, objectEvent->graphicsId, sprite);

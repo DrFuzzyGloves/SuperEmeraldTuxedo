@@ -2850,6 +2850,10 @@ static bool32 ReturnToFieldLocal(u8 *state)
             RemoveFollowingPokemon();
         else
             UpdateFollowingPokemon();
+        // Follower tiles are copied after the player sprite is rebuilt.
+        // Reload the player frame last so a later copy cannot leave the body stale.
+        if (gObjectEvents[gPlayerAvatar.objectEventId].active)
+            ObjectEventTurn(&gObjectEvents[gPlayerAvatar.objectEventId], gObjectEvents[gPlayerAvatar.objectEventId].facingDirection);
         SetCameraToTrackPlayer();
         (*state)++;
         break;
