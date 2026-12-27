@@ -691,6 +691,8 @@ void Special_PrepareProfessorLabArrival(void)
         VarSet(VAR_SE_KANTO_ARRIVAL, 2);
     if (dest == 4)
         VarSet(VAR_SE_SINNOH_ARRIVAL, 2);
+    FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH);
+    FlagClear(FLAG_HIDE_OAK_IN_HIS_LAB);
     FlagSet(FLAG_SE_PROFESSOR_CHALLENGE);
     VarSet(VAR_SE_PROFESSOR_PROMPT, 1);
     VarSet(VAR_SE_PROFESSOR_TRAVEL, 0);
