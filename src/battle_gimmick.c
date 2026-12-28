@@ -64,6 +64,7 @@ void AssignUsableGimmicks(void)
     }
 }
 
+// - JJJJ14 - Gimmick option gate
 bool32 IsGimmickOptionEnabled(enum Gimmick gimmick)
 {
 #if TESTING
@@ -86,6 +87,7 @@ bool32 IsGimmickOptionEnabled(enum Gimmick gimmick)
 #endif
 }
 
+// - JJJJ14 - Mega Permanent
 bool32 IsMegaEvolutionPermanent(void)
 {
 #if TESTING
@@ -95,6 +97,7 @@ bool32 IsMegaEvolutionPermanent(void)
 #endif
 }
 
+// - JJJJ14 - Tera Refresh
 bool32 IsTeraRefreshEnabled(void)
 {
 #if TESTING
@@ -105,6 +108,7 @@ bool32 IsTeraRefreshEnabled(void)
 }
 
 // Returns whether a battler is able to use a gimmick. Checks consumption and gimmick specific functions.
+// - JJJJ14 - CanActivate gate (per-gimmick CanActivate + options)
 bool32 CanActivateGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
     if (!IsGimmickOptionEnabled(gimmick))

@@ -1,6 +1,7 @@
 #ifndef GUARD_LEGEND_HUNT_H
 #define GUARD_LEGEND_HUNT_H
 
+// - TTTT - Legend hunt
 void LegendHunt_OnStep(void);
 void LegendHunt_OnStoryReset(void);
 void LegendHunt_OnBattleEnd(void);

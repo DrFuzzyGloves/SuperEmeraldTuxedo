@@ -7,6 +7,8 @@
 
 #define HEADER_NONE 0xFFFF
 
+// - SSSS - Wild tables
+// - SSSS1 - Slot counts are generated from src/data/wild_encounters.json into constants/wild_encounter.h
 enum WildPokemonArea {
     WILD_AREA_LAND,
     WILD_AREA_WATER,
@@ -46,6 +48,7 @@ struct WildPokemonHeader
 
 extern const struct WildPokemonHeader gWildMonHeaders[];
 
+// - OOOO1 - Wild table mode
 u8 GetWildEncounterMode(void);
 void SetWildEncounterMode(u8 mode);
 const struct WildPokemonHeader *GetWildMonHeaders(void);

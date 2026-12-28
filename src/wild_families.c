@@ -37,6 +37,7 @@ enum Region GetSpeciesHomeRegion(enum Species species)
     return REGION_PALDEA;
 }
 
+// - OOOO7 / VVVV5 - Home-region ticket weight
 u8 GetRegionHomeTicketMult(enum Species species)
 {
     enum Region home = GetSpeciesHomeRegion(species);
@@ -47,6 +48,7 @@ u8 GetRegionHomeTicketMult(enum Species species)
     return 1;
 }
 
+// - OOOO12 - Find a family by spawn species
 const struct WildFamilyInfo *GetWildFamilyBySpawn(enum Species species)
 {
     u32 i;
@@ -81,6 +83,7 @@ static enum Species RollFamilyFormList(const struct WildFamilyForm *forms, enum 
     return fallback;
 }
 
+// - OOOO9 - Spawn form roll
 enum Species RollWildFamilySpawnForms(enum Species species)
 {
     const struct WildFamilyInfo *family = GetWildFamilyBySpawn(species);

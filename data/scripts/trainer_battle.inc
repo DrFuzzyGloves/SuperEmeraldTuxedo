@@ -176,6 +176,7 @@ EventSnippet_GotoPostBattleScript::
 	gotopostbattlescript
 	return
 
+@ - KKKK19 / KKKK18 - Trainer battle enters the boss format choice
 EventSnippet_BossRosterFormatAsk::
 	call EventScript_BossRosterFormatAsk
 	return

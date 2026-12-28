@@ -1,12 +1,14 @@
 #ifndef GUARD_CONSTANTS_NUZLOCKE_H
 #define GUARD_CONSTANTS_NUZLOCKE_H
 
+// - YYYY - Nuzlocke settings
 // Defaults are 0: the game plays as it does with these options untouched.
 #define NUZ_ITEMS_CLASSIC   0
 #define NUZ_ITEMS_ONE       1
 #define NUZ_ITEMS_HELD      2
 #define NUZ_ITEMS_OFF       3
 
+// - YYYY4 - Faint and wipe
 #define NUZ_FAINT_NORMAL    0
 #define NUZ_FAINT_GRAVEYARD 1
 #define NUZ_FAINT_LOCK      2
@@ -16,11 +18,13 @@
 #define NUZ_WIPE_CONTINUE   1
 #define NUZ_WIPE_RUN_OVER   2
 
+// - YYYY2 - Catch key
 #define NUZ_CATCH_OFF       0
 #define NUZ_CATCH_MAP       1
 #define NUZ_CATCH_ZONE      2
 #define NUZ_CATCH_BADGE     3
 
+// - YYYY4 - Dupe, static, shiny, grace, nickname, reset
 #define NUZ_DUPE_OFF        0
 #define NUZ_DUPE_EXACT      1
 #define NUZ_DUPE_FAMILY     2
@@ -49,6 +53,7 @@
 #define NUZ_RESET_PROMPT    1
 #define NUZ_RESET_AUTO      2
 
+// - YYYY5 - Whiteout actions
 #define NUZ_WO_NORMAL       0
 #define NUZ_WO_CONTINUE     1
 #define NUZ_WO_TITLE        2

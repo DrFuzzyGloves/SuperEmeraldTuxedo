@@ -6,6 +6,7 @@
 #include "string_util.h"
 #include "text.h"
 
+// - UUUU7 - Player Level TMs
 #define PLAYER_LEVEL_TM_DESC_WIDTH 104
 #define PLAYER_LEVEL_TM_DESC_LINES 5
 

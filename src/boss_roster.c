@@ -25,18 +25,24 @@
 #include "wild_encounter.h"
 #include "level_scale.h"
 
+//================================================================//
+// - KKKK - Boss battles
+//================================================================//
+// - KKKK4 - Gym draft versus rival draft
 struct BossRosterInfo {
     const struct BossRosterPool *pool;
     u8 category;
     bool8 lockStarterAce;
 };
 
+// - KKKK1 - Draft size limits
 #define BOSS_FILLER_POOL_MAX 96
 #define BOSS_WORKING_SIZE 8
 #define BOSS_FILLER_COUNT 6
 #define BOSS_ACE_SLOT_A 6
 #define BOSS_ACE_SLOT_B 7
 
+// - KKKK4 / KKKK12 - Draft kinds
 enum BossDraftKind
 {
     BOSS_DRAFT_NORMAL,
@@ -53,6 +59,7 @@ static u8 sDraftCount;
 static bool8 GetBossRosterInfo(u8 leaderId, struct BossRosterInfo *info);
 static inline u8 GetBestBossMonCounter(struct Pokemon *playerMon, struct Pokemon *tempBossPool, u8 availableMask, u8 mode);
 
+// - KKKK21 / HHHH7 - Boss level band
 void ApplyDynamicBossScaling(struct Pokemon *pool, u8 poolSize, u16 trainerId, u8 leaderId)
 {
     ApplyScaledBossPool(pool, poolSize, sWorkingIsAce, trainerId, leaderId);
@@ -60,6 +67,7 @@ void ApplyDynamicBossScaling(struct Pokemon *pool, u8 poolSize, u16 trainerId, u
 
 // Evaluate all 4 moves of an AI boss and return the index of the best one based on type matching
 
+// - KKKK13 - Which trainer uses which pool
 u8 GetLeaderIdFromTrainerId(u16 trainerId)
 {
     switch (trainerId)
@@ -252,6 +260,7 @@ u8 GetLeaderIdFromTrainerId(u16 trainerId)
         case TRAINER_SE_BLUE_REMATCH:
             return BOSS_ROSTER_RIVAL_KANTO;
 
+        // - KKKK57 - These champion ids are Lance in this build and use the Johto Lance roster
         case TRAINER_CHAMPION_FIRST_SQUIRTLE:
         case TRAINER_CHAMPION_FIRST_BULBASAUR:
         case TRAINER_CHAMPION_FIRST_CHARMANDER:
@@ -475,6 +484,7 @@ static bool8 RegionalItemClaimsPlainEvolution(const struct Evolution *evolutions
     return FALSE;
 }
 
+// - HHHH6 - Wild pre-evolution list
 // Habitat and random rolls can land on these evolved species. The pre-evolution
 // is listed here so the wild can start at the baby or base without scanning
 // every species. Only level evolutions are listed. Friendship and item
@@ -563,6 +573,7 @@ static void SetWildEvolutionSpecies(struct Pokemon *mon, u16 species)
     SetMonData(mon, MON_DATA_NICKNAME, gSpeciesInfo[species].speciesName);
 }
 
+// - HHHH6 / HHHH8 / HHHH9 / KKKK22 - Devolve to the stage for this level
 static void DevolveWildBySpeciesScan(struct Pokemon *mon)
 {
     u16 currentSpecies = GetMonData(mon, MON_DATA_SPECIES);
@@ -589,6 +600,7 @@ static void DevolveWildBySpeciesScan(struct Pokemon *mon)
     }
 }
 
+// - HHHH6 - Start habitat wilds at the base stage
 // Habitat and random rolls start at the baby or base of a level-evolution line.
 // Forward evolution is then the only stage check.
 static void StartHabitatWildAtBase(struct Pokemon *mon)
@@ -766,12 +778,14 @@ static void ApplyForwardEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
     }
 }
 
+// - HHHH6 / HHHH8 / HHHH9 / KKKK22 - Shared evolve and devolve pass
 void ApplyDynamicEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
 {
     DevolveWildBySpeciesScan(mon);
     ApplyForwardEvolution(mon, zeroEvoLevel);
 }
 
+// - HHHH6 - Habitat and random wild evolution
 // Habitat and random wilds skip the species-wide pre-evolution scan. The roll
 // starts at the base of a level-evolution line, then only forward evolution runs.
 void ApplyHabitatWildEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
@@ -782,6 +796,7 @@ void ApplyHabitatWildEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
 
 
 
+// - KKKK11 - Seeded roll
 static inline void InitBossSeed(u32 trainerId, u8 leaderId, u8 resetCount)
 {
     sBossSeed = trainerId ^ (leaderId * 0x1A2B3C) ^ ((u32)resetCount * 0x01010101u);
@@ -811,6 +826,7 @@ static void ShuffleIndices(u8 *indices, u8 count, u8 mode)
     }
 }
 
+// - KKKK11 / RRRR10 - New seed after a story reset
 static void BumpBossResetCount(void)
 {
     u8 n = gSaveBlock3Ptr->bossResetCount;
@@ -875,6 +891,7 @@ static u8 BlueRematchAceSlot(void)
     return 2;
 }
 
+// - KKKK12 - Rival's fixed starter ace
 // Rival ace slots are the region's three starters in grass, fire, water order.
 // The chosen ace is the starter that is weak to the one the player picked in that region.
 static u8 RivalStarterAceSlot(u16 trainerId)
@@ -1008,6 +1025,7 @@ static u8 RivalStarterAceSlot(u16 trainerId)
     }
 }
 
+// - KKKK8 - IVs
 static inline void ApplyBossIVs(struct Pokemon *mon)
 {
     u8 diffLevel = gSaveBlock2Ptr->diffLevel;
@@ -1026,6 +1044,7 @@ static inline void ApplyBossIVs(struct Pokemon *mon)
     SetMonData(mon, MON_DATA_SPEED_IV, &ivVal);
 }
 
+// - KKKK7 - EV spread
 // 52 + 2*level to top 2 non-HP base stats; 6 to 3rd. Ties: Atk, Def, SpA, SpD, Spe.
 static void ApplyBossAutoEVs(struct Pokemon *mon)
 {
@@ -1073,6 +1092,7 @@ static void ApplyBossAutoEVs(struct Pokemon *mon)
     SetMonData(mon, MON_DATA_SPEED_EV, &evs[5]);
 }
 
+// - KKKK9 - Nature
 static u8 NatureBoostingHighestLoweringLowest(enum Species species)
 {
     u16 bases[5];
@@ -1118,6 +1138,7 @@ static u32 RollBossPersonalityForNature(u8 nature)
     return personality;
 }
 
+// - KKKK10 - Level bands for ace moves
 static u8 AceBandForLevel(u8 level)
 {
     if (level <= 15)
@@ -1129,6 +1150,7 @@ static u8 AceBandForLevel(u8 level)
     return 3;
 }
 
+// - KKKK6 - Move library: packed bands store raw move ids, so any move fits
 STATIC_ASSERT(MOVES_COUNT <= (1 << BOSS_ACE_MOVE_BITS), BossRosterMovesFitPackedBand);
 STATIC_ASSERT(ITEMS_COUNT <= (1 << BOSS_ACE_ITEM_BITS), BossRosterItemsFitPackedBand);
 STATIC_ASSERT(NUM_SPECIES <= (1 << BOSS_ACE_SPECIES_BITS), BossRosterSpeciesFitPackedBand);
@@ -1144,6 +1166,7 @@ static u16 ReadPackedField(const u8 *bytes, u8 shift, u8 width)
     return (bits >> shift) & ((1u << width) - 1);
 }
 
+// - KKKK3 / KKKK5 - Unpack one band
 static struct BossAceBand GetAceBand(const struct BossAceEntry *ace, u8 level)
 {
     const u8 *bytes = ace->bands[AceBandForLevel(level)].bytes;
@@ -1159,6 +1182,8 @@ static struct BossAceBand GetAceBand(const struct BossAceEntry *ace, u8 level)
     return band;
 }
 
+// - KKKK10 - Moves for the level band
+// - KKKK9 - Ability
 static void ApplyAceBandLoadout(struct Pokemon *mon, const struct BossAceEntry *ace, u8 level)
 {
     struct BossAceBand band = GetAceBand(ace, level);
@@ -1247,6 +1272,7 @@ static enum Item GetZCrystalForMon(struct Pokemon *mon)
     return GetTypeZCrystal(GetSpeciesType(GetMonData(mon, MON_DATA_SPECIES), 0));
 }
 
+// - JJJJ14 / KKKK15 - Boss gimmicks
 // Give bosses access to whatever gimmicks the player enabled, when a viable mon exists.
 static void ApplyBossPartyGimmicks(struct Pokemon *party, u8 partySize)
 {
@@ -1345,6 +1371,7 @@ static void ApplyBossPartyGimmicks(struct Pokemon *party, u8 partySize)
     }
 }
 
+// - KKKK22 / HHHH8 - Forced species or boss evolution
 // SPECIES_NONE = keep family and run normal (d)evolve. Anything else replaces the mon.
 static void ApplyBossStageOrEvolution(struct Pokemon *mon, const struct BossAceEntry *ace, bool8 isAce, u8 level)
 {
@@ -1370,6 +1397,7 @@ static void ApplyBossStageOrEvolution(struct Pokemon *mon, const struct BossAceE
     ApplyDynamicEvolution(mon, EVO_ZERO_LEVEL_BOSS);
 }
 
+// - KKKK12 / XXXX5 - Aces allowed by the generation cap
 static u8 CollectLegalAceIndices(const struct BossRosterPool *pool, u8 *out)
 {
     u8 count = 0;
@@ -1391,6 +1419,7 @@ static bool8 FamilyListHasEntries(const enum Species *list)
     return list != NULL && list[0] != SPECIES_NONE;
 }
 
+// - KKKK12 / XXXX5 - Pick a filler family
 static enum Species PickListedFamily(const enum Species *list, u8 mode,
                                      const enum Species *used, u8 usedCount)
 {
@@ -1454,6 +1483,7 @@ static void WriteAceSlot(const struct BossRosterPool *pool, u8 aceIndex, u8 slot
     outIsAce[slot] = TRUE;
 }
 
+// - KKKK12 - Draft the working pool
 static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
                                   enum Species *outSpecies, u8 *outLevels,
                                   const struct BossAceEntry **outAceRefs, bool8 *outIsAce)
@@ -1485,6 +1515,7 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     if (!FamilyListHasEntries(pool->viableFamilies))
         return FALSE;
 
+    // - KKKK11 - Seed the draft
     if (mode == 1)
     {
         u32 tId = (gSaveBlock2Ptr->playerTrainerId[0])
@@ -1504,6 +1535,7 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
         used[usedCount++] = pick;
     }
 
+    // - KKKK29 / KKKK12 - Tate and Liza ace pairs
     if (leaderId == BOSS_ROSTER_TATE_AND_LIZA)
     {
         // Aces 1 and 2 stay together, and aces 3 and 4 stay together.
@@ -1525,6 +1557,7 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
         }
     }
 
+    // - KKKK12 - Rival's fixed starter ace
     if (info.lockStarterAce)
     {
         // Rival: slots 0-2 are the three starters. The ace is the one weak to the player's starter.
@@ -1537,6 +1570,7 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
         return TRUE;
     }
 
+    // - KKKK37 / KKKK12 - Wally's fixed ace
     if (leaderId == BOSS_ROSTER_WALLY)
     {
         if (!AceFamilyIsLegal(pool, 0))
@@ -1564,6 +1598,7 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
     return TRUE;
 }
 
+// - KKKK13 / KKKK4 - Roster id to pool and draft kind
 static bool8 GetBossRosterInfo(u8 leaderId, struct BossRosterInfo *info)
 {
     struct BossRosterInfo leader = {NULL, BOSS_CATEGORY_LEADER, FALSE};
@@ -1606,6 +1641,7 @@ static bool8 GetBossRosterInfo(u8 leaderId, struct BossRosterInfo *info)
     case BOSS_ROSTER_AGATHA: leader.pool = &gAgathaBossPool; *info = leader; return TRUE;
     case BOSS_ROSTER_LANCE_KANTO: leader.pool = &gLanceKantoBossPool; *info = leader; return TRUE;
     case BOSS_ROSTER_RIVAL_KANTO: rivalStarter.pool = &gRivalKantoBossPool; *info = rivalStarter; return TRUE;
+    // - KKKK57 - Champion (Kanto) shares the Blue roster
     case BOSS_ROSTER_CHAMPION_KANTO: rivalStarter.pool = &gRivalKantoBossPool; *info = rivalStarter; return TRUE;
     case BOSS_ROSTER_FALKNER: leader.pool = &gFalknerBossPool; *info = leader; return TRUE;
     case BOSS_ROSTER_BUGSY: leader.pool = &gBugsyBossPool; *info = leader; return TRUE;
@@ -1745,6 +1781,7 @@ static bool8 IsRoute103Rival(u16 trainerId)
     }
 }
 
+// - KKKK36 / KKKK21 - Route 103 rival level cap
 static void CapRoute103RivalLevels(struct Pokemon *pool, u8 poolSize)
 {
     u8 playerAvg;
@@ -1784,6 +1821,7 @@ static void CapRoute103RivalLevels(struct Pokemon *pool, u8 poolSize)
 }
 
 
+// - KKKK15 - Build the party
 bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Pokemon *enemyParty)
 {
     struct BossRosterInfo info;
@@ -1796,6 +1834,7 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
     u8 partySize;
     u8 i;
     u16 diffAI = gSaveBlock2Ptr->diffAI;
+    // - KKKK14 - Counterpick chance from Trainer AI
     u16 threshold = 250 + (75 * diffAI);
     u8 fillerMask = 0x3F;
     u8 reserved;
@@ -1834,6 +1873,7 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
         CalculateMonStats(&tempBossPool[i]);
     }
 
+    // - KKKK15 / KKKK16 - Boss party size follows the chosen player party
     partySize = CalculatePlayerPartyCount();
     if (gSpecialVar_0x8005 >= 1 && gSpecialVar_0x8005 < partySize)
         partySize = gSpecialVar_0x8005;
@@ -1849,6 +1889,7 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
         reserved = partySize;
     fillerSlots = partySize - reserved;
 
+    // - KKKK14 - Counterpick or random filler
     for (i = 0; i < fillerSlots; i++)
     {
         u8 selectedIdx;
@@ -1950,6 +1991,7 @@ static void MoveAbleBossRosterMonsToFront(void)
     CalculatePlayerPartyCount();
 }
 
+// - KKKK18 - Single or double choice
 bool8 BossRosterBattleAsksFormat(u16 trainerId)
 {
     u8 leaderId;
@@ -1978,6 +2020,7 @@ void BossRoster_ShouldAskFormat(void)
     gSpecialVar_Result = BossRosterBattleAsksFormat(TRAINER_BATTLE_PARAM.opponentA);
 }
 
+// - KKKK18 / KKKK16 - 3v3 single or 4v4 double
 void BossRoster_PrepareFormatChoice(void)
 {
     u8 able = CountAbleBossRosterMons();
@@ -2007,6 +2050,7 @@ void BossRoster_PrepareFormatChoice(void)
     gSpecialVar_Result = 2;
 }
 
+// - KKKK18 - Store the chosen format
 void BossRoster_ApplyChosenFormat(void)
 {
     sBossRosterBattleFormat = (gSpecialVar_0x8009 == 1) ? 2 : 1;
@@ -2023,11 +2067,13 @@ static EWRAM_DATA u8 sBossRosterFullPartyCount = 0;
 static EWRAM_DATA bool8 sBossRosterTrimArmed = FALSE;
 static EWRAM_DATA bool8 sBossRosterPartyTrimmed = FALSE;
 
+// - KKKK16 - Arm the party trim
 void Special_ArmBossRosterBattle(void)
 {
     sBossRosterTrimArmed = TRUE;
 }
 
+// - KKKK16 - Trim the player's party to the chosen size
 // Called when the battle is actually starting. The chosen Pokémon stay in
 // front. Everyone else is stored and removed so they cannot be sent out.
 void TryTrimPlayerPartyForBossRoster(void)
@@ -2059,6 +2105,7 @@ void TryTrimPlayerPartyForBossRoster(void)
     sBossRosterPartyTrimmed = TRUE;
 }
 
+// - KKKK20 - A loss with a trimmed party still counts as a loss
 // True while the chosen battle team is the only party in play. The bench
 // is restored at the end, so this has to be read before that restore.
 bool8 BossRosterBattleLimitedTheParty(void)
@@ -2066,6 +2113,7 @@ bool8 BossRosterBattleLimitedTheParty(void)
     return sBossRosterPartyTrimmed;
 }
 
+// - KKKK16 - Restore the trimmed party
 // Puts the benched Pokémon back. The ones that fought keep their battle
 // results: HP, status, experience, and any evolution.
 void RestorePartyAfterBossRosterBattle(void)
@@ -2093,4 +2141,5 @@ void RestorePartyAfterBossRosterBattle(void)
 }
 
 
+// - KKKK2 - Static rosters from src/data/boss_rosters.h
 #include "boss_rosters_build.h"

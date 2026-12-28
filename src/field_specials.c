@@ -5979,6 +5979,7 @@ void SE_CanQuickFly(void)
                       && SetUpFieldMove_Fly();
 }
 
+// - NNNN3 - Running shoes option
 void SE_IsAutoRunEnabled(void)
 {
     gSpecialVar_Result = gSaveBlock2Ptr->optionsRunShoes == OPTIONS_RUN_B_TO_WALK;

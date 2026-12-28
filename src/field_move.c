@@ -26,6 +26,7 @@ static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
     return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
 }
 
+// - QQQQ1 - Field move unlocks
 const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
 {
     [CANT_UNLOCK] =
@@ -47,6 +48,7 @@ const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
 
 #define FLAG_TO_BADGE(flag) flag - FLAG_BADGE01_GET
 
+// - QQQQ1 - Field move table entry points
 const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
 {
     [FIELD_MOVE_CUT] =
@@ -194,6 +196,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     },
 };
 
+// - QQQQ2 - A party member can use it
 bool32 CanMonUseFieldMove(struct Pokemon *mon, enum FieldMove fieldMove)
 {
     enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
@@ -214,6 +217,7 @@ bool32 CanMonUseFieldMove(struct Pokemon *mon, enum FieldMove fieldMove)
         && CanLearnTeachableMove(species, move);
 }
 
+// - QQQQ2 - Find a party member for the field move
 enum PartySlot FindFieldMoveUser(enum FieldMove fieldMove)
 {
     for (enum PartySlot slot = PARTY_SLOT_0; slot < PARTY_SIZE; slot++)

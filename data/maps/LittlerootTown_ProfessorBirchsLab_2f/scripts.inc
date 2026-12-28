@@ -166,6 +166,7 @@ EventScript_Reset_DaycareNoRoom::
     releaseall
     end
 
+@ - RRRR8 - Set the difficulty aside
 EventScript_ResetPlus_Begin::
     callnative Special_SnapshotResetDifficulty
     setvar VAR_TEMP_3, 0
@@ -227,6 +228,7 @@ EventScript_LogDifficulty::
     compare VAR_0x8005, 0
     goto_if_eq EventScript_ResetPlus_CheckSpace
 
+    @ - RRRR9 - Choose carryover
     callnative Special_ChooseResetPlusParty
     waitstate
     compare VAR_0x8004, PARTY_SIZE
@@ -250,6 +252,7 @@ SetDiff_Expert:
     setvar VAR_TEMP_2, 6
     return
 
+@ - RRRR6 - Room check
 EventScript_ResetPlus_CheckSpace::
     callnative Special_ResetPlusHasRoom
     compare VAR_RESULT, 2
@@ -278,6 +281,7 @@ EventScript_ResetPlus_StandardMin::
     setvar VAR_0x8006, 1
     return
 
+@ - RRRR8 - Put the difficulty back
 EventScript_ResetPlus_Abort::
     callnative Special_RestoreResetDifficulty
     msgbox Text_Terminal_ResetCancelled, MSGBOX_DEFAULT
@@ -297,12 +301,14 @@ EventScript_ResetPlus_AlreadyStored::
     end
 
 
+@ - RRRR11 - Expert sweep
 EventScript_ExecuteExpertSweep::
     callnative Special_ExecuteExpertSweep
     msgbox Text_Terminal_ExpertAccepted, MSGBOX_DEFAULT
     goto EventScript_LockBoxAndWarp
 
 
+@ - RRRR2 - Lock boxed Pokemon
 EventScript_LockBoxAndWarp::
     callnative LockAllBoxedPokemon
     msgbox Text_Terminal_SystemsLocked, MSGBOX_DEFAULT
@@ -310,6 +316,7 @@ EventScript_LockBoxAndWarp::
     goto EventScript_ExecuteWarp
 
 
+@ - RRRR10 - Reset story flags
 EventScript_ExecuteWarp::
     fadescreen FADE_TO_BLACK
     compare VAR_TEMP_4, 1
@@ -348,6 +355,7 @@ EventScript_ResetWarp_Sinnoh::
     releaseall
     end
 
+@ - RRRR7 - Store inventory
 EventScript_ResetPlus_StoreInventory::
     callnative Special_ArchiveResetPlusInventory
     return

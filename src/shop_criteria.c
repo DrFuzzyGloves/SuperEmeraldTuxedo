@@ -73,6 +73,7 @@ static const u16 sGrindFreeTrainItems[] =
     ITEM_GOLD_BOTTLE_CAP,
 };
 
+// - JJJJ - Grind Type shop items
 static void GetGrindShopItemList(const u16 **list, u16 *count)
 {
     switch (gSaveBlock3Ptr->grindMode)

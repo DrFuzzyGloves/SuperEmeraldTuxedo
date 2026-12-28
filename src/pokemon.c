@@ -901,6 +901,7 @@ void CreateMonWithIVs(struct Pokemon *mon, enum Species species, u8 level, u32 p
     CalculateMonStats(mon);
 }
 
+// - JJJJ - Shiny Odds
 u16 GetEffectiveShinyOdds(void)
 {
     switch (gSaveBlock3Ptr->shinyOdds)
@@ -3299,6 +3300,7 @@ u32 GetSpeciesWeight(enum Species species)
     return gSpeciesInfo[SanitizeSpeciesId(species)].weight;
 }
 
+// - XXXX3 - Stat & Evolve
 static bool8 UseRebalancedSpeciesData(void)
 {
     return gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->diffStatEvolve != 0;
@@ -3462,6 +3464,7 @@ bool32 SpeciesHasEggMove(enum Species species, enum Move move)
     return FALSE;
 }
 
+// - HHHH6 / HHHH8 / HHHH9 / XXXX3 - Classic or rebalanced evolution table
 const struct Evolution *GetSpeciesEvolutions(enum Species species)
 {
     const struct SpeciesInfo *info = &gSpeciesInfo[SanitizeSpeciesId(species)];
@@ -5063,6 +5066,7 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
     }
 }
 
+// - UUUU6 - Friend boost would apply here; GetPlayerFriendBoostRank is not called yet
 s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffect itemHoldEffect)
 {
     s32 bonus = 0;
@@ -7314,6 +7318,10 @@ void RecalculatePlayerPartyStats(void)
     }
 }
 
+//================================================================//
+// - RRRR - R.E.S.E.T.
+//================================================================//
+// - RRRR2 - Unlock boxed Pokemon
 void UnlockAllBoxedPokemon(void)
 {
     u32 box, pos;
@@ -7325,6 +7333,7 @@ void UnlockAllBoxedPokemon(void)
     }
 }
 
+// - RRRR2 - Lock boxed Pokemon
 void LockAllBoxedPokemon(void)
 {
     u32 box, pos;

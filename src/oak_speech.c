@@ -69,6 +69,7 @@ static EWRAM_DATA u8 sAppearanceIndex = 0;
 #define APPEARANCE_START_Y 52
 #define APPEARANCE_STEP_Y 56
 
+// - MMMM - Player appearance choices
 static const u16 sAppearanceGraphicsIds[APPEARANCE_COUNT] =
 {
     OBJ_EVENT_GFX_PLAYER_LEAF_NORMAL,
@@ -760,6 +761,7 @@ static void CB2_NewGameScene(void)
     UpdatePaletteFade();
 }
 
+// - MMMM - Intro scene
 void StartNewGameSceneFrlg(void)
 {
     gPlttBufferUnfaded[0] = RGB_BLACK;
@@ -1595,6 +1597,7 @@ static void Task_OakSpeech_HandleRivalNameInput(u8 taskId)
     }
 }
 
+// - MMMM2 - Naming screen in the intro
 static void Task_OakSpeech_DoNamingScreen(u8 taskId)
 {
     if (!gPaletteFade.active)

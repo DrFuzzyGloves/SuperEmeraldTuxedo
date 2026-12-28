@@ -1,6 +1,7 @@
 #ifndef GUARD_CONSTANTS_ENEMY_ROSTERS_H
 #define GUARD_CONSTANTS_ENEMY_ROSTERS_H
 
+// - VVVV1 - Enemy Rosters modes (non-boss trainers)
 #define ENEMY_ROSTERS_CLASSIC  0
 #define ENEMY_ROSTERS_SEEDED   1
 #define ENEMY_ROSTERS_DYNAMIC  2

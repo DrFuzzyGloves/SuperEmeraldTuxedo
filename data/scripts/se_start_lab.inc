@@ -1,3 +1,4 @@
+@ - MMMM3 - Start lab setup for the chosen region
 @ Shared start-lab hook for Kanto, Johto, Hoenn, and Sinnoh.
 @ VAR_SE_START_LAB_STATE: 0 intro, 1 choosing, 2 starter received, 3 balls put away.
 

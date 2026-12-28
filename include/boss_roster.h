@@ -16,10 +16,12 @@ u8 GetLeaderIdFromTrainerId(u16 trainerId);
 // Bands: 1-15 / 16-24 / 25-35 / 36-100.
 // Per band: moves, item, abilityNum (0/1/2), forcedSpecies (NONE = family + evo).
 
+// - KKKK1 - Ace counts and level bands
 #define BOSS_ACE_COUNT 8
 #define BOSS_RIVAL_ACE_COUNT 3
 #define BOSS_ACE_BAND_COUNT 4
 
+// - KKKK3 - One Pokemon's band data
 struct BossAceBand {
     u16 moves[4];
     u16 heldItem;
@@ -27,6 +29,7 @@ struct BossAceBand {
     enum Species forcedSpecies; // SPECIES_NONE = defer to family + (d)evolve
 };
 
+// - KKKK3 - Packed band layout
 // Each stored band is 64 bits:
 // moves 10+10+10+10, item 10, ability 2, forced species 11.
 #define BOSS_ACE_BAND_PACKED_SIZE 8
@@ -39,6 +42,7 @@ struct BossAceBandPacked {
     u8 bytes[BOSS_ACE_BAND_PACKED_SIZE];
 };
 
+// - KKKK5 - Packing macro
 #define BOSS_ACE_PACK_BITS(m0, m1, m2, m3, item, ability, species) \
     ((u64)(m0) \
     | ((u64)(m1) << 10) \
@@ -67,12 +71,14 @@ struct BossAceEntry {
     struct BossAceBandPacked bands[BOSS_ACE_BAND_COUNT];
 };
 
+// - KKKK2 - Saved static roster
 struct BossRosterPool {
     const enum Species *viableFamilies; // SPECIES_NONE-terminated filler list
     const struct BossAceEntry *aces;
     u8 aceCount;
 };
 
+// - KKKK4 - Gym draft versus rival draft
 enum BossTypes {
     BOSS_TYPE_NORMAL,
     BOSS_TYPE_RIVAL,
@@ -84,6 +90,7 @@ enum BossCategory {
     BOSS_CATEGORY_RIVAL,
 };
 
+// - KKKK4 / KKKK1 - Roster ids
 enum BossRosterId {
     BOSS_ROSTER_ROXANNE = 0,
     BOSS_ROSTER_BRAWLY,
@@ -119,7 +126,7 @@ enum BossRosterId {
     BOSS_ROSTER_AGATHA,
     BOSS_ROSTER_LANCE_KANTO,
     BOSS_ROSTER_RIVAL_KANTO,
-    BOSS_ROSTER_CHAMPION_KANTO,
+    BOSS_ROSTER_CHAMPION_KANTO, // - KKKK57 - Champion (Kanto), shares the Blue roster
     BOSS_ROSTER_FALKNER,
     BOSS_ROSTER_BUGSY,
     BOSS_ROSTER_WHITNEY,
@@ -163,10 +170,12 @@ enum BossRosterId {
     BOSS_ROSTER_COUNT,
 };
 
+// - HHHH6 / HHHH8 / HHHH9 / KKKK22 - Stand-in levels for evolutions listed at 0
 #define EVO_ZERO_LEVEL_BOSS 25
 #define EVO_ZERO_LEVEL_TRAINER 30
 #define EVO_ZERO_LEVEL_WILD 35
 
+// - KKKK2 - Static rosters live in src/data/boss_rosters.h
 extern const struct BossRosterPool gRoxanneBossPool;
 extern const struct BossRosterPool gBrawlyBossPool;
 extern const struct BossRosterPool gWattsonBossPool;

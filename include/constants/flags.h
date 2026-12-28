@@ -92,6 +92,7 @@
 #define FLAG_SFR_DEFEATED_REGIDRAGO              0x46 // Super Fire Red
 #define FLAG_SFR_DEFEATED_REGIGIGAS              0x47 // Super Fire Red
 #define FLAG_SFR_MET_SCOTT                       0x48 // Super Fire Red: Scott met the player in Mossdeep
+// - RRRR - R.E.S.E.T. run in progress
 #define FLAG_RESET_PLUS_RUN  0x49
 #define FLAG_HOENN_SECOND_PASS 0x4A
 #define FLAG_KANTO_LATER_VISIT 0x4B
@@ -273,6 +274,7 @@
 #define FLAG_RECEIVED_TM_ROAR                0xE7
 #define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
+// - JJJJ7 - Difficulty lock flag
 #define FLAG_DIFF_LOCKED                     0xE9
 
 #define FLAG_RECEIVED_TM_REST                0xEA

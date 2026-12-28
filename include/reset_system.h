@@ -1,6 +1,7 @@
 #ifndef GUARD_RESET_SYSTEM_H
 #define GUARD_RESET_SYSTEM_H
 
+// - RRRR - R.E.S.E.T.
 #include "pokemon.h"
 
 // The last PC box is never shown. Its bytes hold the RESET+ item and money archive.

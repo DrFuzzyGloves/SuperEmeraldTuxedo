@@ -1108,6 +1108,7 @@ static void DisplayPartyPokemonDescriptionData(u8 slot, u8 stringID)
     DisplayPartyPokemonDescriptionText(stringID, menuBox, 0);
 }
 
+// - RRRR4 - Party order labels (through FIFTH)
 static void DisplayPartyPokemonDataForChooseNumber(u8 slot)
 {
     u8 i;
@@ -2979,6 +2980,7 @@ static void SetPartyMonSelectionActions(struct Pokemon *mons, u8 slotId, u8 acti
     }
 }
 
+// - QQQQ2 - Unlearned HM from the bag
 static bool32 CanUseUnlearnedHm(struct Pokemon *mon, enum FieldMove fieldMove)
 {
     enum Move move = FieldMove_GetMoveId(fieldMove);
@@ -2989,6 +2991,7 @@ static bool32 CanUseUnlearnedHm(struct Pokemon *mon, enum FieldMove fieldMove)
         && CanMonUseFieldMove(mon, fieldMove);
 }
 
+// - QQQQ2 - Field moves listed for a party member
 // Fills list (if not NULL) with the field moves this Pokémon can use from the
 // FIELD MOVES submenu: learned field moves first, then usable HMs it has not
 // learned. At most eight, so the submenu and its Cancel fit on screen.
@@ -3033,6 +3036,7 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     sPartyMenuInternal->numActions = 0;
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
 
+    // - JJJJ - Grind Type: Free Train
     if (gSaveBlock3Ptr->grindMode == OPTIONS_GRIND_FREE_TRAIN
      && !GetMonData(&mons[slotId], MON_DATA_IS_EGG))
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_FREE_TRAIN);
@@ -4207,6 +4211,7 @@ static void Task_HandleSpinTradeYesNoInput(u8 taskId)
     }
 }
 
+// - QQQQ1 - Party menu launches field move setup
 static void CursorCb_FieldMove(u8 taskId)
 {
     u8 fieldMove = sPartyMenuInternal->actions[Menu_GetCursorPos()] - MENU_FIELD_MOVES;
@@ -7460,6 +7465,7 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
 {
     enum Species species;
 
+    // - RRRR9 - Carryover eligibility
     if (sResetPlusPartySelect)
     {
         if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE
@@ -7468,6 +7474,7 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
         return TRUE;
     }
 
+    // - KKKK16 - Boss party eligibility
     if (sBossRosterPartySelect)
     {
         if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE
@@ -7555,6 +7562,7 @@ static bool8 HasPartySlotAlreadyBeenSelected(u8 slot)
     return FALSE;
 }
 
+// - RRRR9 - Choose which party members carry over
 static void Task_ValidateResetPlusParty(u8 taskId)
 {
     u8 maxKeep = gSpecialVar_0x8005;
@@ -7633,6 +7641,7 @@ static void ApplyBossRosterPartyOrder(void);
 
 static u8 GetMaxBattleEntries(void)
 {
+    // - RRRR9 / KKKK16 - Maximum chosen party members
     if (sResetPlusPartySelect || sBossRosterPartySelect)
         return gSpecialVar_0x8005;
 
@@ -7649,6 +7658,7 @@ static u8 GetMaxBattleEntries(void)
 
 static u8 GetMinBattleEntries(void)
 {
+    // - RRRR9 / KKKK16 - Minimum chosen party members
     if (sResetPlusPartySelect)
         return gSpecialVar_0x8006;
     if (sBossRosterPartySelect)
@@ -8926,6 +8936,7 @@ struct RebirthData
     u8 otName[PLAYER_NAME_LENGTH + 1];
 };
 
+// - RRRR2 - Lock and box the party
 static bool8 DepositPartyForReset(void)
 {
     u8 i;
@@ -8989,6 +9000,7 @@ static u16 DevolveToBaseSpecies(u16 species)
     return species;
 }
 
+// - RRRR9 - Carried-over Pokemon restart at level 5
 static void CreateResetClone(struct Pokemon *mon, struct RebirthData *saved)
 {
     u16 baseSpecies = DevolveToBaseSpecies(saved->species);
@@ -9089,6 +9101,7 @@ static void Task_ValidateBossRosterParty(u8 taskId)
     Task_ClosePartyMenu(taskId);
 }
 
+// - KKKK16 - Choose the boss battle party
 void Special_ChooseBossRosterParty(void)
 {
     sBossRosterPartySelect = TRUE;
@@ -9100,6 +9113,7 @@ void Special_ChooseBossRosterParty(void)
     SetMainCallback2(CB2_InitPartyMenu);
 }
 
+// - RRRR9 - Choose which party members carry over
 void Special_ChooseResetPlusParty(void)
 {
     gSpecialVar_0x8004 = PARTY_SIZE + 1;
@@ -9111,6 +9125,7 @@ void Special_ChooseResetPlusParty(void)
     SetMainCallback2(CB2_InitPartyMenu);
 }
 
+// - RRRR9 - Carry over the chosen party members
 void Special_ExecuteResetPlusRebirth(void)
 {
     u8 i;
@@ -9143,6 +9158,7 @@ void Special_ExecuteResetPlusRebirth(void)
     sResetPlusPartySelect = FALSE;
 }
 
+// - RRRR11 - R.E.S.E.T. Systems - Expert sweep, no carryover
 void Special_ExecuteExpertSweep(void)
 {
     DepositPartyForReset();

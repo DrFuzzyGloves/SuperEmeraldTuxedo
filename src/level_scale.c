@@ -12,6 +12,9 @@
 #include "constants/flags.h"
 #include "constants/regions.h"
 
+//================================================================//
+// - HHHH - Level Scaling
+//================================================================//
 static bool8 sLevelRollSeeded;
 static u32 sLevelRollSeed;
 
@@ -24,6 +27,7 @@ static u8 ClampLevel(s16 level)
     return (u8)level;
 }
 
+// - PPPP3 - Badge count per region
 static u8 CountRegionBadges(enum Region region)
 {
     u8 count = 0;
@@ -55,11 +59,13 @@ static u8 CountRegionBadges(enum Region region)
     return count;
 }
 
+// - PPPP3 - Badge count follows the current region
 u8 GetCurrentRegionBadgeCount(void)
 {
     return CountRegionBadges(GetCurrentRegion());
 }
 
+// - PPPP4 - Route 23, Victory Road, Indigo Plateau, and the Pokemon League
 bool8 IsKantoJohtoObedienceArea(void)
 {
     u16 section = gMapHeader.regionMapSectionId;
@@ -70,6 +76,8 @@ bool8 IsKantoJohtoObedienceArea(void)
         || section == MAPSEC_POKEMON_LEAGUE;
 }
 
+// - PPPP4 - Obedience badge count (higher of Kanto and Johto in the shared area)
+// - PPPP3 - Elsewhere obedience uses the current region badge count
 u8 GetObedienceBadgeCount(void)
 {
     u8 kanto;
@@ -98,16 +106,21 @@ u8 GetObedienceBadgeCount(void)
     return kanto > johto ? kanto : johto;
 }
 
+// - HHHH1 - Badge scale base: 5 + 6 per badge
 u8 GetBadgeLevelBase(void)
 {
     return 5 + (6 * GetCurrentRegionBadgeCount());
 }
 
+// - GGGG7 - Badge-based XP Cap base
 u8 GetBadgeXpCapBase(void)
 {
     return 15 + (6 * GetCurrentRegionBadgeCount());
 }
 
+// - HHHH2 - Seeded level variance for seeded rosters
+// - KKKK11 - Seeded boss level rolls
+// - VVVV2 - Seeded trainer level rolls
 void BeginEncounterLevelRolls(u16 trainerId, bool8 bossFight)
 {
     sLevelRollSeeded = FALSE;
@@ -139,6 +152,7 @@ static u16 LevelRoll1024(void)
     return Random() & 1023;
 }
 
+// - HHHH2 - Level variance of -1 / 0 / +1
 static u8 ApplyExistingVariance(u8 level)
 {
     u16 roll;
@@ -155,6 +169,7 @@ static u8 ApplyExistingVariance(u8 level)
     return ClampLevel(varied);
 }
 
+// - HHHH1 - Highest party level
 static u8 GetHighestPartyLevel(void)
 {
     u8 highest = 0;
@@ -176,6 +191,7 @@ static u8 GetHighestPartyLevel(void)
     return highest;
 }
 
+// - HHHH1 - Default scale base is Weighted
 void EnsureEnemyLvlScale(void)
 {
     if (gSaveBlock3Ptr->enemyLvlScaleSet)
@@ -184,6 +200,7 @@ void EnsureEnemyLvlScale(void)
     gSaveBlock3Ptr->enemyLvlScaleSet = TRUE;
 }
 
+// - HHHH1 - Scale base: Party Avg / Weighted / Badges / Highest
 static u8 GetScaleBase(void)
 {
     EnsureEnemyLvlScale();
@@ -201,6 +218,7 @@ static u8 GetScaleBase(void)
     }
 }
 
+// - HHHH7 / KKKK21 - Bosses that use the elite level band
 static bool8 IsEliteOrChampion(u8 leaderId)
 {
     switch (leaderId)
@@ -231,6 +249,7 @@ static bool8 IsEliteOrChampion(u8 leaderId)
     }
 }
 
+// - HHHH2 / HHHH7 / KKKK21 - Pick the trainer, boss, or elite band
 static enum LevelScaleKind LevelScaleKindForLeader(u8 leaderId)
 {
     if (leaderId == 0xFF)
@@ -240,6 +259,8 @@ static enum LevelScaleKind LevelScaleKindForLeader(u8 leaderId)
     return LEVEL_SCALE_BOSS;
 }
 
+// - HHHH1 / HHHH2 - Highest mode: top party level plus a difficulty offset
+// - HHHH5 / HHHH7 / KKKK21 - Highest mode wild and boss offsets
 static u8 ScaleHighestLevel(enum LevelScaleKind kind, bool8 isAce)
 {
     u8 diff = gSaveBlock2Ptr->diffLevel;
@@ -265,15 +286,20 @@ static u8 ScaleHighestLevel(enum LevelScaleKind kind, bool8 isAce)
     return ApplyExistingVariance(ClampLevel(level));
 }
 
+// - HHHH2 - Shift the enemy toward the scale base
+// - HHHH13 - Lower/upper bound % per Enemy Level (index 0 Casual .. 7 Legendary)
 static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
 {
+    // - HHHH5 / HHHH13 - Wild level band
     static const u8 sWildLower[8] = {20, 20, 20, 20, 20, 20, 20, 20};
     static const u8 sWildUpper[8] = {20, 20, 20, 20, 20, 20, 20, 20};
     static const s8 sWildFlat[8] = {-9, -7, -4, -2, 1, 3, 5, 7};
+    // - HHHH2 / HHHH13 - Trainer level band
     static const u8 sTrainerLower[8] = {11, 10, 9, 8, 7, 6, 5, 4};
     static const u8 sTrainerUpper[8] = {4, 5, 6, 7, 8, 8, 8, 9};
     static const s8 sTrainerFlat[8] = {-3, -2, -1, 0, 1, 2, 3, 4};
     static const s8 sTrainerPercent[8] = {-6, -4, -2, 0, 2, 4, 6, 8};
+    // - HHHH7 / KKKK21 / HHHH13 - Boss and elite level band
     static const u8 sBossLower[8] = {13, 12, 11, 10, 9, 8, 7, 6};
     static const u8 sBossUpper[8] = {6, 7, 8, 9, 10, 11, 12, 13};
     static const s8 sBossFlat[8] = {-3, -2, -1, 0, 1, 2, 3, 4};
@@ -325,6 +351,7 @@ static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
     return ApplyExistingVariance(ClampLevel(target));
 }
 
+// - HHHH2 - Level for one encounter
 u8 ScaleEncounterLevel(enum LevelScaleKind kind, bool8 isAce)
 {
     EnsureEnemyLvlScale();
@@ -351,6 +378,8 @@ static bool8 MovesMatchDefault(struct Pokemon *mon)
     return TRUE;
 }
 
+// - HHHH3 - Experience matches the new level
+// - HHHH4 - Stats match the new level
 void ApplyScaledLevelToMon(struct Pokemon *mon, u8 level, bool8 refreshDefaultMoves)
 {
     u16 species;
@@ -367,8 +396,8 @@ void ApplyScaledLevelToMon(struct Pokemon *mon, u8 level, bool8 refreshDefaultMo
     species = GetMonData(mon, MON_DATA_SPECIES);
     SetMonData(mon, MON_DATA_LEVEL, &level);
     exp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
-    SetMonData(mon, MON_DATA_EXP, &exp);
-    CalculateMonStats(mon);
+    SetMonData(mon, MON_DATA_EXP, &exp); // - HHHH3 - Experience
+    CalculateMonStats(mon); // - HHHH4 - Stats
     maxHP = GetMonData(mon, MON_DATA_MAX_HP);
     SetMonData(mon, MON_DATA_HP, &maxHP);
 
@@ -389,6 +418,7 @@ static u8 LastPartySlot(struct Pokemon *party, u8 count)
     return last;
 }
 
+// - HHHH2 - Scale a trainer party
 void ApplyScaledTrainerParty(struct Pokemon *party, u16 trainerId)
 {
     u8 leaderId = GetLeaderIdFromTrainerId(trainerId);
@@ -407,6 +437,7 @@ void ApplyScaledTrainerParty(struct Pokemon *party, u16 trainerId)
     }
 }
 
+// - HHHH7 / KKKK21 - Scale a boss pool
 void ApplyScaledBossPool(struct Pokemon *pool, u8 poolSize, const bool8 *isAce, u16 trainerId, u8 leaderId)
 {
     enum LevelScaleKind kind = LevelScaleKindForLeader(leaderId);

@@ -11,7 +11,7 @@
 enum Region GetSpeciesHomeRegion(enum Species species);
 u8 GetRegionHomeTicketMult(enum Species species);
 
-// - OOOO1 / expanded - Look up a family by its spawn species and roll .forms.
+// - OOOO9 / OOOO12 - Look up a family by its spawn species and roll .forms.
 const struct WildFamilyInfo *GetWildFamilyBySpawn(enum Species species);
 enum Species RollWildFamilySpawnForms(enum Species species);
 

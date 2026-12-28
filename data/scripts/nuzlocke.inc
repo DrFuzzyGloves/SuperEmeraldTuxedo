@@ -1,3 +1,4 @@
+@ - YYYY5 - Nuzlocke run-over prompt and desk reset
 EventScript_NuzlockeRunOverAsk::
 	lockall
 	msgbox gText_NuzlockeRunOverAsk, MSGBOX_YESNO

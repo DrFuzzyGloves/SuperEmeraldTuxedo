@@ -7,6 +7,7 @@
 #include "sprite.h"
 #include "stagebox.h"
 
+// - JJJJ16 - In-battle stat stage view (Select overlay)
 // Singles Select overlay:
 // - Reuses each side's healthbox OBJ VRAM (0x1000 tiles already allocated) so
 //   unique player/opponent stagebox art fits without a second 256-tile alloc.

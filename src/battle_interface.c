@@ -828,6 +828,7 @@ static void TryToggleHealboxVisibility(u32 priority, u32 healthboxLeftSpriteId, 
     SyncBattleTypeIcons();
 }
 
+// - WWWW7 - Healthbox visibility during move anims (FAST not wired)
 void UpdateOamPriorityInAllHealthboxes(u8 priority, bool32 hideHPBoxes)
 {
     for (enum BattlerId i = 0; i < gBattlersCount; i++)
@@ -2159,6 +2160,7 @@ s32 MoveBattleBar(enum BattlerId battler, u8 healthboxSpriteId, u8 whichBar, u8 
 
     if (whichBar == HEALTH_BAR) // health bar
     {
+        // - WWWW5 - HP bar speed (follows B_FAST_HP_DRAIN; FAST option not wired)
         u16 hpFraction = B_FAST_HP_DRAIN == FALSE ? 1 : max(gBattleSpritesDataPtr->battleBars[battler].maxValue / (B_HEALTHBAR_PIXELS / 2), 1);
         currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
                     gBattleSpritesDataPtr->battleBars[battler].oldValue,
@@ -2403,6 +2405,7 @@ static u8 GetScaledExpFraction(s32 oldValue, s32 receivedValue, s32 maxValue, u8
     s32 newVal, result;
     s8 oldToMax, newToMax;
 
+    // - WWWW5 - EXP bar speed (follows B_FAST_EXP_GROW; FAST option not wired)
     scale *= (B_FAST_EXP_GROW) ? 2 : 8;
     newVal = SubtractClamped(HP_EMPTY, maxValue, oldValue, receivedValue);
 
@@ -3231,6 +3234,7 @@ static void DestroyStageInfoGfx(struct Sprite *sprite)
     gBattleStruct->stageInfoSpriteId = MAX_SPRITES;
 }
 
+// - JJJJ16 - Stat stage prompt in battle
 void TryAddStageInfoSprite(void)
 {
     if (gBattleStruct->stageInfoSpriteId != MAX_SPRITES)

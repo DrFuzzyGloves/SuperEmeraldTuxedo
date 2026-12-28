@@ -20,6 +20,7 @@ static const u32 sGymAceLevelCapMap[][2] =
     {FLAG_IS_CHAMPION, 58}, // Wallace
 };
 
+// - GGGG7 - XP Cap offset per setting
 // Classic unused; Rookie…Expert = +3…-2 vs ace.
 static const s8 sXpCapOffsets[] =
 {
@@ -32,11 +33,13 @@ static const s8 sXpCapOffsets[] =
     [OPTIONS_XP_CAP_EXPERT]      = -1,
 };
 
+// - GGGG7 - Classic leaves the XP Cap off
 bool32 IsCustomXpCapActive(void)
 {
     return gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->xpCap != OPTIONS_XP_CAP_CLASSIC;
 }
 
+// - GGGG7 - Candy level cap
 // Rare Candy and EXP Candy follow the Options XP Cap even when the stock
 // B_RARE_CANDY_CAP config is off.
 bool32 IsRareCandyLevelCapActive(void)
@@ -57,6 +60,7 @@ static u32 GetGymAceLevelCapBase(void)
     return MAX_LEVEL;
 }
 
+// - GGGG7 - Current XP Cap level
 u32 GetCurrentLevelCap(void)
 {
     u32 i;
@@ -171,6 +175,7 @@ u32 GetSoftLevelCapExpValue(u32 level, u32 expValue)
     }
 }
 
+// - GGGG7 - Trim battle XP at the cap
 void ApplyHardXpCapToReward(struct Pokemon *mon, s32 *expAmount)
 {
     enum GrowthRate growthRate;

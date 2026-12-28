@@ -255,18 +255,23 @@ enum Gender
 #define OPTIONS_BATTLE_STYLE_SHIFT 0
 #define OPTIONS_BATTLE_STYLE_SET 1
 
+// - JJJJ13 - Mute
 #define OPTIONS_MUTE_OFF 0
 #define OPTIONS_MUTE_ON  1
 
+// - JJJJ14 - Gimmicks
 #define OPTIONS_GIMMICK_OFF 0
 #define OPTIONS_GIMMICK_ON  1
 
+// - WWWW - Battle Speed
 #define OPTIONS_BATTLE_SPEED_CLASSIC 0
 #define OPTIONS_BATTLE_SPEED_FAST    1
 
+// - NNNN3 - Running shoes
 #define OPTIONS_RUN_B_TO_RUN 0
 #define OPTIONS_RUN_B_TO_WALK 1
 
+// - JJJJ - Pokemon Follower
 #define OPTIONS_FOLLOWERS_ON    0
 #define OPTIONS_FOLLOWERS_OFF   1
 #define OPTIONS_FOLLOWERS_SMART 2
@@ -276,16 +281,19 @@ enum Gender
 #define OPTIONS_VOLUME_50   2
 #define OPTIONS_VOLUME_25   3
 
+// - UUUU1 - Player Level mode
 #define OPTIONS_PLAYER_LEVEL_CLASSIC  0
 #define OPTIONS_PLAYER_LEVEL_FAST     1
 #define OPTIONS_PLAYER_LEVEL_NORMAL   2
 #define OPTIONS_PLAYER_LEVEL_COMPLETE 3
 
+// - GGGG5 - XP Rate (Smooth = current curve, Steep = harsher, Classic = stock scaled, Flat = stock raw)
 #define OPTIONS_XP_RATE_SMOOTH   0
 #define OPTIONS_XP_RATE_STEEP    1
 #define OPTIONS_XP_RATE_CLASSIC  2
 #define OPTIONS_XP_RATE_FLAT     3
 
+// - GGGG7 - XP Cap vs next gym/champion ace. Classic off; others ace±offset.
 #define OPTIONS_XP_CAP_CLASSIC      0
 #define OPTIONS_XP_CAP_ROOKIE       1
 #define OPTIONS_XP_CAP_NOVICE       2

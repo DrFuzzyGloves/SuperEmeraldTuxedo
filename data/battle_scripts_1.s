@@ -1562,6 +1562,7 @@ BattleScript_EndTurnEvents::
 	endturnevents
 	end
 
+@ - UUUU9 - Player Level XP dialog after a win
 BattleScript_PlayerGainedXpThenTrainerWon::
 	printstring STRINGID_PLAYERGAINEDEXP
 	waitmessage B_WAIT_TIME_LONG

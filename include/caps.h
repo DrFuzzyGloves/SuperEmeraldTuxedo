@@ -18,6 +18,7 @@
 #error "Invalid choice for B_EV_CAP_TYPE, must be one of [EV_CAP_NONE, EV_CAP_FLAG_LIST, EV_CAP_VARIABLE, EV_CAP_NO_GAIN]"
 #endif
 
+// - GGGG7 - XP Cap
 u32 GetCurrentLevelCap(void);
 u32 GetObedienceLevelCap(void); // - GGGG7 / obedience: next gym (or Options XP Cap)
 u32 GetSoftLevelCapExpValue(u32 level, u32 expValue);

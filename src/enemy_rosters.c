@@ -16,6 +16,7 @@ struct GymRosterType
     enum Type type;
 };
 
+// - VVVV6 - Gym leader types
 // Gym trainers stay on the leader's primary type under seeded and dynamic rosters.
 static const struct GymRosterType sGymRosterTypes[] =
 {
@@ -59,6 +60,7 @@ static const struct GymRosterType sGymRosterTypes[] =
     { MAP_GROUP(MAP_SUNYSHORE_CITY_GYM_SINNOH), MAP_NUM(MAP_SUNYSHORE_CITY_GYM_SINNOH), TYPE_ELECTRIC },
 };
 
+// - VVVV6 - Current gym leader type
 static enum Type GetCurrentGymPrimaryType(void)
 {
     u8 mapGroup = gSaveBlock1Ptr->location.mapGroup;
@@ -84,11 +86,13 @@ static enum Type GetCurrentGymPrimaryType(void)
 
 static u32 sEnemyRosterSeed;
 
+// - VVVV2 - Seed from the trainer id
 static void InitEnemyRosterSeed(u16 trainerId)
 {
     sEnemyRosterSeed = trainerId ^ 0xA5A5u;
 }
 
+// - VVVV2 - Seeded or random roll
 static u16 EnemyRosterRoll(u8 mode, u16 max)
 {
     if (max == 0)
@@ -224,6 +228,7 @@ static enum Species PickFromFamilies(const u16 *indices, u8 count, u8 mode, cons
     return gWildFamilies[indices[count - 1]].spawn;
 }
 
+// - VVVV3 - Species swap by type and tier
 static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const enum Species *used, u8 usedCount, enum Type gymType)
 {
     u16 exact[ENEMY_ROSTER_POOL_MAX];
@@ -299,6 +304,7 @@ static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const en
     return SPECIES_NONE;
 }
 
+// - VVVV3 - Swap the species
 static void ReplacePartyMonSpecies(struct Pokemon *mon, enum Species newSpecies)
 {
     u16 maxHp;
@@ -314,6 +320,7 @@ static void ReplacePartyMonSpecies(struct Pokemon *mon, enum Species newSpecies)
     SetMonData(mon, MON_DATA_HP, &maxHp);
 }
 
+// - VVVV4 - Enemy roster hook
 void TryApplyEnemyRosters(struct Pokemon *party, u16 trainerId, u8 partySize)
 {
     u8 mode = gSaveBlock2Ptr->enemyRosters;
@@ -326,6 +333,7 @@ void TryApplyEnemyRosters(struct Pokemon *party, u16 trainerId, u8 partySize)
     if (mode == ENEMY_ROSTERS_CLASSIC)
         return;
 
+    // - VVVV3 - Bosses stay on KKKK
     // Bosses stay on KKKK even when enemy rosters are on.
     if (GetLeaderIdFromTrainerId(trainerId) != 0xFF)
         return;
@@ -337,6 +345,7 @@ void TryApplyEnemyRosters(struct Pokemon *party, u16 trainerId, u8 partySize)
     if (mode == ENEMY_ROSTERS_SEEDED)
         InitEnemyRosterSeed(trainerId);
 
+    // - VVVV6 - Gym trainers use the leader type
     // Seeded and dynamic gym trainers use the leader's type, not the stock party's types.
     if (mode == ENEMY_ROSTERS_SEEDED || mode == ENEMY_ROSTERS_DYNAMIC)
         gymType = GetCurrentGymPrimaryType();

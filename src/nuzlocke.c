@@ -5,11 +5,6 @@
  // - YYYY - Nuzlocke                                               //
 //================================================================//
 // - YYYY - Nuzlocke
-// - YYYY1 - SaveBlock3 NuzlockeSave
-// - YYYY2 - Catch key (map / MAPSEC / badge)
-// - YYYY3 - Mark on ball throw
-// - YYYY4 - Dupe / static / shiny / grace / nick / wipe
-// - YYYY5 - Desk reset warps to Birch Lab 2F
 #include "battle.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -110,6 +105,7 @@ static u8 CurrentBadgeCount(void)
     return count;
 }
 
+// - YYYY2 - Catch key (map / MAPSEC / badge)
 static u16 CurrentCatchKey(void)
 {
     switch (gNuzlockeSave.catchClause)
@@ -141,6 +137,7 @@ static bool32 CatchSlotUsed(void)
         || gNuzlockeSave.caughtCount >= NUZ_CAUGHT_MAP_CAP;
 }
 
+// - YYYY3 - Mark the catch slot
 static void MarkCatchSlot(void)
 {
     u16 key = CurrentCatchKey();
@@ -217,6 +214,7 @@ static bool32 PlayerOwns(enum Species species, bool32 family)
     return FALSE;
 }
 
+// - YYYY4 - Dupe clause
 static bool32 IsDupe(enum Species species)
 {
     switch (gNuzlockeSave.dupe)
@@ -231,12 +229,14 @@ static bool32 IsDupe(enum Species species)
     }
 }
 
+// - YYYY4 - Shiny clause
 static bool32 ShinySpared(struct Pokemon *mon)
 {
     return gNuzlockeSave.shiny == NUZ_SHINY_IMMORTAL
         && GetMonData(mon, MON_DATA_IS_SHINY);
 }
 
+// - YYYY4 - Grace period
 static bool32 GraceActive(void)
 {
     switch (gNuzlockeSave.grace)
@@ -294,6 +294,7 @@ static void SendToBox(struct Pokemon *mon, bool32 lock)
         ZeroMonData(mon);
 }
 
+// - YYYY4 - Fainted Pokemon handling
 static void ApplyFaints(bool32 emptyParty)
 {
     u32 i;
@@ -457,6 +458,7 @@ void Nuzlocke_OnTrainerBattle(void)
         gNuzlockeSave.graceRivalDone = TRUE;
 }
 
+// - YYYY4 / YYYY2 - Static and wild encounter rules
 void Nuzlocke_NoteWildEncounter(bool32 scripted)
 {
     enum Species species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
@@ -537,6 +539,7 @@ void Nuzlocke_OnBattleEnd(bool32 playerDefeated)
         ApplyFaints(FALSE);
 }
 
+// - YYYY2 / YYYY4 - Whether this catch is blocked
 bool32 Nuzlocke_BlockCurrentCatch(void)
 {
     bool32 shiny;
@@ -562,6 +565,7 @@ bool32 Nuzlocke_BlockCurrentCatch(void)
     return sMapWasUsed;
 }
 
+// - YYYY3 - Mark on ball throw
 void Nuzlocke_OnBallThrown(void)
 {
     bool32 shiny;
@@ -612,6 +616,7 @@ bool32 Nuzlocke_ShouldSendCatchToBox(struct Pokemon *mon)
     return sMapWasUsed || IsDupe(GetMonData(mon, MON_DATA_SPECIES));
 }
 
+// - YYYY4 - Nickname rules
 void Nuzlocke_ApplyRandomNickname(struct Pokemon *mon)
 {
     u8 name[POKEMON_NAME_LENGTH + 1];
@@ -640,6 +645,7 @@ bool32 Nuzlocke_NicknameIsRandom(void)
     return gNuzlockeSave.nickname == NUZ_NICK_RANDOM;
 }
 
+// - YYYY4 - Static and gift rules
 bool32 Nuzlocke_GiftBlocked(void)
 {
     return gNuzlockeSave.staticGift == NUZ_STATIC_BANNED
@@ -686,6 +692,7 @@ bool32 Nuzlocke_BoxMonIsLocked(const struct BoxPokemon *boxMon)
     return Nuzlocke_MonIsLocked(&temp);
 }
 
+// - YYYY4 / YYYY5 - Wipe handling
 u8 Nuzlocke_BeginWhiteout(void)
 {
     sWhiteoutAction = NUZ_WO_NORMAL;
@@ -738,6 +745,7 @@ void Nuzlocke_SoftReset(void)
     DoSoftReset();
 }
 
+// - YYYY5 - Desk reset
 void Nuzlocke_ResetToSchoolDesk(void)
 {
     struct NuzlockeSave nuz;
@@ -824,6 +832,7 @@ void IsNuzlockeCatchClauseActive(void)
     gSpecialVar_Result = (gNuzlockeSave.catchClause != NUZ_CATCH_OFF);
 }
 
+// - YYYY1 - Nuzlocke presets
 // School form: VAR_0x8004 is 0 Casual / 1 Hard Core / 2 LEGENDARY!
 void ApplyNuzlockeSchoolPreset(void)
 {

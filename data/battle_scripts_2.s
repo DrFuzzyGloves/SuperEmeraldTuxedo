@@ -183,6 +183,7 @@ BattleScript_SuccessBallThrow::
 	setbyte sMON_CAUGHT, TRUE
 	incrementgamestat GAME_STAT_POKEMON_CAPTURES
 	printstring STRINGID_GOTCHAPKMNCAUGHTPLAYER
+@ - UUUU9 - Player Level XP dialog after Gotcha, before dex / nickname
 	jumpifnoplayerxp BattleScript_AfterCatchPlayerXp
 	printstring STRINGID_PLAYERGAINEDEXP
 	waitmessage B_WAIT_TIME_LONG

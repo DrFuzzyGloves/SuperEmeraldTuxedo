@@ -4,6 +4,9 @@
 #include "global.h"
 #include "pokemon.h"
 
+//================================================================//
+// - HHHH - Level Scaling
+//================================================================//
 enum LevelScaleKind
 {
     LEVEL_SCALE_WILD,
@@ -12,6 +15,7 @@ enum LevelScaleKind
     LEVEL_SCALE_ELITE,
 };
 
+// - HHHH1 - Scale base options
 enum EnemyLvlScale
 {
     ENEMY_LVL_PARTY_AVG,

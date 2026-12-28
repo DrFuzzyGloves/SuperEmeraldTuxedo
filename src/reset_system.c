@@ -9,6 +9,10 @@
 #include "constants/items.h"
 #include "boss_roster.h"
 
+//================================================================//
+// - RRRR - R.E.S.E.T.
+//================================================================//
+// - RRRR7 - Reset archive layout
 #define RESET_ARCHIVE_MAGIC 0x52534554u // 'RSET'
 #define RESET_ARCHIVE_VERSION 2
 #define RESET_ARCHIVE_VERSION_LEGACY 1
@@ -47,6 +51,7 @@ struct ResetArchiveLegacy
 
 STATIC_ASSERT(sizeof(struct ResetArchive) <= sizeof(struct BoxPokemon) * IN_BOX_COUNT, ResetArchiveFitsInHiddenBox);
 
+// - RRRR8 - Difficulty snapshot
 struct ResetDifficultySnapshot
 {
     u8 shop;
@@ -62,6 +67,7 @@ struct ResetDifficultySnapshot
 static EWRAM_DATA struct ResetDifficultySnapshot sDifficultySnapshot = {0};
 static EWRAM_DATA bool8 sReleasingArchive = FALSE;
 
+// - RRRR7 - Archive lives in hidden Box 14
 static struct ResetArchive *GetResetArchive(void)
 {
     return (struct ResetArchive *)gPokemonStoragePtr->boxes[RESET_ARCHIVE_BOX_ID];
@@ -269,6 +275,7 @@ static void PourStoredList(bool8 toPc, const struct ItemSlot *slots, u32 count)
         PourStoredItem(toPc, slots[i].itemId, slots[i].quantity);
 }
 
+// - RRRR7 / RRRR2 - Return the archive and unlock boxes at Champion
 void ReleaseResetArchive(void)
 {
     struct ResetArchive *archive;
@@ -327,6 +334,7 @@ void Special_SnapshotResetDifficulty(void)
     sDifficultySnapshot.active = TRUE;
 }
 
+// - RRRR8 - Put the difficulty back
 void Special_RestoreResetDifficulty(void)
 {
     if (!sDifficultySnapshot.active)
@@ -352,6 +360,7 @@ void Special_GetPlayerGender(void)
     gSpecialVar_Result = gSaveBlock2Ptr->playerGender;
 }
 
+// - PPPP - Region Ticket
 void Special_HasRegionTicket(void)
 {
     gSpecialVar_Result = CheckBagHasItem(ITEM_REGION_TICKET, 1);

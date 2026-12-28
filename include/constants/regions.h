@@ -1,6 +1,7 @@
 #ifndef GUARD_CONSTANTS_REGIONS_H
 #define GUARD_CONSTANTS_REGIONS_H
 
+// - PPPP - Region
 // Core-series regions
 enum Region
 {

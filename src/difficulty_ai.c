@@ -3,6 +3,7 @@
 #include "difficulty_ai.h"
 #include "constants/battle.h"
 
+// - JJJJ - Trainer AI difficulty
 enum DifficultyAiColumn
 {
     DIFF_AI_COL_WILD,

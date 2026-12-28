@@ -794,6 +794,7 @@ bool8 NewGameSurvey_HasStagedAnswers(void)
     return sSurveyStaging.valid;
 }
 
+// - MMMM4 / JJJJ1 / NNNN2 - Write survey answers into the new save
 void ApplyStagedNewGameSurvey(void)
 {
     if (!sSurveyStaging.valid)
@@ -838,6 +839,7 @@ void ApplyStagedNewGameSurvey(void)
     sSurveyStaging.valid = FALSE;
 }
 
+// - MMMM4 - Start the survey
 void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
 {
     u32 i;
@@ -846,6 +848,7 @@ void StartNewGameSurvey(u8 taskId, TaskFunc resumeFunc, u16 borderTile)
     (void)borderTile;
 
     memset(&sSurveyStaging, 0, sizeof(sSurveyStaging));
+    // - NNNN2 - Survey defaults
     sSurveyStaging.valid = TRUE;
     sSurveyStaging.nuzlockeOn = FALSE;
     sSurveyStaging.nuzlockePreset = 0;

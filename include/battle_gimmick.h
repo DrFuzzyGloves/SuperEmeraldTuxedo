@@ -53,6 +53,7 @@ void UpdateIndicatorOamPriority(u32 healthboxId, u32 oamPriority);
 void UpdateIndicatorLevelData(u32 healthboxId, u32 level);
 void CreateIndicatorSprite(enum BattlerId battler);
 bool32 HasPlayerUnlockedGimmick(enum Gimmick gimmick);
+// - JJJJ14 - Options gimmick gates / Mega Permanent / Tera Refresh
 bool32 IsGimmickOptionEnabled(enum Gimmick gimmick);
 bool32 IsMegaEvolutionPermanent(void);
 bool32 IsTeraRefreshEnabled(void);

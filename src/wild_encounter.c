@@ -387,6 +387,7 @@ static u32 ChooseWildMonIndex_Fishing(u8 rod)
     return wildMonIndex;
 }
 
+// - HHHH5 - Wild level band
 static u8 ChooseScaledWildLevel(void)
 {
     u8 level;
@@ -412,6 +413,7 @@ static u8 ChooseScaledWildLevel(void)
     return level;
 }
 
+// - HHHH5 - Classic table wild level
 u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
 {
     (void)wildPokemon;
@@ -436,6 +438,7 @@ static u32 SE_GetPalParkArea(void)
     return 0;
 }
 
+// - OOOO1 / OOOO8 - Classic and Expanded table lookup
 static u16 GetMapWildMonHeaderId(u16 map, bool32 isSinnoh)
 {
     u16 i;
@@ -529,11 +532,13 @@ static u8 PickWildMonNature(enum Species species)
     return GetSynchronizedNature(WILDMON_ORIGIN, species);
 }
 
+// - OOOO5 / HHHH5 - Zone level and scaling handoff
 static u8 ChooseZoneWildLevel(void)
 {
     return ChooseScaledWildLevel();
 }
 
+// - OOOO1 - Zone or table encounter rate
 static u8 FieldEncounterRate(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area)
 {
     u8 rate;
@@ -552,6 +557,7 @@ static void CreateWildMonInternal(enum Species species, u8 level, bool8 habitat)
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+    // - HHHH6 - Wild evolution
     if (habitat)
         ApplyHabitatWildEvolution(&gParties[B_TRAINER_OPPONENT_A][0], EVO_ZERO_LEVEL_WILD);
     else
@@ -559,26 +565,31 @@ static void CreateWildMonInternal(enum Species species, u8 level, bool8 habitat)
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
 }
 
+// - SSSS2 - Create wild mon (base species before stage form roll)
 void CreateWildMon(enum Species species, u8 level)
 {
     CreateWildMonInternal(species, level, FALSE);
 }
 
+// - SSSS2 - Create a habitat wild mon before the stage form roll
 static void CreateHabitatWildMon(enum Species species, u8 level)
 {
     CreateWildMonInternal(species, level, TRUE);
 }
 
+// - OOOO1 - Choose the zone roll or the Classic table
 static bool8 TryGenerateFieldWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area, u8 flags)
 {
     if (WildEncounterUsesZones())
     {
         struct WildZoneRoll roll;
+        // - OOOO10 - Random ignores habitat tags
         bool8 ignoreHabitat = WildEncounterIgnoresHabitat();
         u8 result = RollWildZoneMon(area, ignoreHabitat, &roll);
 
         if (result == WILD_ZONE_ROLLED)
         {
+            // - OOOO5 / OOOO10 - Habitat and Random share the zone level
             u8 level = ChooseZoneWildLevel();
 
             if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
@@ -587,6 +598,7 @@ static bool8 TryGenerateFieldWildMon(const struct WildPokemonInfo *wildMonInfo, 
                 return FALSE;
 
             CreateHabitatWildMon(roll.species, level);
+            // - OOOO9 / SSSS2 - Stage form roll
             ApplyWildStageForm(roll.family);
             if (!IsSpeciesEnabled(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))
                 return FALSE;
@@ -607,6 +619,7 @@ static bool8 TryGenerateFieldWildMon(const struct WildPokemonInfo *wildMonInfo, 
 #define TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildPokemon, type, ability, ptr, count) TryGetAbilityInfluencedWildMonIndex(wildPokemon, type, ability, ptr)
 #endif
 
+// - OOOO1 / OOOO8 - Classic and Expanded table roll
 bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area, u8 flags)
 {
     u8 wildMonIndex = 0;
@@ -1192,6 +1205,7 @@ void PrepareFishingWildEncounter(u8 rod)
     {
         headerId = GetCurrentMapWildMonHeaderId();
         timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_FISHING);
+        // - OOOO1 / OOOO5 / OOOO9 - Zone fishing roll
         if (WildEncounterUsesZones())
         {
             struct WildZoneRoll roll;

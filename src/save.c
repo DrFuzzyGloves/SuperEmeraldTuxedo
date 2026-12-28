@@ -71,6 +71,7 @@ struct LegacyPokemonStorage
 #define BOX_CHECKSUM_OFFSET offsetof(struct BoxPokemon, checksum)
 #define PACKED_BOX_MON_SIZE (sizeof(struct BoxPokemon) - sizeof(u16))
 
+// - YYYY1 - NuzlockeSave is stored with the packed PC data
 struct PackedPokemonStorage
 {
     u8 currentBox;

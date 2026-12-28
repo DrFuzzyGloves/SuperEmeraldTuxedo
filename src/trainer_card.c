@@ -609,6 +609,7 @@ static void Task_TrainerCard(u8 taskId)
         }
         else if (JOY_NEW(SELECT_BUTTON) && !sData->isLink && IsPlayerLevelSystemActive())
         {
+            // - UUUU9 - Open Player Skills; return to this card afterward.
             MainCallback returnCb = sData->callback2;
             PlaySE(SE_SELECT);
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sData->blendColor);
@@ -1301,6 +1302,8 @@ static void BufferTextsVarsForCardPage2(void)
 
 // Player level, XP bar, and the Select prompt for the skills screen.
 // Same place Tuxedo prints L INFO; Select opens the screen here so L/R can cycle badge regions.
+// - JJJJ9 - Locked clear mark (diffClearRank) is recorded but not drawn on the card yet
+// - UUUU4 - Player Level on the trainer card
 static void PrintPlayerLevelOnCard(void)
 {
     u8 buffer[16];

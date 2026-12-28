@@ -5,12 +5,14 @@
  // - UUUU - Player Level                                           //
 //================================================================//
 // - UUUU - Player Level
-// - UUUU1 - Save fields  UUUU2 - Options  UUUU3 - XP awards  UUUU4 - Trainer card
+// - UUUU1 - Mode  UUUU2 - Level and XP  UUUU3 - XP awards  UUUU4 - Trainer card
 // - UUUU5 - Catch boost  UUUU6 - Friend boost  UUUU7 - Shop catalog  UUUU8 - Shop prices
 
+// - UUUU2 - Player level range
 #define PLAYER_LEVEL_MIN            1
 #define PLAYER_LEVEL_MAX            15
 
+// - UUUU3 - XP award amounts
 #define PLAYER_XP_CATCH             1
 #define PLAYER_XP_CATCH_T5          3 // sub-legend
 #define PLAYER_XP_CATCH_T6          4 // legend

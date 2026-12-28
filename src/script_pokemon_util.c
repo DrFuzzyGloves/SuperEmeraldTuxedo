@@ -122,6 +122,7 @@ bool8 DoesPartyHaveEnigmaBerry(void)
     return hasItem;
 }
 
+// - LLLL2 - Legendary/scripted wild levels come from the script (no HHHH wild band)
 void CreateScriptedWildMon(enum Species species, u8 level, enum Item item)
 {
     u8 heldItem[2];
@@ -140,6 +141,7 @@ void CreateScriptedWildMon(enum Species species, u8 level, enum Item item)
         SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_HELD_ITEM, heldItem);
     }
 }
+// - LLLL2 - Scripted double wild levels come from the script
 void CreateScriptedDoubleWildMon(enum Species species1, u8 level1, enum Item item1, enum Species species2, u8 level2, enum Item item2)
 {
     u8 heldItem1[2];

@@ -71,6 +71,7 @@
 #define PARTYBOX_DESC_SECOND      3
 #define PARTYBOX_DESC_THIRD       4
 #define PARTYBOX_DESC_FOURTH      5
+// - RRRR4 - Fifth party label
 #define PARTYBOX_DESC_FIFTH       6
 #define PARTYBOX_DESC_ABLE        7
 #define PARTYBOX_DESC_NOT_ABLE    8

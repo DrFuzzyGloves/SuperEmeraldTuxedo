@@ -1,3 +1,5 @@
+@ - KKKK19 - Shared pre-battle script
+@ - KKKK18 - Single or double choice
 @ Gym leaders, Elite Four, and champions choose 3v3 single or 4v4 double.
 @ Rivals and team leaders skip this and match the player's party size.
 EventScript_BossRosterFormatAsk::
@@ -18,6 +20,7 @@ EventScript_BossRosterFormatAsk_Menu::
 	goto_if_eq EventScript_BossRosterFormatAsk_NeedTwo
 	compare VAR_RESULT, 2
 	goto_if_eq EventScript_BossRosterFormatAsk_Ready
+	@ - KKKK16 - Choose the party members that fight
 	callnative Special_ChooseBossRosterParty
 	waitstate
 	compare VAR_0x8004, 6

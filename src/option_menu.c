@@ -35,27 +35,28 @@
   //================================================================//
  // - JJJJ - Difficulty / Options tree                             //
 //================================================================//
-// - JJJJ10 - Nested Options: Game speed / Controls / Sound / Appearance / Gameplay
+// - JJJJ10 - Nested Options: Game Speed / Controls / Audio / Appearance / Experience / Gameplay
 // - JJJJ11 - B backs up a level; root Exit leaves settings; locked Gameplay shows (LOCKED)
-// - JJJJ12 - Option description panel on leaf menus (bottom 3 rows)
+// - JJJJ12 - Option description panel on leaf menus (bottom 2 rows, with a blank row above)
 
 #define tMenuSelection data[0]
 #define tTextSpeed data[1]
 #define tBattleSceneOff data[2]
-#define tEnemyRosters data[3] // was battle style slot; style stays in save untouched
+#define tEnemyRosters data[3] // - VVVV1 / VVVV4 -
 #define tSound data[4]
 #define tButtonMode data[5]
 #define tWindowFrameType data[6]
-#define tDiffShop data[7]
+#define tDiffShop data[7] // - NNNN1 - Shop prices
 #define tDiffAI data[8]
-#define tDiffLevel data[9]
-#define tDiffStatEvolve data[10]
-#define tDiffBossRosters data[11]
-#define tWildEncounter data[12]
-#define tBattleSpeed data[13]
-#define tRunShoes data[14]
-#define tPlayerLevelMode data[15] // - UUUU2 -
+#define tDiffLevel data[9] // - HHHH13 - Enemy Level
+#define tDiffStatEvolve data[10] // - XXXX3 - Stat & Evolve
+#define tDiffBossRosters data[11] // - KKKK11 - Boss roster mode
+#define tWildEncounter data[12] // - OOOO1 - Wild table mode
+#define tBattleSpeed data[13] // - WWWW - Battle Speed
+#define tRunShoes data[14] // - NNNN3 - Running shoes
+#define tPlayerLevelMode data[15] // - UUUU1 -
 
+// - JJJJ10 - Root Options menu
 // --- Root ---
 enum
 {
@@ -65,7 +66,7 @@ enum
     MENUITEM_ROOT_APPEARANCE,
     MENUITEM_ROOT_EXPERIENCE,
     MENUITEM_ROOT_GAMEPLAY,
-    MENUITEM_ROOT_EXIT,
+    MENUITEM_ROOT_EXIT, // - JJJJ15 - Exit row only on root
     MENUITEM_ROOT_COUNT,
 };
 
@@ -83,7 +84,7 @@ enum
 enum
 {
     MENUITEM_GS_SCENE,
-    MENUITEM_GS_BATTLE,
+    MENUITEM_GS_BATTLE, // - WWWW - Battle Speed
     MENUITEM_GS_TEXT,
     MENUITEM_GS_COUNT,
 };
@@ -92,7 +93,7 @@ enum
 enum
 {
     MENUITEM_CTRL_BUTTON,
-    MENUITEM_CTRL_RUN,
+    MENUITEM_CTRL_RUN, // - NNNN3 - Running shoes
     MENUITEM_CTRL_COUNT,
 };
 
@@ -100,7 +101,7 @@ enum
 enum
 {
     MENUITEM_SND_SOUND,
-    MENUITEM_SND_MUTE,
+    MENUITEM_SND_MUTE, // - JJJJ13 - Mute
     MENUITEM_SND_VOLUME,
     MENUITEM_SND_COUNT,
 };
@@ -111,12 +112,13 @@ enum
     MENUITEM_GP_DIFFICULTY,
     MENUITEM_GP_LEVELING,
     MENUITEM_GP_ENCOUNTERS,
-    MENUITEM_GP_DATA,
-    MENUITEM_GP_GIMMICKS,
-    MENUITEM_GP_NUZLOCKE,
+    MENUITEM_GP_DATA, // - XXXX3 - Data
+    MENUITEM_GP_GIMMICKS, // - JJJJ14 - Gimmicks
+    MENUITEM_GP_NUZLOCKE, // - YYYY - Nuzlocke
     MENUITEM_GP_COUNT,
 };
 
+// - JJJJ14 - Gimmicks submenu
 // --- Gimmicks ---
 enum
 {
@@ -130,9 +132,9 @@ enum
 // --- Difficulty ---
 enum
 {
-    MENUITEM_DIFF_SHOP,
+    MENUITEM_DIFF_SHOP, // - NNNN1 - Shop prices
     MENUITEM_DIFF_AI,
-    MENUITEM_DIFF_LEVEL,
+    MENUITEM_DIFF_LEVEL, // - HHHH13 - Enemy Level
     MENUITEM_DIFF_ITEMS,
     MENUITEM_DIFF_COUNT,
 };
@@ -140,41 +142,43 @@ enum
 // --- Experience ---
 enum
 {
-    MENUITEM_XPRATE_RATE,
-    MENUITEM_XPRATE_SHARE,
+    MENUITEM_XPRATE_RATE, // - GGGG5 - XP Rate
+    MENUITEM_XPRATE_SHARE, // - GGGG - XP Share
     MENUITEM_XPRATE_COUNT,
 };
 
 // --- Leveling ---
 enum
 {
-    MENUITEM_EXP_CAP,
-    MENUITEM_EXP_PLAYERLEVEL,
-    MENUITEM_EXP_GRIND,
-    MENUITEM_EXP_ENEMY_SCALE,
+    MENUITEM_EXP_CAP, // - GGGG7 - XP Cap
+    MENUITEM_EXP_PLAYERLEVEL, // - UUUU1 - Player Level mode
+    MENUITEM_EXP_GRIND, // - JJJJ - Grind Type
+    MENUITEM_EXP_ENEMY_SCALE, // - HHHH1 - Scale base
     MENUITEM_EXP_COUNT,
 };
 
 // --- Encounters ---
 enum
 {
-    MENUITEM_ENC_WILD,
-    MENUITEM_ENC_ENEMY,
-    MENUITEM_ENC_BOSS,
-    MENUITEM_ENC_WEIGHTS,
+    MENUITEM_ENC_WILD, // - OOOO1 - Wild table mode
+    MENUITEM_ENC_ENEMY, // - VVVV4 - Enemy rosters
+    MENUITEM_ENC_BOSS, // - KKKK11 - Boss roster mode
+    MENUITEM_ENC_WEIGHTS, // - OOOO2 - Wild weights
     MENUITEM_ENC_COUNT,
 };
 
+// - XXXX3 - Gameplay > Data
 // --- Data ---
 enum
 {
     MENUITEM_DATA_STAT_EVOLVE,
-    MENUITEM_DATA_GEN1TO,
-    MENUITEM_DATA_PHYSPEC,
+    MENUITEM_DATA_GEN1TO, // - XXXX2 - Generation cap
+    MENUITEM_DATA_PHYSPEC, // - XXXX1 - Phys/Spec split
     MENUITEM_DATA_BATTLE_STYLE,
     MENUITEM_DATA_COUNT,
 };
 
+// - YYYY - Nuzlocke options
 // --- Nuzlocke hub ---
 enum
 {
@@ -193,7 +197,7 @@ enum
 
 enum
 {
-    MENUITEM_NUZ_CATCH,
+    MENUITEM_NUZ_CATCH, // - YYYY2 - Catch key
     MENUITEM_NUZ_DUPE,
     MENUITEM_NUZ_STATIC,
     MENUITEM_NUZ_SHINY,
@@ -214,6 +218,7 @@ enum
     WIN_OPTIONS
 };
 
+// - JJJJ12 - Description panel menus
 // Menus that show the bottom description panel (not Root / Gameplay hub).
 enum
 {
@@ -233,6 +238,7 @@ enum
     DESC_MENU_NUZ_FLOW,
 };
 
+// - JJJJ12 - Description panel position and size
 #define OPTION_DESC_Y 81          // row 5 of 7, leaving row 4 blank under the settings
 #define OPTION_DESC_HEIGHT 32     // 2 rows
 #define OPTION_DESC_MAX_WIDTH 180 // ~2 lines of FONT_NORMAL in the desc panel
@@ -342,7 +348,7 @@ EWRAM_DATA static u8 sGameplaySelection = 0;
 EWRAM_DATA static u8 sPrevStatEvolve = 0;
 EWRAM_DATA static u8 sXpRate = 0; // task data is full; menu working copy for GGGG5
 EWRAM_DATA static u8 sXpCap = 0;  // - GGGG7 -
-EWRAM_DATA static u8 sEnemyLvlScale = 0;
+EWRAM_DATA static u8 sEnemyLvlScale = 0; // - HHHH1 - Scale base
 EWRAM_DATA static u8 sGrindMode = 0; // Leveling > Grind (SaveBlock3)
 EWRAM_DATA static u8 sXpShare = 0;   // Experience > XP Share (SaveBlock3)
 EWRAM_DATA static u8 sMute = 0;   // - JJJJ13 -
@@ -350,14 +356,14 @@ EWRAM_DATA static u8 sVolume = 0; // OPTIONS_VOLUME_*
 EWRAM_DATA static u8 sFollowers = 0; // Appearance: overworld party lead (ON/OFF/SMART)
 EWRAM_DATA static u8 sShinyOdds = 0;
 EWRAM_DATA static u8 sOwWild = 0;
-EWRAM_DATA static u8 sGimmickZMoves = 0;
+EWRAM_DATA static u8 sGimmickZMoves = 0; // - JJJJ14 - Gimmicks
 EWRAM_DATA static u8 sGimmickMega = 0;
 EWRAM_DATA static u8 sGimmickDynamax = 0;
 EWRAM_DATA static u8 sGimmickTera = 0;
 EWRAM_DATA static u8 sBattleItems = 0;
-EWRAM_DATA static u8 sWildWeightsOff = 0;
-EWRAM_DATA static u8 sGen1To = 0;
-EWRAM_DATA static u8 sPhysSpecSplit = 0;
+EWRAM_DATA static u8 sWildWeightsOff = 0; // - OOOO2 - Wild weights
+EWRAM_DATA static u8 sGen1To = 0; // - XXXX2 - Generation cap
+EWRAM_DATA static u8 sPhysSpecSplit = 0; // - XXXX1 - Phys/Spec split
 EWRAM_DATA static u8 sBattleStyle = 0;
 EWRAM_DATA static u8 sNuzSelection = 0;
 EWRAM_DATA static u8 sExitHintButtonMode = 0;
@@ -378,6 +384,7 @@ static const u8 gText_FrameTypeNumber[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_ButtonTypeNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Normal");
 static const u8 gText_ButtonTypeLR[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}LR");
 static const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L=A");
+// - JJJJ11 - Locked Gameplay label
 static const u8 sText_Locked[]             = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}(Locked)");
 static const u8 sText_DescOn[]             = _("On");
 static const u8 sText_DescOff[]            = _("Off");
@@ -462,11 +469,13 @@ static const u8 sText_HdrNuzlocke[]   = _("Nuzlocke");
 static const u8 sText_HdrNuzLosses[]  = _("Losses");
 static const u8 sText_HdrNuzFlow[]    = _("Run Flow");
 static const u8 sText_HdrGimmicks[]   = _("Gimmicks");
+// - JJJJ15 - Header exit hint
 static const u8 sText_HdrExitL[]      = _("L Exit");
 static const u8 sText_HdrExitSelect[] = _("Select Exit");
 static const u8 gText_MuteOn[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}On");
 static const u8 gText_MuteOff[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Off");
 
+// - JJJJ10 - Root Options labels
 static const u8 *const sRootMenuNames[MENUITEM_ROOT_COUNT] =
 {
     [MENUITEM_ROOT_GAMESPEED]   = COMPOUND_STRING("Game Speed"),
@@ -516,6 +525,7 @@ static const u8 *const sGameplayNames[MENUITEM_GP_COUNT] =
     [MENUITEM_GP_NUZLOCKE]    = COMPOUND_STRING("Nuzlocke"),
 };
 
+// - JJJJ14 - Gimmicks labels
 static const u8 *const sGimmickMenuNames[MENUITEM_GIM_COUNT] =
 {
     [MENUITEM_GIM_ZMOVES]   = COMPOUND_STRING("Z Moves"),
@@ -539,6 +549,7 @@ static const u8 *const sXpShareMenuNames[MENUITEM_XPRATE_COUNT] =
     [MENUITEM_XPRATE_SHARE] = COMPOUND_STRING("XP Share"),
 };
 
+// - GGGG7 / UUUU1 / HHHH1 - Leveling page labels
 static const u8 *const sExpMenuNames[MENUITEM_EXP_COUNT] =
 {
     [MENUITEM_EXP_CAP]         = COMPOUND_STRING("XP Cap"),
@@ -547,6 +558,7 @@ static const u8 *const sExpMenuNames[MENUITEM_EXP_COUNT] =
     [MENUITEM_EXP_ENEMY_SCALE] = COMPOUND_STRING("Lvl Scale From:"),
 };
 
+// - OOOO1 / VVVV4 - Encounters page labels
 static const u8 *const sEncMenuNames[MENUITEM_ENC_COUNT] =
 {
     [MENUITEM_ENC_WILD]    = COMPOUND_STRING("Wild Encounters"),
@@ -555,6 +567,7 @@ static const u8 *const sEncMenuNames[MENUITEM_ENC_COUNT] =
     [MENUITEM_ENC_WEIGHTS] = COMPOUND_STRING("Wild Weights"),
 };
 
+// - XXXX3 - Data page labels
 static const u8 *const sDataMenuNames[MENUITEM_DATA_COUNT] =
 {
     [MENUITEM_DATA_STAT_EVOLVE] = COMPOUND_STRING("Stat & Evolve"),
@@ -661,6 +674,7 @@ static const u8 *const sResetChoices[] =
     sText_Off, sText_Prompt, sText_Auto,
 };
 
+// - JJJJ12 - Description panel text
 // --- Option descriptions (max 3 lines, ~180px) ---
 
 static const u8 sDesc_SceneOn[] = _("Show battle animations.");
@@ -963,6 +977,7 @@ static const u8 *const sWildEncounterStrings[] =
     [WILD_ENCOUNTER_RANDOM_ALL]     = sText_RndAll,
 };
 
+// - OOOO1 - Wild table mode order
 // Menu order. Stored values 0-3 stay where older saves put them.
 static const u8 sWildEncounterOrder[] =
 {
@@ -1260,6 +1275,7 @@ static const u8 *DescFrom(const u8 *const *descs, u8 count, u8 level)
     return descs[level];
 }
 
+// - JJJJ12 - Pick the description for the selected option
 static const u8 *TryGetOptionDescription(u8 menu, u8 item, u8 level)
 {
     switch (menu)
@@ -1664,6 +1680,7 @@ static u8 GetSelectedOptionLevelIndex(u8 taskId)
     return 0;
 }
 
+// - JJJJ12 - Draw the description panel
 static void DrawOptionDescription(u8 taskId)
 {
     u8 buf[96];
@@ -1734,7 +1751,6 @@ static bool8 ProcessVerticalCursor(u8 taskId, u8 lastIndex)
     return FALSE;
 }
 
-// - JJJJ2 - Difficulty / Options menu preload
 // - JJJJ3 - Open the Options menu
 void CB2_InitOptionMenu(void)
 {
@@ -1818,6 +1834,7 @@ void CB2_InitOptionMenu(void)
         if (gSaveBlock2Ptr->optionsTextSpeed == OPTIONS_TEXT_SPEED_MID)
             gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
 
+        // - JJJJ2 - Preload saved options into the menu
         gTasks[taskId].tTextSpeed = gSaveBlock2Ptr->optionsTextSpeed;
         gTasks[taskId].tBattleSceneOff = gSaveBlock2Ptr->optionsBattleSceneOff;
         gTasks[taskId].tEnemyRosters = gSaveBlock2Ptr->enemyRosters;
@@ -1910,6 +1927,7 @@ static void Task_OptionMenuFadeIn(u8 taskId)
         gTasks[taskId].func = Task_RootMenuProcessInput;
 }
 
+// - JJJJ10 - Root Options menu
 static void Task_ShowRootMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -1917,6 +1935,7 @@ static void Task_ShowRootMenu(u8 taskId)
     SetOptionDescriptionMenu(DESC_MENU_NONE, NULL, 0);
     DrawMenuItemLabels(sRootMenuNames, MENUITEM_ROOT_COUNT);
 
+    // - JJJJ11 / JJJJ7 - Locked Gameplay
     if (gSaveBlock2Ptr->isDifficultyLocked)
         DrawDifficultyChoice(sText_Locked, (MENUITEM_ROOT_GAMEPLAY * 16) + 1);
 
@@ -1926,6 +1945,7 @@ static void Task_ShowRootMenu(u8 taskId)
     gTasks[taskId].func = Task_RootMenuProcessInput;
 }
 
+// - WWWW - Game Speed page
 static void Task_ShowGameSpeedMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -1942,6 +1962,7 @@ static void Task_ShowGameSpeedMenu(u8 taskId)
     gTasks[taskId].func = Task_GameSpeedMenuProcessInput;
 }
 
+// - NNNN3 - Controls page
 static void Task_ShowControlsMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -1957,6 +1978,7 @@ static void Task_ShowControlsMenu(u8 taskId)
     gTasks[taskId].func = Task_ControlsMenuProcessInput;
 }
 
+// - JJJJ13 - Audio page
 static void Task_ShowSoundMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -1990,6 +2012,7 @@ static void Task_ShowAppearanceMenu(u8 taskId)
     gTasks[taskId].func = Task_AppearanceMenuProcessInput;
 }
 
+// - JJJJ10 - Gameplay hub
 static void Task_ShowGameplayMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -2002,6 +2025,7 @@ static void Task_ShowGameplayMenu(u8 taskId)
     gTasks[taskId].func = Task_GameplayMenuProcessInput;
 }
 
+// - JJJJ5 - Draw the difficulty menu
 static void Task_ShowDifficultyMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -2019,6 +2043,7 @@ static void Task_ShowDifficultyMenu(u8 taskId)
     gTasks[taskId].func = Task_DifficultyMenuProcessInput;
 }
 
+// - GGGG5 - Experience page
 static void Task_ShowExperienceMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -2034,6 +2059,7 @@ static void Task_ShowExperienceMenu(u8 taskId)
     gTasks[taskId].func = Task_ExperienceMenuProcessInput;
 }
 
+// - HHHH1 / UUUU1 / GGGG7 - Leveling page
 static void Task_ShowLevelingMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -2051,7 +2077,7 @@ static void Task_ShowLevelingMenu(u8 taskId)
     gTasks[taskId].func = Task_LevelingMenuProcessInput;
 }
 
-// - VVVV4 - Options Encounters menu (wild / enemy rosters / boss / weights)
+// - VVVV4 / OOOO1 - Options Encounters menu (wild / enemy rosters / boss / weights)
 static void Task_ShowEncountersMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -2105,6 +2131,7 @@ static void Task_ShowGimmicksMenu(u8 taskId)
     gTasks[taskId].func = Task_GimmicksMenuProcessInput;
 }
 
+// - YYYY - Nuzlocke hub
 static void Task_ShowNuzlockeMenu(u8 taskId)
 {
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
@@ -2160,6 +2187,7 @@ static void Task_ShowNuzFlowMenu(u8 taskId)
     gTasks[taskId].func = Task_NuzFlowMenuProcessInput;
 }
 
+// - JJJJ10 - Open a nested Options page
 static void Task_RootMenuProcessInput(u8 taskId)
 {
     u8 selection = gTasks[taskId].tMenuSelection;
@@ -2167,6 +2195,7 @@ static void Task_RootMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - Root B or Exit leaves settings
     if (JOY_NEW(B_BUTTON) || (JOY_NEW(A_BUTTON) && selection == MENUITEM_ROOT_EXIT))
     {
         PlaySE(SE_SELECT);
@@ -2235,6 +2264,7 @@ static void Task_GameSpeedMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2297,6 +2327,7 @@ static void Task_ControlsMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2350,6 +2381,7 @@ static void Task_SoundMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2414,6 +2446,7 @@ static void Task_AppearanceMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2482,6 +2515,7 @@ static void Task_GameplayMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2530,6 +2564,7 @@ static void Task_DifficultyMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2600,6 +2635,7 @@ static void Task_DifficultyMenuProcessInput(u8 taskId)
     }
 }
 
+// - GGGG5 - XP Rate input
 static void Task_ExperienceMenuProcessInput(u8 taskId)
 {
     u8 selection = gTasks[taskId].tMenuSelection;
@@ -2608,6 +2644,7 @@ static void Task_ExperienceMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2646,6 +2683,7 @@ static void Task_ExperienceMenuProcessInput(u8 taskId)
     }
 }
 
+// - HHHH1 / UUUU1 / GGGG7 - Leveling input
 static void Task_LevelingMenuProcessInput(u8 taskId)
 {
     u8 selection = gTasks[taskId].tMenuSelection;
@@ -2654,6 +2692,7 @@ static void Task_LevelingMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2719,6 +2758,7 @@ static void Task_LevelingMenuProcessInput(u8 taskId)
     }
 }
 
+// - OOOO1 / VVVV4 - Encounters input
 static void Task_EncountersMenuProcessInput(u8 taskId)
 {
     u8 selection = gTasks[taskId].tMenuSelection;
@@ -2728,6 +2768,7 @@ static void Task_EncountersMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2789,6 +2830,7 @@ static void Task_EncountersMenuProcessInput(u8 taskId)
     }
 }
 
+// - XXXX3 - Data page input
 static void Task_DataMenuProcessInput(u8 taskId)
 {
     u8 selection = gTasks[taskId].tMenuSelection;
@@ -2798,6 +2840,7 @@ static void Task_DataMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2859,6 +2902,7 @@ static void Task_DataMenuProcessInput(u8 taskId)
 }
 
 
+// - JJJJ14 - Gimmicks input
 static void Task_GimmicksMenuProcessInput(u8 taskId)
 {
     u8 selection = gTasks[taskId].tMenuSelection;
@@ -2869,6 +2913,7 @@ static void Task_GimmicksMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2940,6 +2985,7 @@ static void Task_NuzlockeMenuProcessInput(u8 taskId)
     if (TryOptionExitShortcut(taskId))
         return;
 
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -2975,6 +3021,7 @@ static void Task_NuzLossesMenuProcessInput(u8 taskId)
 
     if (TryOptionExitShortcut(taskId))
         return;
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -3014,6 +3061,7 @@ static void Task_NuzEncountersMenuProcessInput(u8 taskId)
 
     if (TryOptionExitShortcut(taskId))
         return;
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -3077,6 +3125,7 @@ static void Task_NuzFlowMenuProcessInput(u8 taskId)
 
     if (TryOptionExitShortcut(taskId))
         return;
+    // - JJJJ11 - B backs up a level
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
@@ -3123,6 +3172,7 @@ static void Task_NuzFlowMenuProcessInput(u8 taskId)
     }
 }
 
+// - JJJJ7 - Write options back to the save
 static void Task_OptionMenuSave(u8 taskId)
 {
     gSaveBlock2Ptr->optionsTextSpeed = gTasks[taskId].tTextSpeed;
@@ -3318,6 +3368,7 @@ static void BattleScene_DrawChoices(u8 selection)
     DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), y, styles[1]);
 }
 
+// - UUUU1 - Player Level mode input
 static u8 PlayerLevel_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
@@ -3381,6 +3432,7 @@ static u8 XpShare_ProcessInput(u8 selection)
     return selection;
 }
 
+// - GGGG5 - XP Rate input
 static u8 XpRate_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
@@ -3402,6 +3454,7 @@ static u8 XpRate_ProcessInput(u8 selection)
     return selection;
 }
 
+// - GGGG7 - XP Cap input
 static u8 XpCap_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
@@ -3554,6 +3607,7 @@ static u8 OnOff_ProcessInput(u8 selection)
     return selection;
 }
 
+// - JJJJ13 - Mute input
 static u8 Mute_ProcessInput(u8 selection)
 {
     return OnOff_ProcessInput(selection);
@@ -3722,6 +3776,7 @@ static void DrawHeaderText(const u8 *str)
     CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
 }
 
+// - JJJJ15 - L EXIT shortcut (SELECT EXIT while L=A)
 static bool8 TryOptionExitShortcut(u8 taskId)
 {
     bool8 pressed;

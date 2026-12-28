@@ -6,12 +6,11 @@
 #include "random.h"
 #include "wild_families.h"
 
-// - UUUU1 - Mode Classic / Fast / Normal / Complete
-// - UUUU3 - Effective level for unlocks / XP awards
-// - UUUU5 - Catch boost
-// - UUUU6 - Friend boost
-// - UUUU9 - Skills / XP dialog
+//================================================================//
+// - UUUU - Player Level
+//================================================================//
 
+// - UUUU2 - XP curve
 // Total XP required to reach each level. Index 0 unused; level 1 starts at 0.
 // Level 2 costs 20, and each later level costs 8 more than the one before.
 static const u16 sPlayerLevelTotalXp[PLAYER_LEVEL_MAX + 1] =
@@ -35,6 +34,7 @@ static const u16 sPlayerLevelTotalXp[PLAYER_LEVEL_MAX + 1] =
 
 #define PLAYER_XP_CAP 1008
 
+// - UUUU5 - Catch boost table
 // Catch overwrite rank: 1%..10% at levels 6..15 (TryPlayerCatchBoostOverwrite).
 static const u8 sCatchBoostByLevel[PLAYER_LEVEL_MAX + 1] =
 {
@@ -43,6 +43,7 @@ static const u8 sCatchBoostByLevel[PLAYER_LEVEL_MAX + 1] =
     [11] = 6, [12] = 7, [13] = 8, [14] = 9, [15] = 10,
 };
 
+// - UUUU6 - Friend boost table
 // Friend boost: off until Player Level 15, then +10 flat on each positive gain.
 static const u8 sFriendBoostByLevel[PLAYER_LEVEL_MAX + 1] =
 {
@@ -148,6 +149,7 @@ static const u8 *GetLatestUnlockName(const struct UnlockLabel *table, u32 count)
     return name;
 }
 
+// - UUUU2 - Level from XP
 static void RecalculatePlayerLevel(void)
 {
     u8 level = PLAYER_LEVEL_MIN;
@@ -159,12 +161,14 @@ static void RecalculatePlayerLevel(void)
     gSaveBlock2Ptr->playerLevel = level;
 }
 
+// - UUUU1 - Classic turns the system off
 bool8 IsPlayerLevelSystemActive(void)
 {
     return gSaveBlock2Ptr != NULL
         && gSaveBlock2Ptr->playerLevelMode != OPTIONS_PLAYER_LEVEL_CLASSIC;
 }
 
+// - UUUU2 - Current player level
 u8 GetPlayerLevel(void)
 {
     if (gSaveBlock2Ptr == NULL)
@@ -177,6 +181,7 @@ u8 GetPlayerLevel(void)
     return gSaveBlock2Ptr->playerLevel;
 }
 
+// - UUUU1 - Effective level for unlocks (Complete = max)
 u8 GetEffectivePlayerLevel(void)
 {
     if (gSaveBlock2Ptr == NULL)
@@ -195,6 +200,7 @@ u16 GetPlayerXp(void)
     return gSaveBlock2Ptr->playerXp;
 }
 
+// - RRRR7 - Store player XP during a reset
 void BankPlayerXpForReset(void)
 {
     u32 banked;
@@ -210,6 +216,7 @@ void BankPlayerXpForReset(void)
     gSaveBlock2Ptr->playerLevel = PLAYER_LEVEL_MIN;
 }
 
+// - RRRR7 - Return stored player XP
 void RestoreBankedPlayerXp(void)
 {
     u32 xp;
@@ -294,6 +301,7 @@ static const struct WildFamilyInfo *FindFamilyForCatchXp(enum Species species)
     return NULL;
 }
 
+// - UUUU3 - Catch XP
 u16 GetPlayerXpForCatch(enum Species species)
 {
     const struct WildFamilyInfo *family = FindFamilyForCatchXp(species);
@@ -312,6 +320,7 @@ u16 GetPlayerXpForCatch(enum Species species)
     return PLAYER_XP_CATCH;
 }
 
+// - UUUU3 / UUUU1 - Award XP (Fast doubles it)
 u16 AwardPlayerXp(u16 amount)
 {
     u32 xp;
@@ -341,11 +350,13 @@ u16 AwardPlayerXp(u16 amount)
     return amount;
 }
 
+// - UUUU5 - Catch boost rank
 u8 GetPlayerCatchBoostRank(void)
 {
     return sCatchBoostByLevel[GetEffectivePlayerLevel()];
 }
 
+// - UUUU - Income and luck perks
 // +5 per level from 6 through 15 (0 before that). Shared by income and luck.
 static u8 GetPlayerLevelPerkBonus(void)
 {
@@ -393,6 +404,7 @@ u8 GetPlayerFriendBoostRank(void)
     return sFriendBoostByLevel[GetEffectivePlayerLevel()];
 }
 
+// - UUUU5 - Catch boost (not called from the catch code yet)
 bool8 TryPlayerCatchBoostOverwrite(void)
 {
     u8 rank = GetPlayerCatchBoostRank();
@@ -404,6 +416,7 @@ bool8 TryPlayerCatchBoostOverwrite(void)
     return (Random() % 1023) < (10 * rank);
 }
 
+// - UUUU9 - Skills screen unlock names
 const u8 *GetPlayerUnlockTrainName(void)
 {
     return GetLatestUnlockName(sTrainUnlocks, ARRAY_COUNT(sTrainUnlocks));

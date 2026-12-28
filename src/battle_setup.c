@@ -419,6 +419,7 @@ void BattleSetup_StartBattlePikeWildBattle(void)
 
 static void DoStandardWildBattle(bool32 isDouble)
 {
+    // - TTTT7 - Legend hunt can replace this wild battle
     if (LegendHunt_ClaimWildBattle())
         return;
 
@@ -624,6 +625,8 @@ void BattleSetup_StartLatiBattle(void)
     Nuzlocke_NoteWildEncounter(TRUE);
 }
 
+// - LLLL - Legendary battles outside the hunt
+// - LLLL - Scripted/story legendary battle start. The ball filter is LLLL1 in legend_hunt.c.
 void BattleSetup_StartLegendaryBattle(void)
 {
     LockPlayerFieldControls();
@@ -766,6 +769,7 @@ static void DowngradeBadPoison(void)
 static void CB2_EndWildBattle(void)
 {
     Nuzlocke_OnBattleEnd(IsPlayerDefeated(gBattleOutcome) == TRUE);
+    // - TTTT6 / TTTT11 - Legend hunt battle result
     LegendHunt_OnBattleEnd();
     SE_CountCompletedBattle(); // Super Emerald: Wonder Trade without a clock
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
@@ -1601,11 +1605,13 @@ void BattleSetup_StartTrainerBattle(void)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     }
 
+    // - KKKK18 - Apply the chosen single or double format
     if (BossRosterChosenBattleFormat() == 1)
         gBattleTypeFlags &= ~BATTLE_TYPE_DOUBLE;
     else if (BossRosterChosenBattleFormat() == 2)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
 
+    // - KKKK16 - Trim the party for a boss roster battle
     TryTrimPlayerPartyForBossRoster();
 
     sNoOfPossibleTrainerRetScripts = gNoOfApproachingTrainers;
@@ -1692,6 +1698,7 @@ static void CB2_EndTrainerBattle(void)
 
     SE_CountCompletedBattle(); // Super Emerald: Wonder Trade without a clock
     HandleBattleVariantEndParty();
+    // - KKKK16 / KKKK20 - Restore the trimmed party; a loss still whites out below
     RestorePartyAfterBossRosterBattle();
     BossRoster_ClearBattleFormat();
 
@@ -1754,6 +1761,7 @@ static void CB2_EndTrainerBattle(void)
 
 static void CB2_EndRematchBattle(void)
 {
+    // - KKKK16 / KKKK20 - Restore the trimmed party; a loss still whites out below
     RestorePartyAfterBossRosterBattle();
     BossRoster_ClearBattleFormat();
 
@@ -1803,11 +1811,13 @@ void BattleSetup_StartRematchBattle(void)
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
     if (GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+    // - KKKK18 - Apply the chosen single or double format
     if (BossRosterChosenBattleFormat() == 1)
         gBattleTypeFlags &= ~BATTLE_TYPE_DOUBLE;
     else if (BossRosterChosenBattleFormat() == 2)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
 
+    // - KKKK16 - Trim the party for a boss roster battle
     TryTrimPlayerPartyForBossRoster();
     gMain.savedCallback = CB2_EndRematchBattle;
     DoTrainerBattle();
@@ -2381,6 +2391,7 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     Free(trainerGen);
 }
 
+// - HHHH2 / HHHH9 - Sinnoh +6 after Kanto Champion
 // Super Emerald: once the player is the KANTO CHAMPION (beat RED), the trainers of the SINNOH story
 // (routes, GYMS, LUCAS, the ELITE FOUR and CYNTHIA) bring stronger teams. Rematches are not affected.
 #define SE_KANTO_CHAMPION_LEVEL_BONUS 6
@@ -2399,6 +2410,7 @@ static u32 GetSeTrainerLevelBonus(u16 trainerNum)
     return 0;
 }
 
+// - HHHH1 - Level Scaling - Party Avg
 u8 GetPlayerTrueAverage(void)
 {
     u32 totalLevel = 0;
@@ -2420,6 +2432,8 @@ u8 GetPlayerTrueAverage(void)
     return totalLevel / validMons;
 }
 
+// - HHHH - Level Scaling
+// - HHHH1 - Level Scaling - Weighted party average (anti-cheese vs highest)
 u8 GetPlayerEffectiveAverage(void)
 {
     u32 totalLevel = 0;
@@ -2453,11 +2467,13 @@ u8 GetPlayerEffectiveAverage(void)
     }
 }
 
+// - HHHH2 - Level Scaling - Trainer party scaling hook
 void ApplyDynamicTrainerScaling(struct Pokemon *party, u16 trainerId)
 {
     ApplyScaledTrainerParty(party, trainerId);
 }
 
+// - HHHH2 / HHHH3 / HHHH4 - Apply the Sinnoh +6 bonus
 void ApplySeTrainerLevelBonus(struct Pokemon *party, u16 trainerNum)
 {
     u32 i, bonus = GetSeTrainerLevelBonus(trainerNum);
@@ -2522,6 +2538,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u8 partySize;
 
+    // - KKKK17 - Where a trainer battle asks for a boss party
     if (gSaveBlock2Ptr->diffBossRosters > 0)
     {
         u8 leaderId = GetLeaderIdFromTrainerId(trainerNum);
@@ -2536,6 +2553,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         partySize = 0;
         while (partySize < PARTY_SIZE && GetMonData(&party[partySize], MON_DATA_SPECIES) != SPECIES_NONE)
             partySize++;
+        // - VVVV4 / HHHH2 / HHHH9 - Roster swap, then level scale, then evolution
         TryApplyEnemyRosters(party, trainerNum, partySize);
         ApplyDynamicTrainerScaling(party, trainerNum);
         ApplySeTrainerLevelBonus(party, trainerNum);
@@ -2556,6 +2574,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     partySize = 0;
     while (partySize < PARTY_SIZE && GetMonData(&party[partySize], MON_DATA_SPECIES) != SPECIES_NONE)
         partySize++;
+    // - VVVV4 / HHHH2 / HHHH9 - Roster swap, then level scale, then evolution
     TryApplyEnemyRosters(party, trainerNum, partySize);
     ApplyDynamicTrainerScaling(party, trainerNum);
     ApplySeTrainerLevelBonus(party, trainerNum);

@@ -331,24 +331,25 @@ struct Roamer
     /*0x16*/ u8 filler[0x6];
 };
 
+// - YYYY1 - NuzlockeSave
 struct NuzlockeSave
 {
-    u8 faint:2;
-    u8 wipe:2;
-    u8 catchClause:2;
-    u8 dupe:2;
+    u8 faint:2; // - YYYY1 / YYYY4 - NUZ_FAINT_*
+    u8 wipe:2; // - YYYY4 - NUZ_WIPE_*
+    u8 catchClause:2; // - YYYY2 - NUZ_CATCH_*
+    u8 dupe:2; // - YYYY4 - NUZ_DUPE_*
     u8 graceBallGot:1;
-    u8 staticGift:2;
-    u8 shiny:2;
-    u8 grace:2;
-    u8 nickname:2;
-    u8 resets:2;
+    u8 staticGift:2; // - YYYY4 - NUZ_STATIC_*
+    u8 shiny:2; // - YYYY4 - NUZ_SHINY_*
+    u8 grace:2; // - YYYY4 - NUZ_GRACE_*
+    u8 nickname:2; // - YYYY4 - NUZ_NICK_*
+    u8 resets:2; // - YYYY4 - NUZ_RESET_*
     u8 graceRivalDone:1;
     u8 graceGymDone:1;
     u8 starterGot:1;
     u8 unused:2;
     u8 caughtCount;
-    u16 caughtMaps[NUZ_CAUGHT_MAP_CAP];
+    u16 caughtMaps[NUZ_CAUGHT_MAP_CAP]; // - YYYY2 - Used catch keys
 };
 
 struct SaveBlock3
@@ -385,21 +386,23 @@ struct SaveBlock3
     u8 seTMsHMsMoved;                 // TRUE once the old pocket was moved here
     u8 seStartMenuOrder[15];          // Order of the graphical start menu icons
     struct Roamer sinnohRoamers[SINNOH_ROAMER_COUNT];
-    u8 physSpecSplit:1;
-    u8 gen1To:3;
-    u8 grindMode:2;
-    u8 shinyOdds:2;
-    u8 optionsFollowers:2;
+    // - XXXX - Gameplay Data
+    u8 physSpecSplit:1; // - XXXX1 - PHYS_SPEC_OFF / PHYS_SPEC_ON
+    u8 gen1To:3; // - XXXX2 - GEN1_TO_4 .. GEN1_TO_9
+    u8 grindMode:2; // - JJJJ - Grind Type
+    u8 shinyOdds:2; // - JJJJ - Shiny Odds
+    u8 optionsFollowers:2; // - JJJJ - Pokemon Follower
     u8 optionsVolume:2;
     u8 followersMigrated:1;
-    u8 gimmickMegaPermanent:1;
-    u8 gimmickTeraRefresh:1;
-    u8 enemyLvlScaleSet:1;
-    u8 bossResetCount;
-    u8 xpShare;
-    u16 bankedPlayerXp;
+    u8 gimmickMegaPermanent:1; // JJJJ14 Mega Off/On/Permanent (with gimmickMega)
+    u8 gimmickTeraRefresh:1; // JJJJ14 Tera Off/On/Refresh (with gimmickTera)
+    u8 enemyLvlScaleSet:1; // - HHHH1 - Scale base has been set
+    u8 bossResetCount; // - KKKK11 - Seeded boss draft; wraps 0-15 on R.E.S.E.T.
+    u8 xpShare; // - GGGG - XP Share
+    u16 bankedPlayerXp; // - RRRR7 / UUUU2 - Player XP stored during a reset
 }; /* max size 1624 bytes */
 
+// - YYYY1 - Where NuzlockeSave is stored
 // Nuzlocke progress does not fit in SaveBlock3, so it rides in the packed PC sectors
 // freed by hiding the last box.
 extern struct NuzlockeSave gNuzlockeSave;
@@ -732,36 +735,37 @@ struct SaveBlock2
              u16 optionsBattleStyle:1; // OPTIONS_BATTLE_STYLE_[SHIFT/SET]
              u16 optionsBattleSceneOff:1; // whether battle animations are disabled
              u16 regionMapZoom:1; // whether the map is zoomed in
-             u16 optionsBattleSpeed:1;
-             u16 optionsRunShoes:1;
-             u16 optionsMute:1;
+             u16 optionsBattleSpeed:1; // WWWW OPTIONS_BATTLE_SPEED_[CLASSIC/FAST]
+             u16 optionsRunShoes:1; // - NNNN3 - Running shoes
+             u16 optionsMute:1; // JJJJ13 OPTIONS_MUTE_[OFF/ON]
              u16 optionsFollowersLegacy:1;
     /*0x18*/ struct Pokedex pokedex;
-    /*0x90*/ u8 playerRegion;
-             u16 diffShop:3;
-             u16 diffAI:3;
-             u16 diffStatEvolve:1;
-             u16 overworldWild:1;
-             u16 diffLevel:3;
-             u16 isDifficultyLocked:1;
-             u16 diffBossRosters:2;
-             u16 wildEncounter:2;
-             u8 diffClearRank;
-             u8 playerLevelMode:2;
-             u8 playerLevel:6;
-             u16 playerXp;
-             u8 enemyRosters:2;
-             u8 xpRate:2;
-             u8 xpCap:3;
-             u8 preserveOptions:1;
-             u8 gimmickZMoves:1;
-             u8 gimmickMega:1;
-             u8 gimmickDynamax:1;
-             u8 gimmickTera:1;
-             u8 battleItems:2;
-             u8 wildEncounterHi:1;
-             u8 wildWeightsOff:1;
-             u8 enemyLvlScale:2;
+    /*0x90*/ u8 playerRegion; // - PPPP1 - Saved start region
+            // JJJJ / OOOO / UUUU / VVVV / GGGG packed options (offsets differ from expansion due to rivalName/playerRegion)
+             u16 diffShop:3; // - NNNN1 / JJJJ7 - Shop prices
+             u16 diffAI:3; // - JJJJ7 - Trainer AI
+             u16 diffStatEvolve:1; // - XXXX3 - Stat & Evolve
+             u16 overworldWild:1; // - OOOO - Overworld Wild
+             u16 diffLevel:3; // - HHHH13 / JJJJ7 - Enemy Level
+             u16 isDifficultyLocked:1; // - JJJJ7 - Difficulty lock
+             u16 diffBossRosters:2; // - KKKK11 / KKKK17 - Boss roster mode
+             u16 wildEncounter:2; // OOOO1 low 2 bits
+             u8 diffClearRank; // JJJJ9
+             u8 playerLevelMode:2; // UUUU1
+             u8 playerLevel:6; // - UUUU2 - Player level
+             u16 playerXp; // - UUUU2 - Player XP
+             u8 enemyRosters:2; // - VVVV1 - Enemy roster mode
+             u8 xpRate:2; // GGGG5
+             u8 xpCap:3; // GGGG7
+             u8 preserveOptions:1; // - YYYY5 - Keep options through a desk reset
+             u8 gimmickZMoves:1; // JJJJ14
+             u8 gimmickMega:1; // - JJJJ14 - Mega
+             u8 gimmickDynamax:1; // - JJJJ14 - Dynamax
+             u8 gimmickTera:1; // - JJJJ14 - Tera
+             u8 battleItems:2; // YYYY / NUZ_ITEMS_*
+             u8 wildEncounterHi:1; // OOOO1 high bit
+             u8 wildWeightsOff:1; // - OOOO2 - Wild weights
+             u8 enemyLvlScale:2; // - HHHH1 - Scale base
     /*0x98*/ struct Time localTimeOffset;
     /*0xA0*/ struct Time lastBerryTreeUpdate;
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD
@@ -1215,6 +1219,7 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
+// - TTTT1 - Legend hunt save record
 #define LEGEND_HUNT_NONE 0xFF
 #define LEGEND_HUNT_BIT_WORDS 4
 struct LegendHuntSave
@@ -1356,7 +1361,7 @@ struct SaveBlock1
     struct ItemSlot seItems[SE_BAG_ITEMS_COUNT];
     struct ItemSlot seKeyItems[SE_BAG_KEYITEMS_COUNT];
     u8 seItemPocketsMoved;
-    struct LegendHuntSave legendHunt;
+    struct LegendHuntSave legendHunt; // - TTTT1 - Legend hunt save record
     // sizeof: 0x3???
 };
 

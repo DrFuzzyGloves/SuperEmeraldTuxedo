@@ -192,6 +192,7 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->tookStep)
     {
         IncrementGameStat(GAME_STAT_STEPS);
+        // - TTTT4 - Pressure from walking
         LegendHunt_OnStep();
         IncrementBirthIslandRockStepCount();
         SE_BikeErrandStep(metatileBehavior);

@@ -1,6 +1,7 @@
 #ifndef GUARD_POKEMON_STORAGE_SYSTEM_H
 #define GUARD_POKEMON_STORAGE_SYSTEM_H
 
+// - RRRR7 - Hidden Box 14 holds the reset archive
 #define TOTAL_BOXES_COUNT       14 // Last box hidden so Tuxedo settings fit in the save
 #define RESET_ARCHIVE_BOX_ID    (TOTAL_BOXES_COUNT - 1)
 #define PLAYER_BOXES_COUNT      (TOTAL_BOXES_COUNT - 1)

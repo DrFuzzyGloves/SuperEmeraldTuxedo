@@ -1,6 +1,7 @@
 #ifndef GUARD_ENEMY_ROSTERS_H
 #define GUARD_ENEMY_ROSTERS_H
 
+// - VVVV - Enemy Rosters
 #include "global.h"
 #include "pokemon.h"
 #include "constants/enemy_rosters.h"

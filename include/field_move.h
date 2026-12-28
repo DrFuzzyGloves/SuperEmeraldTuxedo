@@ -4,6 +4,7 @@
 #include "global.h"
 #include "constants/field_move.h"
 
+// - QQQQ - HM field use
 struct FieldMoveUnlock
 {
    bool32 (*isUnlockedFunc)(enum FieldMove);
@@ -33,9 +34,11 @@ extern const struct FieldMoveInfo gFieldMoveInfo[];
 extern const struct FieldMoveUnlock gFieldMoveUnlocks[];
 
 struct Pokemon;
+// - QQQQ2 - A party member can use it
 bool32 CanMonUseFieldMove(struct Pokemon *mon, enum FieldMove fieldMove);
 enum PartySlot FindFieldMoveUser(enum FieldMove fieldMove);
 
+// - QQQQ1 - Using the move in the overworld
 static inline bool32 SetUpFieldMove(enum FieldMove fieldMove)
 {
     return gFieldMoveInfo[fieldMove].fieldMoveFunc();

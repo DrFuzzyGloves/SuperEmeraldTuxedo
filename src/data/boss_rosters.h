@@ -1,3 +1,5 @@
+// - KKKK2 - Saved static rosters
+// - KKKK6 / KKKK10 - Ace moves are written per level band below
 /* Editable boss roster. The build packs this file into the ROM. */
 /* Ace lists contain only filled aces. Filler lists still end with SPECIES_NONE. */
 /* Slim boss roster pools — included from boss_roster.c */
@@ -10,7 +12,7 @@
 #include "constants/moves.h"
 #include "constants/items.h"
 
-// - KKKK - Boss Roster - GYM LEADER: BROCK
+// - KKKK44 - Boss Roster - GYM LEADER: BROCK
 
 // - Normal Pool
 static const enum Species sBrockViableFamilies[] =
@@ -161,7 +163,7 @@ const struct BossRosterPool gBrockBossPool =
     .aces = sBrockAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: MISTY
+// - KKKK45 - Boss Roster - GYM LEADER: MISTY
 
 // - Normal Pool
 static const enum Species sMistyViableFamilies[] =
@@ -312,7 +314,7 @@ const struct BossRosterPool gMistyBossPool =
     .aces = sMistyAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: LT. SURGE
+// - KKKK46 - Boss Roster - GYM LEADER: LT. SURGE
 
 // - Normal Pool
 static const enum Species sLtSurgeViableFamilies[] =
@@ -463,7 +465,7 @@ const struct BossRosterPool gLtSurgeBossPool =
     .aces = sLtSurgeAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: ERIKA
+// - KKKK47 - Boss Roster - GYM LEADER: ERIKA
 
 // - Normal Pool
 static const enum Species sErikaViableFamilies[] =
@@ -614,7 +616,7 @@ const struct BossRosterPool gErikaBossPool =
     .aces = sErikaAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: KOGA
+// - KKKK48 - Boss Roster - GYM LEADER: KOGA
 
 // - Normal Pool
 static const enum Species sKogaViableFamilies[] =
@@ -765,7 +767,7 @@ const struct BossRosterPool gKogaBossPool =
     .aces = sKogaAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: SABRINA
+// - KKKK49 - Boss Roster - GYM LEADER: SABRINA
 
 // - Normal Pool
 static const enum Species sSabrinaViableFamilies[] =
@@ -916,7 +918,7 @@ const struct BossRosterPool gSabrinaBossPool =
     .aces = sSabrinaAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: BLAINE
+// - KKKK50 - Boss Roster - GYM LEADER: BLAINE
 
 // - Normal Pool
 static const enum Species sBlaineViableFamilies[] =
@@ -1067,7 +1069,7 @@ const struct BossRosterPool gBlaineBossPool =
     .aces = sBlaineAces,
 };
 
-// - KKKK - Boss Roster - GIOVANNI
+// - KKKK51 - Boss Roster - GIOVANNI
 
 // - Normal Pool
 static const enum Species sGiovanniViableFamilies[] =
@@ -1218,7 +1220,7 @@ const struct BossRosterPool gGiovanniBossPool =
     .aces = sGiovanniAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: LORELEI
+// - KKKK52 - Boss Roster - ELITE FOUR: LORELEI
 
 // - Normal Pool
 static const enum Species sLoreleiViableFamilies[] =
@@ -1369,7 +1371,7 @@ const struct BossRosterPool gLoreleiBossPool =
     .aces = sLoreleiAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: BRUNO
+// - KKKK53 - Boss Roster - ELITE FOUR: BRUNO
 
 // - Normal Pool
 static const enum Species sBrunoKantoViableFamilies[] =
@@ -1520,7 +1522,7 @@ const struct BossRosterPool gBrunoKantoBossPool =
     .aces = sBrunoKantoAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: AGATHA
+// - KKKK54 - Boss Roster - ELITE FOUR: AGATHA
 
 // - Normal Pool
 static const enum Species sAgathaViableFamilies[] =
@@ -1671,7 +1673,7 @@ const struct BossRosterPool gAgathaBossPool =
     .aces = sAgathaAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: LANCE
+// - KKKK55 - Boss Roster - ELITE FOUR: LANCE
 
 // - Normal Pool
 static const enum Species sLanceKantoViableFamilies[] =
@@ -1822,7 +1824,8 @@ const struct BossRosterPool gLanceKantoBossPool =
     .aces = sLanceKantoAces,
 };
 
-// - KKKK - Boss Roster - RIVAL: BLUE (3 starters)
+// - KKKK56 - Boss Roster - RIVAL: BLUE (3 starters)
+// - KKKK57 - Boss Roster - CHAMPION (KANTO) shares this roster
 
 // - Normal Pool
 static const enum Species sRivalKantoViableFamilies[] =
@@ -1944,7 +1947,7 @@ const struct BossRosterPool gRivalKantoBossPool =
     .aces = sRivalKantoAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: FALKNER
+// - KKKK58 - Boss Roster - GYM LEADER: FALKNER
 
 // - Normal Pool
 static const enum Species sFalknerViableFamilies[] =
@@ -2095,7 +2098,7 @@ const struct BossRosterPool gFalknerBossPool =
     .aces = sFalknerAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: BUGSY
+// - KKKK59 - Boss Roster - GYM LEADER: BUGSY
 
 // - Normal Pool
 static const enum Species sBugsyViableFamilies[] =
@@ -2246,7 +2249,7 @@ const struct BossRosterPool gBugsyBossPool =
     .aces = sBugsyAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: WHITNEY
+// - KKKK60 - Boss Roster - GYM LEADER: WHITNEY
 
 // - Normal Pool
 static const enum Species sWhitneyViableFamilies[] =
@@ -2397,7 +2400,7 @@ const struct BossRosterPool gWhitneyBossPool =
     .aces = sWhitneyAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: MORTY
+// - KKKK61 - Boss Roster - GYM LEADER: MORTY
 
 // - Normal Pool
 static const enum Species sMortyViableFamilies[] =
@@ -2548,7 +2551,7 @@ const struct BossRosterPool gMortyBossPool =
     .aces = sMortyAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: CHUCK
+// - KKKK62 - Boss Roster - GYM LEADER: CHUCK
 
 // - Normal Pool
 static const enum Species sChuckViableFamilies[] =
@@ -2699,7 +2702,7 @@ const struct BossRosterPool gChuckBossPool =
     .aces = sChuckAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: JASMINE
+// - KKKK63 - Boss Roster - GYM LEADER: JASMINE
 
 // - Normal Pool
 static const enum Species sJasmineViableFamilies[] =
@@ -2850,7 +2853,7 @@ const struct BossRosterPool gJasmineBossPool =
     .aces = sJasmineAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: PRYCE
+// - KKKK64 - Boss Roster - GYM LEADER: PRYCE
 
 // - Normal Pool
 static const enum Species sPryceViableFamilies[] =
@@ -3001,7 +3004,7 @@ const struct BossRosterPool gPryceBossPool =
     .aces = sPryceAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: CLAIR
+// - KKKK65 - Boss Roster - GYM LEADER: CLAIR
 
 // - Normal Pool
 static const enum Species sClairViableFamilies[] =
@@ -3152,7 +3155,7 @@ const struct BossRosterPool gClairBossPool =
     .aces = sClairAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: WILL
+// - KKKK82 - Boss Roster - ELITE FOUR: WILL
 
 // - Normal Pool
 static const enum Species sWillViableFamilies[] =
@@ -3303,7 +3306,7 @@ const struct BossRosterPool gWillBossPool =
     .aces = sWillAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: KOGA JOHTO
+// - KKKK83 - Boss Roster - ELITE FOUR: KOGA JOHTO
 
 // - Normal Pool
 static const enum Species sKogaJohtoViableFamilies[] =
@@ -3454,7 +3457,7 @@ const struct BossRosterPool gKogaJohtoBossPool =
     .aces = sKogaJohtoAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: BRUNO JOHTO
+// - KKKK84 - Boss Roster - ELITE FOUR: BRUNO JOHTO
 
 // - Normal Pool
 static const enum Species sBrunoJohtoViableFamilies[] =
@@ -3605,7 +3608,7 @@ const struct BossRosterPool gBrunoJohtoBossPool =
     .aces = sBrunoJohtoAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: KAREN
+// - KKKK85 - Boss Roster - ELITE FOUR: KAREN
 
 // - Normal Pool
 static const enum Species sKarenViableFamilies[] =
@@ -3756,7 +3759,7 @@ const struct BossRosterPool gKarenBossPool =
     .aces = sKarenAces,
 };
 
-// - KKKK - Boss Roster - CHAMPION: LANCE JOHTO
+// - KKKK86 - Boss Roster - CHAMPION: LANCE JOHTO
 
 // - Normal Pool
 static const enum Species sLanceJohtoViableFamilies[] =
@@ -3907,7 +3910,7 @@ const struct BossRosterPool gLanceJohtoBossPool =
     .aces = sLanceJohtoAces,
 };
 
-// - KKKK - Boss Roster - RIVAL: SILVER (3 starters)
+// - KKKK87 - Boss Roster - RIVAL: SILVER (3 starters)
 
 // - Normal Pool
 static const enum Species sSilverViableFamilies[] =
@@ -4029,7 +4032,7 @@ const struct BossRosterPool gSilverBossPool =
     .aces = sSilverAces,
 };
 
-// - KKKK - Boss Roster - TEAM ROCKET: ARCHER
+// - KKKK88 - Boss Roster - TEAM ROCKET: ARCHER
 
 // - Normal Pool
 static const enum Species sArcherViableFamilies[] =
@@ -4180,7 +4183,7 @@ const struct BossRosterPool gArcherBossPool =
     .aces = sArcherAces,
 };
 
-// - KKKK - Boss Roster - TEAM ROCKET: ARIANA
+// - KKKK89 - Boss Roster - TEAM ROCKET: ARIANA
 
 // - Normal Pool
 static const enum Species sArianaViableFamilies[] =
@@ -4331,7 +4334,7 @@ const struct BossRosterPool gArianaBossPool =
     .aces = sArianaAces,
 };
 
-// - KKKK - Boss Roster - TEAM ROCKET: PROTON
+// - KKKK90 - Boss Roster - TEAM ROCKET: PROTON
 
 // - Normal Pool
 static const enum Species sProtonViableFamilies[] =
@@ -4482,7 +4485,7 @@ const struct BossRosterPool gProtonBossPool =
     .aces = sProtonAces,
 };
 
-// - KKKK - Boss Roster - TEAM ROCKET: PETREL
+// - KKKK91 - Boss Roster - TEAM ROCKET: PETREL
 
 // - Normal Pool
 static const enum Species sPetrelViableFamilies[] =
@@ -4633,7 +4636,7 @@ const struct BossRosterPool gPetrelBossPool =
     .aces = sPetrelAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: ROXANNE
+// - KKKK23 - Boss Roster - GYM LEADER: ROXANNE
 
 // - Normal Pool
 static const enum Species sRoxanneViableFamilies[] =
@@ -4784,7 +4787,7 @@ const struct BossRosterPool gRoxanneBossPool =
     .aces = sRoxanneAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: BRAWLY
+// - KKKK24 - Boss Roster - GYM LEADER: BRAWLY
 
 // - Normal Pool
 static const enum Species sBrawlyViableFamilies[] =
@@ -4935,7 +4938,7 @@ const struct BossRosterPool gBrawlyBossPool =
     .aces = sBrawlyAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: WATTSON
+// - KKKK25 - Boss Roster - GYM LEADER: WATTSON
 
 // - Normal Pool
 static const enum Species sWattsonViableFamilies[] =
@@ -5086,7 +5089,7 @@ const struct BossRosterPool gWattsonBossPool =
     .aces = sWattsonAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: FLANNERY
+// - KKKK26 - Boss Roster - GYM LEADER: FLANNERY
 
 // - Normal Pool
 static const enum Species sFlanneryViableFamilies[] =
@@ -5237,7 +5240,7 @@ const struct BossRosterPool gFlanneryBossPool =
     .aces = sFlanneryAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: NORMAN
+// - KKKK27 - Boss Roster - GYM LEADER: NORMAN
 
 // - Normal Pool
 static const enum Species sNormanViableFamilies[] =
@@ -5388,7 +5391,7 @@ const struct BossRosterPool gNormanBossPool =
     .aces = sNormanAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: WINONA
+// - KKKK28 - Boss Roster - GYM LEADER: WINONA
 
 // - Normal Pool
 static const enum Species sWinonaViableFamilies[] =
@@ -5539,7 +5542,7 @@ const struct BossRosterPool gWinonaBossPool =
     .aces = sWinonaAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: TATE AND LIZA
+// - KKKK29 - Boss Roster - GYM LEADER: TATE AND LIZA
 
 // - Normal Pool
 static const enum Species sTateAndLizaViableFamilies[] =
@@ -5690,7 +5693,7 @@ const struct BossRosterPool gTateAndLizaBossPool =
     .aces = sTateAndLizaAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: JUAN
+// - KKKK30 - Boss Roster - GYM LEADER: JUAN
 
 // - Normal Pool
 static const enum Species sJuanViableFamilies[] =
@@ -5841,7 +5844,7 @@ const struct BossRosterPool gJuanBossPool =
     .aces = sJuanAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: SIDNEY
+// - KKKK31 - Boss Roster - ELITE FOUR: SIDNEY
 
 // - Normal Pool
 static const enum Species sSidneyViableFamilies[] =
@@ -5992,7 +5995,7 @@ const struct BossRosterPool gSidneyBossPool =
     .aces = sSidneyAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: PHOEBE
+// - KKKK32 - Boss Roster - ELITE FOUR: PHOEBE
 
 // - Normal Pool
 static const enum Species sPhoebeViableFamilies[] =
@@ -6143,7 +6146,7 @@ const struct BossRosterPool gPhoebeBossPool =
     .aces = sPhoebeAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: GLACIA
+// - KKKK33 - Boss Roster - ELITE FOUR: GLACIA
 
 // - Normal Pool
 static const enum Species sGlaciaViableFamilies[] =
@@ -6294,7 +6297,7 @@ const struct BossRosterPool gGlaciaBossPool =
     .aces = sGlaciaAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: DRAKE
+// - KKKK34 - Boss Roster - ELITE FOUR: DRAKE
 
 // - Normal Pool
 static const enum Species sDrakeViableFamilies[] =
@@ -6445,7 +6448,7 @@ const struct BossRosterPool gDrakeBossPool =
     .aces = sDrakeAces,
 };
 
-// - KKKK - Boss Roster - CHAMPION: WALLACE
+// - KKKK35 - Boss Roster - CHAMPION: WALLACE
 
 // - Normal Pool
 static const enum Species sWallaceViableFamilies[] =
@@ -6596,7 +6599,7 @@ const struct BossRosterPool gWallaceBossPool =
     .aces = sWallaceAces,
 };
 
-// - KKKK - Boss Roster - TEAM MAGMA: MAXIE
+// - KKKK39 - Boss Roster - TEAM MAGMA: MAXIE
 
 // - Normal Pool
 static const enum Species sMaxieViableFamilies[] =
@@ -6747,7 +6750,7 @@ const struct BossRosterPool gMaxieBossPool =
     .aces = sMaxieAces,
 };
 
-// - KKKK - Boss Roster - TEAM AQUA: ARCHIE
+// - KKKK38 - Boss Roster - TEAM AQUA: ARCHIE
 
 // - Normal Pool
 static const enum Species sArchieViableFamilies[] =
@@ -6898,7 +6901,7 @@ const struct BossRosterPool gArchieBossPool =
     .aces = sArchieAces,
 };
 
-// - KKKK - Boss Roster - RIVAL: BRENDAN / MAY (3 starters)
+// - KKKK36 - Boss Roster - RIVAL: BRENDAN / MAY (3 starters)
 
 // - Normal Pool
 static const enum Species sRivalViableFamilies[] =
@@ -7020,7 +7023,7 @@ const struct BossRosterPool gRivalBossPool =
     .aces = sRivalAces,
 };
 
-// - KKKK - Boss Roster - RIVAL: WALLY
+// - KKKK37 - Boss Roster - RIVAL: WALLY
 
 // - Normal Pool
 static const enum Species sWallyViableFamilies[] =
@@ -7084,7 +7087,7 @@ const struct BossRosterPool gWallyBossPool =
     .aces = sWallyAces,
 };
 
-// - KKKK - Boss Roster - TEAM MAGMA: TABITHA
+// - KKKK42 - Boss Roster - TEAM MAGMA: TABITHA
 
 // - Normal Pool
 static const enum Species sTabithaViableFamilies[] =
@@ -7235,7 +7238,7 @@ const struct BossRosterPool gTabithaBossPool =
     .aces = sTabithaAces,
 };
 
-// - KKKK - Boss Roster - TEAM MAGMA: COURTNEY
+// - KKKK92 - Boss Roster - TEAM MAGMA: COURTNEY
 
 // - Normal Pool
 static const enum Species sCourtneyViableFamilies[] =
@@ -7386,7 +7389,7 @@ const struct BossRosterPool gCourtneyBossPool =
     .aces = sCourtneyAces,
 };
 
-// - KKKK - Boss Roster - TEAM AQUA: MATT
+// - KKKK40 - Boss Roster - TEAM AQUA: MATT
 
 // - Normal Pool
 static const enum Species sMattViableFamilies[] =
@@ -7537,7 +7540,7 @@ const struct BossRosterPool gMattBossPool =
     .aces = sMattAces,
 };
 
-// - KKKK - Boss Roster - TEAM AQUA: SHELLY
+// - KKKK41 - Boss Roster - TEAM AQUA: SHELLY
 
 // - Normal Pool
 static const enum Species sShellyViableFamilies[] =
@@ -7688,7 +7691,7 @@ const struct BossRosterPool gShellyBossPool =
     .aces = sShellyAces,
 };
 
-// - KKKK - Boss Roster - STEVEN
+// - KKKK43 - Boss Roster - STEVEN
 
 // - Normal Pool
 static const enum Species sStevenViableFamilies[] =
@@ -7839,7 +7842,7 @@ const struct BossRosterPool gStevenBossPool =
     .aces = sStevenAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: ROARK
+// - KKKK66 - Boss Roster - GYM LEADER: ROARK
 
 // - Normal Pool
 static const enum Species sRoarkViableFamilies[] =
@@ -7990,7 +7993,7 @@ const struct BossRosterPool gRoarkBossPool =
     .aces = sRoarkAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: GARDENIA
+// - KKKK67 - Boss Roster - GYM LEADER: GARDENIA
 
 // - Normal Pool
 static const enum Species sGardeniaViableFamilies[] =
@@ -8141,7 +8144,7 @@ const struct BossRosterPool gGardeniaBossPool =
     .aces = sGardeniaAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: FANTINA
+// - KKKK70 - Boss Roster - GYM LEADER: FANTINA
 
 // - Normal Pool
 static const enum Species sFantinaViableFamilies[] =
@@ -8292,7 +8295,7 @@ const struct BossRosterPool gFantinaBossPool =
     .aces = sFantinaAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: MAYLENE
+// - KKKK68 - Boss Roster - GYM LEADER: MAYLENE
 
 // - Normal Pool
 static const enum Species sMayleneViableFamilies[] =
@@ -8443,7 +8446,7 @@ const struct BossRosterPool gMayleneBossPool =
     .aces = sMayleneAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: CRASHER WAKE
+// - KKKK69 - Boss Roster - GYM LEADER: CRASHER WAKE
 
 // - Normal Pool
 static const enum Species sWakeViableFamilies[] =
@@ -8594,7 +8597,7 @@ const struct BossRosterPool gWakeBossPool =
     .aces = sWakeAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: BYRON
+// - KKKK71 - Boss Roster - GYM LEADER: BYRON
 
 // - Normal Pool
 static const enum Species sByronViableFamilies[] =
@@ -8745,7 +8748,7 @@ const struct BossRosterPool gByronBossPool =
     .aces = sByronAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: CANDICE
+// - KKKK72 - Boss Roster - GYM LEADER: CANDICE
 
 // - Normal Pool
 static const enum Species sCandiceViableFamilies[] =
@@ -8896,7 +8899,7 @@ const struct BossRosterPool gCandiceBossPool =
     .aces = sCandiceAces,
 };
 
-// - KKKK - Boss Roster - GYM LEADER: VOLKNER
+// - KKKK73 - Boss Roster - GYM LEADER: VOLKNER
 
 // - Normal Pool
 static const enum Species sVolknerViableFamilies[] =
@@ -9047,7 +9050,7 @@ const struct BossRosterPool gVolknerBossPool =
     .aces = sVolknerAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: AARON
+// - KKKK74 - Boss Roster - ELITE FOUR: AARON
 
 // - Normal Pool
 static const enum Species sAaronViableFamilies[] =
@@ -9198,7 +9201,7 @@ const struct BossRosterPool gAaronBossPool =
     .aces = sAaronAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: BERTHA
+// - KKKK75 - Boss Roster - ELITE FOUR: BERTHA
 
 // - Normal Pool
 static const enum Species sBerthaViableFamilies[] =
@@ -9349,7 +9352,7 @@ const struct BossRosterPool gBerthaBossPool =
     .aces = sBerthaAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: FLINT
+// - KKKK76 - Boss Roster - ELITE FOUR: FLINT
 
 // - Normal Pool
 static const enum Species sFlintViableFamilies[] =
@@ -9500,7 +9503,7 @@ const struct BossRosterPool gFlintBossPool =
     .aces = sFlintAces,
 };
 
-// - KKKK - Boss Roster - ELITE FOUR: LUCIAN
+// - KKKK77 - Boss Roster - ELITE FOUR: LUCIAN
 
 // - Normal Pool
 static const enum Species sLucianViableFamilies[] =
@@ -9651,7 +9654,7 @@ const struct BossRosterPool gLucianBossPool =
     .aces = sLucianAces,
 };
 
-// - KKKK - Boss Roster - CHAMPION: CYNTHIA
+// - KKKK78 - Boss Roster - CHAMPION: CYNTHIA
 
 // - Normal Pool
 static const enum Species sCynthiaViableFamilies[] =
@@ -9802,7 +9805,7 @@ const struct BossRosterPool gCynthiaBossPool =
     .aces = sCynthiaAces,
 };
 
-// - KKKK - Boss Roster - TEAM GALACTIC: CYRUS
+// - KKKK93 - Boss Roster - TEAM GALACTIC: CYRUS
 
 // - Normal Pool
 static const enum Species sCyrusViableFamilies[] =
@@ -9953,7 +9956,7 @@ const struct BossRosterPool gCyrusBossPool =
     .aces = sCyrusAces,
 };
 
-// - KKKK - Boss Roster - TEAM GALACTIC: MARS
+// - KKKK94 - Boss Roster - TEAM GALACTIC: MARS
 
 // - Normal Pool
 static const enum Species sMarsViableFamilies[] =
@@ -10104,7 +10107,7 @@ const struct BossRosterPool gMarsBossPool =
     .aces = sMarsAces,
 };
 
-// - KKKK - Boss Roster - TEAM GALACTIC: JUPITER
+// - KKKK95 - Boss Roster - TEAM GALACTIC: JUPITER
 
 // - Normal Pool
 static const enum Species sJupiterViableFamilies[] =
@@ -10255,7 +10258,7 @@ const struct BossRosterPool gJupiterBossPool =
     .aces = sJupiterAces,
 };
 
-// - KKKK - Boss Roster - TEAM GALACTIC: SATURN
+// - KKKK96 - Boss Roster - TEAM GALACTIC: SATURN
 
 // - Normal Pool
 static const enum Species sSaturnViableFamilies[] =
@@ -10406,7 +10409,7 @@ const struct BossRosterPool gSaturnBossPool =
     .aces = sSaturnAces,
 };
 
-// - KKKK - Boss Roster - RIVAL: BARRY (3 starters)
+// - KKKK97 - Boss Roster - RIVAL: BARRY (3 starters)
 
 // - Normal Pool
 static const enum Species sBarryViableFamilies[] =
@@ -10528,7 +10531,7 @@ const struct BossRosterPool gBarryBossPool =
     .aces = sBarryAces,
 };
 
-// - KKKK - Boss Roster - RIVAL: ORO (3 starters)
+// - KKKK79 - Boss Roster - RIVAL: ORO (3 starters)
 
 // - Normal Pool
 static const enum Species sOroViableFamilies[] =
@@ -10650,7 +10653,7 @@ const struct BossRosterPool gOroBossPool =
     .aces = sOroAces,
 };
 
-// - KKKK - Boss Roster - RIVAL: LUCAS (3 starters)
+// - KKKK80 - Boss Roster - RIVAL: LUCAS (3 starters)
 
 // - Normal Pool
 static const enum Species sLucasViableFamilies[] =
@@ -10772,7 +10775,7 @@ const struct BossRosterPool gLucasBossPool =
     .aces = sLucasAces,
 };
 
-// - KKKK - Boss Roster - RED
+// - KKKK81 - Boss Roster - RED
 
 // - Normal Pool
 static const enum Species sRedViableFamilies[] =

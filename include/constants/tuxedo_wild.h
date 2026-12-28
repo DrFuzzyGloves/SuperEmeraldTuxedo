@@ -1,6 +1,7 @@
 #ifndef GUARD_CONSTANTS_TUXEDO_WILD_H
 #define GUARD_CONSTANTS_TUXEDO_WILD_H
 
+// - OOOO1 - Wild table modes
 #define WILD_ENCOUNTER_CLASSIC         0
 #define WILD_ENCOUNTER_EXPANDED        1
 #define WILD_ENCOUNTER_HABITAT         2
@@ -11,10 +12,12 @@
 #define WILD_ENCOUNTER_RANDOM_ALL      7
 #define WILD_ENCOUNTER_COUNT           8
 
+// - OOOO2 - Tier roll cutoffs (0-1023)
 #define WILD_TIER_1_END         475
 #define WILD_TIER_2_END         825
 #define WILD_TIER_3_END         975
 
+// - OOOO2 - Rod and legend tier cutoffs
 // Habitat and Random rod tiers while wild weighting is on. Rolls are 0-1023.
 #define WILD_OLD_ROD_T1_END     750
 #define WILD_OLD_ROD_T2_END     975

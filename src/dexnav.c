@@ -1606,6 +1606,7 @@ static u8 GetEncounterLevelFromMapData(enum Species species, enum EncounterType 
     if (!found)
         return MON_LEVEL_NONEXISTENT;
 
+    // - HHHH5 - DexNav wild level
     BeginEncounterLevelRolls(0, FALSE);
     return ScaleEncounterLevel(LEVEL_SCALE_WILD, FALSE);
 }
@@ -2561,7 +2562,7 @@ bool32 TryFindHiddenPokemon(void)
             || !FlagGet(DN_FLAG_DETECTOR_MODE)
             || FlagGet(DN_FLAG_SEARCHING)
             || GetFlashLevel() > 0
-            || WildEncounterUsesZones()) // Habitat and random rolls do not use the DexNav hidden list
+            || WildEncounterUsesZones()) // - OOOO11 - Habitat and random rolls do not use the DexNav hidden list
     {
         if (stepPtr != NULL)
             (*stepPtr) = 0;

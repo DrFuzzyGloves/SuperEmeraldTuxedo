@@ -5735,6 +5735,7 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
     if (B_OBEDIENCE_MECHANICS < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
         return OBEYS;
+    // - PPPP3 / PPPP4 - Obedience from region badges
     if (RegionObedienceIsOff())
         return OBEYS;
 
@@ -9172,6 +9173,7 @@ bool32 ShouldGetStatBadgeBoost(u16 badgeFlag, enum BattlerId battler)
     return FALSE;
 }
 
+// - XXXX4 / XXXX1 - Move category when Phys/Spec split is off
 enum DamageCategory GetBattleMoveCategory(enum Move move)
 {
     bool32 inBattle = gBattleStruct != NULL;

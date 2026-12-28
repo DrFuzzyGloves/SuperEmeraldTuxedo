@@ -419,6 +419,9 @@ static const struct SpriteTemplate sPShopHintTemplate =
     .callback = SpriteCallbackDummy,
 };
 
+// - NNNN - Start conditions
+// - NNNN1 - Shop prices (diffShop % + player-level catalog)
+// - UUUU8 - Player Level Shop - Price overrides from the level catalog
 static u32 GetDynamicItemPrice(u16 itemId)
 {
     u32 basePrice = GetItemPrice(itemId);
@@ -593,6 +596,7 @@ static void Task_HandleShopMenuBuy(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
+    // - UUUU10 / UUUU7 - Classic keeps the stock mart list
     // Buy/Sell/Quit stays on screen until Buy. Then the purchase list opens
     // on the category page.
     if (sMartInfo.martType == MART_TYPE_NORMAL && PlayerShop_ShouldOverrideMart())
@@ -935,7 +939,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
         {
             ConvertIntToDecimalStringN(
                 gStringVar1,
-                GetDynamicItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT),
+                GetDynamicItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT), // - NNNN1 - Pricing: "GetDynamicItemPrice" was "GetItemPrice"
                 STR_CONV_MODE_LEFT_ALIGN,
                 6);
         }
@@ -1954,6 +1958,7 @@ void CreateDecorationShop2Menu(const u16 *itemsForSale)
     SetShopMenuCallback(ScriptContext_Enable);
 }
 
+// - UUUU7 - Open the standard buy UI with a filtered catalog list.
 void Shop_OpenBuyMenuWithItems(const u16 *items)
 {
     SetShopItemsForSale(items);

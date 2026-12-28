@@ -2644,6 +2644,7 @@ extern const struct Tileset gTileset_Johto_Building_Hns;
 extern const struct Tileset gTileset_Building_Sinnoh;
 
 // SMART mode: hide on building primary tilesets unless map or zone is excepted.
+// - JJJJ - Pokemon Follower Smart mode
 static bool8 ShouldHideFollowerForSmartInterior(void)
 {
     const struct Tileset *primary;

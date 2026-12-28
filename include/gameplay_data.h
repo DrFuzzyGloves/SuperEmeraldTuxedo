@@ -4,6 +4,7 @@
 #include "pokemon.h"
 #include "constants/moves.h"
 
+// - XXXX - Gameplay Data
 u8 GetMaxAllowedGeneration(void);
 u8 GetSpeciesGeneration(enum Species species);
 u8 GetMoveGeneration(enum Move move);

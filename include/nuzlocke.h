@@ -1,6 +1,7 @@
 #ifndef GUARD_NUZLOCKE_H
 #define GUARD_NUZLOCKE_H
 
+// - YYYY - Nuzlocke
 #include "constants/nuzlocke.h"
 
 struct Pokemon;

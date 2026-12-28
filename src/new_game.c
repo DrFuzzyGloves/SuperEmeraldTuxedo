@@ -163,6 +163,7 @@ static void InitPlayerTrainerId(void)
 }
 
 // L=A isnt set here for some reason.
+// - NNNN2 - Default options
 static void SetDefaultOptions(void)
 {
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_MID;
@@ -171,8 +172,8 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
-    gSaveBlock2Ptr->optionsBattleSpeed = OPTIONS_BATTLE_SPEED_CLASSIC;
-    gSaveBlock2Ptr->optionsRunShoes = OPTIONS_RUN_B_TO_WALK;
+    gSaveBlock2Ptr->optionsBattleSpeed = OPTIONS_BATTLE_SPEED_CLASSIC; // - WWWW - Default Battle Speed
+    gSaveBlock2Ptr->optionsRunShoes = OPTIONS_RUN_B_TO_WALK; // - NNNN3 -
     gSaveBlock2Ptr->optionsFollowersLegacy = 0;
     gSaveBlock2Ptr->playerLevelMode = OPTIONS_PLAYER_LEVEL_NORMAL;
     gSaveBlock2Ptr->playerLevel = 1;
@@ -230,6 +231,7 @@ void MarkRegionObedienceOff(u8 region)
     }
 }
 
+// - PPPP4 / PPPP3 - Per-region obedience switch
 bool8 RegionObedienceIsOff(void)
 {
     // Route 23, Victory Road, Indigo Plateau, and the Pokemon League can be
@@ -257,6 +259,7 @@ void Special_MarkCurrentRegionFreshStart(void)
     MarkRegionObedienceOff(GetCurrentRegion());
 }
 
+// - MMMM1 / PPPP1 - Chosen start region
 void SetChosenStartRegion(u8 region)
 {
     if (region == REGION_KANTO || region == REGION_JOHTO || region == REGION_HOENN || region == REGION_SINNOH)
@@ -265,6 +268,7 @@ void SetChosenStartRegion(u8 region)
         sChosenStartRegion = REGION_HOENN;
 }
 
+// - MMMM3 - Start warp to that region's professor lab
 static void WarpToTruck(void)
 {
     u16 map;
@@ -387,8 +391,12 @@ void NewGameInitData(void)
      && sChosenStartRegion != REGION_JOHTO
      && sChosenStartRegion != REGION_SINNOH)
         sChosenStartRegion = REGION_HOENN;
+    // - PPPP1 - Save the start region
     gSaveBlock2Ptr->playerRegion = sChosenStartRegion;
     SE_SetStartProfessorHeal();
+    // - NNNN - Start conditions
+    // - NNNN2 - New game defaults
+    // - JJJJ1 - New game writes the starting difficulty
     gSaveBlock2Ptr->diffShop = 0;
     gSaveBlock2Ptr->diffAI = 3;
     gSaveBlock2Ptr->diffLevel = 3;
@@ -423,6 +431,7 @@ void NewGameInitData(void)
     EnableNationalPokedex();
     FlagSet(FLAG_SYS_POKENAV_GET);
     FlagSet(FLAG_RECEIVED_POKENAV);
+    // - NNNN3 - Running shoes
     FlagSet(FLAG_SYS_B_DASH);
     FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
     if (gSaveBlock2Ptr->optionsRunShoes == OPTIONS_RUN_B_TO_WALK)
@@ -430,22 +439,26 @@ void NewGameInitData(void)
     else
         FlagClear(FLAG_SE_AUTO_RUN);
 
+    // - MMMM4 / JJJJ1 / MMMM3 - Apply the survey and set up the start lab
     ApplyStagedNewGameSurvey();
     ApplyBattleStyleFromAiDifficulty();
     RunScriptImmediately(EventScript_SE_SetupStartLab);
 }
 
+// - PPPP1 - Read the saved start region
 void GetPlayerStartRegion(void)
 {
     gSpecialVar_Result = gSaveBlock2Ptr->playerRegion;
 }
 
+// - RRRR7 - Bank player XP for the reset
 void Special_MarkResetPlusRun(void)
 {
     sResetPlusRun = TRUE;
     BankPlayerXpForReset();
 }
 
+// - RRRR8 / JJJJ1 - Apply the reset difficulty
 void SyncDifficultyToSaveBlock(void)
 {
     u16 difficultyChoice = VarGet(VAR_0x8004);
@@ -460,6 +473,7 @@ void SyncDifficultyToSaveBlock(void)
     gSaveBlock2Ptr->isDifficultyLocked = FlagGet(FLAG_DIFF_LOCKED);
 }
 
+// - RRRR10 - Story flags reset, the rest of the save stays
 void ResetPlusInitData(void)
 {
     bool8 keepPokemonGet = FlagGet(FLAG_SYS_POKEMON_GET);
@@ -493,6 +507,7 @@ void ResetPlusInitData(void)
         FlagSet(FLAG_SYS_POKEMON_GET);
     FlagSet(FLAG_SYS_POKENAV_GET);
     FlagSet(FLAG_RECEIVED_POKENAV);
+    // - NNNN3 - Running shoes
     FlagSet(FLAG_SYS_B_DASH);
     FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
     if (gSaveBlock2Ptr->optionsRunShoes == OPTIONS_RUN_B_TO_WALK)
@@ -511,6 +526,7 @@ void ResetPlusInitData(void)
             MarkRegionObedienceOff(sResetStartRegion);
     }
 
+    // - RRRR12 / TTTT10 - Each region path below clears the legend hunt
     if (sResetStartRegion == REGION_KANTO)
     {
         FlagSet(FLAG_KANTO_LATER_VISIT);
@@ -572,6 +588,8 @@ void ApplyBattleStyleFromAiDifficulty(void)
     // Battle Style is its own option. Presets set it; later AI changes leave it alone.
 }
 
+// - JJJJ1 - Difficulty presets
+// - NNNN2 - Preset defaults
 void ApplyDifficultyPreset(u8 level)
 {
     u8 shop = 0;
@@ -649,6 +667,7 @@ void Special_ApplyDifficultyPreset(void)
     ApplyDifficultyPreset(VarGet(VAR_0x8004));
 }
 
+// - RRRR10 - Professor start over
 void Special_BeginProfessorStartOver(void)
 {
     sProfessorStartOver = TRUE;
@@ -656,6 +675,7 @@ void Special_BeginProfessorStartOver(void)
     sResetPlusRun = TRUE;
 }
 
+// - RRRR7 / RRRR10 - Fresh cash and XP after start over
 void Special_FinishProfessorStartOver(void)
 {
     SetMoney(&gSaveBlock1Ptr->money, 3000);
@@ -674,6 +694,7 @@ void Special_FinishProfessorStartOver(void)
     sProfessorStartOver = FALSE;
 }
 
+// - PPPP1 - Update the saved region on arrival
 void Special_PrepareProfessorLabArrival(void)
 {
     u16 dest = VarGet(VAR_SE_PROFESSOR_TRAVEL);
@@ -712,6 +733,7 @@ void Special_MigrateRegionTicket(void)
         AddBagItem(ITEM_REGION_TICKET, 1);
 }
 
+// - PPPP - Region Ticket
 void Special_TryAwardRegionTicket(void)
 {
     if (CheckBagHasItem(ITEM_REGION_TICKET, 1))

@@ -8,9 +8,8 @@
 #include "pokemon.h"
 
 // - XXXX - Gameplay Data (phys/spec split + gen cap)
-// - XXXX2 - gen1To cap (SaveBlock3)
-// - XXXX5 - Wild/TM/learnset gen filter
 
+// - XXXX2 - Generation cap
 u8 GetMaxAllowedGeneration(void)
 {
     switch (gSaveBlock3Ptr->gen1To)
@@ -31,6 +30,7 @@ bool32 IsGenCapActive(void)
     return gSaveBlock3Ptr->gen1To < GEN1_TO_9;
 }
 
+// - XXXX5 - Species generation
 // Same national-dex cutoffs as GetSpeciesHomeRegion (wild_families.c).
 u8 GetSpeciesGeneration(enum Species species)
 {
@@ -61,6 +61,7 @@ u8 GetSpeciesGeneration(enum Species species)
     return 9;
 }
 
+// - XXXX5 - Move generation
 u8 GetMoveGeneration(enum Move move)
 {
     if (move == MOVE_NONE || move >= MOVES_COUNT_ALL)
@@ -84,6 +85,7 @@ u8 GetMoveGeneration(enum Move move)
     return 9;
 }
 
+// - XXXX5 - Species generation filter
 bool32 IsSpeciesAllowedByGenCap(enum Species species)
 {
     u8 gen = GetSpeciesGeneration(species);
@@ -93,6 +95,7 @@ bool32 IsSpeciesAllowedByGenCap(enum Species species)
     return gen <= GetMaxAllowedGeneration();
 }
 
+// - XXXX5 - Move generation filter (not called by TMs or learnsets yet)
 bool32 IsMoveAllowedByGenCap(enum Move move)
 {
     u8 gen = GetMoveGeneration(move);
@@ -102,6 +105,7 @@ bool32 IsMoveAllowedByGenCap(enum Move move)
     return gen <= GetMaxAllowedGeneration();
 }
 
+// - XXXX2 / OOOO8 - Expanded wilds require gens 1-9
 void ClampModesForGenCap(void)
 {
     if (!IsGenCapActive())

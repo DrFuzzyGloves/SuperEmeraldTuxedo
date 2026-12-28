@@ -1,5 +1,6 @@
 @ Region Ticket, professor sailing, and the lab challenge.
 
+@ - PPPP - Region Ticket and region travel
 SE_EventScript_AwardRegionTicket::
 	callnative Special_MigrateRegionTicket
 	callnative Special_TryAwardRegionTicket
@@ -87,6 +88,7 @@ SE_EventScript_ArmProfessorPrompt::
 	callnative Special_ArmProfessorPrompt
 	return
 
+@ - RRRR - Professor challenge after region travel
 SE_EventScript_ProfessorChallenge::
 	lockall
 	setvar VAR_SE_PROFESSOR_PROMPT, 0
@@ -107,11 +109,13 @@ SE_EventScript_ProfessorAskPath::
 	goto_if_eq VAR_RESULT, 1, SE_EventScript_ProfessorStartOver
 	goto SE_EventScript_ProfessorAskPath
 
+@ - PPPP3 - Continue uses the highest badge count for obedience
 SE_EventScript_ProfessorContinue::
 	setflag FLAG_SE_OBEY_HIGHEST_BADGES
 	call SE_EventScript_ProfessorOfferStarter
 	goto SE_EventScript_ProfessorGoodLuck
 
+@ - RRRR - Professor start over
 SE_EventScript_ProfessorStartOver::
 	callnative Special_DaycareHasMons
 	compare VAR_RESULT, 0
@@ -155,6 +159,7 @@ SE_EventScript_ProfessorAskExperience::
 	goto_if_eq VAR_RESULT, NO, SE_EventScript_ProfessorStartOverCarry
 	setvar VAR_TEMP_3, 1
 
+@ - RRRR9 - Choose carryover
 SE_EventScript_ProfessorStartOverCarry::
 	copyvar VAR_0x8004, VAR_TEMP_2
 	callnative Special_ApplyDifficultyPreset
@@ -166,6 +171,7 @@ SE_EventScript_ProfessorStartOverCarry::
 	compare VAR_0x8004, PARTY_SIZE
 	goto_if_ge SE_EventScript_ProfessorAskExperience
 
+@ - RRRR6 - Room check
 SE_EventScript_ProfessorStartOverRoom::
 	callnative Special_ResetPlusHasRoom
 	compare VAR_RESULT, 2
@@ -177,9 +183,11 @@ SE_EventScript_ProfessorStartOverRoom::
 	callnative Special_ExecuteResetPlusRebirth
 	goto SE_EventScript_ProfessorStartOverReset
 
+@ - RRRR11 - Expert sweep
 SE_EventScript_ProfessorStartOverSweep::
 	callnative Special_ExecuteExpertSweep
 
+@ - RRRR2 / RRRR7 / RRRR10 - Lock boxes, store inventory, reset story
 SE_EventScript_ProfessorStartOverReset::
 	callnative LockAllBoxedPokemon
 	callnative Special_ArchiveResetPlusInventory
@@ -195,11 +203,13 @@ SE_EventScript_ProfessorStartOverReset::
 	call SE_EventScript_ProfessorOfferStarter
 	goto SE_EventScript_ProfessorGoodLuck
 
+@ - JJJJ7 - Lock difficulty
 SE_EventScript_ProfessorStartOverLock::
 	setflag FLAG_DIFF_LOCKED
 	callnative LockDifficulty
 	return
 
+@ - RRRR9 - Carryover limit by experience
 SE_EventScript_ProfessorCarryLimit::
 	setvar VAR_0x8006, 1
 	goto_if_eq VAR_TEMP_2, 1, SE_EventScript_ProfessorCarryFive

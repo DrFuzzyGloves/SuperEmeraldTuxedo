@@ -1165,7 +1165,7 @@ static u32 GetBallThrowableState(void)
         return BALL_THROW_UNABLE_NO_ROOM;
     else if (GetConfig(B_SEMI_INVULNERABLE_CATCH) >= GEN_4 &&  IsSemiInvulnerable(GetCatchingBattler(), CHECK_ALL))
         return BALL_THROW_UNABLE_SEMI_INVULNERABLE;
-    else if (LegendHunt_BlocksBall())
+    else if (LegendHunt_BlocksBall()) // - LLLL1 / TTTT8 - Balls fail on story legendaries
         return BALL_THROW_UNABLE_STORY_LEGEND;
     else if (FlagGet(WE_FLAG_NO_CATCHING) || !IsAllowedToUseBag())
         return BALL_THROW_UNABLE_DISABLED_FLAG;
@@ -1388,6 +1388,7 @@ void ItemUseInBattle_BagMenu(u8 taskId)
     else
     {
         PlaySE(SE_SELECT);
+        // - YYYY3 - Mark on ball throw
         if (GetItemBattleUsage(gSpecialVar_ItemId) == EFFECT_ITEM_THROW_BALL)
             Nuzlocke_OnBallThrown();
         else if (GetItemPocket(gSpecialVar_ItemId) != POCKET_POKE_BALLS)

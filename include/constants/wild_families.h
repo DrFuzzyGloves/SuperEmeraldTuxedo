@@ -1,6 +1,7 @@
 #ifndef GUARD_CONSTANTS_WILD_FAMILIES_H
 #define GUARD_CONSTANTS_WILD_FAMILIES_H
 
+// - OOOO3 / OOOO12 - Wild family tags
 // Three-layer wild tags. Join flags within a layer with |.
 //
 // Exclude (channel veto): land and/or open air, or underwater. Zones exclude the
@@ -36,6 +37,7 @@
 #define C_HOT           (1 << 4)
 #define C_COLD          (1 << 5)
 
+// - OOOO2 / OOOO12 - Family tiers
 // Tiers. One per family.
 // T_0 means the tier has not been set.
 // T_1 through T_4 are the normal wild bands.
@@ -71,6 +73,7 @@
 #define F_FAIRY     (1u << TYPE_FAIRY)
 #define F_STELLAR   (1u << TYPE_STELLAR)
 
+// - OOOO9 / SSSS2 - Form rolls
 // A same-species form roll. Rolls are 0 through 1023.
 // start and end are the first and last roll that still picks that form.
 #define WILD_FORM_LAST 1023
@@ -90,6 +93,7 @@ struct WildFamilyStageForms
     const struct WildFamilyForm *forms;
 };
 
+// - OOOO12 - Family sheet entry
 struct WildFamilyInfo
 {
     enum Species spawn;

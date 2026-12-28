@@ -2826,6 +2826,7 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         }
         else
         {
+            // - TTTT8 - Legend ran off message
             if (stringID == STRINGID_BATTLERFAINTED && LegendHunt_FoeShouldRunOff(gBattlerFainted))
                 stringPtr = sText_LegendRanOff;
             else

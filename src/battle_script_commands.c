@@ -1206,6 +1206,7 @@ static void Cmd_waitmessage(void)
         }
         else
         {
+            // - WWWW2 - Message wait (FAST halving not wired)
             u16 toWait = cmd->time;
             if (gTestRunnerHeadless)
                 gPauseCounterBattle = toWait;
@@ -1671,6 +1672,7 @@ static enum BattlerId GetBattlerFromPlayerPartyId(enum PartySlot partyId)
     return MAX_BATTLERS_COUNT;
 }
 
+// - GGGG - XP Share option (Off / On / Weighted / Lowest)
 static u8 GetXpShareMode(void)
 {
     u8 mode = gSaveBlock3Ptr->xpShare;
@@ -1867,6 +1869,8 @@ static void Cmd_getexp(void)
                 gBattleStruct->expGettersOrder[orderId] = PARTY_SLOT_NONE;
 
             calculatedExp = gSpeciesInfo[faintedSpecies].expYield * gBattleMons[gBattlerFainted].level;
+            // - IIII - Old experience factor
+            // - IIII1 / GGGG5 - Smooth/Steep keep the raw yield (divide in ApplyExperienceMultipliers).
             {
                 u8 xpRate = gSaveBlock2Ptr->xpRate;
                 bool8 customXpScale = (xpRate == OPTIONS_XP_RATE_SMOOTH || xpRate == OPTIONS_XP_RATE_STEEP);
@@ -1882,7 +1886,7 @@ static void Cmd_getexp(void)
                 if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_7 && IsTrainerBattle())
                 {
                     if (customXpScale)
-                        calculatedExp = (calculatedExp * 120) / 100;
+                        calculatedExp = (calculatedExp * 120) / 100; // - GGGG3 - Trainer XP bonus under Smooth/Steep (1.2x)
                     else
                         calculatedExp = (calculatedExp * 150) / 100;
                 }
@@ -2009,6 +2013,7 @@ static void Cmd_getexp(void)
                     }
 
                     ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
+                    // - GGGG7 - Apply the Options XP Cap to this reward
                     ApplyHardXpCapToReward(&gParties[B_TRAINER_PLAYER][*expMonId], &gBattleStruct->battlerExpReward);
 
                     if (IsTradedMon(&gParties[B_TRAINER_PLAYER][*expMonId]))
@@ -2627,6 +2632,7 @@ static void Cmd_pause(void)
 
     if (gBattleControllerExecFlags == 0)
     {
+        // - WWWW2 - Pause wait (FAST halving not wired)
         u16 value = cmd->frames;
         if (gTestRunnerHeadless)
             gPauseCounterBattle = value;
@@ -5688,6 +5694,7 @@ static void FinalizeCapture(void)
         SetMonData(caughtMon, MON_DATA_FRIENDSHIP, &friendship);
     }
 
+    // - UUUU3 - Player Level XP on catch (T5/T6/T7 from wild family tier)
     {
         enum Species catchSpecies = GetMonData(caughtMon, MON_DATA_SPECIES);
         u16 catchXp = GetPlayerXpForCatch(catchSpecies);
@@ -6022,6 +6029,7 @@ static u32 ComputeBallShakeOdds(u32 odds)
     return odds;
 }
 
+// - UUUU5 - Catch boost would apply here; TryPlayerCatchBoostOverwrite is not called yet
 static void SetBallThrowShakes(void)
 {
     gBallToDisplay = gLastThrownBall = gLastUsedItem;
@@ -6129,6 +6137,7 @@ static void Cmd_handleballthrow(void)
             gBattlescriptCurrInstr = BattleScript_ShakeBallThrow;
             return;
         }
+        // - YYYY3 - Mark on ball throw
         Nuzlocke_OnBallThrown();
         SetBallThrowShakes();
     }
@@ -7282,11 +7291,16 @@ enum PartySlot GetFirstFaintedPartyIndex(enum BattlerId battler)
     return PARTY_SLOT_NONE;
 }
 
+//================================================================//
+// - GGGG - Experience modifier
+//================================================================//
+// - GGGG5 - XP Rate: Smooth / Steep / Classic / Flat
 void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, enum BattlerId faintedBattler)
 {
     u8 xpRate = gSaveBlock2Ptr->xpRate;
     enum HoldEffect holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_PLAYER][expGetterMonId]);
 
+    // - GGGG6 - Classic = stock scaled; Flat = stock raw before level scale
     if (xpRate == OPTIONS_XP_RATE_CLASSIC || xpRate == OPTIONS_XP_RATE_FLAT)
     {
         if (IsTradedMon(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
@@ -7317,6 +7331,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
         return;
     }
 
+    // - GGGG1 - Additive bonus pool (Smooth / Steep)
     {
         u32 modifierPool = 100;
 
@@ -7334,6 +7349,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
         *expAmount = (*expAmount * modifierPool) / 100;
     }
 
+    // - GGGG2 - Dynamic scaled formula (Smooth / Steep)
     {
         s64 value = *expAmount;
         s64 baseNormalizedExp;
@@ -7350,12 +7366,14 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
         enum Species species;
         enum GrowthRate growthRate;
 
+        // - IIII1 - Old experience factor. Smooth/Steep divide here; Classic/Flat divide at the yield.
         value = value / 7;
         baseNormalizedExp = value;
 
         levelNpc = gBattleMons[faintedBattler].level;
         levelPlayer = GetMonData(&gParties[B_TRAINER_PLAYER][expGetterMonId], MON_DATA_LEVEL);
 
+        // - GGGG3 - Blunting factor
         if (xpRate == OPTIONS_XP_RATE_STEEP)
         {
             smoothK = 15;
@@ -7373,6 +7391,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
 
         value = (value * ((smoothK * levelNpc) + (bluntedPlayer * (levelNpc - levelPlayer)))) / (smoothK * bluntedPlayer);
 
+        // - GGGG4 - Floor of 1 and 3x ceiling
         if (value < 1)
             value = 1;
 
@@ -9578,6 +9597,7 @@ void BS_TryDoMoveEffectsBeforeMoves(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// - UUUU9 - Skip player XP dialog when Classic / max level / nothing awarded
 void BS_JumpIfNoPlayerXpAwarded(void)
 {
     NATIVE_ARGS(const u8 *jumpInstr);

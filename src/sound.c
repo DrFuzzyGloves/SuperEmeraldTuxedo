@@ -30,6 +30,7 @@ static u16 sFanfareCounter;
 
 COMMON_DATA bool8 gDisableMusic = 0;
 
+// - JJJJ13 - Mute gates BGM and SE
 void ApplyOptionsMute(void)
 {
     bool8 muted = (gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->optionsMute);

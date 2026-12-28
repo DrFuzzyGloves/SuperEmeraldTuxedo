@@ -72,6 +72,7 @@ void SeRespawnDefeatedLegendaries(void)
     }
 }
 
+// - JJJJ8 - Hall of Fame unlocks (Hoenn GameClear path)
 int GameClear(void)
 {
     int i;
@@ -99,8 +100,10 @@ int GameClear(void)
 
     SetContinueGameWarpStatus();
     FlagClear(FLAG_RESET_PLUS_RUN);
+    // - RRRR7 / RRRR2 - Champion returns stored XP, items, and cash and unlocks boxes
     RestoreBankedPlayerXp();
     ReleaseResetArchive();
+    // - JJJJ8 / JJJJ9 - Award the clear mark and unlock difficulty
     if (gSaveBlock2Ptr->isDifficultyLocked || FlagGet(FLAG_DIFF_LOCKED))
     {
         AwardLockedClearMark();
@@ -187,8 +190,10 @@ bool8 EnterHallOfFame(void)
     }
     SetContinueGameWarpStatus();
     FlagClear(FLAG_RESET_PLUS_RUN);
+    // - RRRR7 / RRRR2 - Champion returns stored XP, items, and cash and unlocks boxes
     RestoreBankedPlayerXp();
     ReleaseResetArchive();
+    // - JJJJ8 / JJJJ9 - Award the clear mark and unlock difficulty
     if (gSaveBlock2Ptr->isDifficultyLocked || FlagGet(FLAG_DIFF_LOCKED))
     {
         AwardLockedClearMark();

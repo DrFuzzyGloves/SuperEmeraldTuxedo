@@ -399,6 +399,7 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
+    // - YYYY4 / YYYY5 - Nuzlocke wipe and desk reset
     u8 action = Nuzlocke_BeginWhiteout();
 
     FlagClear(FLAG_SE_DYNAMAX_BATTLE); // Super Emerald: Dynamax is allowed per battle only
@@ -832,6 +833,7 @@ void SetWarpDestinationForTeleport(void)
     sWarpDestination = gSaveBlock1Ptr->lastHealLocation;
 }
 
+// - PPPP3 - Heal location follows the current region
 // Super Emerald: Teleport outside battle goes back to the last heal location of the region the
 // player is in. Each region keeps its own (VAR_SE_HEAL_*). Saves from before keep working: if the
 // region has none yet, the old lastHealLocation is used when it is in this region.
@@ -935,6 +937,7 @@ static bool32 SE_RegionHasPokemonCenterHeal(void)
         && SE_GetHealLocationRegion(id) == region;
 }
 
+// - PPPP3 / MMMM3 - Start heal location is the professor lab
 void SE_SetStartProfessorHeal(void)
 {
     u32 id = SE_GetProfessorHealLocationId(gSaveBlock2Ptr->playerRegion);
@@ -954,6 +957,7 @@ void SE_TrySetProfessorRespawn(void)
         SetLastHealLocationWarp(id);
 }
 
+// - PPPP3 - Whiteout heal location for the current region
 void SE_PrepareWhiteoutForCurrentRegion(void)
 {
     u32 id;

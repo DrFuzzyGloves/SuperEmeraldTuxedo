@@ -1777,6 +1777,10 @@ static void CB2_HandleStartMultiBattle(void)
     }
 }
 
+//================================================================//
+// - WWWW - Battle Speed pacing
+//================================================================//
+// - WWWW1 - Battle frame loop. The FAST option is saved but not wired into battle pacing yet
 void BattleMainCB2(void)
 {
     AnimateSprites();
@@ -2715,6 +2719,7 @@ void SpriteCB_PlayerMonFromBall(struct Sprite *sprite)
         BattleAnimateBackSprite(sprite, sprite->sSpeciesId);
 }
 
+// - WWWW6 - Player mon slide-in (FAST steps not wired)
 void SpriteCB_PlayerMonSlideIn(struct Sprite *sprite)
 {
     if (sprite->data[3] == 0)
@@ -5174,6 +5179,7 @@ static void HandleEndTurn_BattleWon(void)
         {
             u16 awardedXp;
 
+            // - UUUU3 - Player Level XP awards by trainer class
             switch (GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA))
             {
             case TRAINER_CLASS_ELITE_FOUR:
@@ -5206,6 +5212,7 @@ static void HandleEndTurn_BattleWon(void)
                 break;
             }
 
+            // - UUUU9 - Win XP dialog
             // After mon EXP lines, show "{Player} gained X Exp. Points!"
             if (awardedXp > 0)
             {
@@ -5256,6 +5263,7 @@ static void HandleEndTurn_BattleWon(void)
     }
     else
     {
+        // - UUUU3 / UUUU9 - Wild win XP and dialog
         u16 awardedXp = AwardPlayerXp(PLAYER_XP_WIN_WILD);
 
         if (awardedXp > 0)
@@ -5371,6 +5379,7 @@ static void HandleEndTurn_FinishBattle(void)
 {
     if (gCurrentActionFuncId == B_ACTION_TRY_FINISH || gCurrentActionFuncId == B_ACTION_FINISHED)
     {
+        // - TTTT6 / TTTT11 - Legend hunt battle result
         LegendHunt_OnBattleEnd();
         if (!HasAnyBattleFlags(BATTLE_TYPE_LINK
                                   | BATTLE_TYPE_RECORDED_LINK
@@ -5437,6 +5446,7 @@ static void HandleEndTurn_FinishBattle(void)
             TryPutBreakingNewsOnAir();
         }
 
+        // - WWWW3 - Stock battle exit fade
         BeginFastPaletteFade(3);
         FadeOutMapMusic(5);
         TryRestoreHeldItems();

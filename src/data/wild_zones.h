@@ -1,4 +1,5 @@
 //
+// - OOOO6 - Zone sheet
 // Wild zone sheet (Exclude / Biome / Climate).
 // Type lists are not part of a zone. Rolls use exclude, biome, and climate.
 //

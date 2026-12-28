@@ -1027,6 +1027,7 @@ bool8 LegendHunt_IsHuntBattle(void)
     return sLegendHuntBattle;
 }
 
+// - TTTT8 - Legend runs off
 bool8 LegendHunt_FoeShouldRunOff(u32 battler)
 {
     if (IsOnPlayerSide((enum BattlerId)battler))

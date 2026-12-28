@@ -4529,6 +4529,7 @@ static void CreateMovingMonIcon(void)
     sStorage->movingMonSprite->callback = SpriteCB_HeldMon;
 }
 
+// - RRRR3 - Locked Pokemon look faded in the PC
 static bool32 ShouldBoxmonSpriteBeTransparent(u32 boxId, u32 boxPosition)
 {
     if (Nuzlocke_BoxMonIsLocked(GetBoxedMonPtr(boxId, boxPosition)))
@@ -4899,6 +4900,7 @@ static void CreatePartyMonsSprites(bool8 visible)
         }
     }
 
+    // - RRRR3 - Fade locked party Pokemon in the PC
     for (i = 0; i < PARTY_SIZE; i++)
     {
         if (sStorage->partySprites[i] != NULL
@@ -9616,6 +9618,7 @@ static void SpriteCB_ItemIcon_HideParty(struct Sprite *sprite)
 //------------------------------------------------------------------------------
 
 // Functions here are general utility functions.
+// - RRRR7 - Keep the hidden Box 14 out of PC navigation
 u8 StorageGetCurrentBox(void)
 {
     if (gPokemonStoragePtr->currentBox >= PLAYER_BOXES_COUNT)
@@ -9639,6 +9642,7 @@ static struct BoxPokemon *GetCursorBoxMon(void)
     return boxmon;
 }
 
+// - RRRR1 / RRRR3 - Locked Pokemon cannot be moved
 static bool32 CursorMonIsResetLocked(void)
 {
     struct BoxPokemon *boxMon = GetCursorBoxMon();

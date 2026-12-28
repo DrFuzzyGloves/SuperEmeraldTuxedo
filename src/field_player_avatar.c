@@ -917,7 +917,7 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
         PlayerWalkSlow(direction);
     }
     else if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
-     && (((heldKeys & B_BUTTON) != 0) != (gSaveBlock2Ptr->optionsRunShoes == OPTIONS_RUN_B_TO_WALK)) // B to walk runs by default
+     && (((heldKeys & B_BUTTON) != 0) != (gSaveBlock2Ptr->optionsRunShoes == OPTIONS_RUN_B_TO_WALK)) // - NNNN3 - B to walk runs by default
      && FlagGet(FLAG_SYS_B_DASH)
      && IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == 0
      && !FollowerNPCComingThroughDoor()

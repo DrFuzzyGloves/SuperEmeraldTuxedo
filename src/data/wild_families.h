@@ -1,3 +1,5 @@
+// - OOOO12 - Family sheet
+// - TTTT2 - T_5 through T_7 families form the legend hunt roster
 // OOOO - Wild Families
 // Wild family sheet (Exclude / Biome / Climate).
 //

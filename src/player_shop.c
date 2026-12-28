@@ -18,6 +18,7 @@
 #include "window.h"
 #include "data/player_shop_catalog.h"
 
+// - UUUU7 - Shop catalog menus
 // Trainer-level shop.
 // One window for the whole visit. Pages redraw into it. The window is not
 // destroyed to change page, and the border tiles are loaded only when the
@@ -269,6 +270,7 @@ static const u8 sCategorySubs[PSHOP_CAT_COUNT][8] =
     [PSHOP_CAT_UPGRADES]  = { 0 },
 };
 
+// - UUUU7 - Catalog unlock level
 static bool8 PShop_Unlocked(const struct PlayerShopCatalogEntry *entry)
 {
     if (IsGrindShopItem(entry->itemId))
@@ -689,6 +691,7 @@ void PlayerShop_ClearState(void)
     PShop_FreeItemList();
 }
 
+// - UUUU8 / NNNN1 - Catalog price override
 u32 PlayerShop_GetPriceOverride(u16 itemId)
 {
     u32 i;
@@ -872,6 +875,7 @@ const u8 *PlayerShop_GetMenuDescription(u16 id)
     return gText_EmptyString6;
 }
 
+// - UUUU7 - Open the catalog
 void PlayerShop_OpenCatalog(void)
 {
     sActive = TRUE;

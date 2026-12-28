@@ -22,6 +22,7 @@
 #include "constants/species.h"
 #include "constants/trainer_types.h"
 
+// - OOOO - Overworld Wild
 #define OW_WILD_MAX_REROLLS      16
 #define OW_WILD_CELL_COUNT       72
 #define OW_WILD_SPAWN_DELAY      30 // frames after spawn before first wander roll
@@ -823,6 +824,7 @@ static bool8 BirchRescueBlocksOwWild(void)
         && !FlagGet(FLAG_RESCUED_BIRCH);
 }
 
+// - OOOO - Overworld Wild option
 bool8 OverworldWild_IsEnabled(void)
 {
     if (BirchRescueBlocksOwWild())

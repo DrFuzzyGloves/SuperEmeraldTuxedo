@@ -1114,6 +1114,7 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
             SetMainCallback2(CB2_ContinueSavedGame);
             DestroyTask(taskId);
             break;
+        // - JJJJ3 - Open Options from the main menu
         case ACTION_OPTION:
             gMain.savedCallback = CB2_ReinitMainMenu;
             SetMainCallback2(CB2_InitOptionMenu);
@@ -1643,6 +1644,7 @@ static void Task_NewGameBirchSpeech_WaitPressBeforeNameChoice(u8 taskId)
     }
 }
 
+// - MMMM2 - Naming screen (unused Birch intro path; the current intro uses oak_speech.c)
 static void Task_NewGameBirchSpeech_StartNamingScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
@@ -2316,6 +2318,10 @@ static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8 taskId)
 
 #undef tTimer
 
+//================================================================//
+// - MMMM - Intro
+//================================================================//
+// - MMMM1 - New Game region picker
 static const u8 sText_WhichRegion[] = _("Where would you like your journey to begin?");
 static const u8 sText_RegionKanto[] = _("Kanto");
 static const u8 sText_RegionJohto[] = _("Johto");
@@ -2385,6 +2391,7 @@ static void Task_NewGameRegionSelect_Redraw(u8 cursor)
     CopyBgTilemapBufferToVram(0);
 }
 
+// - MMMM1 - Show the region picker
 static void Task_NewGameRegionSelect(u8 taskId)
 {
     u8 headerColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
@@ -2471,6 +2478,7 @@ static void Task_NewGameRegionSelect_HandleInput(u8 taskId)
         return;
 
     PlaySE(SE_SELECT);
+    // - MMMM1 / PPPP1 / MMMM4 - Store the region and open the survey
     SetChosenStartRegion(sRegionSelectIds[cursor]);
     FreeAllWindowBuffers();
     gPlttBufferUnfaded[0] = RGB_BLACK;

@@ -14,11 +14,15 @@
 #include "constants/pokedex.h"
 #include "data/wild_zones.h"
 
+//================================================================//
+// - OOOO - Wild Tables
+//================================================================//
 static u16 GetCurrentZoneMap(void)
 {
     return (u8)gSaveBlock1Ptr->location.mapNum | ((u8)gSaveBlock1Ptr->location.mapGroup << 8);
 }
 
+// - OOOO6 - Look up the zone sheet
 static const struct WildZoneInfo *GetCurrentWildZone(void)
 {
     u16 map = GetCurrentZoneMap();
@@ -79,6 +83,7 @@ static u8 PopCount16(u16 bits)
     return count;
 }
 
+// - OOOO1 / OOOO2 - Highest tier for each mode
 static u8 WildEncounterMaxTier(void)
 {
     switch (GetWildEncounterMode())
@@ -94,6 +99,7 @@ static u8 WildEncounterMaxTier(void)
     }
 }
 
+// - OOOO2 / UUUU - Player luck lowers tier cutoffs
 static u16 LuckAdjustedThreshold(u16 threshold)
 {
     u8 luck = GetPlayerLuckBonus();
@@ -103,6 +109,7 @@ static u16 LuckAdjustedThreshold(u16 threshold)
     return threshold - luck;
 }
 
+// - OOOO2 - Legend tier roll
 // Second roll, only after the first roll landed on T4.
 static u8 RollLegendTier(u8 maxTier)
 {
@@ -151,6 +158,7 @@ static u8 RollWildTier(u8 maxTier)
                               maxTier);
 }
 
+// - OOOO2 - Rod tier roll
 // Rod tier roll for Habitat and Random while weighting is on.
 // The rod ranges are the stated 0-1023 spreads.
 static u8 RollRodWildTier(u8 rod, u8 maxTier)
@@ -272,6 +280,7 @@ static bool8 FamilyBlockedByBiomeClimate(const struct WildFamilyInfo *family, co
     return FALSE;
 }
 
+// - OOOO3 - Climate exclusions
 // Hot zones exclude cold-tagged families. Cold zones exclude hot-tagged families.
 // Wet, dry, sunny, dark, and mild zones do not exclude the opposite tag.
 static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
@@ -286,6 +295,7 @@ static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family, const s
     return FALSE;
 }
 
+// - OOOO3 - Climate ticket weights
 // Wet, dry, hot, cold, and mild matches multiply tickets by 8. A miss stays at 1x for that tag.
 // A sunny zone keeps that 8x for sunny families by day, drops it to 2x in the evening,
 // and gives sunny and dark families the same weight in the morning. Night treats the zone as dark.
@@ -338,8 +348,10 @@ static u32 ClimateTicketMult(const struct WildFamilyInfo *family, const struct W
 
 static bool8 WildSpeciesCanAppear(enum Species species);
 
+// - OOOO3 - Habitat roster filter
 static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
+    // - XXXX5 - Wild generation filter
     // Gen cap applies to habitat and random; classic/expanded tables ignore this path.
     if (!IsSpeciesAllowedByGenCap(family->spawn))
         return FALSE;
@@ -349,6 +361,7 @@ static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct Wi
     if (FamilyLegendCaught(family))
         return FALSE;
 
+    // - OOOO10 - Random ignores habitat tags
     if (ignoreHabitat)
         return TRUE;
 
@@ -374,6 +387,7 @@ static u32 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZ
 {
     u32 tickets;
 
+    // - OOOO10 - Random tickets
     // Random mode: flat 1 ticket, no habitat or home-region bias.
     if (ignoreHabitat)
         return 1;
@@ -383,7 +397,7 @@ static u32 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZ
     if (tickets == 0)
         return 0;
 
-    // - OOOO7 - Home-region families (gen→region) get 3x tickets. Hoenn-only for now.
+    // - OOOO7 - Home-region families (gen→region) get 3x tickets in the current region.
     tickets *= GetRegionHomeTicketMult(family->spawn);
     if (!ignoreClimate)
         tickets *= ClimateTicketMult(family, pool);
@@ -503,6 +517,7 @@ static bool8 WildSpeciesCanAppear(enum Species species)
     return IsSpeciesEnabled(species);
 }
 
+// - OOOO9 - Form roll
 static enum Species RollFormList(const struct WildFamilyForm *forms, enum Species fallback)
 {
     u16 roll;
@@ -537,6 +552,7 @@ static bool8 FamilyInMode(const struct WildFamilyInfo *family, const struct Wild
     return FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate);
 }
 
+// - OOOO2 - Wild weights off
 // Weights off: every family the mode allows is one ticket. Habitat still filters.
 // Random ignores habitat, so the ticket is the whole tier range.
 static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate)
@@ -602,6 +618,7 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
     return NULL;
 }
 
+// - OOOO1 - Zone roll
 static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, u8 rod, struct WildZoneRoll *out)
 {
     u8 maxTier = WildEncounterMaxTier();
@@ -663,6 +680,7 @@ static EWRAM_DATA u8 sRockFamilyCount = 0;
 static EWRAM_DATA bool8 sNicheFamilyListsReady = FALSE;
 static EWRAM_DATA bool8 sNicheFamilyListsOverflow = FALSE;
 
+// - OOOO3 - Headbutt and rock smash families
 // Built only when a headbutt or rock smash roll happens. Stock rolls never
 // read headbutt or rockSmash.
 static void EnsureNicheFamilyLists(void)
@@ -857,6 +875,7 @@ static u8 TryRollNicheWildZoneMon(const struct WildZonePool *pool, bool8 ignoreH
     return WILD_ZONE_EMPTY;
 }
 
+// - OOOO1 / OOOO4 - Zone roll with an empty-pool fallback
 static u8 RollWildZoneMonWithRod(enum WildPokemonArea area, bool8 ignoreHabitat, u8 rod, struct WildZoneRoll *out)
 {
     const struct WildZonePool *pool = GetZonePool(GetCurrentWildZone(), area);
@@ -892,7 +911,7 @@ u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZo
     return RollWildZoneMonWithRod(area, ignoreHabitat, 0xFF, out);
 }
 
-// - OOOO9 - Expanded runtime form roll
+// - OOOO9 - Habitat and random runtime form roll
 // - SSSS2 - Wild Pokemon start from the stage form list (first form / roll)
 void ApplyWildStageForm(const struct WildFamilyInfo *family)
 {

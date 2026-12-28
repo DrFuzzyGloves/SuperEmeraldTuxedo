@@ -25,6 +25,7 @@ static void BattleIntroNoSlide(u8);
 #define tEnvironment data[1]
 #define tSplitY data[7]
 
+// - WWWW1 - Intro slide (FAST extra frame not wired)
 void HandleIntroSlide(u8 environment)
 {
     u8 taskId;
