@@ -79,7 +79,7 @@ Route105_EventScript_AndresRematch::
 Route104_Text_DadPokenavCall:
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, {PLAYER}?\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, {PLAYER}?\p"
 	.string "… … … … … …\n"
 	.string "Where are you now?\l"
 	.string "It sounds windy wherever you are.\p"
@@ -93,5 +93,5 @@ Route104_Text_DadPokenavCall:
 	.string "… … … … … Click!$"
 
 Route104_Text_RegisteredDadInPokenav:
-	.string "Registered Dad Norman\n"
+	.string "Registered gym leader Norman\n"
 	.string "in the PokéNav.$"

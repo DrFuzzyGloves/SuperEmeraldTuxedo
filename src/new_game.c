@@ -388,6 +388,41 @@ void Special_SkipHoennIntro(void)
     }
 }
 
+// - MMMM3 - Petalburg Gym is open for a challenge on the first visit.
+// Skips the first-room meeting with Norman and Wally's catching tutorial.
+void Special_ReadyPetalburgGym(void)
+{
+    u16 gymState = VarGet(VAR_PETALBURG_GYM_STATE);
+    u16 cityState = VarGet(VAR_PETALBURG_CITY_STATE);
+
+    if (gymState >= 6)
+        return;
+
+    if (gymState < 2)
+    {
+        FlagSet(FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM);
+        if (VarGet(VAR_BIRCH_LAB_STATE) >= 5)
+            FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL);
+        VarSet(VAR_BIRCH_STATE, 0);
+    }
+    FlagSet(FLAG_HIDE_PETALBURG_CITY_WALLY);
+    FlagSet(FLAG_HIDE_PETALBURG_GYM_WALLY);
+
+    if (cityState < 3)
+    {
+        if (cityState == 2)
+        {
+            FlagClear(FLAG_HIDE_MAP_NAME_POPUP);
+            FlagClear(FLAG_DONT_TRANSITION_MUSIC);
+        }
+        VarSet(VAR_PETALBURG_CITY_STATE, 3);
+    }
+
+    VarSet(VAR_PETALBURG_GYM_STATE, 6);
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+        FlagClear(FLAG_HIDE_PETALBURG_GYM_GREETER);
+}
+
 void NewGameInitData(void)
 {
     if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)

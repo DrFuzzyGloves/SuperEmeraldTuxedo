@@ -483,9 +483,9 @@ MauvilleCity_Text_WallyWeCanBeatAnyone:
 	.string "we can beat anyone!$"
 
 MauvilleCity_Text_WallyWillYouBattleMe:
-	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Wally:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh! Hi, {PLAYER}!\p"
-	.string "I've gotten a lot stronger since\n"
-	.string "we met.\p"
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Wally:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh! You're a trainer, right?\p"
+	.string "I'm Wally. I've gotten a lot\n"
+	.string "stronger lately.\p"
 	.string "{PLAYER}, I want you and my UNCLE to\n"
 	.string "understand that.\p"
 	.string "{PLAYER}, please, will you have\n"
@@ -536,10 +536,8 @@ MauvilleCity_Text_UncleNoNeedToBeDown:
 	.string "Everyone's waiting for you.$"
 
 MauvilleCity_Text_UncleVisitUsSometime:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Uncle:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}{KUN}, it just dawned on me\n"
-	.string "that you must be the trainer who kept\l"
-	.string "an eye out for Wally when he caught\l"
-	.string "his Pokémon.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Uncle:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}{KUN}, thank you for\n"
+	.string "battling with Wally today.\p"
 	.string "Why don't you visit us in Verdanturf\n"
 	.string "sometime?\l"
 	.string "I'm sure Wally would enjoy it.$"

@@ -1618,10 +1618,18 @@ EverGrandeCity_HallOfFame_EventScript_ResetEliteFour::
 
 Common_EventScript_UpdateBrineyLocation::
 	goto_if_unset FLAG_RECEIVED_POKENAV, Common_EventScript_NopReturn
-	goto_if_set FLAG_DEFEATED_PETALBURG_GYM, Common_EventScript_NopReturn
+	goto_if_set FLAG_DEFEATED_PETALBURG_GYM, EventScript_CheckBrineyGone
+EventScript_UpdateBrineyLocationNow::
 	goto_if_unset FLAG_HIDE_ROUTE_104_MR_BRINEY_BOAT, EventScript_SetBrineyLocation_House
 	goto_if_unset FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN, EventScript_SetBrineyLocation_Dewford
 	goto_if_unset FLAG_HIDE_ROUTE_109_MR_BRINEY, EventScript_SetBrineyLocation_Route109
+	return
+
+EventScript_CheckBrineyGone::
+	goto_if_unset FLAG_BADGE01_GET, EventScript_UpdateBrineyLocationNow
+	goto_if_unset FLAG_BADGE02_GET, EventScript_UpdateBrineyLocationNow
+	goto_if_unset FLAG_BADGE03_GET, EventScript_UpdateBrineyLocationNow
+	goto_if_unset FLAG_BADGE04_GET, EventScript_UpdateBrineyLocationNow
 	return
 
 EventScript_SetBrineyLocation_House::
@@ -1658,9 +1666,18 @@ Common_ShowEasyChatScreen::
 	fadescreen FADE_FROM_BLACK
 	return
 
-Common_EventScript_ReadyPetalburgGymForBattle::
-	clearflag FLAG_HIDE_PETALBURG_GYM_GREETER
+@ - MMMM3 - Petalburg Gym can be beaten first, so these wait for the first four badges
+Common_EventScript_UpdatePetalburgGymProgress::
+	goto_if_unset FLAG_BADGE01_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE02_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE03_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_BADGE04_GET, Common_EventScript_NopReturn
 	setflag FLAG_PETALBURG_MART_EXPANDED_ITEMS
+	goto_if_unset FLAG_DEFEATED_PETALBURG_GYM, Common_EventScript_NopReturn
+	special ResetHealLocationFromDewford
+	call EventScript_HideMrBriney
+	setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
+	clearflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
 	return
 
 Common_EventScript_BufferTrendyPhrase::

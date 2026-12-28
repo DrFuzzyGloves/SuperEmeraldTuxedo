@@ -76,8 +76,10 @@ static void Main_Hoenn(struct JournalBuilder *b)
     // Evidence of progress first: an old save past a milestone is never sent back for a side flag
     m = FlagGet(FLAG_SYS_GAME_CLEAR) ? 9 : 0;
     for (i = 8; m == 0 && i >= 3; i--)
-        if (FlagGet(FLAG_BADGE01_GET + i - 1))
+        if (i != 5 && FlagGet(FLAG_BADGE01_GET + i - 1))
             m = i;
+    if (m == 4 && FlagGet(FLAG_BADGE05_GET))
+        m = 5;
 
     if (m < 3 && !FlagGet(FLAG_DELIVERED_STEVEN_LETTER))
         SET(e, "HOENN · GRANITE CAVE", "Deliver the Letter to Steven.\nEnter Granite Cave from Dewford Town.\nMr. Briney sails there from his\ncottage on Route 104.");
@@ -99,7 +101,7 @@ static void Main_Hoenn(struct JournalBuilder *b)
     else if (m < 4 && !FlagGet(FLAG_BADGE04_GET))
         SET(e, "HOENN · LAVARIDGE TOWN", "Challenge Flannery at the Lavaridge\nTown Gym. Walk down Jagged Pass\nfrom Mt. Chimney.");
     else if (m < 5 && !FlagGet(FLAG_BADGE05_GET))
-        SET(e, "HOENN · PETALBURG CITY", "Challenge your father, Norman, at\nthe Petalburg City Gym.");
+        SET(e, "HOENN · PETALBURG CITY", "Challenge Norman at the\nPetalburg City Gym.");
     else if (m < 6 && !FlagGet(FLAG_RECEIVED_HM_SURF))
         SET(e, "HOENN · PETALBURG CITY", "Visit Wally's house in Petalburg\nCity. His father wants to see you.");
     else if (m < 6 && VarGet(VAR_WEATHER_INSTITUTE_STATE) == 0)

@@ -294,7 +294,7 @@ PlayersHouse_1F_Text_MoversPokemonGoSetClock:
 	.string "This is so convenient!\p"
 	.string "{PLAYER}, your room is upstairs.\n"
 	.string "Go check it out, dear!\p"
-	.string "Dad bought you a new clock to mark\n"
+	.string "Norman bought you a new clock to mark\n"
 	.string "our move here.\l"
 	.string "Don't forget to set it!$"
 
@@ -313,16 +313,16 @@ PlayersHouse_1F_Text_OhComeQuickly:
 
 PlayersHouse_1F_Text_MaybeDadWillBeOn:
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Look! It's Petalburg Gym!\n"
-	.string "Maybe Dad will be on!$"
+	.string "Maybe Norman will be on!$"
 
 PlayersHouse_1F_Text_ItsOverWeMissedHim:
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh… It's over.\p"
-	.string "I think Dad was on, but we missed him.\n"
-	.string "Too bad.$"
+	.string "I think Norman was on, but we missed\n"
+	.string "him. Too bad.$"
 
 PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor:
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, yes.\n"
-	.string "One of Dad's friends lives in town.\p"
+	.string "One of Norman's friends lives in town.\p"
 	.string "Prof. Birch is his name.\p"
 	.string "He lives right next door, so you should\n"
 	.string "go over and introduce yourself.$"
@@ -343,7 +343,8 @@ PlayersHouse_1F_Text_TakeCareHoney:
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Take care, honey!$"
 
 PlayersHouse_1F_Text_GotDadsBadgeHeresSomethingFromMom:
-	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Did Dad give you that badge?\p"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? Did Norman give you that\n"
+	.string "badge?\p"
 	.string "Then here's something from your Mom!$"
 
 PlayersHouse_1F_Text_DontPushYourselfTooHard:
@@ -387,12 +388,12 @@ PlayersHouse_1F_Text_RunningShoesManual:
 	.string "the road running!”$"
 
 PlayersHouse_1F_Text_TicketFromBrineyCameForYou:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hm?\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hm?\p"
 	.string "Hey, it's {PLAYER}!\p"
 	.string "It's been a while since I saw you,\n"
 	.string "but you look…stronger, somehow.\p"
 	.string "That's the impression I get.\n"
-	.string "But your old man hasn't given up yet!\p"
+	.string "But I haven't given up yet!\p"
 	.string "Oh, yes, I have something for you.\n"
 	.string "This came to you from someone named\l"
 	.string "Mr. Briney.$"
@@ -403,15 +404,16 @@ PlayersHouse_1F_Text_PortsInSlateportLilycove:
 	.string "Slateport and Lilycove.$"
 
 PlayersHouse_1F_Text_BetterGetBackToGym:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'd better get back to Petalburg Gym.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'd better get back to\n"
+	.string "Petalburg Gym.\p"
 	.string "{PLAYER}, come and see me there.\n"
 	.string "I have something for you, too.\p"
-	.string "Mom, thanks for looking after the house\n"
-	.string "while I'm away.$"
+	.string "Thanks for having me.\n"
+	.string "I'll be on my way.$"
 
 PlayersHouse_1F_Text_DadShouldStayLonger:
-	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That Dad of yours…\p"
-	.string "He comes home for the first time in a\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That Norman…\p"
+	.string "He stops by for the first time in a\n"
 	.string "while, but all he talks about is Pokémon.\p"
 	.string "He should relax and stay a little longer.$"
 

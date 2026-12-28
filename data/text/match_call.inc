@@ -2015,7 +2015,7 @@ MatchCall_BattlePyramidText14::
 	.string "See you again!$"
 
 MatchCall_Text_Mom1::
-	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your father and you…\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Norman and you…\n"
 	.string "Everyone is captivated by Pokémon.\p"
 	.string "What is the charm of Pokémon?\p"
 	.string "Me?\n"
@@ -2024,9 +2024,9 @@ MatchCall_Text_Mom1::
 
 MatchCall_Text_Mom2::
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hi, {PLAYER}!\n"
-	.string "Your father keeps himself locked\l"
+	.string "Norman keeps himself locked\l"
 	.string "away in the Petalburg Gym.\p"
-	.string "He comes home every so often.\n"
+	.string "He stops by every so often.\n"
 	.string "But he goes back to the gym when\l"
 	.string "he's eaten everything he can.\p"
 	.string "I'm guessing that losing to you\n"
@@ -2615,7 +2615,7 @@ MatchCall_Text_Wally4::
 
 MatchCall_Text_Wally5::
 	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Wally:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}? It's awesome!\n"
-	.string "That Ralts we caught together?\l"
+	.string "That Ralts I first caught?\l"
 	.string "It evolved, {PLAYER}!\p"
 	.string "Maybe I'm talented…\p"
 	.string "Oh, but I shouldn't get a big head\n"
@@ -2708,59 +2708,59 @@ MatchCall_Text_Scott7::
 	.string "the PokéNav's service area…$"
 
 MatchCall_Text_Norman1::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} In Rustboro, there's a man\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} In Rustboro, there's a man\n"
 	.string "that goes by the odd name of\l"
 	.string "the CUTTER.\p"
 	.string "If you're in the area, you should\n"
 	.string "pay him a visit.$"
 
 MatchCall_Text_Norman2::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hm… Little by little, but also\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hm… Little by little, but also\n"
 	.string "very surely, you're getting\l"
 	.string "tougher, {PLAYER}.\p"
 	.string "The stronger you get, the farther\n"
-	.string "and higher you soar from Mother\l"
-	.string "and me…\p"
+	.string "and higher you soar above\l"
+	.string "the rest of us…\p"
 	.string "This feeling is hard to explain.$"
 
 MatchCall_Text_Norman3::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I see…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I see…\n"
 	.string "You've collected four gym badges…\p"
-	.string "There's no avoiding it now.\n"
-	.string "We will battle like I promised.\p"
+	.string "You've come a long way.\n"
+	.string "It's time we had our battle.\p"
 	.string "Come anytime.\n"
 	.string "We'll all be waiting for you!$"
 
 MatchCall_Text_Norman4::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}! You'd better go visit\n"
-	.string "Mother every so often.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}! You'd better go home\n"
+	.string "and rest every so often.\p"
 	.string "I'm going to remain here and\n"
 	.string "redouble my training.\p"
 	.string "The way of battling is deep\n"
 	.string "and unforgiving!$"
 
 MatchCall_Text_Norman5::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, hi, {PLAYER}!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, hi, {PLAYER}!\p"
 	.string "What's that? MAGMA EMBLEM?\n"
 	.string "I don't know what that's about.\p"
 	.string "But with a name like that, it may\n"
 	.string "be somehow linked to a volcano!$"
 
 MatchCall_Text_Norman_Preparing::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hiyah! Haah! Dwah!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hiyah! Haah! Dwah!\p"
 	.string "…Oh? {PLAYER}!\p"
 	.string "You caught me right in the middle\n"
 	.string "of a Pokémon training session!$"
 
 MatchCall_Text_Norman_PreparingPostGame::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}!\p"
 	.string "Who would've thought you'd become\n"
 	.string "the Pokémon League champion…\p"
 	.string "Okay!\n"
 	.string "I won't be left behind!$"
 
 MatchCall_Text_Norman_RematchReady::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hm? {PLAYER}?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hm? {PLAYER}?\n"
 	.string "What good timing!\p"
 	.string "This time, I'm going to challenge\n"
 	.string "you to battle.\p"
@@ -2768,7 +2768,7 @@ MatchCall_Text_Norman_RematchReady::
 	.string "Accept my challenge anytime!$"
 
 MatchCall_Text_Norman_PostRematch::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Dad:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} …You amaze me, {PLAYER}.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} …You amaze me, {PLAYER}.\n"
 	.string "How much higher will you soar?$"
 
 MatchCall_Text_Steven1::
@@ -2915,13 +2915,13 @@ MatchCall_Text_MrStone4::
 MatchCall_Text_MrStone5::
 	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Mr. Stone:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello, hello, {PLAYER}{KUN}!\p"
 	.string "I heard from someone in Petalburg\n"
-	.string "that you're Norman's child!\p"
+	.string "that Norman speaks highly of you!\p"
 	.string "No wonder you're such a capable\n"
 	.string "being!$"
 
 MatchCall_Text_MrStone6::
 	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Mr. Stone:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} What's that?\p"
-	.string "You battled your own father and\n"
+	.string "You battled Norman and\n"
 	.string "defeated him?\p"
 	.string "That's astounding!\p"
 	.string "I had no idea that I befriended\n"

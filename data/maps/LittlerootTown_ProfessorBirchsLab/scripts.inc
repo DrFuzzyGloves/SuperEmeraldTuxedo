@@ -704,12 +704,12 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo:
 LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Birch:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} So, {PLAYER}{KUN}.\p"
 	.string "I've heard so much about you from\n"
-	.string "your father.\p"
+	.string "Norman.\p"
 	.string "I've heard that you don't have your\n"
 	.string "own Pokémon yet.\p"
 	.string "But the way you battled earlier,\n"
 	.string "you pulled it off with aplomb!\p"
-	.string "I guess you have your father's blood\n"
+	.string "I guess you have a trainer's blood\n"
 	.string "in your veins after all!\p"
 	.string "Oh, yes. As thanks for rescuing me,\n"
 	.string "I'd like you to have the Pokémon you\l"
@@ -1020,6 +1020,6 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GiveKantoTicket::
 
 LittlerootTown_ProfessorBirchsLab_Text_SeeYourDad:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Birch:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, and one more thing.\p"
-	.string "Your father dropped by earlier.\n"
+	.string "Norman dropped by earlier.\n"
 	.string "He has something for you.\p"
 	.string "Go see him at the Petalburg Gym!$"

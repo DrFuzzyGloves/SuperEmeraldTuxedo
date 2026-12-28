@@ -303,7 +303,7 @@ LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
 	.string "You're trying hard because you don't\n"
 	.string "want to lose to me, I bet!\p"
 	.string "{PLAYER}{KUN}, I think I should challenge\n"
-	.string "your dad in Petalburg Gym.\p"
+	.string "Norman in Petalburg Gym.\p"
 	.string "See you again!$"
 
 LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
@@ -324,7 +324,7 @@ LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
 	.string "As for me…\n"
 	.string "I'm considering challenging Norman,\l"
 	.string "the gym leader of Petalburg.\p"
-	.string "Unlike you, {PLAYER}, your dad looks like\n"
+	.string "Unlike you, {PLAYER}, Norman looks like\n"
 	.string "he really is tough.\p"
 	.string "See you around!$"
 

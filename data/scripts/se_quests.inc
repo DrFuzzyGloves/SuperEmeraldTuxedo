@@ -351,9 +351,9 @@ SE_Text_WallySinnohWait:
 
 SE_Text_WallySinnoh:
 	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Wally:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You won the Sinnoh LEAGUE!\n"
-	.string "Remember our first trip together?\p"
-	.string "When we first met, I couldn't even\n"
-	.string "catch a Pokémon on my own.\p"
+	.string "Remember our first battle?\p"
+	.string "When we first met, I could barely\n"
+	.string "hold my own against you.\p"
 	.string "Now my team and I are ready.\n"
 	.string "{PLAYER}, let's battle with everything!$"
 

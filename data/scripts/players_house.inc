@@ -336,7 +336,7 @@ PlayersHouse_1F_EventScript_MomExplainFerry::
 	return
 
 PlayersHouse_1F_Text_DadLeftSSTicket:
-	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your dad left a ferry ticket here\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Mom:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Norman left a ferry ticket here\n"
 	.string "for you.$"
 
 PlayersHouse_1F_EventScript_DontPushYourselfTooHard::
@@ -522,7 +522,7 @@ PlayersHouse_1F_EventScript_DadExplainFerry::
 	return
 
 PlayersHouse_1F_Text_DadName:
-	.string "Dad$"
+	.string "Norman$"
 
 @ Never called.
 PlayersHouse_1F_EventScript_AirLatiBroadcast::

@@ -218,7 +218,7 @@ SE_EventScript_RowanAssistant::
 	end
 
 SE_Text_RowanIntro:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Rowan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} So you are Norman's child.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Rowan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} So you are {PLAYER}.\n"
 	.string "I am Prof. Rowan.\p"
 	.string "The champion of Hoenn and Johto…\n"
 	.string "Your Pokémon trust you deeply.\p"

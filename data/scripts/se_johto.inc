@@ -52,7 +52,7 @@ SE_Text_NormanJourneyEpilogue:
 SE_Text_NormanJohtoTicket:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}, you've become the\n"
 	.string "champion of Hoenn. I'm proud of you.\p"
-	.string "You know, before we moved here, we\n"
+	.string "You know, before moving here, you\n"
 	.string "lived in Olivine City, in Johto.\p"
 	.string "You were so small… I wonder if you\n"
 	.string "still remember your old friends there.\p"
@@ -63,7 +63,7 @@ SE_Text_NormanJohtoTicket:
 SE_Text_NormanFarewell:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Heading out soon?\p"
 	.string "The S.S. Tidal leaves from Slateport.\n"
-	.string "Your mom packed you a lunch.\p"
+	.string "Make sure you're well prepared.\p"
 	.string "Jasmine runs the gym in Olivine City.\n"
 	.string "She's gentle, but her STEEL Pokémon\l"
 	.string "won't give an inch.\p"
