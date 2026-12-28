@@ -195,6 +195,8 @@ SE_EventScript_ProfessorStartOverReset::
 	copyvar VAR_0x8004, VAR_RESULT
 	callnative Special_BeginProfessorStartOver
 	callnative ResetPlusInitData
+	special GetPlayerStartRegion
+	call_if_eq VAR_RESULT, REGION_HOENN, SE_EventScript_RemoveBirchLabRival
 	copyvar VAR_0x8004, VAR_TEMP_2
 	callnative Special_ApplyDifficultyPreset
 	compare VAR_TEMP_3, 1
@@ -202,6 +204,11 @@ SE_EventScript_ProfessorStartOverReset::
 	callnative Special_FinishProfessorStartOver
 	call SE_EventScript_ProfessorOfferStarter
 	goto SE_EventScript_ProfessorGoodLuck
+
+@ - MMMM3 - Clear a rival left in the lab from before the start over
+SE_EventScript_RemoveBirchLabRival::
+	removeobject LOCALID_BIRCHS_LAB_RIVAL
+	return
 
 @ - JJJJ7 - Lock difficulty
 SE_EventScript_ProfessorStartOverLock::

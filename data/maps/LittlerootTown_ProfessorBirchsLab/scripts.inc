@@ -20,6 +20,7 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 	@ 5: Received pokedex
 
 LittlerootTown_ProfessorBirchsLab_OnTransition:
+	callnative Special_SkipHoennIntro
 	call SE_EventScript_ArmProfessorPrompt
 	special SE_TrySetProfessorRespawn
 	call SE_StartLab_EventScript_HideBallsIfPutAway
@@ -44,6 +45,9 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout::
 
 LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout::
 	setmaplayoutindex LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_WITH_TABLE
+	goto_if_set FLAG_SYS_GAME_CLEAR, LittlerootTown_ProfessorBirchsLab_EventScript_PlaceLabRival
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_End
+LittlerootTown_ProfessorBirchsLab_EventScript_PlaceLabRival::
 	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_WANDER_UP_AND_DOWN
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
 	end
@@ -75,7 +79,12 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_AddRivalObject::
+	@ - MMMM3 - Start over sets the Johto starter state early, so keep the rival away until after Route 103
+	goto_if_set FLAG_SYS_GAME_CLEAR, LittlerootTown_ProfessorBirchsLab_EventScript_ShowLabRival
+	goto_if_lt VAR_BIRCH_LAB_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_End
+LittlerootTown_ProfessorBirchsLab_EventScript_ShowLabRival::
 	addobject LOCALID_BIRCHS_LAB_RIVAL
+LittlerootTown_ProfessorBirchsLab_EventScript_End::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters::

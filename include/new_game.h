@@ -30,6 +30,7 @@ void Special_BeginProfessorStartOver(void);
 void Special_FinishProfessorStartOver(void);
 void Special_TryAwardRegionTicket(void);
 void Special_PrepareProfessorLabArrival(void);
+void Special_SkipHoennIntro(void);
 void Special_ArmProfessorPrompt(void);
 void Special_MigrateRegionTicket(void);
 void GetPlayerStartRegion(void);

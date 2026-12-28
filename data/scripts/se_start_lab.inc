@@ -16,6 +16,8 @@ EventScript_SE_SetupStartLab::
 	setflag FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_TURTWIG
 	setflag FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_CHIMCHAR
 	setflag FLAG_HIDE_SANDGEM_TOWN_ROWANS_LAB_BALL_PIPLUP
+	@ - MMMM3 - Every start skips the Littleroot intro and Birch rescue
+	callnative Special_SkipHoennIntro
 	special GetPlayerStartRegion
 	goto_if_eq VAR_RESULT, REGION_KANTO, EventScript_SE_SetupStartLab_Kanto
 	goto_if_eq VAR_RESULT, REGION_JOHTO, EventScript_SE_SetupStartLab_Johto
