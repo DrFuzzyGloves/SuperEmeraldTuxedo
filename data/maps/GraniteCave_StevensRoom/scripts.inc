@@ -4,14 +4,12 @@ GraniteCave_StevensRoom_MapScripts::
 GraniteCave_StevensRoom_EventScript_Steven::
 	lock
 	faceplayer
-	msgbox GraniteCave_StevensRoom_Text_ImStevenLetterForMe, MSGBOX_DEFAULT
-	setvar VAR_0x8004, ITEM_LETTER
-	call Common_EventScript_PlayerHandedOverTheItem
+	msgbox GraniteCave_StevensRoom_Text_HiImSteven, MSGBOX_DEFAULT
+	checkitem ITEM_LETTER
+	call_if_eq VAR_RESULT, TRUE, GraniteCave_StevensRoom_EventScript_TakeLetter
 	setflag FLAG_DELIVERED_STEVEN_LETTER
-	msgbox GraniteCave_StevensRoom_Text_ThankYouTakeThis, MSGBOX_DEFAULT
 	giveitem ITEM_TM_STEEL_WING
 	call_if_eq VAR_RESULT, FALSE, GraniteCave_StevensRoom_EventScript_BagFull
-	msgbox GraniteCave_StevensRoom_Text_CouldBecomeChampionLetsRegister, MSGBOX_DEFAULT
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
@@ -48,6 +46,10 @@ GraniteCave_StevensRoom_EventScript_StevenExitSouth::
 	waitmovement 0
 	return
 
+GraniteCave_StevensRoom_EventScript_TakeLetter::
+	removeitem ITEM_LETTER
+	return
+
 GraniteCave_StevensRoom_EventScript_BagFull::
 	msgbox GraniteCave_StevensRoom_Text_OhBagIsFull, MSGBOX_DEFAULT
 	return
@@ -79,44 +81,18 @@ GraniteCave_StevensRoom_Movement_StevenExitSouth:
 	delay_8
 	step_end
 
-GraniteCave_StevensRoom_Text_ImStevenLetterForMe:
-	.string "My name is Steven.\p"
-	.string "I'm interested in rare stones,\n"
-	.string "so I travel here and there.\p"
-	.string "Oh?\n"
-	.string "A LETTER for me?$"
-
-GraniteCave_StevensRoom_Text_ThankYouTakeThis:
-	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Steven:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Okay, thank you.\p"
-	.string "You went through all this trouble to\n"
-	.string "deliver that. I need to thank you.\p"
-	.string "Let me see…\n"
-	.string "I'll give you this TM.\p"
-	.string "It contains my favorite move,\n"
-	.string "STEEL WING.$"
-
-GraniteCave_StevensRoom_Text_CouldBecomeChampionLetsRegister:
-	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Steven:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your Pokémon appear quite\n"
-	.string "capable.\p"
-	.string "If you keep training, you could even\n"
-	.string "become the champion of the Pokémon\l"
-	.string "LEAGUE one day. That's what I think.\p"
-	.string "I know, since we've gotten to know each\n"
-	.string "other, let's register one another in\l"
-	.string "our PokéNavs.\p"
-	.string "… … … … … …$"
+GraniteCave_StevensRoom_Text_HiImSteven:
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Steven:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hi, I'm Steven.\n"
+	.string "You made it pretty far.\p"
+	.string "Here's a TM as a reward.$"
 
 GraniteCave_StevensRoom_Text_RegisteredSteven:
 	.string "Registered Steven\n"
 	.string "in the PokéNav.$"
 
 GraniteCave_StevensRoom_Text_IveGotToHurryAlong:
-	.string "One more thing. I found some odd\n"
-	.string "stone fragments deep in this cave.\p"
-	.string "I think they fell from the sky.\n"
-	.string "There may be more all over Hoenn.\p"
-	.string "I'd like to find out what they are.\n"
-	.string "Well, I'd better get going.$"
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Steven:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It was nice to meet you.\n"
+	.string "Look forward to it again.$"
 
 GraniteCave_StevensRoom_Text_OhBagIsFull:
 	.string "Oh, your Bag is full…\n"
