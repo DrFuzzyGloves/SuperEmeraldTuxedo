@@ -451,7 +451,8 @@ static void Survey_DrawChrome(void)
 
 static u8 Survey_RowHeight(void)
 {
-    if (sSurveyStep == SURVEY_STEP_EXPERIENCE)
+    // - MMMM4 - Experience and wild encounter lists use 16px rows
+    if (sSurveyStep == SURVEY_STEP_EXPERIENCE || sSurveyStep == SURVEY_STEP_WILD)
         return 16;
     return (sSurveyChoiceCount > 6) ? 12 : 16;
 }
