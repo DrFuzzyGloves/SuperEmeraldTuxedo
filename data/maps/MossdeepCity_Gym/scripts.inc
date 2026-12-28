@@ -578,8 +578,6 @@ MossdeepCity_Gym_Text_ReceivedMindBadge:
 MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tate:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Mind Badge enhances the\n"
 	.string "SP. ATK and SP. DEF of Pokémon.\p"
-	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Liza:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It also lets you use the HM move\n"
-	.string "DIVE outside of battle.\p"
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tate:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You should also take this, too.$"
 
 MossdeepCity_Gym_Text_ExplainCalmMind:

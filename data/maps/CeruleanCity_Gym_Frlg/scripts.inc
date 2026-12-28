@@ -84,10 +84,6 @@ CeruleanCity_Gym_Text_ExplainTM03::
 	.string "Use it on an aquatic Pokémon!$"
 
 CeruleanCity_Gym_Text_ExplainCascadeBadge::
-	.string "You can now use CUT anytime,\n"
-	.string "even out of battle.\p"
-	.string "You can CUT down small trees to\n"
-	.string "open new pathways.\p"
 	.string "You can also have my favorite TM.$"
 
 CeruleanCity_Gym_Text_ReceivedTM03FromMisty::

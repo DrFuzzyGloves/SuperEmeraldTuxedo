@@ -400,9 +400,7 @@ DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "from Brawly.$"
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brawly:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Knuckle Badge lets you use the\n"
-	.string "HM move FLASH outside of battle.\p"
-	.string "If you'd like, use this TECHNICAL\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brawly:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} If you'd like, use this TECHNICAL\n"
 	.string "MACHINE, too.$"
 
 DewfordTown_Gym_Text_ExplainBulkUp:

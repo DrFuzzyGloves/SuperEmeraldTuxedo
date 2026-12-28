@@ -84,10 +84,6 @@ SnowpointCity_Gym_1F_EventScript_LeaderDefeated::
 	goto SnowpointCity_Gym_1F_EventScript_GiveTM
 
 SnowpointCity_Gym_1F_Text_ExplainBadge::
-	.string "That Icicle badge I just gave you?\p"
-	.string "Because you have it, you can use the\n"
-	.string "hidden move ROCK CLIMB anytime, even\p"
-	.string "when you're not in a battle.\p"
 	.string "Oh, and take this, too.$"
 
 SnowpointCity_Gym_1F_Text_ReceivedBadge::

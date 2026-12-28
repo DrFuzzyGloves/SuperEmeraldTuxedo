@@ -118,8 +118,6 @@ FuchsiaCity_Gym_Text_KogaPostBattle::
 FuchsiaCity_Gym_Text_KogaExplainSoulBadge::
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Janine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Now that you have the SOULBADGE,\n"
 	.string "the DEFENSE of your Pokémon rises.\p"
-	.string "It also lets you SURF outside of\n"
-	.string "battle.\p"
 	.string "Ah!\n"
 	.string "Take this, too!$"
 

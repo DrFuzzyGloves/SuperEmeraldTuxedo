@@ -130,9 +130,6 @@ EternaCity_Gym_Text_TMInfo::
 	.string "this move will cause.$"
 
 EternaCity_Gym_Text_GiveTM::
-	.string "With the Forest badge, your Pokémon\n"
-	.string "can use the hidden move CUT outside\p"
-	.string "of battle.\p"
 	.string "I've also got something else. It's a\n"
 	.string "gift from me!$"
 

@@ -357,10 +357,8 @@ MauvilleCity_Gym_Text_ReceivedDynamoBadge:
 	.string "from Wattson.$"
 
 MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Wattson:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} With the Dynamo Badge, Pokémon can\n"
-	.string "use ROCK SMASH out of battle.\p"
-	.string "And, it will make your Pokémon a little\n"
-	.string "bit faster, too.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Wattson:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It will make your Pokémon\n"
+	.string "a little bit faster, too.\p"
 	.string "Hmm…\n"
 	.string "You should take this, too!$"
 

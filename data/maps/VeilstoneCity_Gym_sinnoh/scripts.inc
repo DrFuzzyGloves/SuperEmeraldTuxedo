@@ -302,10 +302,6 @@ VeilstoneCity_Gym_EventScript_LeaderDefeated::
 	goto VeilstoneCity_Gym_EventScript_GiveTM
 
 VeilstoneCity_Gym_Text_ExplainBadge::
-	.string "Um… I should explain about that\n"
-	.string "official Pokémon League gym badge.\p"
-	.string "With it, you can use the hidden move\n"
-	.string "Fly outside of battle.\p"
 	.string "Oh, and please take this as well.$"
 
 VeilstoneCity_Gym_Text_ReceivedBadge::

@@ -195,9 +195,6 @@ CanalaveCity_Gym_EventScript_LeaderDefeated::
 	goto CanalaveCity_Gym_EventScript_GiveTM
 
 CanalaveCity_Gym_Text_ExplainBadge::
-	.string "Having the Mine badge enables you to\n"
-	.string "use the hidden move STRENGTH anytime\p"
-	.string "outside of battle.\p"
 	.string "Here! Take this, too!$"
 
 CanalaveCity_Gym_Text_ReceivedBadge::

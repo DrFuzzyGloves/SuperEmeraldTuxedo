@@ -329,10 +329,9 @@ LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge:
 	.string "from Flannery.$"
 
 LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Flannery:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Heat Badge lets Pokémon use the\n"
-	.string "HM move STRENGTH outside of battle.\p"
-	.string "This is a token of my appreciation.\n"
-	.string "Don't be shy about taking it!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Flannery:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} This is a token of my\n"
+	.string "appreciation. Don't be shy about\l"
+	.string "taking it!$"
 
 LavaridgeTown_Gym_1F_Text_ExplainOverheat:
 	.string "That TM50 contains OVERHEAT.\p"

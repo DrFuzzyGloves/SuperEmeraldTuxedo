@@ -361,11 +361,6 @@ SunyshoreCity_Gym_EventScript_LeaderDefeated::
 	goto SunyshoreCity_Gym_EventScript_GiveTM
 
 SunyshoreCity_Gym_Text_ExplainBadge::
-	.string "That Beacon badge lets you use the\n"
-	.string "hidden move WATERFALL even when\l"
-	.string "you're not in a battle.\p"
-	.string "Waterfall happens to be key if you're\n"
-	.string "going to the Pokémon League.\p"
 	.string "I want you to take this, too.$"
 
 SunyshoreCity_Gym_Text_ReceivedBadge::

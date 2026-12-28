@@ -203,8 +203,6 @@ RustboroCity_Gym_Text_ReceivedStoneBadge:
 RustboroCity_Gym_Text_StoneBadgeInfoTakeThis:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Roxanne:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Stone Badge heightens the ATTACK\n"
 	.string "power of your Pokémon.\p"
-	.string "It also enables them to use the HM move\n"
-	.string "CUT outside of battle.\p"
 	.string "Please take this with you, too.$"
 
 RustboroCity_Gym_Text_ExplainRockTomb:

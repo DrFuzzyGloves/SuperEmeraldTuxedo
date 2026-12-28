@@ -114,9 +114,6 @@ CeladonCity_Gym_Text_ErikaPostBattle::
 	.string "they were unattractive.$"
 
 CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis::
-	.string "The RAINBOWBADGE allows Pokémon\n"
-	.string "to use STRENGTH in and out of\n"
-	.string "battle.\p"
 	.string "Please also take this with you.$"
 
 CeladonCity_Gym_Text_ReceivedTM19FromErika::

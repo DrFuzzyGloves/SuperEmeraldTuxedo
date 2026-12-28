@@ -220,8 +220,6 @@ PastoriaCity_Gym_EventScript_LeaderDefeated::
 	goto PastoriaCity_Gym_EventScript_GiveTM
 
 PastoriaCity_Gym_Text_ExplainBadge::
-	.string "You need that Fen badge to use the\n"
-	.string "hidden move SURF outside of battle.\p"
 	.string "This is a special reward from me in\n"
 	.string "recognition of your team's power.$"
 

@@ -154,9 +154,7 @@ HearthomeCity_Gym_EventScript_LeaderDefeated::
 	goto HearthomeCity_Gym_EventScript_GiveTM
 
 HearthomeCity_Gym_Text_ExplainBadge::
-	.string "That badge will let you use the hidden\n"
-	.string "move DEFOG outside of battle.\p"
-	.string "Also, you can make use of this\n"
+	.string "You can make use of this\n"
 	.string "Technical Machine.\p"
 	.string "That is what I think.$"
 

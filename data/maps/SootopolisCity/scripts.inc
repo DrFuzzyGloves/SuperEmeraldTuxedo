@@ -1686,10 +1686,7 @@ SootopolisCity_Text_ThankYouForHelpAcceptThis:
 SootopolisCity_Text_ExplainWaterfallGoToGym:
 	.string "That HIDDEN MACHINE contains\n"
 	.string "WATERFALL.\p"
-	.string "With the Rain Badge and a Pokémon\n"
-	.string "that can learn WATERFALL, you can\l"
-	.string "climb waterfalls with this HM.\p"
-	.string "And where does one get the Rain Badge?\n"
+	.string "Where does one get the Rain Badge?\n"
 	.string "You know, don't you?\p"
 	.string "That's right! You have to beat me,\n"
 	.string "the Sootopolis Gym leader.\p"

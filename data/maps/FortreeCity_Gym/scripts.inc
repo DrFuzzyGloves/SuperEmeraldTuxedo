@@ -255,9 +255,7 @@ FortreeCity_Gym_Text_ReceivedFeatherBadge:
 	.string "from Winona.$"
 
 FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Winona:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Feather Badge lets you use\n"
-	.string "the HM move FLY outside of battle.\p"
-	.string "And this…\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Winona:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} And this…\n"
 	.string "This is a gift from me.$"
 
 FortreeCity_Gym_Text_ExplainAerialAce:
