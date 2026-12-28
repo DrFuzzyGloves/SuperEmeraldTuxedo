@@ -195,6 +195,10 @@ static const u16 sHoennTrainerCardFemaleBg_Pal[] = INCGFX_U16("graphics/trainer_
 static const u16 sKantoTrainerCardFemaleBg_Pal[] = INCGFX_U16("graphics/trainer_card/frlg/female_bg.pal", ".gbapal");
 static const u16 sKantoTrainerCardBadges_Pal[]   = INCGFX_U16("graphics/trainer_card/frlg/badges.png", ".gbapal");
 static const u16 sTrainerCardStar_Pal[]          = INCGFX_U16("graphics/trainer_card/star.pal", ".gbapal");
+// - JJJJ9 - Locked clear mark colors
+static const u16 sTrainerCardStarBronze_Pal[]    = INCGFX_U16("graphics/trainer_card/star_bronze.pal", ".gbapal");
+static const u16 sTrainerCardStarSilver_Pal[]    = INCGFX_U16("graphics/trainer_card/star_silver.pal", ".gbapal");
+static const u16 sTrainerCardStarRed_Pal[]       = INCGFX_U16("graphics/trainer_card/star_red.pal", ".gbapal");
 static const u16 sTrainerCardSticker1_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers1.pal", ".gbapal");
 static const u16 sTrainerCardSticker2_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers2.pal", ".gbapal");
 static const u16 sTrainerCardSticker3_Pal[]      = INCGFX_U16("graphics/trainer_card/frlg/stickers3.pal", ".gbapal");
@@ -1302,7 +1306,6 @@ static void BufferTextsVarsForCardPage2(void)
 
 // Player level, XP bar, and the Select prompt for the skills screen.
 // Same place Tuxedo prints L INFO; Select opens the screen here so L/R can cycle badge regions.
-// - JJJJ9 - Locked clear mark (diffClearRank) is recorded but not drawn on the card yet
 // - UUUU4 - Player Level on the trainer card
 static void PrintPlayerLevelOnCard(void)
 {
@@ -1806,6 +1809,27 @@ static void DrawTrainerCardWindow(u8 windowId)
     CopyWindowToVram(windowId, COPYWIN_FULL);
 }
 
+// - JJJJ9 - Locked clear mark: 1 bronze, 2 silver, 3 gold, 4 red
+static u8 GetDifficultyClearRank(void)
+{
+    u8 rank = gSaveBlock2Ptr->diffClearRank;
+
+    if (sData->isLink || rank > 4)
+        return 0;
+    return rank;
+}
+
+static const u16 *GetTrainerCardStarPal(void)
+{
+    switch (GetDifficultyClearRank())
+    {
+    case 1:  return sTrainerCardStarBronze_Pal;
+    case 2:  return sTrainerCardStarSilver_Pal;
+    case 4:  return sTrainerCardStarRed_Pal;
+    default: return sTrainerCardStar_Pal;
+    }
+}
+
 static u8 SetCardBgsAndPals(void)
 {
     switch (sData->bgPalLoadState)
@@ -1831,7 +1855,7 @@ static u8 SetCardBgsAndPals(void)
             if (sData->trainerCard.gender != MALE)
                 LoadPalette(sKantoTrainerCardFemaleBg_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
         }
-        LoadPalette(sTrainerCardStar_Pal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
+        LoadPalette(GetTrainerCardStarPal(), BG_PLTT_ID(4), PLTT_SIZE_4BPP);
         break;
     case 3:
         SetBgTilemapBuffer(0, sData->cardTilemapBuffer);
@@ -1893,7 +1917,11 @@ static void DrawStarsAndBadgesOnCard(void)
     u16 tileNum = 192;
     u8 palNum = 3;
 
-    FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], sData->trainerCard.stars, 1, 4);
+    // - JJJJ9 - Draw the locked-clear star instead of the usual star row.
+    if (GetDifficultyClearRank() != 0)
+        FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], 1, 1, 4);
+    else
+        FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], sData->trainerCard.stars, 1, 4);
     if (!sData->isLink)
     {
         x = 4;

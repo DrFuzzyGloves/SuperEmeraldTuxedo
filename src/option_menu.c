@@ -3861,12 +3861,12 @@ void UnlockDifficulty(void)
 }
 
 // - JJJJ8 - Award clear mark after locked HoF (paired with EnterHallOfFame)
-// - JJJJ9 - Locked Hall of Fame clear mark (bronze / silver / gold).
+// - JJJJ9 - Locked Hall of Fame clear mark (bronze / silver / gold / red).
 void AwardLockedClearMark(void)
 {
     u8 rank = 0;
 
-    if (!gSaveBlock2Ptr->isDifficultyLocked)
+    if (!gSaveBlock2Ptr->isDifficultyLocked && !FlagGet(FLAG_DIFF_LOCKED))
         return;
 
     switch (gSaveBlock2Ptr->diffLevel)

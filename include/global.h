@@ -750,7 +750,7 @@ struct SaveBlock2
              u16 isDifficultyLocked:1; // - JJJJ7 - Difficulty lock
              u16 diffBossRosters:2; // - KKKK11 / KKKK17 - Boss roster mode
              u16 wildEncounter:2; // OOOO1 low 2 bits
-             u8 diffClearRank; // JJJJ9
+             u8 diffClearRank; // - JJJJ9 - Locked clear mark: 0 none, 1 bronze, 2 silver, 3 gold, 4 red
              u8 playerLevelMode:2; // UUUU1
              u8 playerLevel:6; // - UUUU2 - Player level
              u16 playerXp; // - UUUU2 - Player XP

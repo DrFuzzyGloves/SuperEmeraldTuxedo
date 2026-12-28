@@ -156,7 +156,7 @@ gControlsGuide_Text_LRButtons::
 
 gOakSpeech_Text_AskPlayerGender::
 	.string "Now tell me.\n"
-	.string "What do you look like?$"
+	.string "What do you look like?\p$"
 
 gPikachuIntro_Text_Page1::
 	.string "In the world which you are about to\n"

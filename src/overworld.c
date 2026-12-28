@@ -2155,6 +2155,7 @@ void CB2_NewGame(void)
     StopMapMusic();
     ResetSafariZoneFlag();
     NewGameInitData();
+    gSaveBlock2Ptr->diffClearRank = 0; // - JJJJ9 - A new game starts without a clear mark
     ResetInitialPlayerAvatarState();
     PlayTimeCounter_Start();
     ScriptContext_Init();
