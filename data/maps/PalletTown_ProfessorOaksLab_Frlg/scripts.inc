@@ -571,6 +571,7 @@ PalletTown_ProfessorOaksLab_EventScript_RivalChoseStarter::
 
 PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	goto_if_le VAR_SE_START_LAB_STATE, 2, SE_StartLab_EventScript_ProfessorTalk
+	call_if_unset FLAG_SE_RECEIVED_START_POKEBALLS, SE_StartLab_EventScript_CatchUpPokeBalls
 	lock
 	faceplayer
 	call_if_set FLAG_SE_KANTO_CHAMPION, SFR_EventScript_OakAfterHoenn @ Super Emerald: after the Kanto League rematch

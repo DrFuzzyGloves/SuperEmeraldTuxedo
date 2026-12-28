@@ -132,9 +132,35 @@ SE_StartLab_EventScript_ProfessorTalk::
 	lock
 	faceplayer
 	goto_if_lt VAR_SE_START_LAB_STATE, 2, SE_StartLab_EventScript_ProfessorInvite
+	call_if_unset FLAG_SE_RECEIVED_START_POKEBALLS, SE_StartLab_EventScript_GiveStartPokeBalls
 	msgbox SE_StartLab_Text_ExcellentChoice, MSGBOX_DEFAULT
 	release
 	end
+
+@ - MMMM3 - Saves that already chose a partner can still collect the starting balls.
+SE_StartLab_EventScript_CatchUpPokeBalls::
+	goto_if_unset FLAG_GOT_POKEBALLS_FROM_OAK_AFTER_22_RIVAL, SE_StartLab_EventScript_CatchUpPokeBallsGive
+	setflag FLAG_SE_RECEIVED_START_POKEBALLS
+	return
+
+SE_StartLab_EventScript_CatchUpPokeBallsGive::
+	lock
+	faceplayer
+	call SE_StartLab_EventScript_GiveStartPokeBalls
+	release
+	end
+
+SE_StartLab_EventScript_GiveStartPokeBalls::
+	msgbox SE_StartLab_Text_TakeThesePokeBalls, MSGBOX_DEFAULT
+	giveitem ITEM_POKE_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, SE_StartLab_EventScript_NoRoomForStartPokeBalls
+	setflag FLAG_SE_RECEIVED_START_POKEBALLS
+	msgbox SE_StartLab_Text_CatchPokemonWithPokeBalls, MSGBOX_DEFAULT
+	return
+
+SE_StartLab_EventScript_NoRoomForStartPokeBalls::
+	msgbox SE_StartLab_Text_NoRoomForPokeBalls, MSGBOX_DEFAULT
+	return
 
 SE_StartLab_EventScript_ProfessorInvite::
 	msgbox SE_StartLab_Text_ChoosePartner, MSGBOX_DEFAULT
@@ -271,6 +297,7 @@ SE_StartLab_EventScript_RecordPiplup::
 SE_StartLab_EventScript_StarterDone::
 	hidemonpic
 	msgbox SE_StartLab_Text_ExcellentChoice, MSGBOX_DEFAULT
+	call SE_StartLab_EventScript_GiveStartPokeBalls
 	setvar VAR_SE_START_LAB_STATE, 2
 	release
 	end
@@ -442,6 +469,18 @@ SE_StartLab_Text_AlreadyChose:
 
 SE_StartLab_Text_ExcellentChoice:
 	.string "Excellent choice! Your journey awaits$"
+
+SE_StartLab_Text_TakeThesePokeBalls:
+	.string "Take these POKé BALLS with you.\n"
+	.string "You'll need them to catch POKéMON.$"
+
+SE_StartLab_Text_CatchPokemonWithPokeBalls:
+	.string "Weaken a wild POKéMON, then throw\n"
+	.string "a POKé BALL to catch it.$"
+
+SE_StartLab_Text_NoRoomForPokeBalls:
+	.string "Your BAG is full. Make room, then\n"
+	.string "come back for these POKé BALLS.$"
 
 SE_StartLab_Text_NoPartnerYet:
 	.string "Wait! You haven't chosen a partner yet!$"

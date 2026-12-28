@@ -759,6 +759,7 @@ gSpecials::
 	def_special IsNuzlockeNicknamingActive
 	def_special IsNuzlockeCatchClauseActive
 	def_special GetPlayerStartRegion
+	def_special Special_GetGymObedienceMessage
 	def_special Special_LegendHunt_HasActive
 	def_special Special_LegendHunt_CurrentRegionReady
 	def_special Special_LegendHunt_BufferActive

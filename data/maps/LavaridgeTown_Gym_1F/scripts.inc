@@ -56,10 +56,11 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
 	message LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	setflag FLAG_BADGE04_GET
 	msgbox LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis, MSGBOX_DEFAULT
+	call Common_EventScript_RegionObedienceMessage
 	setflag FLAG_WHITEOUT_TO_LAVARIDGE
 	setflag FLAG_DEFEATED_LAVARIDGE_GYM
-	setflag FLAG_BADGE04_GET
 	call Common_EventScript_UpdatePetalburgGymProgress
 	setvar VAR_0x8008, 4
 	call Common_EventScript_SetGymTrainers
@@ -328,12 +329,8 @@ LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge:
 	.string "from Flannery.$"
 
 LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Flannery:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} If you have a Heat Badge, all Pokémon\n"
-	.string "up to Level 50, even those you get in\l"
-	.string "trades from other people, will obey\l"
-	.string "you completely.\p"
-	.string "And, it lets Pokémon use the HM move\n"
-	.string "STRENGTH outside of battle.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Flannery:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Heat Badge lets Pokémon use the\n"
+	.string "HM move STRENGTH outside of battle.\p"
 	.string "This is a token of my appreciation.\n"
 	.string "Don't be shy about taking it!$"
 

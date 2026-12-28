@@ -216,6 +216,7 @@ VermilionCity_Gym_EventScript_DefeatedLtSurge::
 	setflag FLAG_DEFEATED_LT_SURGE
 	setflag FLAG_BADGE11_GET
 	set_gym_trainers_frlg 3
+	call Common_EventScript_RegionObedienceMessage
 	goto VermilionCity_Gym_EventScript_GiveTM34
 	end
 

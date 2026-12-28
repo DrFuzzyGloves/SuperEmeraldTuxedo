@@ -15,6 +15,7 @@ CeruleanCity_Gym_EventScript_MistyDefeated::
 	setflag FLAG_BADGE10_GET
 	setrespawn HEAL_LOCATION_CERULEAN_CITY
 	set_gym_trainers_frlg 2
+	call Common_EventScript_RegionObedienceMessage
 	goto CeruleanCity_Gym_EventScript_GiveTM03
 	end
 
@@ -83,12 +84,8 @@ CeruleanCity_Gym_Text_ExplainTM03::
 	.string "Use it on an aquatic Pokémon!$"
 
 CeruleanCity_Gym_Text_ExplainCascadeBadge::
-	.string "The CASCADEBADGE makes all\n"
-	.string "Pokémon up to Lv. 30 obey.\p"
-	.string "That includes even outsiders you\n"
-	.string "got in trades.\p"
-	.string "There's more. You can now use CUT\n"
-	.string "anytime, even out of battle.\p"
+	.string "You can now use CUT anytime,\n"
+	.string "even out of battle.\p"
 	.string "You can CUT down small trees to\n"
 	.string "open new pathways.\p"
 	.string "You can also have my favorite TM.$"

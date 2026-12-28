@@ -30,9 +30,10 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
 	message FortreeCity_Gym_Text_ReceivedFeatherBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_FORTREE_GYM
 	setflag FLAG_BADGE06_GET
+	msgbox FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis, MSGBOX_DEFAULT
+	call Common_EventScript_RegionObedienceMessage
+	setflag FLAG_DEFEATED_FORTREE_GYM
 	setvar VAR_0x8008, 6
 	call Common_EventScript_SetGymTrainers
 	call FortreeCity_Gym_EventScript_GiveAerialAce
@@ -254,10 +255,7 @@ FortreeCity_Gym_Text_ReceivedFeatherBadge:
 	.string "from Winona.$"
 
 FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Winona:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} With the Feather Badge, all Pokémon up\n"
-	.string "to LV 70, even those received through\l"
-	.string "trades, will obey your every command.\p"
-	.string "You will also be able to use\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Winona:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Feather Badge lets you use\n"
 	.string "the HM move FLY outside of battle.\p"
 	.string "And this…\n"
 	.string "This is a gift from me.$"

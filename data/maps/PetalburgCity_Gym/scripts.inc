@@ -112,10 +112,11 @@ PetalburgCity_Gym_EventScript_NormanBattle::
 	message PetalburgCity_Gym_Text_ReceivedBalanceBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	setflag FLAG_BADGE05_GET
 	msgbox PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis, MSGBOX_DEFAULT
+	call Common_EventScript_RegionObedienceMessage
 	setflag FLAG_DEFEATED_PETALBURG_GYM
 	setvar VAR_PETALBURG_GYM_STATE, 7
-	setflag FLAG_BADGE05_GET
 	setvar VAR_SE_MEGA_RING_STATE, 1 @ Super Emerald: Steven waits outside with the Mega Ring
 	call Common_EventScript_UpdatePetalburgGymProgress
 	setvar VAR_0x8008, 5

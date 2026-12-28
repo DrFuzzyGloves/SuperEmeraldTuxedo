@@ -279,6 +279,7 @@ SE_EventScript_FalknerDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_JOHTO_BADGE1_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_FalknerGiveTM
 	end
 
@@ -314,6 +315,7 @@ SE_EventScript_BugsyDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_JOHTO_BADGE2_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_BugsyGiveTM
 	end
 
@@ -349,6 +351,7 @@ SE_EventScript_WhitneyDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_JOHTO_BADGE3_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_WhitneyGiveTM
 	end
 
@@ -383,6 +386,7 @@ SE_EventScript_MortyDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_JOHTO_BADGE4_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_MortyGiveTM
 	end
 
@@ -435,6 +439,7 @@ SE_EventScript_ChuckDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_JOHTO_BADGE5_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_ChuckGiveTM
 	end
 
@@ -469,6 +474,7 @@ SE_EventScript_JasmineDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_JOHTO_BADGE6_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_JasmineGiveTM
 	end
 
@@ -536,6 +542,7 @@ SE_EventScript_PryceDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_JOHTO_BADGE7_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_PryceGiveTM
 	end
 
@@ -571,6 +578,7 @@ SE_EventScript_ClairDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_JOHTO_BADGE8_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_ClairGiveTM
 	end
 

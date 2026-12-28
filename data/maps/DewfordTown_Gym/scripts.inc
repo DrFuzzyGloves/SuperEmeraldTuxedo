@@ -146,9 +146,10 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	message DewfordTown_Gym_Text_ReceivedKnuckleBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_DEWFORD_GYM
 	setflag FLAG_BADGE02_GET
+	msgbox DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis, MSGBOX_DEFAULT
+	call Common_EventScript_RegionObedienceMessage
+	setflag FLAG_DEFEATED_DEWFORD_GYM
 	call Common_EventScript_UpdatePetalburgGymProgress
 	setvar VAR_0x8008, 2
 	call Common_EventScript_SetGymTrainers
@@ -399,11 +400,8 @@ DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "from Brawly.$"
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brawly:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Knuckle Badge makes all Pokémon\n"
-	.string "up to Level 30, even those you get in\l"
-	.string "trades, obey without question.\p"
-	.string "And, you'll be able to use the HM move\n"
-	.string "FLASH outside of battle.\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brawly:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The Knuckle Badge lets you use the\n"
+	.string "HM move FLASH outside of battle.\p"
 	.string "If you'd like, use this TECHNICAL\n"
 	.string "MACHINE, too.$"
 

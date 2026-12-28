@@ -27,6 +27,7 @@ ViridianCity_Gym_EventScript_DefeatedGiovanni::
 	setflag FLAG_DEFEATED_LEADER_GIOVANNI
 	setflag FLAG_BADGE16_GET
 	set_gym_trainers_frlg 8
+	call Common_EventScript_RegionObedienceMessage
 	goto ViridianCity_Gym_EventScript_GiveTM26
 	end
 

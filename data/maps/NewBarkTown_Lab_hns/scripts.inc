@@ -31,6 +31,7 @@ NewBarkTown_Lab_Text_ShowTogepi1::
 
 SE_J_NewBarkTown_Lab_hns_NewBarkTown_Lab_EventScript_Elm::
 	goto_if_le VAR_SE_START_LAB_STATE, 2, SE_StartLab_EventScript_ProfessorTalk
+	call_if_unset FLAG_SE_RECEIVED_START_POKEBALLS, SE_StartLab_EventScript_CatchUpPokeBalls
 	lock
 	faceplayer
 	goto_if_unset FLAG_SE_JOHTO_LEAGUE_CLEARED, NewBarkTown_Lab_EventScript_ElmTalk

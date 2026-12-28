@@ -27,6 +27,7 @@
 #define FLAG_SE_RECEIVED_JOHTO_TM6          0x2715
 #define FLAG_SE_RECEIVED_JOHTO_TM7          0x2716
 #define FLAG_SE_RECEIVED_JOHTO_TM8          0x2717
+#define FLAG_SE_RECEIVED_START_POKEBALLS    0x2718 // Professor gave the starting 5 Poké Balls
 
 #define FLAG_SE_BEASTS_RELEASED              0x2720 // Raikou and Entei roam Johto after the Burned Tower
 #define FLAG_SE_HIDE_TIN_TOWER_SUICUNE       0x2721

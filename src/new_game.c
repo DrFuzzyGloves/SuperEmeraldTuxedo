@@ -334,6 +334,19 @@ void Special_SkipHoennIntro(void)
     RaiseVarTo(VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2);
     RaiseVarTo(VAR_LITTLEROOT_TOWN_STATE, 2);
     RaiseVarTo(VAR_LITTLEROOT_RIVAL_STATE, 3);
+    // - MMMM3 - The Pokédex and Running Shoes are already owned, so Birch's
+    // Pokédex scene and Mom's shoe scene never start.
+    FlagSet(FLAG_ADVENTURE_STARTED);
+    FlagSet(FLAG_RECEIVED_POKEDEX_FROM_BIRCH);
+    if (VarGet(VAR_CABLE_CLUB_TUTORIAL_STATE) == 0)
+        VarSet(VAR_CABLE_CLUB_TUTORIAL_STATE, 1);
+    RaiseVarTo(VAR_LITTLEROOT_TOWN_STATE, 4);
+    if (FlagGet(FLAG_DEFEATED_RIVAL_ROUTE103) || VarGet(VAR_BIRCH_LAB_STATE) >= 4)
+    {
+        RaiseVarTo(VAR_BIRCH_LAB_STATE, 5);
+        RaiseVarTo(VAR_LITTLEROOT_RIVAL_STATE, 4);
+        FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL);
+    }
     FlagSet(FLAG_MET_RIVAL_MOM);
     FlagSet(FLAG_RIVAL_LEFT_FOR_ROUTE103);
     if (VarGet(VAR_OLDALE_RIVAL_STATE) == 1)
@@ -539,6 +552,8 @@ void NewGameInitData(void)
 
     FlagSet(FLAG_SYS_POKEDEX_GET);
     EnableNationalPokedex();
+    FlagSet(FLAG_RECEIVED_POKEDEX_FROM_BIRCH);
+    FlagSet(FLAG_ADVENTURE_STARTED);
     FlagSet(FLAG_SYS_POKENAV_GET);
     FlagSet(FLAG_RECEIVED_POKENAV);
     // - NNNN3 - Running shoes
@@ -613,6 +628,8 @@ void ResetPlusInitData(void)
 
     FlagSet(FLAG_SYS_POKEDEX_GET);
     EnableNationalPokedex();
+    FlagSet(FLAG_RECEIVED_POKEDEX_FROM_BIRCH);
+    FlagSet(FLAG_ADVENTURE_STARTED);
     if (keepPokemonGet)
         FlagSet(FLAG_SYS_POKEMON_GET);
     FlagSet(FLAG_SYS_POKENAV_GET);

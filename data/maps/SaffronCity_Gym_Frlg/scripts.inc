@@ -16,6 +16,7 @@ SaffronCity_Gym_EventScript_DefeatedSabrina::
 	setflag FLAG_DEFEATED_SABRINA
 	setflag FLAG_BADGE14_GET
 	set_gym_trainers_frlg 6
+	call Common_EventScript_RegionObedienceMessage
 	goto SaffronCity_Gym_EventScript_GiveTM04
 	end
 
@@ -119,13 +120,7 @@ SaffronCity_Gym_Text_SabrinaPostBattle::
 	.string "People just don't realize it.$"
 
 SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis::
-	.string "The MARSHBADGE makes Pokémon up\n"
-	.string "to Lv. 70 obey you.\p"
-	.string "Stronger Pokémon will become wild,\n"
-	.string "ignoring your orders in battle.\p"
-	.string "Just don't raise your Pokémon too\n"
-	.string "much to avoid that problem.\p"
-	.string "Wait, please take this TM with you.$"
+	.string "Please take this TM with you.$"
 
 SaffronCity_Gym_Text_ReceivedTM04FromSabrina::
 	.string "{PLAYER} received TM04 from\n"

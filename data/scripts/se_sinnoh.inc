@@ -142,6 +142,7 @@ SE_EventScript_CanalaveToOlivine::
 @ Sandgem Town: Professor Rowan gives a Sinnoh starter
 SE_EventScript_Rowan::
 	goto_if_le VAR_SE_START_LAB_STATE, 2, SE_StartLab_EventScript_ProfessorTalk
+	call_if_unset FLAG_SE_RECEIVED_START_POKEBALLS, SE_StartLab_EventScript_CatchUpPokeBalls
 	lock
 	faceplayer
 	goto_if_set FLAG_SE_RECEIVED_SINNOH_STARTER, SE_EventScript_RowanAfter
@@ -441,6 +442,7 @@ SE_EventScript_RoarkDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_SINNOH_BADGE1_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_RoarkGiveTM
 	end
 
@@ -476,6 +478,7 @@ SE_EventScript_GardeniaDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_SINNOH_BADGE2_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_GardeniaGiveTM
 	end
 
@@ -511,6 +514,7 @@ SE_EventScript_MayleneDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_SINNOH_BADGE3_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_MayleneGiveTM
 	end
 
@@ -546,6 +550,7 @@ SE_EventScript_WakeDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_SINNOH_BADGE4_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_WakeGiveTM
 	end
 
@@ -581,6 +586,7 @@ SE_EventScript_FantinaDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_SINNOH_BADGE5_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_FantinaGiveTM
 	end
 
@@ -616,6 +622,7 @@ SE_EventScript_ByronDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_SINNOH_BADGE6_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_ByronGiveTM
 	end
 
@@ -651,6 +658,7 @@ SE_EventScript_CandiceDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_SINNOH_BADGE7_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_CandiceGiveTM
 	end
 
@@ -686,6 +694,7 @@ SE_EventScript_VolknerDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	setflag FLAG_SINNOH_BADGE8_GET
+	call Common_EventScript_RegionObedienceMessage
 	goto SE_EventScript_VolknerGiveTM
 	end
 

@@ -16,6 +16,7 @@ CeladonCity_Gym_EventScript_DefeatedErika::
 	setflag FLAG_DEFEATED_ERIKA
 	setflag FLAG_BADGE12_GET
 	set_gym_trainers_frlg 4
+	call Common_EventScript_RegionObedienceMessage
 	goto CeladonCity_Gym_EventScript_GiveTM19
 	end
 
@@ -113,10 +114,9 @@ CeladonCity_Gym_Text_ErikaPostBattle::
 	.string "they were unattractive.$"
 
 CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis::
-	.string "The RAINBOWBADGE will make\n"
-	.string "Pokémon up to Lv. 50 obey.\p"
-	.string "It also allows Pokémon to use\n"
-	.string "STRENGTH in and out of battle.\p"
+	.string "The RAINBOWBADGE allows Pokémon\n"
+	.string "to use STRENGTH in and out of\n"
+	.string "battle.\p"
 	.string "Please also take this with you.$"
 
 CeladonCity_Gym_Text_ReceivedTM19FromErika::

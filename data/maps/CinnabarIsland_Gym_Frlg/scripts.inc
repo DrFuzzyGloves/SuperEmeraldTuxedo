@@ -60,6 +60,7 @@ CinnabarIsland_Gym_EventScript_DefeatedBlaine::
 	setrespawn HEAL_LOCATION_CINNABAR_ISLAND
 	@ Super Emerald: no Bill / Sevii scene after Blaine
 	set_gym_trainers_frlg 7
+	call Common_EventScript_RegionObedienceMessage
 	goto CinnabarIsland_Gym_EventScript_GiveTM38
 	end
 

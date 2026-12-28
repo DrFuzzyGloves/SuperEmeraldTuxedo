@@ -16,6 +16,7 @@ PewterCity_Gym_EventScript_DefeatedBrock::
 	setvar VAR_MAP_SCENE_PEWTER_CITY, 2 @ Super Emerald: no Running Shoes scene
 	setflag FLAG_HIDE_PEWTER_CITY_GYM_GUIDE
 	set_gym_trainers_frlg 1
+	call Common_EventScript_RegionObedienceMessage
 	goto PewterCity_Gym_EventScript_GiveTM39
 	end
 
