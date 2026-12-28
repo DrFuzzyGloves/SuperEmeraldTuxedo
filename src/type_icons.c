@@ -384,6 +384,7 @@ static void LoadTypeSpritesAndPalettes(void)
 {
     // Sheets and palettes are shared by every type icon. Reload a tag only if it is gone.
     if (IndexOfSpritePaletteTag(TYPE_ICON_TAG) != UCHAR_MAX
+     && IndexOfSpritePaletteTag(TYPE_ICON_TAG_2) != UCHAR_MAX
      && IndexOfSpriteTileTag(TYPE_ICON_TAG) != 0xFF
      && IndexOfSpriteTileTag(TYPE_ICON_TAG_2) != 0xFF)
         return;

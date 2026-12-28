@@ -3552,9 +3552,11 @@ void ArrowsChangeColorLastBallCycle(bool32 showArrows)
 #endif
 }
 
+// Loaded only while the move description is open, so battle keeps a free sprite palette.
 void CategoryIcons_LoadSpritesGfx(void)
 {
-    LoadCompressedSpriteSheet(&gSpriteSheet_CategoryIcons);
+    if (GetSpriteTileStartByTag(gSpriteSheet_CategoryIcons.tag) == 0xFFFF)
+        LoadCompressedSpriteSheet(&gSpriteSheet_CategoryIcons);
     LoadSpritePalette(&gSpritePal_CategoryIcons);
 }
 

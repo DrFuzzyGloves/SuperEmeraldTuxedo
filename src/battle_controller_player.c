@@ -969,7 +969,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             gBattleStruct->descriptionSubmenu = FALSE;
             if (gCategoryIconSpriteId != 0xFF)
             {
-                DestroySprite(&gSprites[gCategoryIconSpriteId]);
+                DestroySpriteAndFreeResources(&gSprites[gCategoryIconSpriteId]);
                 gCategoryIconSpriteId = 0xFF;
             }
 
@@ -2000,7 +2000,10 @@ static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_DESCRIPTION);
 
     if (gCategoryIconSpriteId == 0xFF)
+    {
+        CategoryIcons_LoadSpritesGfx();
         gCategoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 38, 64, 1);
+    }
 
     StartSpriteAnim(&gSprites[gCategoryIconSpriteId], cat);
 

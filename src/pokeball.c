@@ -1396,10 +1396,8 @@ void LoadBallGfx(enum PokeBall ballId)
     u16 var;
 
     if (GetSpriteTileStartByTag(gPokeBalls[ballId].pic.tag) == 0xFFFF)
-    {
         LoadCompressedSpriteSheetUsingHeap(&gPokeBalls[ballId].pic);
-        LoadSpritePalette(&gPokeBalls[ballId].palette);
-    }
+    LoadSpritePalette(&gPokeBalls[ballId].palette);
 
     switch (ballId)
     {

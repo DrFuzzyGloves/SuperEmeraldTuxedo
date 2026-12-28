@@ -456,6 +456,19 @@ void UpdateIndicatorVisibilityAndType(u32 healthboxId, bool32 invisible)
 
     if (palTag != TAG_NONE)
     {
+        // Battle loads an indicator palette only once a battler shows that indicator.
+        switch (palTag)
+        {
+        case TAG_MISC_INDICATOR_PAL:
+            LoadSpritePalette(&sSpritePalette_MiscIndicator);
+            break;
+        case TAG_MEGA_INDICATOR_PAL:
+            LoadSpritePalette(&sSpritePalette_MegaIndicator);
+            break;
+        case TAG_TERA_INDICATOR_PAL:
+            LoadSpritePalette(&sSpritePalette_TeraIndicator);
+            break;
+        }
         sprite->oam.paletteNum = IndexOfSpritePaletteTag(palTag);
         sprite->invisible = invisible;
 

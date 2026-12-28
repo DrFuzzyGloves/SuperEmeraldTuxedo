@@ -4,8 +4,9 @@
 void LoadTypeIcons(enum BattlerId battler);
 void SyncBattleTypeIcons(void);
 
-#define TYPE_ICON_TAG 0x2720
-#define TYPE_ICON_TAG_2 0x2721
+// Outside the battle animation tag range, which Fling and Glaciate would otherwise share.
+#define TYPE_ICON_TAG 0xE730
+#define TYPE_ICON_TAG_2 0xE731
 #define NUM_FRAMES_HIDE_TYPE_ICON 10
 
 #define tMonPosition      data[0]
