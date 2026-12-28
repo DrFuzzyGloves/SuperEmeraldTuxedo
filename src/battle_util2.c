@@ -85,6 +85,8 @@ void FreeBattleResources(void)
 
     if (gBattleResources != NULL)
     {
+        if (gBattleStruct != NULL && gBattleStruct->catchSwapMon != NULL)
+            Free(gBattleStruct->catchSwapMon);
         FREE_AND_SET_NULL(gBattleStruct);
         FREE_AND_SET_NULL(gAiBattleData);
         FREE_AND_SET_NULL(gAiThinkingStruct);

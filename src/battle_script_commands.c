@@ -6143,6 +6143,44 @@ static void Cmd_handleballthrow(void)
     }
 }
 
+static bool32 WillBattleContinueAfterCatch(void)
+{
+    enum BattlerId partner = GetPartnerBattler(GetCatchingBattler());
+
+    return OverworldWild_IsEnabled()
+        && IsWildDoubleBattle()
+        && partner < gBattlersCount
+        && IsBattlerAlive(partner);
+}
+
+static enum BattlerId GetCatchSwapBattler(enum PartySlot slot)
+{
+    enum BattlerId found = MAX_BATTLERS_COUNT;
+
+    if (!WillBattleContinueAfterCatch() || HasAnyBattleFlags(BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER))
+        return MAX_BATTLERS_COUNT;
+
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (GetBattlerTrainer(battler) != B_TRAINER_PLAYER || gBattlerPartyIndexes[battler] != slot)
+            continue;
+        if (IsBattlerPresent(battler))
+            return battler;
+        if (found == MAX_BATTLERS_COUNT)
+            found = battler;
+    }
+    return found;
+}
+
+static void SwapCatchSwapMon(void)
+{
+    struct Pokemon *slotMon = GetBattlerMon(gBattleStruct->catchSwapBattler);
+    struct Pokemon temp = *slotMon;
+
+    *slotMon = *gBattleStruct->catchSwapMon;
+    *gBattleStruct->catchSwapMon = temp;
+}
+
 static void Cmd_givecaughtmon(void)
 {
     CMD_ARGS(const u8 *passInstr);
@@ -6216,10 +6254,24 @@ static void Cmd_givecaughtmon(void)
     case GIVECAUGHTMON_HANDLE_CHOSEN_MON:
         if (gSelectedMonPartyId != PARTY_SLOT_CANCEL)
         {
+            enum BattlerId swapBattler = GetCatchSwapBattler(gSelectedMonPartyId);
+            struct Pokemon *swapMon = NULL;
+
+            if (swapBattler != MAX_BATTLERS_COUNT)
+            {
+                swapMon = Alloc(sizeof(struct Pokemon));
+                *swapMon = gParties[B_TRAINER_PLAYER][gSelectedMonPartyId];
+            }
             TryRevertPartyMonFormChange(gSelectedMonPartyId);
             // Mon chosen, try to put it in the PC
             if (CopyMonToPC(&gParties[B_TRAINER_PLAYER][gSelectedMonPartyId]) == MON_GIVEN_TO_PC)
             {
+                if (swapMon != NULL)
+                {
+                    gBattleStruct->catchSwapMon = swapMon;
+                    gBattleStruct->catchSwapBattler = swapBattler;
+                    swapMon = NULL;
+                }
                 GetMonNickname(&gParties[B_TRAINER_PLAYER][gSelectedMonPartyId], gStringVar2);
                 StringCopy(gStringVar1, GetBoxNamePtr(GetPCBoxToSendMon()));
                 ZeroMonData(&gParties[B_TRAINER_PLAYER][gSelectedMonPartyId]);
@@ -6227,6 +6279,8 @@ static void Cmd_givecaughtmon(void)
                 lostItem->originalItem = ITEM_NONE;
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWAPPED_INTO_PARTY;
             }
+            if (swapMon != NULL)
+                Free(swapMon);
         }
         gBattleCommunication[MULTIUSE_STATE] = GIVECAUGHTMON_GIVE_AND_SHOW_MSG;
         break;
@@ -6279,6 +6333,9 @@ static void Cmd_givecaughtmon(void)
         // Copy changedSpecies to allow caught mon to revert to its original species.
         if (emptySlot != PARTY_SLOT_NONE)
             gBattleStruct->partyState[B_SIDE_PLAYER][emptySlot].changedSpecies = GetBattlerPartyState(GetCatchingBattler())->changedSpecies;
+
+        if (gBattleStruct->catchSwapMon != NULL && giveResult != MON_GIVEN_TO_PARTY)
+            FREE_AND_SET_NULL(gBattleStruct->catchSwapMon);
 
         gBattleResults.caughtMonSpecies = GetMonData(caughtMon, MON_DATA_SPECIES);
         gBattleResults.caughtMonBall = GetMonData(caughtMon, MON_DATA_POKEBALL);
@@ -9633,17 +9690,15 @@ void BS_TryContinueAfterCatch(void)
 {
     NATIVE_ARGS(const u8 *continueInstr);
     enum BattlerId caught = GetCatchingBattler();
-    enum BattlerId partner = GetPartnerBattler(caught);
     u16 zero = 0;
 
     switch (gBattleCommunication[MULTIUSE_STATE])
     {
     case 0:
-        if (!(OverworldWild_IsEnabled()
-           && IsWildDoubleBattle()
-           && partner < gBattlersCount
-           && IsBattlerAlive(partner)))
+        if (!WillBattleContinueAfterCatch())
         {
+            if (gBattleStruct->catchSwapMon != NULL)
+                FREE_AND_SET_NULL(gBattleStruct->catchSwapMon);
             gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
             gBattleStruct->catchTargetLastBall = FALSE;
             gBattlescriptCurrInstr = cmd->nextInstr;
@@ -9662,6 +9717,9 @@ void BS_TryContinueAfterCatch(void)
         gBattleStruct->catchingBattler = MAX_BATTLERS_COUNT;
         gBattleStruct->catchTargetLastBall = FALSE;
         gBattleStruct->throwingPokeBall = FALSE;
+        // Show the boxed mon again so it can be recalled before the caught mon is sent out.
+        if (gBattleStruct->catchSwapMon != NULL)
+            SwapCatchSwapMon();
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gBattleCommunication[MULTIUSE_STATE] = 1;
         break;
@@ -9684,4 +9742,64 @@ void BS_TryContinueAfterCatch(void)
         }
         break;
     }
+}
+
+void BS_StartCatchSwap(void)
+{
+    NATIVE_ARGS(const u8 *noneInstr, const u8 *sendOutInstr);
+    enum BattlerId battler = gBattleStruct->catchSwapBattler;
+
+    if (gBattleStruct->catchSwapMon == NULL)
+    {
+        gBattlescriptCurrInstr = cmd->noneInstr;
+        return;
+    }
+
+    gBattlerAttacker = battler;
+    gBattleScripting.battler = battler;
+    gCurrentMove = MOVE_NONE;
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+    gBattleStruct->monToSwitchIntoId[battler] = PARTY_SLOT_NONE;
+
+    if (!IsBattlerPresent(battler))
+    {
+        gBattlescriptCurrInstr = cmd->sendOutInstr;
+        return;
+    }
+
+    PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, battler, gBattlerPartyIndexes[battler]);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_LoadCatchSwapMon(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId battler = gBattleStruct->catchSwapBattler;
+    enum PartySlot slot = gBattlerPartyIndexes[battler];
+    struct PartyState *partyState = &gBattleStruct->partyState[B_TRAINER_PLAYER][slot];
+    enum Species changedSpecies = partyState->changedSpecies;
+
+    if (gBattleControllerExecFlags)
+        return;
+
+    SwapCatchSwapMon();
+    FREE_AND_SET_NULL(gBattleStruct->catchSwapMon);
+
+    memset(partyState, 0, sizeof(*partyState));
+    partyState->changedSpecies = changedSpecies;
+    memset(GetLostItemState(B_TRAINER_PLAYER, slot), 0, sizeof(struct LostItem));
+    SetItemsToRestoreAfterBattle(B_TRAINER_PLAYER, slot);
+    memset(GetRecordedPartyMonData(battler), 0, sizeof(struct AiPartyMon));
+    gBattleStruct->gimmick.activeGimmick[B_TRAINER_PLAYER][slot] = GIMMICK_NONE;
+    gBattleStruct->gimmick.toActivate &= ~(1u << battler);
+    gPartyCriticalHits[slot] = 0;
+    gAiBattleData->playerStallMons[slot] = 0;
+    TryDeactivateSleepClause(battler, slot);
+    gCurrentMove = MOVE_NONE;
+    gAbsentBattlerFlags &= ~(1u << battler);
+
+    BtlController_EmitGetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_ALL_BATTLE, 1u << slot);
+    MarkBattlerForControllerExec(battler);
+    gBattlescriptCurrInstr = cmd->nextInstr;
 }

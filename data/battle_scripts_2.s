@@ -219,6 +219,30 @@ BattleScript_SuccessBallThrowEnd::
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
 	finishturn
 BattleScript_SuccessBallThrowContinue::
+	callnative BS_StartCatchSwap
+	.4byte BattleScript_SuccessBallThrowContinueEnd
+	.4byte BattleScript_CatchSwapSendOut
+	printstring STRINGID_RETURNMON
+	undodynamax BS_ATTACKER
+	waitstate
+	returnatktoball
+	waitstate
+	switchoutabilities BS_ATTACKER
+BattleScript_CatchSwapSendOut:
+	callnative BS_LoadCatchSwapMon
+	switchindataupdate BS_ATTACKER
+	hpthresholds BS_ATTACKER
+	trytoclearprimalweather
+	flushtextbox
+	printstring STRINGID_SWITCHINMON
+	switchinanim BS_ATTACKER, FALSE, FALSE
+	waitstate
+	switchineffects BS_ATTACKER
+	switchinevents
+	moveendcase MOVEEND_STATUS_IMMUNITY_ABILITIES_ALLIED_SIDE
+	moveendcase MOVEEND_STATUS_IMMUNITY_ABILITIES_OPPOSING_SIDE
+	end
+BattleScript_SuccessBallThrowContinueEnd:
 	finishaction
 
 BattleScript_WallyBallThrow::

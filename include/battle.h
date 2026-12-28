@@ -712,6 +712,8 @@ struct BattleStruct
     u8 throwingPokeBall:1;
     u8 catchTargetLastBall:1; // TRUE = last-used-ball path awaiting catch target
     u8 catchingBattler; // OW doubles catch target; MAX_BATTLERS_COUNT when unset
+    u8 catchSwapBattler; // Player battler being replaced by a caught mon
+    struct Pokemon *catchSwapMon; // Holds the boxed mon, then the caught mon, during that swap
     u8 ballSpriteIds[2];    // item gfx, window gfx
     u8 moveInfoSpriteId; // move info, window gfx
     u8 battleStatusHintSpriteId; // battle status hint, window gfx
