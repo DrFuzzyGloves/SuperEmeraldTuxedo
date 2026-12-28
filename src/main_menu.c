@@ -26,6 +26,7 @@
 #include "pokeball.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "pokemon_animation.h"
 #include "random.h"
 #include "rtc.h"
 #include "save.h"
@@ -2380,8 +2381,11 @@ struct RegionSelectStarter
     s8 y;
 };
 
+// - MMMM1 - Pixels to lower every starter so their entrance jumps stay nearer the box.
+#define REGION_SELECT_STARTER_DROP 3
+
 // - MMMM1 - Starters shown in the hovered region box. Each one is its own sprite
-// with its own palette, using the first frame of the species' front sprite.
+// with its own palette and plays the species' opponent entrance animation.
 // Listed left to right; later entries draw in front of earlier ones.
 static const struct RegionSelectStarter sRegionSelectStarters[4][REGION_SELECT_STARTERS] =
 {
@@ -2393,7 +2397,7 @@ static const struct RegionSelectStarter sRegionSelectStarters[4][REGION_SELECT_S
     { // Johto
         { SPECIES_CYNDAQUIL,  -4, -4 },
         { SPECIES_TOTODILE,   24, -1 },
-        { SPECIES_CHIKORITA,  55,  1 },
+        { SPECIES_CHIKORITA,  55, -1 },
     },
     { // Hoenn
         { SPECIES_TORCHIC,    -6, -3 },
@@ -2417,10 +2421,36 @@ static void RegionSelect_FreeStarters(void)
     {
         if (sRegionSelectStarterSprites[i] != 0xFFFF)
         {
+            FreeSpriteOamMatrix(&gSprites[sRegionSelectStarterSprites[i]]);
             FreeAndDestroyMonPicSprite(sRegionSelectStarterSprites[i]);
             sRegionSelectStarterSprites[i] = 0xFFFF;
         }
     }
+}
+
+// - MMMM1 - Play the same front animation an opponent uses when it appears.
+// StartMonSummaryAnimation runs that animation without a battle task and
+// manages the affine matrix itself. data[1] keeps the opponent orientation.
+static void SpriteCB_RegionSelectStarterAnim(struct Sprite *sprite)
+{
+    enum Species species = sprite->data[0];
+
+    if (gPaletteFade.active)
+        return;
+
+    if (sprite->data[2] == 0)
+    {
+        if (HasTwoFramesAnimation(species))
+            StartSpriteAnim(sprite, 1);
+        sprite->data[2] = gSpeciesInfo[species].frontAnimDelay + 1;
+    }
+    if (--sprite->data[2] != 0)
+        return;
+
+    memset(sprite->data, 0, sizeof(sprite->data));
+    sprite->data[1] = TRUE;
+    StartMonSummaryAnimation(sprite, gSpeciesInfo[species].frontAnimId);
+    sprite->callback(sprite);
 }
 
 static void RegionSelect_ShowStarters(u8 cursor)
@@ -2434,12 +2464,20 @@ static void RegionSelect_ShowStarters(u8 cursor)
     for (i = 0; i < REGION_SELECT_STARTERS; i++)
     {
         const struct RegionSelectStarter *starter = &sRegionSelectStarters[cursor][i];
-        u16 spriteId = CreateMonPicSprite(starter->species, FALSE, 0xFF, TRUE,
-                                          left + starter->x + 32, top + starter->y + 32, i, TAG_NONE);
+        u16 spriteId = CreateMonPicSprite_Affine(starter->species, FALSE, 0xFF, MON_PIC_AFFINE_FRONT | F_MON_PIC_NO_AFFINE,
+                                                 left + starter->x + 32, top + starter->y + REGION_SELECT_STARTER_DROP + 32,
+                                                 i, TAG_NONE);
 
         sRegionSelectStarterSprites[i] = spriteId;
         if (spriteId != 0xFFFF)
-            gSprites[spriteId].subpriority = REGION_SELECT_STARTERS - i;
+        {
+            struct Sprite *sprite = &gSprites[spriteId];
+
+            sprite->subpriority = REGION_SELECT_STARTERS - i;
+            sprite->data[0] = starter->species;
+            sprite->data[2] = 0;
+            sprite->callback = SpriteCB_RegionSelectStarterAnim;
+        }
     }
 }
 
