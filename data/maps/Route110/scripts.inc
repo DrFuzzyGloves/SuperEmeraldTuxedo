@@ -12,6 +12,8 @@ Route110_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 1, Route110_EventScript_SaveCyclingMusic
+	@ - MMMM3 - The Team Aqua group stays gone, including on older saves
+	setflag FLAG_HIDE_ROUTE_110_TEAM_AQUA
 	end
 
 Route110_EventScript_SaveCyclingMusic::

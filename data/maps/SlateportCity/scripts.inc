@@ -14,6 +14,8 @@ SlateportCity_EventScript_EnterSlateport::
 	setflag FLAG_VISITED_SLATEPORT_CITY
 	setvar VAR_CONTEST_HALL_STATE, 0
 	setflag FLAG_HIDE_SLATEPORT_CITY_CONTEST_REPORTER
+	@ - MMMM3 - The arrival Team Aqua group stays gone, including on older saves
+	setflag FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA
 	return
 
 SlateportCity_EventScript_MovePeopleForSternInterview::
