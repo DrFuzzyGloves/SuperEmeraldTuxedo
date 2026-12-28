@@ -2344,51 +2344,127 @@ static const u8 sRegionSelectIds[] =
     REGION_SINNOH,
 };
 
+#define REGION_SELECT_HEADER_TILES (28 * 2)
+#define REGION_SELECT_BOX_TILES    (13 * 6)
+#define REGION_SELECT_STARTERS     3
+
 static const struct WindowTemplate sRegionSelectWindows[] =
 {
     {
-        .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 30, .height = 4,
+        .bg = 0, .tilemapLeft = 1, .tilemapTop = 1, .width = 28, .height = 2,
         .paletteNum = 15, .baseBlock = 1,
     },
     {
-        .bg = 0, .tilemapLeft = 1, .tilemapTop = 5, .width = 13, .height = 4,
-        .paletteNum = 15, .baseBlock = 1 + 30 * 4,
+        .bg = 0, .tilemapLeft = 1, .tilemapTop = 5, .width = 13, .height = 6,
+        .paletteNum = 15, .baseBlock = 1 + REGION_SELECT_HEADER_TILES,
     },
     {
-        .bg = 0, .tilemapLeft = 16, .tilemapTop = 5, .width = 13, .height = 4,
-        .paletteNum = 15, .baseBlock = 1 + 30 * 4 + 13 * 4,
+        .bg = 0, .tilemapLeft = 16, .tilemapTop = 5, .width = 13, .height = 6,
+        .paletteNum = 15, .baseBlock = 1 + REGION_SELECT_HEADER_TILES + REGION_SELECT_BOX_TILES,
     },
     {
-        .bg = 0, .tilemapLeft = 1, .tilemapTop = 11, .width = 13, .height = 4,
-        .paletteNum = 15, .baseBlock = 1 + 30 * 4 + 13 * 8,
+        .bg = 0, .tilemapLeft = 1, .tilemapTop = 13, .width = 13, .height = 6,
+        .paletteNum = 15, .baseBlock = 1 + REGION_SELECT_HEADER_TILES + REGION_SELECT_BOX_TILES * 2,
     },
     {
-        .bg = 0, .tilemapLeft = 16, .tilemapTop = 11, .width = 13, .height = 4,
-        .paletteNum = 15, .baseBlock = 1 + 30 * 4 + 13 * 12,
+        .bg = 0, .tilemapLeft = 16, .tilemapTop = 13, .width = 13, .height = 6,
+        .paletteNum = 15, .baseBlock = 1 + REGION_SELECT_HEADER_TILES + REGION_SELECT_BOX_TILES * 3,
     },
     DUMMY_WIN_TEMPLATE,
 };
 
+struct RegionSelectStarter
+{
+    enum Species species;
+    s8 x; // Offset of the 64x64 sprite's top-left corner from the box's outer corner.
+    s8 y;
+};
+
+// - MMMM1 - Starters shown in the hovered region box. Each one is its own sprite
+// with its own palette, using the first frame of the species' front sprite.
+// Listed left to right; later entries draw in front of earlier ones.
+static const struct RegionSelectStarter sRegionSelectStarters[4][REGION_SELECT_STARTERS] =
+{
+    { // Kanto
+        { SPECIES_CHARMANDER, -3, -5 },
+        { SPECIES_SQUIRTLE,   30, -2 },
+        { SPECIES_BULBASAUR,  58,  2 },
+    },
+    { // Johto
+        { SPECIES_CYNDAQUIL,  -4, -4 },
+        { SPECIES_TOTODILE,   24, -1 },
+        { SPECIES_CHIKORITA,  55,  1 },
+    },
+    { // Hoenn
+        { SPECIES_TORCHIC,    -6, -3 },
+        { SPECIES_MUDKIP,     20, -2 },
+        { SPECIES_TREECKO,    53, -3 },
+    },
+    { // Sinnoh
+        { SPECIES_CHIMCHAR,   -7, -2 },
+        { SPECIES_PIPLUP,     21,  2 },
+        { SPECIES_TURTWIG,    53, -2 },
+    },
+};
+
+static EWRAM_DATA u16 sRegionSelectStarterSprites[REGION_SELECT_STARTERS] = {0};
+
+static void RegionSelect_FreeStarters(void)
+{
+    u8 i;
+
+    for (i = 0; i < REGION_SELECT_STARTERS; i++)
+    {
+        if (sRegionSelectStarterSprites[i] != 0xFFFF)
+        {
+            FreeAndDestroyMonPicSprite(sRegionSelectStarterSprites[i]);
+            sRegionSelectStarterSprites[i] = 0xFFFF;
+        }
+    }
+}
+
+static void RegionSelect_ShowStarters(u8 cursor)
+{
+    const struct WindowTemplate *box = &sRegionSelectWindows[cursor + 1];
+    s16 left = (box->tilemapLeft - 1) * 8;
+    s16 top = (box->tilemapTop - 1) * 8;
+    u8 i;
+
+    RegionSelect_FreeStarters();
+    for (i = 0; i < REGION_SELECT_STARTERS; i++)
+    {
+        const struct RegionSelectStarter *starter = &sRegionSelectStarters[cursor][i];
+        u16 spriteId = CreateMonPicSprite(starter->species, FALSE, 0xFF, TRUE,
+                                          left + starter->x + 32, top + starter->y + 32, i, TAG_NONE);
+
+        sRegionSelectStarterSprites[i] = spriteId;
+        if (spriteId != 0xFFFF)
+            gSprites[spriteId].subpriority = REGION_SELECT_STARTERS - i;
+    }
+}
+
 static void Task_NewGameRegionSelect_Redraw(u8 cursor)
 {
     u8 i;
-    u8 colorsSelected[] = {TEXT_COLOR_WHITE, TEXT_COLOR_BLUE, TEXT_COLOR_LIGHT_BLUE};
-    u8 colorsIdle[] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+    u8 colors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
 
     for (i = 0; i < 4; i++)
     {
-        u8 *colors = (i == cursor) ? colorsSelected : colorsIdle;
         u8 width = sRegionSelectWindows[i + 1].width * 8;
         u8 x;
 
         FillWindowPixelBuffer(i + 1, PIXEL_FILL(1));
-        x = GetStringCenterAlignXOffset(FONT_NORMAL, sRegionSelectNames[i], width);
-        AddTextPrinterParameterized4(i + 1, FONT_NORMAL, x, 8, 0, 0, colors, TEXT_SKIP_DRAW, sRegionSelectNames[i]);
+        if (i != cursor)
+        {
+            x = GetStringCenterAlignXOffset(FONT_NORMAL, sRegionSelectNames[i], width);
+            AddTextPrinterParameterized4(i + 1, FONT_NORMAL, x, 16, 0, 0, colors, TEXT_SKIP_DRAW, sRegionSelectNames[i]);
+        }
         PutWindowTilemap(i + 1);
         DrawMainMenuWindowBorder(&sRegionSelectWindows[i + 1], MAIN_MENU_BORDER_TILE);
         CopyWindowToVram(i + 1, COPYWIN_FULL);
     }
     CopyBgTilemapBufferToVram(0);
+    RegionSelect_ShowStarters(cursor);
 }
 
 // - MMMM1 - Show the region picker
@@ -2429,10 +2505,17 @@ static void Task_NewGameRegionSelect(u8 taskId)
     LoadMainMenuWindowFrameTiles(0, MAIN_MENU_BORDER_TILE);
 
     FillWindowPixelBuffer(0, PIXEL_FILL(1));
-    x = GetStringCenterAlignXOffset(FONT_SMALL, sText_WhichRegion, 30 * 8);
-    AddTextPrinterParameterized4(0, FONT_SMALL, x, 8, 0, 0, headerColors, TEXT_SKIP_DRAW, sText_WhichRegion);
+    x = GetStringCenterAlignXOffset(FONT_SMALL, sText_WhichRegion, 28 * 8);
+    AddTextPrinterParameterized4(0, FONT_SMALL, x, 1, 0, 0, headerColors, TEXT_SKIP_DRAW, sText_WhichRegion);
     PutWindowTilemap(0);
+    DrawMainMenuWindowBorder(&sRegionSelectWindows[0], MAIN_MENU_BORDER_TILE);
     CopyWindowToVram(0, COPYWIN_FULL);
+
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    ResetAllPicSprites();
+    for (x = 0; x < REGION_SELECT_STARTERS; x++)
+        sRegionSelectStarterSprites[x] = 0xFFFF;
 
     gTasks[taskId].data[0] = 0;
     Task_NewGameRegionSelect_Redraw(0);
@@ -2469,6 +2552,7 @@ static void Task_NewGameRegionSelect_HandleInput(u8 taskId)
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
+        RegionSelect_FreeStarters();
         SetMainCallback2(CB2_ReinitMainMenu);
         DestroyTask(taskId);
         return;
@@ -2478,6 +2562,7 @@ static void Task_NewGameRegionSelect_HandleInput(u8 taskId)
         return;
 
     PlaySE(SE_SELECT);
+    RegionSelect_FreeStarters();
     // - MMMM1 / PPPP1 / MMMM4 - Store the region and open the survey
     SetChosenStartRegion(sRegionSelectIds[cursor]);
     FreeAllWindowBuffers();
