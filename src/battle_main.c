@@ -2843,6 +2843,8 @@ static void BattleStartClearSetData(void)
         gBattleStruct->lastTakenMoveFrom[i][3] = MOVE_NONE;
         gBattleStruct->AI_monToSwitchIntoId[i] = PARTY_SLOT_NONE;
         gBattleStruct->monToSwitchIntoId[i] = PARTY_SLOT_NONE;
+        gBattleStruct->lastSelectedTarget[i] = 0xFF;
+        gBattleStruct->lastSelectedTargetParty[i] = PARTY_SLOT_NONE;
     }
 
     gLastUsedMove = 0;

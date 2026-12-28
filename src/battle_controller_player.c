@@ -488,6 +488,33 @@ static void WaitForBattleStatusMenu(enum BattlerId battler)
         PlayerHandleChooseAction(battler);
 }
 
+static void RememberSelectedTarget(enum BattlerId battler, enum BattlerId target)
+{
+    gBattleStruct->lastSelectedTarget[battler] = target;
+    gBattleStruct->lastSelectedTargetParty[battler] = gBattlerPartyIndexes[battler];
+}
+
+static bool32 CanStartOnRememberedTarget(enum BattlerId battler, enum BattlerId target, enum Move move, enum MoveTarget moveTarget)
+{
+    if (target >= gBattlersCount)
+        return FALSE;
+    if (gBattleStruct->lastSelectedTarget[battler] != target)
+        return FALSE;
+    if (gBattleStruct->lastSelectedTargetParty[battler] != gBattlerPartyIndexes[battler])
+        return FALSE;
+    if (!CanTargetBattler(battler, target, move))
+        return FALSE;
+    if (moveTarget == TARGET_OPPONENT && IsOnPlayerSide(target))
+        return FALSE;
+    if (moveTarget == TARGET_ALLY)
+        return target == GetPartnerBattler(battler);
+    if (moveTarget == TARGET_USER || moveTarget == TARGET_USER_OR_ALLY)
+        return target == battler || target == GetPartnerBattler(battler);
+    if (target == battler)
+        return FALSE;
+    return TRUE;
+}
+
 void HandleInputChooseTarget(enum BattlerId battler)
 {
     enum BattlerId i;
@@ -517,6 +544,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
     {
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
+        RememberSelectedTarget(battler, gMultiUsePlayerCursor);
         if (gBattleStruct->gimmick.playerSelect)
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, gMoveSelectionCursor[battler] | RET_GIMMICK | (gMultiUsePlayerCursor << 8));
         else
@@ -844,7 +872,9 @@ void HandleInputChooseMove(enum BattlerId battler)
         case 1:
             gBattlerControllerFuncs[battler] = HandleInputChooseTarget;
 
-            if (moveTarget == TARGET_USER || moveTarget == TARGET_USER_OR_ALLY)
+            if (CanStartOnRememberedTarget(battler, gBattleStruct->lastSelectedTarget[battler], moveInfo->moves[gMoveSelectionCursor[battler]], moveTarget))
+                gMultiUsePlayerCursor = gBattleStruct->lastSelectedTarget[battler];
+            else if (moveTarget == TARGET_USER || moveTarget == TARGET_USER_OR_ALLY)
                 gMultiUsePlayerCursor = battler;
             else if (!IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
                 gMultiUsePlayerCursor = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
