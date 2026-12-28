@@ -336,6 +336,11 @@ void Special_SkipHoennIntro(void)
     RaiseVarTo(VAR_LITTLEROOT_RIVAL_STATE, 3);
     FlagSet(FLAG_MET_RIVAL_MOM);
     FlagSet(FLAG_RIVAL_LEFT_FOR_ROUTE103);
+    if (VarGet(VAR_OLDALE_RIVAL_STATE) == 1)
+    {
+        VarSet(VAR_OLDALE_RIVAL_STATE, 2);
+        FlagSet(FLAG_HIDE_OLDALE_TOWN_RIVAL);
+    }
 
     if (gSaveBlock2Ptr->playerGender == MALE)
     {
