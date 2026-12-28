@@ -386,6 +386,12 @@ u8 GetPlayerTmTier(void)
     return level - 5;
 }
 
+// - UUUU - Evolution threshold drop: -1 at level 6 through -10 at level 15.
+u8 GetPlayerEvolutionLevelReduction(void)
+{
+    return GetPlayerTmTier();
+}
+
 u32 ApplyPlayerIncomeBonus(u32 money)
 {
     u8 pct = GetPlayerIncomeBonusPct();

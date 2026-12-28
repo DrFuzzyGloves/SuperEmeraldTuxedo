@@ -29,6 +29,7 @@ void EnsureEnemyLvlScale(void);
 u8 GetCurrentRegionBadgeCount(void);
 bool8 IsKantoJohtoObedienceArea(void);
 u8 GetObedienceBadgeCount(void);
+u8 GetObedienceLevel(void);
 u8 GetBadgeLevelBase(void);
 u8 GetBadgeXpCapBase(void);
 

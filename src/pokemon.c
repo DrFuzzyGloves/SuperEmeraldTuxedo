@@ -39,6 +39,7 @@
 #include "overworld.h"
 #include "ow_abilities.h"
 #include "party_menu.h"
+#include "player_level.h"
 #include "pokedex.h"
 #include "pokeblock.h"
 #include "pokemon.h"
@@ -4573,6 +4574,8 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
     return TRUE;
 }
 
+static u16 GetPlayerAdjustedEvolutionLevel(u16 required);
+
 enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode mode, enum Item evolutionItem, struct Pokemon *tradePartner, bool32 *canStopEvo, enum EvoState evoState)
 {
     int i;
@@ -4608,11 +4611,11 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
             switch (evolutions[i].method)
             {
             case EVO_LEVEL:
-                if (evolutions[i].param <= level)
+                if (GetPlayerAdjustedEvolutionLevel(evolutions[i].param) <= level)
                     conditionsMet = TRUE;
                 break;
             case EVO_LEVEL_BATTLE_ONLY:
-                if (mode == EVO_MODE_BATTLE_ONLY && evolutions[i].param <= level)
+                if (mode == EVO_MODE_BATTLE_ONLY && GetPlayerAdjustedEvolutionLevel(evolutions[i].param) <= level)
                     conditionsMet = TRUE;
                 break;
             }
@@ -4787,6 +4790,16 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
     return targetSpecies;
 }
 
+// - UUUU - Player level can lower a level-evolution threshold.
+static u16 GetPlayerAdjustedEvolutionLevel(u16 required)
+{
+    u8 reduction = GetPlayerEvolutionLevelReduction();
+
+    if (required <= reduction)
+        return 1;
+    return required - reduction;
+}
+
 bool8 IsMonPastEvolutionLevel(struct Pokemon *mon)
 {
     int i;
@@ -4805,7 +4818,7 @@ bool8 IsMonPastEvolutionLevel(struct Pokemon *mon)
         switch (evolutions[i].method)
         {
         case EVO_LEVEL:
-            if (evolutions[i].param <= level)
+            if (GetPlayerAdjustedEvolutionLevel(evolutions[i].param) <= level)
                 return TRUE;
             break;
         }

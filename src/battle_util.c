@@ -5735,17 +5735,11 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
     if (B_OBEDIENCE_MECHANICS < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
         return OBEYS;
-    // - PPPP3 / PPPP4 - Obedience from region badges
-    if (RegionObedienceIsOff())
+    // - PPPP3 - Obedience is 15, plus 3 per badge from any region and 3 per
+    // trainer level above 1, capped at 100.
+    obedienceLevel = GetObedienceLevel();
+    if (obedienceLevel >= MAX_LEVEL)
         return OBEYS;
-
-    {
-        u8 badgeCount = GetObedienceBadgeCount();
-
-        if (badgeCount >= 8)
-            return OBEYS;
-        obedienceLevel = 10 + (10 * badgeCount);
-    }
 
     if (B_OBEDIENCE_MECHANICS >= GEN_8
      && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "player_skills_screen.h"
 #include "player_level.h"
+#include "level_scale.h"
 #include "bg.h"
 #include "decompress.h"
 #include "gpu_regs.h"
@@ -129,8 +130,8 @@ static const u8 sText_Pokedex[] = _("POKEDEX");
 static const u8 sText_XpRate[] = _("XP RATE");
 static const u8 sText_Unlocks[] = _("UNLOCKS");
 static const u8 sText_Income[] = _("INCOME");
-static const u8 sText_TmTier[] = _("TM TIER");
-static const u8 sText_Train[] = _("TRAIN");
+static const u8 sText_Evolve[] = _("EVOLVE");
+static const u8 sText_ObeyLvl[] = _("OBEY LvL");
 static const u8 sText_Luck[] = _("LUCK");
 static const u8 sText_Catch[] = _("CATCH");
 static const u8 sText_Friend[] = _("FRIEND");
@@ -349,10 +350,10 @@ static void PrintPage0Content(void)
     FillWindowPixelBuffer(WIN_STATS_LEFT, PIXEL_FILL(0));
     x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_Income, 42);
     AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 1, sTextColors[1], TEXT_SKIP_DRAW, sText_Income);
-    x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_TmTier, 42);
-    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 17, sTextColors[1], TEXT_SKIP_DRAW, sText_TmTier);
-    x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_Train, 42);
-    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 33, sTextColors[1], TEXT_SKIP_DRAW, sText_Train);
+    x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_Evolve, 42);
+    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 17, sTextColors[1], TEXT_SKIP_DRAW, sText_Evolve);
+    x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_ObeyLvl, 42);
+    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 33, sTextColors[1], TEXT_SKIP_DRAW, sText_ObeyLvl);
     PutWindowTilemap(WIN_STATS_LEFT);
     CopyWindowToVram(WIN_STATS_LEFT, COPYWIN_FULL);
 
@@ -366,22 +367,23 @@ static void PrintPage0Content(void)
     PutWindowTilemap(WIN_STATS_RIGHT);
     CopyWindowToVram(WIN_STATS_RIGHT, COPYWIN_FULL);
 
-    // Income / TM tier / train, then luck / catch / friend.
+    // Income / evolve drop / obedience level, then luck / catch / friend.
     FillWindowPixelBuffer(WIN_UNLOCK_VALS_LEFT, PIXEL_FILL(0));
     buffer[0] = CHAR_PLUS;
     ConvertIntToDecimalStringN(buffer + 1, GetPlayerIncomeBonusPct(), STR_CONV_MODE_LEFT_ALIGN, 2);
     StringAppend(buffer, sText_Percent);
     PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, buffer, FONT_SMALL, 48, 1);
-    if (GetPlayerTmTier() == 0)
+    if (GetPlayerEvolutionLevelReduction() == 0)
         unlockName = sText_Dashes;
     else
     {
-        ConvertIntToDecimalStringN(buffer, GetPlayerTmTier(), STR_CONV_MODE_LEFT_ALIGN, 2);
+        buffer[0] = CHAR_HYPHEN;
+        ConvertIntToDecimalStringN(buffer + 1, GetPlayerEvolutionLevelReduction(), STR_CONV_MODE_LEFT_ALIGN, 2);
         unlockName = buffer;
     }
     PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, unlockName, FONT_SMALL, 48, 17);
-    unlockName = GetPlayerUnlockTrainName();
-    PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, unlockName, FONT_SMALL, 48, 33);
+    ConvertIntToDecimalStringN(buffer, GetObedienceLevel(), STR_CONV_MODE_LEFT_ALIGN, 3);
+    PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, buffer, FONT_SMALL, 48, 33);
     PutWindowTilemap(WIN_UNLOCK_VALS_LEFT);
     CopyWindowToVram(WIN_UNLOCK_VALS_LEFT, COPYWIN_FULL);
 

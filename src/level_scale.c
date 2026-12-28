@@ -9,6 +9,7 @@
 #include "regions.h"
 #include "wild_encounter.h"
 #include "new_game.h"
+#include "player_level.h"
 #include "constants/enemy_rosters.h"
 #include "constants/flags.h"
 #include "constants/regions.h"
@@ -107,20 +108,33 @@ u8 GetObedienceBadgeCount(void)
     return kanto > johto ? kanto : johto;
 }
 
-// - PPPP3 - Gym leaders announce obedience from the badge count battles use.
-// VAR_RESULT is the level cap, 0 when every Pokémon obeys, or 0xFF when this
-// region's obedience is off. VAR_0x8004 is that badge count.
+// - PPPP3 - Every badge from any region adds 3. Each trainer level above 1 adds 3.
+// The floor is 15, and the total caps at 100.
+u8 GetObedienceLevel(void)
+{
+    u16 level = 15;
+    u8 region;
+    u8 playerLevel = GetEffectivePlayerLevel();
+
+    for (region = REGION_KANTO; region <= REGION_SINNOH; region++)
+        level += (u16)CountRegionBadges(region) * 3;
+    if (playerLevel > 1)
+        level += (u16)(playerLevel - 1) * 3;
+    if (level > MAX_LEVEL)
+        level = MAX_LEVEL;
+    return (u8)level;
+}
+
+// - PPPP3 - Gym leaders announce the obedience level battles use.
+// VAR_RESULT is that level, or 0 when every Pokémon obeys.
 void Special_GetGymObedienceMessage(void)
 {
-    u8 count = GetObedienceBadgeCount();
+    u8 level = GetObedienceLevel();
 
-    gSpecialVar_0x8004 = count;
-    if (RegionObedienceIsOff())
-        gSpecialVar_Result = 0xFF;
-    else if (count >= 8)
+    if (level >= MAX_LEVEL)
         gSpecialVar_Result = 0;
     else
-        gSpecialVar_Result = 10 + (10 * count);
+        gSpecialVar_Result = level;
 }
 
 // - HHHH1 - Badge scale base: 5 + 6 per badge
