@@ -1,8 +1,8 @@
 //
 // - OOOO6 - Zone sheet
 // Wild zone sheet (Exclude / Biome / Climate).
-// Type lists are not part of a zone. Rolls use exclude, biome, climate,
-// and the optional preferredSpecies.
+// Rolls use exclude, biome, climate, the optional preferredSpecies,
+// and the optional preferredType.
 //
 // One block is one map. Hoenn, then FireRed, Johto, and Sinnoh. LeafGreen shares Kanto maps.
 //
@@ -23,9 +23,19 @@
 //               day matches sunny; evening matches sunny, dark partial;
 //               morning matches dark, sunny partial; night matches dark.
 //               A partial match adds 4 but does not raise the multiplier.
+// preferredType Optional: .preferredType = F_WATER,
+//               Omit it for none. Uses the same F_* flags as the family sheet.
+//               A family matches when its types share a bit with this field.
+//               A dual-type family matches once. Omitted means none.
+//               On a match, after climate and before home region:
+//               tickets = (tickets + 4) * 2.
+//               This weights families already in the roll. It does not admit
+//               a family that failed the habitat filters.
 // - OOOO7 - Home-region tickets
 //               Home-region families then get (tickets + 5) * 2.
 //               0/1/2/3 matches: 1/5/18/39 tickets, or 12/20/46/88 at home.
+//               A matching preferred type after a 1-ticket no-climate result
+//               becomes (1 + 4) * 2 = 10, or (10 + 5) * 2 = 30 at home.
 //
 // - OOOO13 - Preferred species (Habitat modes only)
 // preferredSpecies  Optional: .preferredSpecies = PREFERRED(SPECIES_X, SPECIES_Y),
@@ -38,7 +48,9 @@
 //               needs no headbutt or rockSmash flag. Generation cap, disabled
 //               species, max tier, and caught legend rules still apply.
 //               It starts with WILD_PREFERRED_BONUS_TICKETS (20) tickets, or 21
-//               if it fits the pool anyway, before the climate and home steps.
+//               if it fits the pool anyway, before the climate, preferred type,
+//               and home steps. A preferred family still gets the preferred type
+//               bonus when its family types match.
 //               T_1..T_4 families join every T_1..T_4 roll. T_5..T_7 families
 //               are only boosted inside their own tier.
 //               Wild Weights Off admits it at the usual one ticket.

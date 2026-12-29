@@ -344,10 +344,12 @@ static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct Wi
 // - OOOO3 - Habitat tickets, shared by ordinary and preferred families
 // `tickets` is the starting amount. An ordinary family starts at WILD_BASE_TICKETS
 // however many biomes matched. Preferred families start higher (see BeginPreferredRoll).
-static u32 FamilyTickets(const struct WildFamilyInfo *family, u32 tickets, bool8 ignoreHabitat, bool8 ignoreClimate)
+// preferredType is optional. Omitted means none. A match does
+// (tickets + 4) * 2 after climate and before home region.
+static u32 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZonePool *pool, u32 tickets, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
     // - OOOO10 - Random tickets
-    // Random mode: flat 1 ticket, no habitat or home-region bias.
+    // Random mode: flat 1 ticket, no habitat, preferred-type, or home-region bias.
     if (ignoreHabitat)
         return 1;
 
@@ -409,6 +411,13 @@ static u32 FamilyTickets(const struct WildFamilyInfo *family, u32 tickets, bool8
         if (full > 1)
             tickets *= full;
     }
+
+    // Preferred type is a full bonus step after climate, not an extra climate match.
+    // The empty-pool fallback skips climate tickets, and this bonus still applies.
+    // Match the family sheet types. A dual-type family matches once.
+    // This does not admit a family that failed the habitat filters.
+    if (pool->preferredType != 0 && (family->types & pool->preferredType) != 0)
+        tickets = (tickets + WILD_PREFERRED_TYPE_TICKETS) * WILD_PREFERRED_TYPE_MULT;
 
     // - OOOO7 - Home-region families (gen→region): (tickets + 5) * 2 in the current region.
     // The 3x value from GetRegionHomeTicketMult is for enemy rosters; here it only says "at home".
@@ -709,7 +718,7 @@ static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 igno
         if (!NativeFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
-        total += FamilyTickets(family, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
+        total += FamilyTickets(family, pool, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
     }
 
     return total;
@@ -740,7 +749,7 @@ static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *po
         if (!NativeFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
-        tickets = FamilyTickets(family, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
+        tickets = FamilyTickets(family, pool, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
         if (roll < tickets)
             return family;
 
@@ -1017,7 +1026,7 @@ static u32 CountNicheTierTickets(const struct WildZonePool *pool, u8 tier, bool8
         if (!NicheFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area))
             continue;
 
-        total += FamilyTickets(family, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
+        total += FamilyTickets(family, pool, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
     }
 
     return total;
@@ -1049,7 +1058,7 @@ static const struct WildFamilyInfo *PickNicheTierFamily(const struct WildZonePoo
         if (!NicheFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area))
             continue;
 
-        tickets = FamilyTickets(family, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
+        tickets = FamilyTickets(family, pool, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
         if (roll < tickets)
             return family;
 
@@ -1201,7 +1210,7 @@ static void BeginPreferredRoll(const struct WildZonePool *pool, u8 maxTier, bool
             if (((area != WILD_AREA_HEADBUTT && area != WILD_AREA_ROCKS) || FamilyAllowedForNiche(family, area))
              && FamilyFitsZone(family, pool, FALSE, ignoreClimate))
                 tickets += WILD_BASE_TICKETS;
-            tickets = FamilyTickets(family, tickets, FALSE, ignoreClimate);
+            tickets = FamilyTickets(family, pool, tickets, FALSE, ignoreClimate);
         }
         sPreferredIds[count] = id;
         sPreferredTickets[count] = tickets;
