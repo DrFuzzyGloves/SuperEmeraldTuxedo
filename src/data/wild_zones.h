@@ -1,7 +1,8 @@
 //
 // - OOOO6 - Zone sheet
 // Wild zone sheet (Exclude / Biome / Climate).
-// Type lists are not part of a zone. Rolls use exclude, biome, and climate.
+// Type lists are not part of a zone. Rolls use exclude, biome, climate,
+// and the optional preferredSpecies.
 //
 // One block is one map. Hoenn, then FireRed, Johto, and Sinnoh. LeafGreen shares Kanto maps.
 //
@@ -15,6 +16,22 @@
 //               A C_SUNNY map weighs sunny families 8x by day and 2x in the evening.
 //               Morning weighs sunny and dark families equally. Night treats C_SUNNY as C_DARK.
 // encounterRate  unchanged.
+//
+// - OOOO13 - Preferred species (Habitat modes only)
+// preferredSpecies  Optional: .preferredSpecies = PREFERRED(SPECIES_X, SPECIES_Y),
+//               Omit it for none. Put this line inside one ZONE(...) and leave
+//               no comma after the last species within PREFERRED(...).
+//               Each species picks its wild family, so an evolved, baby, or
+//               alternate member works too. The family spawns as usual.
+//               Up to WILD_PREFERRED_MAX (8) families per pool.
+//               It ignores this pool's exclude, biome, and climate filters and
+//               needs no headbutt or rockSmash flag. Generation cap, disabled
+//               species, max tier, and caught legend rules still apply.
+//               It gets WILD_PREFERRED_BONUS_TICKETS (20) extra tickets before
+//               the home-region and climate multipliers.
+//               T_1..T_4 families join every T_1..T_4 roll. T_5..T_7 families
+//               are only boosted inside their own tier.
+//               Wild Weights Off admits it at the usual one ticket.
 //
 #include "constants/wild_zones.h"
 const struct WildZoneInfo gWildZones[] =

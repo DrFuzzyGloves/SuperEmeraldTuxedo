@@ -404,6 +404,225 @@ static u32 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZ
     return tickets;
 }
 
+// - OOOO13 - Preferred species
+// Resolving an evolved species can take most of a frame, so recent results are
+// remembered across pools. Tickets are recomputed at the start of each roll.
+#define PREFERRED_MEMO_SIZE 12
+#define PREFERRED_NO_FAMILY 0xFFFF
+
+static EWRAM_DATA u16 sPreferredMemoSpecies[PREFERRED_MEMO_SIZE] = {0};
+static EWRAM_DATA u16 sPreferredMemoIds[PREFERRED_MEMO_SIZE] = {0};
+static EWRAM_DATA u8 sPreferredMemoNext = 0;
+
+// Families admitted for the current roll, and their tickets.
+static EWRAM_DATA u16 sPreferredIds[WILD_PREFERRED_MAX] = {0};
+static EWRAM_DATA u16 sPreferredTickets[WILD_PREFERRED_MAX] = {0};
+static EWRAM_DATA u8 sPreferredActive = 0;
+
+// True when `from` can evolve into `target`, directly or through one middle stage.
+static bool8 SpeciesEvolvesInto(enum Species from, enum Species target)
+{
+    const struct Evolution *evo;
+    const struct Evolution *next;
+
+    evo = GetSpeciesEvolutions(from);
+    if (evo == NULL)
+        return FALSE;
+
+    for (; evo->method != EVOLUTIONS_END; evo++)
+    {
+        if (evo->targetSpecies == target)
+            return TRUE;
+        if (!WildSpeciesCanAppear(evo->targetSpecies))
+            continue;
+        next = GetSpeciesEvolutions(evo->targetSpecies);
+        if (next == NULL)
+            continue;
+        for (; next->method != EVOLUTIONS_END; next++)
+        {
+            if (next->targetSpecies == target)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static bool8 ListedFormMatches(enum Species listed, enum Species species, bool8 viaEvolution)
+{
+    if (listed == species)
+        return TRUE;
+    return viaEvolution && WildSpeciesCanAppear(listed) && SpeciesEvolvesInto(listed, species);
+}
+
+static bool8 FormListMatches(const struct WildFamilyForm *forms, enum Species species, bool8 viaEvolution)
+{
+    if (forms == NULL)
+        return FALSE;
+    for (; forms->species != SPECIES_NONE; forms++)
+    {
+        if (ListedFormMatches(forms->species, species, viaEvolution))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static const struct WildFamilyInfo *FindFamilyListingForm(enum Species species, bool8 viaEvolution)
+{
+    u32 i;
+
+    for (i = 0; i < gWildFamilyCount; i++)
+    {
+        const struct WildFamilyInfo *family = &gWildFamilies[i];
+        const struct WildFamilyStageForms *stage = family->stageForms;
+
+        if (FormListMatches(family->forms, species, viaEvolution))
+            return family;
+        if (stage == NULL)
+            continue;
+        for (; stage->stage != SPECIES_NONE; stage++)
+        {
+            if (ListedFormMatches(stage->stage, species, viaEvolution) || FormListMatches(stage->forms, species, viaEvolution))
+                return family;
+        }
+    }
+    return NULL;
+}
+
+static const struct WildFamilyInfo *FindFamilyByEvolution(enum Species species)
+{
+    const struct Evolution *evo;
+    u32 i;
+
+    // An earlier stage, such as a baby whose family is named for the next stage.
+    evo = GetSpeciesEvolutions(species);
+    if (evo != NULL)
+    {
+        for (; evo->method != EVOLUTIONS_END; evo++)
+        {
+            const struct WildFamilyInfo *family = GetWildFamilyBySpawn(evo->targetSpecies);
+
+            if (family != NULL)
+                return family;
+        }
+    }
+
+    // A later stage of a family.
+    for (i = 0; i < gWildFamilyCount; i++)
+    {
+        if (WildSpeciesCanAppear(gWildFamilies[i].spawn) && SpeciesEvolvesInto(gWildFamilies[i].spawn, species))
+            return &gWildFamilies[i];
+    }
+    return NULL;
+}
+
+// - OOOO13 - Match a listed species to its wild family
+static const struct WildFamilyInfo *FindPreferredFamily(enum Species species)
+{
+    const struct WildFamilyInfo *family;
+    enum Species lookup = species;
+
+    while (TRUE)
+    {
+        family = GetWildFamilyBySpawn(lookup);
+        if (family == NULL)
+            family = FindFamilyListingForm(lookup, FALSE);
+        if (family != NULL)
+            return family;
+        // The evolution and form tables need an enabled species.
+        if (!WildSpeciesCanAppear(lookup))
+            return NULL;
+        family = FindFamilyByEvolution(lookup);
+        if (family != NULL)
+            return family;
+
+        // An unlisted alternate form belongs with its base form.
+        if (lookup != species || GetBaseSpecies(species) == species)
+            break;
+        lookup = GetBaseSpecies(species);
+    }
+
+    // Last, a later stage of a listed form, such as Mr. Rime from Galarian Mr. Mime.
+    return FindFamilyListingForm(lookup, TRUE);
+}
+
+static u16 ResolvePreferredSpecies(enum Species species)
+{
+    const struct WildFamilyInfo *family;
+    u32 i;
+    u16 id;
+
+    for (i = 0; i < PREFERRED_MEMO_SIZE; i++)
+    {
+        if (sPreferredMemoSpecies[i] == species)
+            return sPreferredMemoIds[i];
+    }
+
+    family = FindPreferredFamily(species);
+    id = (family != NULL) ? family - gWildFamilies : PREFERRED_NO_FAMILY;
+    sPreferredMemoSpecies[sPreferredMemoNext] = species;
+    sPreferredMemoIds[sPreferredMemoNext] = id;
+    sPreferredMemoNext = (sPreferredMemoNext + 1) % PREFERRED_MEMO_SIZE;
+    return id;
+}
+
+static bool8 IsPreferredFamily(const struct WildFamilyInfo *family)
+{
+    u32 i;
+
+    for (i = 0; i < sPreferredActive; i++)
+    {
+        if (&gWildFamilies[sPreferredIds[i]] == family)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// - OOOO13 - Ordinary scans skip preferred families, which are added separately.
+static bool8 NativeFamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate)
+{
+    if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
+        return FALSE;
+    return sPreferredActive == 0 || !IsPreferredFamily(family);
+}
+
+// Tier T_0 selects every preferred family; only Wild Weights Off uses that.
+static u32 PreferredTicketsIn(u32 index, u8 tier)
+{
+    u8 own = gWildFamilies[sPreferredIds[index]].tier;
+
+    // - OOOO13 - T_1..T_4 families share every T_1..T_4 roll. Legends stay in their own tier.
+    if (tier == T_0 || own == tier || (own <= T_4 && tier <= T_4))
+        return sPreferredTickets[index];
+    return 0;
+}
+
+static u32 CountPreferredTickets(u8 tier)
+{
+    u32 i;
+    u32 sum = 0;
+
+    for (i = 0; i < sPreferredActive; i++)
+        sum += PreferredTicketsIn(i, tier);
+    return sum;
+}
+
+// - OOOO13 - Pick from the preferred share of a roll
+// Returns NULL, with that share consumed, when the roll lands past it.
+static const struct WildFamilyInfo *PickPreferredFamily(u8 tier, u32 *roll)
+{
+    u32 i;
+
+    for (i = 0; i < sPreferredActive; i++)
+    {
+        u32 tickets = PreferredTicketsIn(i, tier);
+
+        if (*roll < tickets)
+            return &gWildFamilies[sPreferredIds[i]];
+        *roll -= tickets;
+    }
+    return NULL;
+}
+
 #define TIER_FAMILY_ID_MAX 640
 
 static EWRAM_DATA u16 sTierFamilyIds[TIER_FAMILY_ID_MAX] = {0};
@@ -465,7 +684,8 @@ static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 igno
 {
     u16 i;
     u16 count = TierScanCount(tier);
-    u32 total = 0;
+    // - OOOO13 - Preferred tickets, even when the tier is otherwise empty
+    u32 total = CountPreferredTickets(tier);
 
     for (i = 0; i < count; i++)
     {
@@ -473,7 +693,7 @@ static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 igno
 
         if (sTierFamilyListsOverflow && family->tier != tier)
             continue;
-        if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
+        if (!NativeFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
         total += FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
@@ -488,6 +708,15 @@ static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *po
     u16 count = TierScanCount(tier);
     u32 roll = Random32() % total;
 
+    // - OOOO13 - Preferred families own the first tickets
+    if (sPreferredActive != 0)
+    {
+        const struct WildFamilyInfo *preferred = PickPreferredFamily(tier, &roll);
+
+        if (preferred != NULL)
+            return preferred;
+    }
+
     for (i = 0; i < count; i++)
     {
         const struct WildFamilyInfo *family = TierScanFamily(tier, i);
@@ -495,7 +724,7 @@ static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *po
 
         if (sTierFamilyListsOverflow && family->tier != tier)
             continue;
-        if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
+        if (!NativeFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
         tickets = FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
@@ -560,7 +789,8 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
     u8 tier;
     u16 i;
     u16 count;
-    u16 total = 0;
+    // - OOOO13 - Each admitted preferred family is one flat ticket
+    u16 total = CountPreferredTickets(T_0);
     u16 roll;
 
     EnsureTierFamilyLists();
@@ -568,7 +798,7 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
     {
         for (i = 0; i < gWildFamilyCount; i++)
         {
-            if (FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate))
+            if (FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate) && !IsPreferredFamily(&gWildFamilies[i]))
                 total++;
         }
     }
@@ -579,7 +809,7 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
             count = sTierFamilyCount[tier];
             for (i = 0; i < count; i++)
             {
-                if (FamilyFitsZone(TierScanFamily(tier, i), pool, ignoreHabitat, ignoreClimate))
+                if (NativeFamilyFitsZone(TierScanFamily(tier, i), pool, ignoreHabitat, ignoreClimate))
                     total++;
             }
         }
@@ -588,11 +818,20 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
         return NULL;
 
     roll = Random() % total;
+    if (sPreferredActive != 0)
+    {
+        u32 wideRoll = roll;
+        const struct WildFamilyInfo *preferred = PickPreferredFamily(T_0, &wideRoll);
+
+        if (preferred != NULL)
+            return preferred;
+        roll = wideRoll;
+    }
     if (sTierFamilyListsOverflow)
     {
         for (i = 0; i < gWildFamilyCount; i++)
         {
-            if (!FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate))
+            if (!FamilyInMode(&gWildFamilies[i], pool, maxTier, ignoreHabitat, ignoreClimate) || IsPreferredFamily(&gWildFamilies[i]))
                 continue;
             if (roll == 0)
                 return &gWildFamilies[i];
@@ -608,7 +847,7 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
         {
             const struct WildFamilyInfo *family = TierScanFamily(tier, i);
 
-            if (!FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
+            if (!NativeFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
                 continue;
             if (roll == 0)
                 return family;
@@ -618,6 +857,8 @@ static const struct WildFamilyInfo *PickFlatFamily(const struct WildZonePool *po
     return NULL;
 }
 
+static void BeginPreferredRoll(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area);
+
 // - OOOO1 - Zone roll
 static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate, u8 rod, struct WildZoneRoll *out)
 {
@@ -626,6 +867,8 @@ static u8 TryRollWildZoneMon(const struct WildZonePool *pool, bool8 ignoreHabita
     u8 tried = 0;
 
     BeginZoneClimateRoll(pool);
+    // - OOOO13 - Land, water, and fishing share this setup
+    BeginPreferredRoll(pool, maxTier, ignoreHabitat, ignoreClimate, WILD_AREA_LAND);
 
     if (WildEncounterWeightsOff())
     {
@@ -724,7 +967,7 @@ static bool8 NicheFamilyFitsZone(const struct WildFamilyInfo *family, const stru
 {
     if (!FamilyAllowedForNiche(family, area))
         return FALSE;
-    return FamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate);
+    return NativeFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate);
 }
 
 static const struct WildFamilyInfo *NicheFamilyAt(enum WildPokemonArea area, u16 index, u16 *count)
@@ -748,7 +991,8 @@ static u32 CountNicheTierTickets(const struct WildZonePool *pool, u8 tier, bool8
 {
     u16 i;
     u16 count = 0;
-    u32 total = 0;
+    // - OOOO13 - Preferred tickets, even when the tier is otherwise empty
+    u32 total = CountPreferredTickets(tier);
 
     NicheFamilyAt(area, 0, &count);
     for (i = 0; i < count; i++)
@@ -771,6 +1015,15 @@ static const struct WildFamilyInfo *PickNicheTierFamily(const struct WildZonePoo
     u16 i;
     u16 count = 0;
     u32 roll = Random32() % total;
+
+    // - OOOO13 - Preferred families own the first tickets
+    if (sPreferredActive != 0)
+    {
+        const struct WildFamilyInfo *preferred = PickPreferredFamily(tier, &roll);
+
+        if (preferred != NULL)
+            return preferred;
+    }
 
     NicheFamilyAt(area, 0, &count);
     for (i = 0; i < count; i++)
@@ -797,7 +1050,8 @@ static const struct WildFamilyInfo *PickNicheFlatFamily(const struct WildZonePoo
 {
     u16 i;
     u16 count = 0;
-    u16 total = 0;
+    // - OOOO13 - Each admitted preferred family is one flat ticket
+    u16 total = CountPreferredTickets(T_0);
     u16 roll;
 
     NicheFamilyAt(area, 0, &count);
@@ -813,6 +1067,15 @@ static const struct WildFamilyInfo *PickNicheFlatFamily(const struct WildZonePoo
         return NULL;
 
     roll = Random() % total;
+    if (sPreferredActive != 0)
+    {
+        u32 wideRoll = roll;
+        const struct WildFamilyInfo *preferred = PickPreferredFamily(T_0, &wideRoll);
+
+        if (preferred != NULL)
+            return preferred;
+        roll = wideRoll;
+    }
     for (i = 0; i < count; i++)
     {
         const struct WildFamilyInfo *family = NicheFamilyAt(area, i, &count);
@@ -835,6 +1098,8 @@ static u8 TryRollNicheWildZoneMon(const struct WildZonePool *pool, bool8 ignoreH
     u8 tried = 0;
 
     BeginZoneClimateRoll(pool);
+    // - OOOO13 - Preferred families bypass the cached flagged-only lists
+    BeginPreferredRoll(pool, maxTier, ignoreHabitat, ignoreClimate, area);
 
     if (WildEncounterWeightsOff())
     {
@@ -873,6 +1138,67 @@ static u8 TryRollNicheWildZoneMon(const struct WildZonePool *pool, bool8 ignoreH
     }
 
     return WILD_ZONE_EMPTY;
+}
+
+// - OOOO13 - Admit this pool's preferred families for one roll
+// `area` is WILD_AREA_HEADBUTT or WILD_AREA_ROCKS for niche rolls.
+static void BeginPreferredRoll(const struct WildZonePool *pool, u8 maxTier, bool8 ignoreHabitat, bool8 ignoreClimate, enum WildPokemonArea area)
+{
+    const enum Species *species;
+    bool8 flat;
+    u8 count = 0;
+
+    sPreferredActive = 0;
+    // Random modes ignore preferred species.
+    if (pool->preferredSpecies == NULL || ignoreHabitat)
+        return;
+
+    flat = WildEncounterWeightsOff();
+    for (species = pool->preferredSpecies; *species != SPECIES_NONE && count < WILD_PREFERRED_MAX; species++)
+    {
+        const struct WildFamilyInfo *family;
+        u16 id = ResolvePreferredSpecies(*species);
+        u32 i;
+        u32 tickets;
+
+        if (id == PREFERRED_NO_FAMILY)
+            continue;
+        for (i = 0; i < count; i++)
+        {
+            if (sPreferredIds[i] == id)
+                break;
+        }
+        if (i < count)
+            continue;
+
+        // Ignoring habitat here keeps only the generation cap, enabled species,
+        // tier range, and caught legend checks.
+        family = &gWildFamilies[id];
+        if (!FamilyInMode(family, pool, maxTier, TRUE, ignoreClimate))
+            continue;
+
+        if (flat)
+        {
+            tickets = 1;
+        }
+        else
+        {
+            // - OOOO13 - Tickets: (matching biomes + bonus) * home region * climate
+            tickets = WILD_PREFERRED_BONUS_TICKETS;
+            if (((area != WILD_AREA_HEADBUTT && area != WILD_AREA_ROCKS) || FamilyAllowedForNiche(family, area))
+             && FamilyFitsZone(family, pool, FALSE, ignoreClimate))
+                tickets += PopCount16(family->biome & pool->biome);
+            tickets *= GetRegionHomeTicketMult(family->spawn);
+            if (!ignoreClimate)
+                tickets *= ClimateTicketMult(family, pool);
+            if (tickets > 0xFFFF)
+                tickets = 0xFFFF;
+        }
+        sPreferredIds[count] = id;
+        sPreferredTickets[count] = tickets;
+        count++;
+    }
+    sPreferredActive = count;
 }
 
 // - OOOO1 / OOOO4 - Zone roll with an empty-pool fallback
