@@ -14,7 +14,6 @@ void ResetMenuAndMonGlobals(void);
 void Sav2_ClearSetDefault(void);
 void Special_MarkResetPlusRun(void);
 void Special_MarkResetStandardRun(void);
-void Special_SetResetStartHoenn(void);
 void Special_SetResetStartKanto(void);
 void Special_SetResetStartCurrentRegion(void);
 void Special_GetResetStartRegion(void);

@@ -359,9 +359,3 @@ void Special_GetPlayerGender(void)
 {
     gSpecialVar_Result = gSaveBlock2Ptr->playerGender;
 }
-
-// - PPPP - Region Ticket
-void Special_HasRegionTicket(void)
-{
-    gSpecialVar_Result = CheckBagHasItem(ITEM_REGION_TICKET, 1);
-}

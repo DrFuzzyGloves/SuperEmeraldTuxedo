@@ -48,21 +48,44 @@ u8 GetRegionHomeTicketMult(enum Species species)
     return 1;
 }
 
+// First family whose spawn matches. Built once; later lookups do not rescan the sheet.
+static EWRAM_DATA u16 sFamilyBySpawn[NUM_SPECIES] = {0};
+static EWRAM_DATA bool8 sFamilyBySpawnReady = FALSE;
+
+static void EnsureFamilyBySpawn(void)
+{
+    u32 i;
+
+    if (sFamilyBySpawnReady)
+        return;
+
+    for (i = 0; i < NUM_SPECIES; i++)
+        sFamilyBySpawn[i] = 0xFFFF;
+
+    for (i = 0; i < gWildFamilyCount && i < 0xFFFF; i++)
+    {
+        enum Species spawn = gWildFamilies[i].spawn;
+
+        if (spawn != SPECIES_NONE && spawn < NUM_SPECIES && sFamilyBySpawn[spawn] == 0xFFFF)
+            sFamilyBySpawn[spawn] = i;
+    }
+
+    sFamilyBySpawnReady = TRUE;
+}
+
 // - OOOO12 - Find a family by spawn species
 const struct WildFamilyInfo *GetWildFamilyBySpawn(enum Species species)
 {
-    u32 i;
+    u16 index;
 
     if (species == SPECIES_NONE || species >= NUM_SPECIES)
         return NULL;
 
-    for (i = 0; i < gWildFamilyCount; i++)
-    {
-        if (gWildFamilies[i].spawn == species)
-            return &gWildFamilies[i];
-    }
-
-    return NULL;
+    EnsureFamilyBySpawn();
+    index = sFamilyBySpawn[species];
+    if (index == 0xFFFF)
+        return NULL;
+    return &gWildFamilies[index];
 }
 
 static enum Species RollFamilyFormList(const struct WildFamilyForm *forms, enum Species fallback)

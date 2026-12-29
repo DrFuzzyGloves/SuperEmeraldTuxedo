@@ -316,101 +316,6 @@ static void Main_Sinnoh(struct JournalBuilder *b)
     }
 }
 
-static void UNUSED Main_RocketCase(struct JournalBuilder *b)
-{
-    struct JournalEntry *e;
-    u32 stage = VarGet(VAR_SE_ROCKET_QUEST);
-
-    if (!FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED))
-        return;
-    if (stage == 0 && !KnowsPostJohtoRoutes() && !FlagGet(FLAG_SE_JOURNAL_ROCKET_OFFICER))
-        return;
-    e = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Team Rocket's Return"));
-    if (e == NULL)
-        return;
-    e->isNext = TRUE;
-    e->total = 7;
-    e->progress = stage > 7 ? 7 : stage;
-
-    switch (stage)
-    {
-    case 0:
-        if (!FlagGet(FLAG_SE_JOURNAL_ROCKET_OFFICER))
-            SET(e, "JOHTO · GOLDENROD CITY", "Ask the officer in Goldenrod City\nwhat he knows about Slowpoke Well.");
-        else
-            SET(e, "JOHTO · AZALEA TOWN", "Look for the Rocket executive at\nSlowpoke Well in Azalea Town.");
-        break;
-    case 1: SET(e, "JOHTO · LAKE OF RAGE", "Find Petrel at the Lake of Rage,\nnorth of Mahogany Town."); break;
-    case 2: SET(e, "JOHTO · GOLDENROD CITY", "Find Ariana in the storage room of\nGoldenrod's Underground."); break;
-    case 3: SET(e, "JOHTO · GOLDENROD CITY", "Stop Archer at the Goldenrod Radio\nTower."); break;
-    case 4: SET(e, "JOHTO · MAHOGANY TOWN", "Enter the Rocket hideout under\nMahogany Town's souvenir shop."); break;
-    case 5:
-        if (!SeIsShipRouteOpen(SE_PORT_VERMILION, SE_PORT_SEVII))
-            SET(e, "KANTO · CERULEAN CITY", "You need a ferry pass for Five\nIsland. Ask Bill at his cottage\nnorth of Cerulean City.");
-        else
-            SET(e, "SEVII · FIVE ISLAND", "Search the warehouse on Five Island.\nThe ferry leaves from Vermilion\nCity.");
-        break;
-    case 6: SET(e, "KANTO · CELADON CITY", "Find Giovanni in the hideout under\nthe Celadon Game Corner."); break;
-    default:
-        if (!FlagGet(FLAG_SE_SILPH_GIFT) || FlagGet(FLAG_SE_GIOVANNI_REWARD_PENDING))
-            SET(e, "KANTO · SAFFRON CITY", "The case is closed. Visit the Silph\nCo. president in Saffron City.");
-        else
-        {
-            SET(e, "JOHTO AND KANTO", "Team Rocket is gone for good.");
-            e->status = JOURNAL_STATUS_DONE;
-            e->isNext = FALSE;
-        }
-        break;
-    }
-}
-
-static void UNUSED Main_GalacticCase(struct JournalBuilder *b)
-{
-    struct JournalEntry *e;
-    u32 stage = VarGet(VAR_SE_GALACTIC_QUEST);
-
-    if (stage == 0 && !FlagGet(FLAG_SE_JOURNAL_LOOKER_MET))
-        return;
-    e = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Looker's Last Case"));
-    if (e == NULL)
-        return;
-    e->isNext = TRUE;
-    e->total = 9;
-    e->progress = stage > 9 ? 9 : stage;
-
-    switch (stage)
-    {
-    case 0:
-        if (!FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED))
-        {
-            // A reminder, not something to do now: the Sinnoh entry already points to the League
-            SET(e, "SINNOH · VEILSTONE CITY", "Looker asked you to come back after\nyou win the Sinnoh League. He waits\nin Veilstone City.");
-            e->isNext = FALSE;
-        }
-        else
-            SET(e, "SINNOH · VEILSTONE CITY", "Report to Looker in Veilstone City.");
-        break;
-    case 1: SET(e, "SINNOH · LAKE VERITY", "Find Mars at Lake Verity."); break;
-    case 2: SET(e, "SINNOH · LAKE ACUITY", "Find Jupiter at Lake Acuity."); break;
-    case 3: SET(e, "SINNOH · LAKE VALOR", "Find Saturn at Lake Valor."); break;
-    case 4: SET(e, "SINNOH · VEILSTONE CITY", "Find Charon in Veilstone's Galactic\nWarehouse."); break;
-    case 5: SET(e, "SINNOH · VEILSTONE CITY", "Report back to Looker in Veilstone\nCity."); break;
-    case 6: SET(e, "SINNOH · ETERNA CITY", "Visit the old Galactic Building in\nEterna City."); break;
-    case 7: SET(e, "SINNOH · VEILSTONE CITY", "Find Cyrus at Galactic HQ in\nVeilstone City."); break;
-    case 8: SET(e, "SINNOH · VEILSTONE CITY", "Tell Looker in Veilstone City that\nCyrus has given up."); break;
-    default:
-        if (FlagGet(FLAG_SE_CYRUS_REWARD_PENDING))
-            SET(e, "SINNOH · VEILSTONE CITY", "Looker is keeping something for you\nin Veilstone City.");
-        else
-        {
-            SET(e, "SINNOH", "Team Galactic's case is closed.");
-            e->status = JOURNAL_STATUS_DONE;
-            e->isNext = FALSE;
-        }
-        break;
-    }
-}
-
 u32 SE_CountPlatesOwned(void);
 
 static void Side_Plates(struct JournalBuilder *b)
@@ -770,10 +675,8 @@ u32 SE_Journal_Build(struct JournalEntry *entries, u32 max)
     Main_Hoenn(&b);
     Main_Johto(&b);
     // Team activity off. See team_activity_calls.txt.
-    // Main_RocketCase(&b);
     Main_Kanto(&b);
     Main_Sinnoh(&b);
-    // Main_GalacticCase(&b);
     SE_Journal_BuildSide(&b);
     SE_Journal_BuildHelp(&b);
     SE_Journal_BuildActivities(&b);

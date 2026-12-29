@@ -82,11 +82,6 @@ static EWRAM_DATA bool8 sResetPlusRun;
 static EWRAM_DATA bool8 sProfessorStartOver;
 static EWRAM_DATA u8 sRegionTravelLabReturn;
 
-void Special_SetResetStartHoenn(void)
-{
-    sResetStartRegion = REGION_HOENN;
-}
-
 void Special_SetResetStartKanto(void)
 {
     sResetStartRegion = REGION_KANTO;

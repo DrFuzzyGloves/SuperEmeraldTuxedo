@@ -23,18 +23,32 @@ static u16 GetCurrentZoneMap(void)
 }
 
 // - OOOO6 - Look up the zone sheet
+// The sheet does not change at runtime, so the last map's row is reused.
+static EWRAM_DATA u16 sCachedZoneMap = 0;
+static EWRAM_DATA const struct WildZoneInfo *sCachedZone = NULL;
+static EWRAM_DATA bool8 sCachedZoneValid = FALSE;
+
 static const struct WildZoneInfo *GetCurrentWildZone(void)
 {
     u16 map = GetCurrentZoneMap();
     u32 i;
 
+    if (sCachedZoneValid && sCachedZoneMap == map)
+        return sCachedZone;
+
+    sCachedZone = NULL;
     for (i = 0; i < gWildZoneCount; i++)
     {
         if (gWildZones[i].map == map)
-            return &gWildZones[i];
+        {
+            sCachedZone = &gWildZones[i];
+            break;
+        }
     }
 
-    return NULL;
+    sCachedZoneMap = map;
+    sCachedZoneValid = TRUE;
+    return sCachedZone;
 }
 
 static const struct WildZonePool *GetZonePool(const struct WildZoneInfo *zone, enum WildPokemonArea area)
