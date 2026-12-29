@@ -6,6 +6,8 @@
 //
 // Exclude (channel veto): land and/or open air, or underwater. Zones exclude the
 // opposite channel. Never a positive match bit.
+// X_NONE is 0, so a family with X_NONE passes every exclude check. The family
+// still needs a shared biome, and the cave/sunny and water/dry bans still apply.
 #define X_NONE          0
 #define X_LAND          (1 << 0)
 #define X_OPENAIR       (1 << 1)
@@ -25,6 +27,7 @@
 
 // Climate (after biome):
 // Cave zones never include a sunny-tagged family. Water zones never include a dry-tagged family.
+// A family with neither sunny nor dark can enter a cave. A family with neither wet nor dry can enter water.
 // Each group gives at most one match: wet/dry, sunny/dark, and hot/cold/mild.
 // Mild matches when neither the zone nor the family is hot or cold.
 // tickets = (tickets + 4 * matches) * full matches (x1 with no full match).
@@ -34,6 +37,12 @@
 //   Night    dark is full.
 //   Morning  dark is full, sunny is partial.
 // A partial match adds 4 tickets but does not raise the multiplier.
+// A family with neither sunny nor dark gets one partial light match when this
+// roll has a sunny or dark tag in play. Evening and morning still give only
+// one partial light match, so that family does not also take the full light flat.
+// A family with neither wet nor dry gets one partial wetness match when the
+// zone has wet or dry. A family that has sunny, dark, wet, or dry keeps the
+// full or partial rules above.
 // Those tags do not exclude the opposite, except hot zones exclude cold and cold zones exclude hot.
 #define C_NONE          0
 #define C_WET           (1 << 0)

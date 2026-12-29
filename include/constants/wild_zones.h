@@ -6,11 +6,15 @@
 // - OOOO6 - Zone sheet layout
 // One battle kind on a map.
 // exclude       Channel vetoes (X_*). Family dropped if it shares any.
+//               X_NONE shares no bits, so that family passes every exclude check.
 // biome         Positive match; family needs at least one shared B_*.
 // climate       Climate matches and the remaining exclusions. See FamilyFitsZone.
 //               Matches change tickets (see Wild tickets below). On a sunny zone:
 //               day matches sunny; evening matches sunny, with dark partial;
 //               morning matches dark, with sunny partial; night matches dark.
+//               A family with neither light tag gets one partial light match
+//               when the roll has a light tag. A family with neither wet/dry
+//               tag gets one partial wetness match when the zone has wet or dry.
 // preferredSpecies  Optional favored families. See PREFERRED below. Omitted means none.
 // A missing pointer means this map does not have that kind of battle.
 // Type masks are not part of a zone. A roll uses exclude, biome, climate,
@@ -73,6 +77,9 @@ struct WildZoneInfo
 //    WILD_BASE_TICKETS if it also fits.
 // 3. tickets = (tickets + WILD_CLIMATE_MATCH_TICKETS * matches) * full matches.
 //    matches counts full and partial matches. With no full match, multiply by 1.
+//    A missing sunny/dark pair, or a missing wet/dry pair, is one partial match
+//    for that group when the roll has that climate in play. Partials add the
+//    flat tickets and do not raise the multiplier.
 // 4. Home region: (tickets + WILD_HOME_BONUS_TICKETS) * WILD_HOME_TICKET_MULT.
 // - OOOO7 - The home-region numbers below apply to wild rolls only.
 // - OOOO13 - WILD_PREFERRED_BONUS_TICKETS is the preferred species bonus.

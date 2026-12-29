@@ -237,6 +237,8 @@ static void BeginZoneClimateRoll(const struct WildZonePool *pool)
     // Day: sunny is full. Evening: sunny is full, dark is partial.
     // Morning: dark is full, sunny is partial. Night: dark is full.
     // Zones without C_SUNNY ignore the clock.
+    // A family with neither light tag uses these masks only to see that a light
+    // tag is in play, then takes one partial light match.
     if (zoneClim & C_SUNNY)
     {
         switch (timeOfDay)
@@ -277,6 +279,7 @@ static void BeginZoneClimateRoll(const struct WildZonePool *pool)
 
 // Biome bans run before climate weights.
 // Cave never takes a sunny-tagged family. Water never takes a dry-tagged family.
+// A family with neither light tag can enter a cave. A family with neither wetness tag can enter water.
 static bool8 FamilyBlockedByBiomeClimate(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
 {
     if ((pool->biome & B_CAVE) && (family->climate & C_SUNNY))
@@ -320,7 +323,7 @@ static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct Wi
     if (ignoreHabitat)
         return TRUE;
 
-    // 1) Exclude channel veto
+    // 1) Exclude channel veto. X_NONE shares no bits, so it passes every exclude check.
     if ((family->exclude & pool->exclude) != 0)
         return FALSE;
 
@@ -350,31 +353,56 @@ static u32 FamilyTickets(const struct WildFamilyInfo *family, u32 tickets, bool8
 
     // - OOOO3 - Climate tickets: (tickets + 4 * matches) * full matches
     // Wet/dry, sunny/dark, and hot/cold/mild give at most one match each.
-    // A partial match adds tickets without raising the multiplier. A full light
-    // match hides a partial one. No full match multiplies by 1.
+    // A tagged family uses the full or partial rules for that group.
+    // A family with neither sunny nor dark gets one partial light match when
+    // this roll has a sunny or dark tag in play, including evening, morning,
+    // and a dark zone. A family with neither wet nor dry gets one partial
+    // wetness match when the zone has wet or dry. Those partials add tickets
+    // without raising the multiplier, and they are not added on top of a real
+    // full or partial match for the same group. Evening and morning still give
+    // only one partial light match. Mild is still a full temperature match
+    // when neither the family nor the zone is hot or cold. A full light match
+    // hides a partial one. No full match multiplies by 1.
     if (!ignoreClimate)
     {
         u8 famClim = family->climate;
         u8 shared;
         u32 full = 0;
-        u32 matches;
+        u32 matches = 0;
 
         if ((famClim & (C_HOT | C_COLD)) == 0)
             famClim |= C_ROLL_MILD;
         shared = famClim & sRollFullClimate;
 
         if (shared & C_ROLL_WETNESS)
+        {
             full++;
+            matches++;
+        }
+        else if ((family->climate & C_ROLL_WETNESS) == 0 && (sRollFullClimate & C_ROLL_WETNESS))
+        {
+            matches++;
+        }
+
         if (shared & C_ROLL_TEMP)
+        {
             full++;
+            matches++;
+        }
+
         if (shared & C_ROLL_LIGHT)
         {
             full++;
-            matches = full;
+            matches++;
         }
-        else
+        else if (famClim & sRollPartialClimate)
         {
-            matches = full + ((famClim & sRollPartialClimate) != 0);
+            matches++;
+        }
+        else if ((family->climate & C_ROLL_LIGHT) == 0
+              && ((sRollFullClimate & C_ROLL_LIGHT) || sRollPartialClimate != C_NONE))
+        {
+            matches++;
         }
 
         tickets += WILD_CLIMATE_MATCH_TICKETS * matches;
