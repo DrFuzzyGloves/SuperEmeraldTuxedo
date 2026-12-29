@@ -3613,7 +3613,16 @@ static u32 GetSpeciesNameWidthInChars(const u8 *speciesName)
 
 static bool32 IsSpeciesAlcremie(enum Species targetSpecies)
 {
-    return GetBaseSpecies(targetSpecies) == SPECIES_ALCREMIE;
+    if (GetBaseSpecies(targetSpecies) == SPECIES_ALCREMIE)
+        return TRUE;
+    // Dropped cream/sweet IDs stay valid Alcremie slots after the single-form cut.
+    if (targetSpecies >= SPECIES_ALCREMIE_STRAWBERRY_RUBY_CREAM
+     && targetSpecies <= SPECIES_ALCREMIE_STRAWBERRY_RAINBOW_SWIRL)
+        return TRUE;
+    if (targetSpecies >= SPECIES_ALCREMIE_BERRY_VANILLA_CREAM
+     && targetSpecies <= SPECIES_ALCREMIE_RIBBON_RAINBOW_SWIRL)
+        return TRUE;
+    return FALSE;
 }
 
 static bool32 IsItemSweet(enum Item item)
@@ -3658,9 +3667,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
     for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
         times += 1;
 
-    if (times > 9 && species == SPECIES_MILCERY)
-        times = 9;
-    else if (times > 10)
+    if (times > 10)
         times = 10;
 
     gTasks[taskId].data[3] = times;

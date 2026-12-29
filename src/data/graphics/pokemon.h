@@ -24527,11 +24527,6 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gShinyOverworldPalette_Milcery[] = INCGFX_U16("graphics/pokemon/milcery/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
-    const u32 gMonFrontPic_Alcremie[] = INCGFX_U32("graphics/pokemon/alcremie/front.png", ".4bpp.smol");
-    const u32 gMonBackPic_Alcremie[] = INCGFX_U32("graphics/pokemon/alcremie/back.png", ".4bpp.smol");
-    const u16 gMonPalette_Alcremie[] = INCGFX_U16("graphics/pokemon/alcremie/normal.pal", ".gbapal");
-    const u16 gMonShinyPalette_Alcremie[] = INCGFX_U16("graphics/pokemon/alcremie/shiny.pal", ".gbapal");
-
     const u8 gMonIcon_AlcremieStrawberryVanillaCream[] = INCGFX_U8("graphics/pokemon/alcremie/icon.png", ".4bpp.rlfast");
     // const u8 gMonIcon_AlcremieStrawberryRubyCream[] = INCGFX_U8("graphics/pokemon/alcremie/ruby_cream/icon.png", ".4bpp.rlfast");
     // const u8 gMonIcon_AlcremieStrawberryMatchaCream[] = INCGFX_U8("graphics/pokemon/alcremie/matcha_cream/icon.png", ".4bpp.rlfast");
@@ -24544,97 +24539,11 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 
     const u32 gMonFrontPic_AlcremieStrawberry[] = INCGFX_U32("graphics/pokemon/alcremie/strawberry/front.png", ".4bpp.smol");
     const u16 gMonPalette_AlcremieStrawberryVanillaCream[] = INCGFX_U16("graphics/pokemon/alcremie/strawberry/strawberry_default.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStrawberryRubyCream[] = INCGFX_U16("graphics/pokemon/alcremie/strawberry/strawberry_ruby_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStrawberryMatchaCream[] = INCGFX_U16("graphics/pokemon/alcremie/strawberry/strawberry_matcha_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStrawberryMintCream[] = INCGFX_U16("graphics/pokemon/alcremie/strawberry/strawberry_mint_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStrawberryLemonCream[] = INCGFX_U16("graphics/pokemon/alcremie/strawberry/strawberry_lemon_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStrawberrySaltedCream[] = INCGFX_U16("graphics/pokemon/alcremie/strawberry/strawberry_salted_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStrawberryRubySwirl[] = INCGFX_U16("graphics/pokemon/alcremie/strawberry/strawberry_ruby_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStrawberryCaramelSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/strawberry/strawberry_caramel_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStrawberryRainbowSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/strawberry/strawberry_rainbow_swirl.pal", ".gbapal");
     const u32 gMonBackPic_AlcremieStrawberry[] = INCGFX_U32("graphics/pokemon/alcremie/strawberry/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_AlcremieStrawberry[] = INCGFX_U16("graphics/pokemon/alcremie/strawberry/strawberry_shiny.pal", ".gbapal");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Alcremie[] = INCGFX_U8("graphics/pokemon/alcremie/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
-
-    const u32 gMonFrontPic_AlcremieBerry[] = INCGFX_U32("graphics/pokemon/alcremie/berry/front.png", ".4bpp.smol");
-    const u16 gMonPalette_AlcremieBerryVanillaCream[] = INCGFX_U16("graphics/pokemon/alcremie/berry/berry_default.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieBerryRubyCream[] = INCGFX_U16("graphics/pokemon/alcremie/berry/berry_ruby_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieBerryMatchaCream[] = INCGFX_U16("graphics/pokemon/alcremie/berry/berry_matcha_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieBerryMintCream[] = INCGFX_U16("graphics/pokemon/alcremie/berry/berry_mint_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieBerryLemonCream[] = INCGFX_U16("graphics/pokemon/alcremie/berry/berry_lemon_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieBerrySaltedCream[] = INCGFX_U16("graphics/pokemon/alcremie/berry/berry_salted_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieBerryRubySwirl[] = INCGFX_U16("graphics/pokemon/alcremie/berry/berry_ruby_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieBerryCaramelSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/berry/berry_caramel_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieBerryRainbowSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/berry/berry_rainbow_swirl.pal", ".gbapal");
-    const u32 gMonBackPic_AlcremieBerry[] = INCGFX_U32("graphics/pokemon/alcremie/berry/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_AlcremieBerry[] = INCGFX_U16("graphics/pokemon/alcremie/berry/berry_shiny.pal", ".gbapal");
-
-    const u32 gMonFrontPic_AlcremieLove[] = INCGFX_U32("graphics/pokemon/alcremie/love/front.png", ".4bpp.smol");
-    const u16 gMonPalette_AlcremieLoveVanillaCream[] = INCGFX_U16("graphics/pokemon/alcremie/love/love_default.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieLoveRubyCream[] = INCGFX_U16("graphics/pokemon/alcremie/love/love_ruby_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieLoveMatchaCream[] = INCGFX_U16("graphics/pokemon/alcremie/love/love_matcha_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieLoveMintCream[] = INCGFX_U16("graphics/pokemon/alcremie/love/love_mint_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieLoveLemonCream[] = INCGFX_U16("graphics/pokemon/alcremie/love/love_lemon_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieLoveSaltedCream[] = INCGFX_U16("graphics/pokemon/alcremie/love/love_salted_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieLoveRubySwirl[] = INCGFX_U16("graphics/pokemon/alcremie/love/love_ruby_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieLoveCaramelSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/love/love_caramel_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieLoveRainbowSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/love/love_rainbow_swirl.pal", ".gbapal");
-    const u32 gMonBackPic_AlcremieLove[] = INCGFX_U32("graphics/pokemon/alcremie/love/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_AlcremieLove[] = INCGFX_U16("graphics/pokemon/alcremie/love/love_shiny.pal", ".gbapal");
-
-    const u32 gMonFrontPic_AlcremieStar[] = INCGFX_U32("graphics/pokemon/alcremie/star/front.png", ".4bpp.smol");
-    const u16 gMonPalette_AlcremieStarVanillaCream[] = INCGFX_U16("graphics/pokemon/alcremie/star/star_default.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStarRubyCream[] = INCGFX_U16("graphics/pokemon/alcremie/star/star_ruby_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStarMatchaCream[] = INCGFX_U16("graphics/pokemon/alcremie/star/star_matcha_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStarMintCream[] = INCGFX_U16("graphics/pokemon/alcremie/star/star_mint_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStarLemonCream[] = INCGFX_U16("graphics/pokemon/alcremie/star/star_lemon_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStarSaltedCream[] = INCGFX_U16("graphics/pokemon/alcremie/star/star_salted_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStarRubySwirl[] = INCGFX_U16("graphics/pokemon/alcremie/star/star_ruby_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStarCaramelSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/star/star_caramel_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieStarRainbowSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/star/star_rainbow_swirl.pal", ".gbapal");
-    const u32 gMonBackPic_AlcremieStar[] = INCGFX_U32("graphics/pokemon/alcremie/star/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_AlcremieStar[] = INCGFX_U16("graphics/pokemon/alcremie/star/star_shiny.pal", ".gbapal");
-
-    const u32 gMonFrontPic_AlcremieClover[] = INCGFX_U32("graphics/pokemon/alcremie/clover/front.png", ".4bpp.smol");
-    const u16 gMonPalette_AlcremieCloverVanillaCream[] = INCGFX_U16("graphics/pokemon/alcremie/clover/clover_default.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieCloverRubyCream[] = INCGFX_U16("graphics/pokemon/alcremie/clover/clover_ruby_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieCloverMatchaCream[] = INCGFX_U16("graphics/pokemon/alcremie/clover/clover_matcha_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieCloverMintCream[] = INCGFX_U16("graphics/pokemon/alcremie/clover/clover_mint_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieCloverLemonCream[] = INCGFX_U16("graphics/pokemon/alcremie/clover/clover_lemon_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieCloverSaltedCream[] = INCGFX_U16("graphics/pokemon/alcremie/clover/clover_salted_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieCloverRubySwirl[] = INCGFX_U16("graphics/pokemon/alcremie/clover/clover_ruby_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieCloverCaramelSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/clover/clover_caramel_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieCloverRainbowSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/clover/clover_rainbow_swirl.pal", ".gbapal");
-    const u32 gMonBackPic_AlcremieClover[] = INCGFX_U32("graphics/pokemon/alcremie/clover/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_AlcremieClover[] = INCGFX_U16("graphics/pokemon/alcremie/clover/clover_shiny.pal", ".gbapal");
-
-    const u32 gMonFrontPic_AlcremieFlower[] = INCGFX_U32("graphics/pokemon/alcremie/flower/front.png", ".4bpp.smol");
-    const u16 gMonPalette_AlcremieFlowerVanillaCream[] = INCGFX_U16("graphics/pokemon/alcremie/flower/flower_default.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieFlowerRubyCream[] = INCGFX_U16("graphics/pokemon/alcremie/flower/flower_ruby_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieFlowerMatchaCream[] = INCGFX_U16("graphics/pokemon/alcremie/flower/flower_matcha_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieFlowerMintCream[] = INCGFX_U16("graphics/pokemon/alcremie/flower/flower_mint_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieFlowerLemonCream[] = INCGFX_U16("graphics/pokemon/alcremie/flower/flower_lemon_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieFlowerSaltedCream[] = INCGFX_U16("graphics/pokemon/alcremie/flower/flower_salted_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieFlowerRubySwirl[] = INCGFX_U16("graphics/pokemon/alcremie/flower/flower_ruby_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieFlowerCaramelSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/flower/flower_caramel_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieFlowerRainbowSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/flower/flower_rainbow_swirl.pal", ".gbapal");
-    const u32 gMonBackPic_AlcremieFlower[] = INCGFX_U32("graphics/pokemon/alcremie/flower/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_AlcremieFlower[] = INCGFX_U16("graphics/pokemon/alcremie/flower/flower_shiny.pal", ".gbapal");
-
-    const u32 gMonFrontPic_AlcremieRibbon[] = INCGFX_U32("graphics/pokemon/alcremie/ribbon/front.png", ".4bpp.smol");
-    const u16 gMonPalette_AlcremieRibbonVanillaCream[] = INCGFX_U16("graphics/pokemon/alcremie/ribbon/ribbon_default.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieRibbonRubyCream[] = INCGFX_U16("graphics/pokemon/alcremie/ribbon/ribbon_ruby_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieRibbonMatchaCream[] = INCGFX_U16("graphics/pokemon/alcremie/ribbon/ribbon_matcha_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieRibbonMintCream[] = INCGFX_U16("graphics/pokemon/alcremie/ribbon/ribbon_mint_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieRibbonLemonCream[] = INCGFX_U16("graphics/pokemon/alcremie/ribbon/ribbon_lemon_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieRibbonSaltedCream[] = INCGFX_U16("graphics/pokemon/alcremie/ribbon/ribbon_salted_cream.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieRibbonRubySwirl[] = INCGFX_U16("graphics/pokemon/alcremie/ribbon/ribbon_ruby_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieRibbonCaramelSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/ribbon/ribbon_caramel_swirl.pal", ".gbapal");
-    const u16 gMonPalette_AlcremieRibbonRainbowSwirl[] = INCGFX_U16("graphics/pokemon/alcremie/ribbon/ribbon_rainbow_swirl.pal", ".gbapal");
-    const u32 gMonBackPic_AlcremieRibbon[] = INCGFX_U32("graphics/pokemon/alcremie/ribbon/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_AlcremieRibbon[] = INCGFX_U16("graphics/pokemon/alcremie/ribbon/ribbon_shiny.pal", ".gbapal");
 
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_AlcremieStrawberry[] = INCGFX_COMP("graphics/pokemon/alcremie/strawberry/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
