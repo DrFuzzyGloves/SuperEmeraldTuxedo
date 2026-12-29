@@ -70,19 +70,6 @@ bool8 TryGetZoneEncounterRate(enum WildPokemonArea area, u8 *encounterRate)
     return TRUE;
 }
 
-static u8 PopCount16(u16 bits)
-{
-    u8 count = 0;
-
-    while (bits != 0)
-    {
-        count += bits & 1;
-        bits >>= 1;
-    }
-
-    return count;
-}
-
 // - OOOO1 / OOOO2 - Highest tier for each mode
 static u8 WildEncounterMaxTier(void)
 {
@@ -228,45 +215,64 @@ static bool8 FamilyLegendCaught(const struct WildFamilyInfo *family)
 
 // Night uses the same clock that dims the scenery. A sunny map reads as dark until morning.
 // GetTimeOfDay reads the RTC, so a roll resolves the clock once and reuses it for every family.
+// Every roll starts here, so the filters and ticket counts read these caches.
 static EWRAM_DATA u8 sRollZoneClimate = 0;
-static EWRAM_DATA u8 sRollTimeOfDay = 0;
-static EWRAM_DATA bool8 sRollZoneClimateReady = FALSE;
+static EWRAM_DATA u8 sRollFullClimate = 0;    // Tags that give a full match this roll
+static EWRAM_DATA u8 sRollPartialClimate = 0; // Light tag that gives a partial match this roll
 
-static u8 EffectiveZoneClimateForTime(u8 zoneClim, u8 timeOfDay)
-{
-    if ((zoneClim & C_SUNNY) && timeOfDay == TIME_NIGHT)
-    {
-        zoneClim &= ~C_SUNNY;
-        zoneClim |= C_DARK;
-    }
-
-    return zoneClim;
-}
-
-static u8 EffectiveZoneClimate(u8 zoneClim)
-{
-    return EffectiveZoneClimateForTime(zoneClim, GetTimeOfDay());
-}
+// Internal bit for "neither hot nor cold". Never stored on a zone or family.
+#define C_ROLL_MILD (1 << 6)
+#define C_ROLL_WETNESS (C_WET | C_DRY)
+#define C_ROLL_LIGHT   (C_SUNNY | C_DARK)
+#define C_ROLL_TEMP    (C_HOT | C_COLD | C_ROLL_MILD)
 
 static void BeginZoneClimateRoll(const struct WildZonePool *pool)
 {
-    sRollTimeOfDay = GetTimeOfDay();
-    sRollZoneClimate = EffectiveZoneClimateForTime(pool->climate, sRollTimeOfDay);
-    sRollZoneClimateReady = TRUE;
-}
+    u8 timeOfDay = GetTimeOfDay();
+    u8 zoneClim = pool->climate;
+    u8 full = zoneClim & C_ROLL_WETNESS;
+    u8 partial = C_NONE;
 
-static u8 CurrentRollZoneClimate(const struct WildZonePool *pool)
-{
-    if (!sRollZoneClimateReady)
-        return EffectiveZoneClimate(pool->climate);
-    return sRollZoneClimate;
-}
+    // - OOOO3 - Climate match masks for this roll
+    // Day: sunny is full. Evening: sunny is full, dark is partial.
+    // Morning: dark is full, sunny is partial. Night: dark is full.
+    // Zones without C_SUNNY ignore the clock.
+    if (zoneClim & C_SUNNY)
+    {
+        switch (timeOfDay)
+        {
+        case TIME_NIGHT:
+            zoneClim = (zoneClim & ~C_SUNNY) | C_DARK;
+            full |= C_DARK;
+            break;
+        case TIME_MORNING:
+            full |= C_DARK;
+            partial = C_SUNNY;
+            break;
+        case TIME_EVENING:
+            full |= C_SUNNY;
+            partial = C_DARK;
+            break;
+        default:
+            full |= C_SUNNY;
+            break;
+        }
+    }
+    else
+    {
+        full |= zoneClim & C_DARK;
+    }
 
-static u8 CurrentRollTimeOfDay(void)
-{
-    if (!sRollZoneClimateReady)
-        return GetTimeOfDay();
-    return sRollTimeOfDay;
+    if (zoneClim & C_HOT)
+        full |= C_HOT;
+    else if (zoneClim & C_COLD)
+        full |= C_COLD;
+    else
+        full |= C_ROLL_MILD;
+
+    sRollZoneClimate = zoneClim;
+    sRollFullClimate = full;
+    sRollPartialClimate = partial;
 }
 
 // Biome bans run before climate weights.
@@ -283,9 +289,9 @@ static bool8 FamilyBlockedByBiomeClimate(const struct WildFamilyInfo *family, co
 // - OOOO3 - Climate exclusions
 // Hot zones exclude cold-tagged families. Cold zones exclude hot-tagged families.
 // Wet, dry, sunny, dark, and mild zones do not exclude the opposite tag.
-static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
+static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family)
 {
-    u8 zoneClim = CurrentRollZoneClimate(pool);
+    u8 zoneClim = sRollZoneClimate;
     u8 famClim = family->climate;
 
     if ((zoneClim & C_HOT) && (famClim & C_COLD))
@@ -293,57 +299,6 @@ static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family, const s
     if ((zoneClim & C_COLD) && (famClim & C_HOT))
         return TRUE;
     return FALSE;
-}
-
-// - OOOO3 - Climate ticket weights
-// Wet, dry, hot, cold, and mild matches multiply tickets by 8. A miss stays at 1x for that tag.
-// A sunny zone keeps that 8x for sunny families by day, drops it to 2x in the evening,
-// and gives sunny and dark families the same weight in the morning. Night treats the zone as dark.
-static u32 ClimateTicketMult(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
-{
-    u8 zoneClim = CurrentRollZoneClimate(pool);
-    u8 famClim = family->climate;
-    u8 timeOfDay = CurrentRollTimeOfDay();
-    u32 mult = 1;
-
-    if ((zoneClim & C_WET) && (famClim & C_WET))
-        mult *= 8;
-    else if ((zoneClim & C_DRY) && (famClim & C_DRY))
-        mult *= 8;
-
-    if (zoneClim & C_SUNNY)
-    {
-        if (timeOfDay == TIME_EVENING)
-        {
-            if (famClim & C_SUNNY)
-                mult *= 2;
-        }
-        else if (timeOfDay != TIME_MORNING && (famClim & C_SUNNY))
-        {
-            mult *= 8;
-        }
-    }
-    else if ((zoneClim & C_DARK) && (famClim & C_DARK))
-    {
-        mult *= 8;
-    }
-
-    if (zoneClim & C_HOT)
-    {
-        if (famClim & C_HOT)
-            mult *= 8;
-    }
-    else if (zoneClim & C_COLD)
-    {
-        if (famClim & C_COLD)
-            mult *= 8;
-    }
-    else if ((famClim & (C_HOT | C_COLD)) == 0)
-    {
-        mult *= 8;
-    }
-
-    return mult;
 }
 
 static bool8 WildSpeciesCanAppear(enum Species species);
@@ -373,34 +328,64 @@ static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct Wi
     if ((family->biome & pool->biome) == 0)
         return FALSE;
 
-    // 3) Biome climate bans, then hot/cold exclusions. Other climate tags weight instead.
+    // 3) Biome climate bans, then hot/cold exclusions. Other climate tags add tickets instead.
     if (FamilyBlockedByBiomeClimate(family, pool))
         return FALSE;
-    if (!ignoreClimate && FamilyBlockedByClimate(family, pool))
+    if (!ignoreClimate && FamilyBlockedByClimate(family))
         return FALSE;
 
     // No type filter. An absent type list does not reject the family.
     return TRUE;
 }
 
-static u32 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate)
+// - OOOO3 - Habitat tickets, shared by ordinary and preferred families
+// `tickets` is the starting amount. An ordinary family starts at WILD_BASE_TICKETS
+// however many biomes matched. Preferred families start higher (see BeginPreferredRoll).
+static u32 FamilyTickets(const struct WildFamilyInfo *family, u32 tickets, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
-    u32 tickets;
-
     // - OOOO10 - Random tickets
     // Random mode: flat 1 ticket, no habitat or home-region bias.
     if (ignoreHabitat)
         return 1;
 
-    // - OOOO3 - Matching biomes each add a ticket.
-    tickets = PopCount16(family->biome & pool->biome);
-    if (tickets == 0)
-        return 0;
-
-    // - OOOO7 - Home-region families (gen→region) get 3x tickets in the current region.
-    tickets *= GetRegionHomeTicketMult(family->spawn);
+    // - OOOO3 - Climate tickets: (tickets + 4 * matches) * full matches
+    // Wet/dry, sunny/dark, and hot/cold/mild give at most one match each.
+    // A partial match adds tickets without raising the multiplier. A full light
+    // match hides a partial one. No full match multiplies by 1.
     if (!ignoreClimate)
-        tickets *= ClimateTicketMult(family, pool);
+    {
+        u8 famClim = family->climate;
+        u8 shared;
+        u32 full = 0;
+        u32 matches;
+
+        if ((famClim & (C_HOT | C_COLD)) == 0)
+            famClim |= C_ROLL_MILD;
+        shared = famClim & sRollFullClimate;
+
+        if (shared & C_ROLL_WETNESS)
+            full++;
+        if (shared & C_ROLL_TEMP)
+            full++;
+        if (shared & C_ROLL_LIGHT)
+        {
+            full++;
+            matches = full;
+        }
+        else
+        {
+            matches = full + ((famClim & sRollPartialClimate) != 0);
+        }
+
+        tickets += WILD_CLIMATE_MATCH_TICKETS * matches;
+        if (full > 1)
+            tickets *= full;
+    }
+
+    // - OOOO7 - Home-region families (gen→region): (tickets + 5) * 2 in the current region.
+    // The 3x value from GetRegionHomeTicketMult is for enemy rosters; here it only says "at home".
+    if (GetRegionHomeTicketMult(family->spawn) > 1)
+        tickets = (tickets + WILD_HOME_BONUS_TICKETS) * WILD_HOME_TICKET_MULT;
     return tickets;
 }
 
@@ -416,7 +401,7 @@ static EWRAM_DATA u8 sPreferredMemoNext = 0;
 
 // Families admitted for the current roll, and their tickets.
 static EWRAM_DATA u16 sPreferredIds[WILD_PREFERRED_MAX] = {0};
-static EWRAM_DATA u16 sPreferredTickets[WILD_PREFERRED_MAX] = {0};
+static EWRAM_DATA u32 sPreferredTickets[WILD_PREFERRED_MAX] = {0};
 static EWRAM_DATA u8 sPreferredActive = 0;
 
 // True when `from` can evolve into `target`, directly or through one middle stage.
@@ -696,7 +681,7 @@ static u32 CountTierTickets(const struct WildZonePool *pool, u8 tier, bool8 igno
         if (!NativeFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
-        total += FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
+        total += FamilyTickets(family, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
     }
 
     return total;
@@ -727,7 +712,7 @@ static const struct WildFamilyInfo *PickTierFamily(const struct WildZonePool *po
         if (!NativeFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate))
             continue;
 
-        tickets = FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
+        tickets = FamilyTickets(family, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
         if (roll < tickets)
             return family;
 
@@ -1004,7 +989,7 @@ static u32 CountNicheTierTickets(const struct WildZonePool *pool, u8 tier, bool8
         if (!NicheFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area))
             continue;
 
-        total += FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
+        total += FamilyTickets(family, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
     }
 
     return total;
@@ -1036,7 +1021,7 @@ static const struct WildFamilyInfo *PickNicheTierFamily(const struct WildZonePoo
         if (!NicheFamilyFitsZone(family, pool, ignoreHabitat, ignoreClimate, area))
             continue;
 
-        tickets = FamilyTickets(family, pool, ignoreHabitat, ignoreClimate);
+        tickets = FamilyTickets(family, WILD_BASE_TICKETS, ignoreHabitat, ignoreClimate);
         if (roll < tickets)
             return family;
 
@@ -1183,16 +1168,12 @@ static void BeginPreferredRoll(const struct WildZonePool *pool, u8 maxTier, bool
         }
         else
         {
-            // - OOOO13 - Tickets: (matching biomes + bonus) * home region * climate
+            // - OOOO13 - Start at the bonus, plus the base ticket if the family fits anyway
             tickets = WILD_PREFERRED_BONUS_TICKETS;
             if (((area != WILD_AREA_HEADBUTT && area != WILD_AREA_ROCKS) || FamilyAllowedForNiche(family, area))
              && FamilyFitsZone(family, pool, FALSE, ignoreClimate))
-                tickets += PopCount16(family->biome & pool->biome);
-            tickets *= GetRegionHomeTicketMult(family->spawn);
-            if (!ignoreClimate)
-                tickets *= ClimateTicketMult(family, pool);
-            if (tickets > 0xFFFF)
-                tickets = 0xFFFF;
+                tickets += WILD_BASE_TICKETS;
+            tickets = FamilyTickets(family, tickets, FALSE, ignoreClimate);
         }
         sPreferredIds[count] = id;
         sPreferredTickets[count] = tickets;
@@ -1218,7 +1199,7 @@ static u8 RollWildZoneMonWithRod(enum WildPokemonArea area, bool8 ignoreHabitat,
     else
         result = TryRollWildZoneMon(pool, ignoreHabitat, FALSE, rod, out);
 
-    // Habitat modes: exclude → biome → climate → tiers; if empty, drop hot/cold exclusions and climate weights once.
+    // Habitat modes: exclude → biome → climate → tiers; if empty, drop hot/cold exclusions and climate tickets once.
     if (result != WILD_ZONE_EMPTY || ignoreHabitat)
         return result;
 

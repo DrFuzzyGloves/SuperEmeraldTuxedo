@@ -7,9 +7,10 @@
 // One battle kind on a map.
 // exclude       Channel vetoes (X_*). Family dropped if it shares any.
 // biome         Positive match; family needs at least one shared B_*.
-// climate       Climate weights and the remaining exclusions. See FamilyFitsZone.
-//               A sunny zone weighs sunny families 8x by day and 2x in the evening.
-//               Morning gives sunny and dark families the same weight. Night matches dark.
+// climate       Climate matches and the remaining exclusions. See FamilyFitsZone.
+//               Matches change tickets (see Wild tickets below). On a sunny zone:
+//               day matches sunny; evening matches sunny, with dark partial;
+//               morning matches dark, with sunny partial; night matches dark.
 // preferredSpecies  Optional favored families. See PREFERRED below. Omitted means none.
 // A missing pointer means this map does not have that kind of battle.
 // Type masks are not part of a zone. A roll uses exclude, biome, climate,
@@ -55,17 +56,31 @@ struct WildZoneInfo
 // Habitat modes: a preferred family skips the exclude, biome, biome-ban, and
 // hot/cold filters, and needs no headbutt or rockSmash flag. The generation cap,
 // disabled species, the mode's max tier, and caught legends still apply.
-// Tickets = (matching biomes + WILD_PREFERRED_BONUS_TICKETS) * home region * climate.
-// Matching biomes only count when the family would normally fit the pool.
+// It starts with WILD_PREFERRED_BONUS_TICKETS, plus WILD_BASE_TICKETS when the
+// family would normally fit the pool, then uses the ticket formula below.
 // A T_1..T_4 family joins every T_1..T_4 roll, so a tier with no other family
 // gives the preferred one. A T_5..T_7 family is only boosted in its own tier.
 // Wild Weights Off still admits the family, with one ticket like any other.
 // Random modes ignore this field.
-#define WILD_PREFERRED_BONUS_TICKETS 20
 #define WILD_PREFERRED_MAX           8
 
 // The list ends with SPECIES_NONE so the roll knows where to stop.
 #define PREFERRED(...) (const enum Species[]){ __VA_ARGS__, SPECIES_NONE }
+
+// - OOOO3 - Wild tickets (Habitat modes with Wild Weights on)
+// 1. A family that fits starts with WILD_BASE_TICKETS.
+// 2. A preferred family starts with WILD_PREFERRED_BONUS_TICKETS, plus
+//    WILD_BASE_TICKETS if it also fits.
+// 3. tickets = (tickets + WILD_CLIMATE_MATCH_TICKETS * matches) * full matches.
+//    matches counts full and partial matches. With no full match, multiply by 1.
+// 4. Home region: (tickets + WILD_HOME_BONUS_TICKETS) * WILD_HOME_TICKET_MULT.
+// - OOOO7 - The home-region numbers below apply to wild rolls only.
+// - OOOO13 - WILD_PREFERRED_BONUS_TICKETS is the preferred species bonus.
+#define WILD_BASE_TICKETS            1
+#define WILD_PREFERRED_BONUS_TICKETS 20
+#define WILD_CLIMATE_MATCH_TICKETS   4
+#define WILD_HOME_BONUS_TICKETS      5
+#define WILD_HOME_TICKET_MULT        2
 
 extern const struct WildZoneInfo gWildZones[];
 extern const u32 gWildZoneCount;

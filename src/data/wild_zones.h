@@ -11,11 +11,21 @@
 //               Headbutt is an open-air tree pool. Rock smash stays on rock.
 // biome         Prefer one B_* (Cave/Forest/Safari/Rocky/Water/Urban/Grass).
 // climate       C_WET xor C_DRY; C_SUNNY xor C_DARK; C_HOT or C_COLD or neither.
-//               Matching climate tags weigh 8x. Hot excludes cold, cold excludes hot.
+//               Hot excludes cold, cold excludes hot.
 //               Cave excludes sunny-tagged families. Water excludes dry-tagged families.
-//               A C_SUNNY map weighs sunny families 8x by day and 2x in the evening.
-//               Morning weighs sunny and dark families equally. Night treats C_SUNNY as C_DARK.
 // encounterRate  unchanged.
+//
+// - OOOO3 - Wild tickets
+//               A fitting family starts with 1 ticket, however many biomes match.
+//               tickets = (tickets + 4 * matches) * full matches (x1 with none).
+//               One match at most from each of wet/dry, sunny/dark, hot/cold/mild.
+//               C_DARK maps match dark families at every hour. On a C_SUNNY map
+//               day matches sunny; evening matches sunny, dark partial;
+//               morning matches dark, sunny partial; night matches dark.
+//               A partial match adds 4 but does not raise the multiplier.
+// - OOOO7 - Home-region tickets
+//               Home-region families then get (tickets + 5) * 2.
+//               0/1/2/3 matches: 1/5/18/39 tickets, or 12/20/46/88 at home.
 //
 // - OOOO13 - Preferred species (Habitat modes only)
 // preferredSpecies  Optional: .preferredSpecies = PREFERRED(SPECIES_X, SPECIES_Y),
@@ -27,8 +37,8 @@
 //               It ignores this pool's exclude, biome, and climate filters and
 //               needs no headbutt or rockSmash flag. Generation cap, disabled
 //               species, max tier, and caught legend rules still apply.
-//               It gets WILD_PREFERRED_BONUS_TICKETS (20) extra tickets before
-//               the home-region and climate multipliers.
+//               It starts with WILD_PREFERRED_BONUS_TICKETS (20) tickets, or 21
+//               if it fits the pool anyway, before the climate and home steps.
 //               T_1..T_4 families join every T_1..T_4 roll. T_5..T_7 families
 //               are only boosted inside their own tier.
 //               Wild Weights Off admits it at the usual one ticket.
