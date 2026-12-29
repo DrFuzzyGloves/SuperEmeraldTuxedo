@@ -567,6 +567,10 @@ static void SpriteCB_TypeIcon(struct Sprite *sprite)
     enum BattlerId battlerId = GetBattlerAtPosition(position);
     bool32 useDoubleBattleCoords = UseDoubleBattleCoords(battlerId);
 
+    // - WWWW1 - ExtraFrame would double-slide the icons
+    if (gBattleAnimExtraFrame)
+        return;
+
     if (!ShouldShowTypeIconsForBattler(battlerId))
     {
         sprite->invisible = TRUE;

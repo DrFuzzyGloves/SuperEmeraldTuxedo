@@ -331,6 +331,10 @@ bool32 IsAsleepOrComatose(enum BattlerId battler, enum Ability ability);
 u32 GetWeatherFromOverworldWeather(u32 owWeather);
 enum BattleTerrain GetBattleTerrainFromOverworldWeather(u32 owWeather);
 bool32 IsCommanderActive(enum BattlerId battler);
+bool32 IsBattleSpeedFast(void);
+bool32 IsBattleSpeedIntroExtraFrame(void);
+void BattleSpeed_HoldClassicForSwitch(void);
+void BattleSpeed_ReleaseClassicForSwitch(void);
 bool32 IsWholeSideAlive(enum BattlerId sideBattler);
 bool32 IsBattlerJawLocked(enum BattlerId battler);
 

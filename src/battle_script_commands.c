@@ -1206,8 +1206,10 @@ static void Cmd_waitmessage(void)
         }
         else
         {
-            // - WWWW2 - Message wait (FAST halving not wired)
+            // - WWWW2 - FAST halves script waits
             u16 toWait = cmd->time;
+            if (IsBattleSpeedFast() && toWait > 1)
+                toWait = (toWait + 1) / 2;
             if (gTestRunnerHeadless)
                 gPauseCounterBattle = toWait;
             if (++gPauseCounterBattle >= toWait)
@@ -2632,8 +2634,10 @@ static void Cmd_pause(void)
 
     if (gBattleControllerExecFlags == 0)
     {
-        // - WWWW2 - Pause wait (FAST halving not wired)
+        // - WWWW2 - FAST halves script pauses
         u16 value = cmd->frames;
+        if (IsBattleSpeedFast() && value > 1)
+            value = (value + 1) / 2;
         if (gTestRunnerHeadless)
             gPauseCounterBattle = value;
         if (++gPauseCounterBattle >= value)
@@ -3075,6 +3079,8 @@ static void Cmd_jumpifcantswitch(void)
 // Note that this is not used by the Switch action, only replacing fainted Pokémon or Baton Pass
 static void ChooseMonToSendOut(enum BattlerId battler, enum PartySlot slotId)
 {
+    // - WWWW1 - Faint or Baton Pass send-out runs at Classic
+    BattleSpeed_HoldClassicForSwitch();
     gBattleStruct->battlerPartyIndexes[battler] = gBattlerPartyIndexes[battler];
     gBattleStruct->monToSwitchIntoId[battler] = PARTY_SLOT_NONE;
     gBattleStruct->recordedActionSet &= ~(1u << battler);
@@ -3786,6 +3792,8 @@ static void Cmd_getmoneyreward(void)
         money = GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentA);
         if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
             money += GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentB);
+        // - UUUU8 - Income bonus shown on the skills screen
+        money = ApplyPlayerIncomeBonus(money);
         AddMoney(&gSaveBlock1Ptr->money, money);
     }
     else
@@ -4973,6 +4981,8 @@ static void Cmd_givepaydaymoney(void)
     if (!HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK) && gPaydayMoney != 0)
     {
         u32 bonusMoney = gPaydayMoney * gBattleStruct->moneyMultiplier;
+        // - UUUU8 - Income bonus shown on the skills screen
+        bonusMoney = ApplyPlayerIncomeBonus(bonusMoney);
         AddMoney(&gSaveBlock1Ptr->money, bonusMoney);
 
         PREPARE_HWORD_NUMBER_BUFFER(gBattleTextBuff1, 5, bonusMoney)
@@ -6087,6 +6097,13 @@ static void SetBallThrowShakes(void)
 
     if (!gHasFetchedBall)
         gLastUsedBall = gLastUsedItem;
+
+    // - UUUU5 - After a failed shake sequence, the catch boost can still catch
+    if (TryPlayerCatchBoostOverwrite())
+    {
+        FinalizeCapture();
+        return;
+    }
 
     if (IsCriticalCapture())
         gBattleCommunication[MULTISTRING_CHOOSER] = BALL_3_SHAKES_FAIL;

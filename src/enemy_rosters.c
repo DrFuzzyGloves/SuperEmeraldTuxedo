@@ -5,6 +5,7 @@
 #include "random.h"
 #include "data.h"
 #include "wild_families.h"
+#include "gameplay_data.h"
 #include "constants/wild_families.h"
 #include "constants/maps.h"
 #include "constants/pokemon.h"
@@ -249,7 +250,8 @@ static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const en
         for (i = 0; i < gWildFamilyCount && anyCount < ENEMY_ROSTER_POOL_MAX; i++)
         {
             if (gWildFamilies[i].tier >= T_1 && gWildFamilies[i].tier <= T_4
-             && gWildFamilies[i].spawn != SPECIES_NONE)
+             && gWildFamilies[i].spawn != SPECIES_NONE
+             && IsSpeciesAllowedByGenCap(gWildFamilies[i].spawn))
                 anyTier[anyCount++] = i;
         }
         return PickFromFamilies(anyTier, anyCount, mode, used, usedCount);
@@ -279,6 +281,9 @@ static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const en
     {
         const struct WildFamilyInfo *family = &gWildFamilies[i];
         if (family->spawn == SPECIES_NONE)
+            continue;
+        // - VVVV3 / XXXX5 - Roster swaps stay within the generation cap
+        if (!IsSpeciesAllowedByGenCap(family->spawn))
             continue;
         if (family->tier < T_1 || family->tier > T_4)
             continue;

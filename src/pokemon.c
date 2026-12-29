@@ -40,6 +40,7 @@
 #include "ow_abilities.h"
 #include "party_menu.h"
 #include "player_level.h"
+#include "gameplay_data.h"
 #include "pokedex.h"
 #include "pokeblock.h"
 #include "pokemon.h"
@@ -1651,6 +1652,9 @@ void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEdua
             break;
         if (learnset[i].level == 0)
             continue;
+        // - XXXX5 - Initial movesets stay within the generation cap
+        if (!IsMoveAllowedByGenCap(learnset[i].move))
+            continue;
 
         for (j = 0; j < addedMoves; j++)
         {
@@ -1744,6 +1748,13 @@ enum Move MonTryLearningNewMoveAtLevel(struct Pokemon *mon, bool32 firstMove, u3
         }
     }
 
+    // - XXXX5 - Land on a level-up move the generation cap allows
+    while (learnset[sLearningMoveTableID].level == level
+        && !IsMoveAllowedByGenCap(learnset[sLearningMoveTableID].move))
+        sLearningMoveTableID++;
+    if (learnset[sLearningMoveTableID].level != level)
+        return MOVE_NONE;
+
     //  Handler for Pokémon whose moves change upon form change.
     //  For example, if Zacian or Zamazenta should learn Iron Head,
     //  they're prevented from doing if they have Behemoth Blade/Bash,
@@ -1766,11 +1777,18 @@ enum Move MonTryLearningNewMoveAtLevel(struct Pokemon *mon, bool32 firstMove, u3
         }
     }
 
-    if (learnset[sLearningMoveTableID].level == level)
+    // - XXXX5 - Skip level-up moves above the generation cap
+    while (learnset[sLearningMoveTableID].level == level)
     {
+        if (!IsMoveAllowedByGenCap(learnset[sLearningMoveTableID].move))
+        {
+            sLearningMoveTableID++;
+            continue;
+        }
         gMoveToLearn = learnset[sLearningMoveTableID].move;
         sLearningMoveTableID++;
         retVal = GiveMoveToMon(mon, gMoveToLearn);
+        return retVal;
     }
 
     return retVal;
@@ -5079,7 +5097,7 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
     }
 }
 
-// - UUUU6 - Friend boost would apply here; GetPlayerFriendBoostRank is not called yet
+// - UUUU6 - Friend boost adds the player-level rank to each positive gain
 s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffect itemHoldEffect)
 {
     s32 bonus = 0;
@@ -5088,6 +5106,9 @@ s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffec
         bonus += 150 * modifier / 100;
     else
         bonus += modifier;
+
+    if (modifier > 0)
+        bonus += GetPlayerFriendBoostRank();
 
     if (modifier == 0)
         return bonus;
@@ -5233,6 +5254,9 @@ bool32 CanLearnTeachableMove(enum Species species, enum Move move)
 {
     const u16 *teachableLearnset = GetSpeciesTeachableLearnset(species);
     if (species == SPECIES_EGG)
+        return FALSE;
+    // - XXXX5 - TMs and tutors stay within the generation cap
+    if (!IsMoveAllowedByGenCap(move))
         return FALSE;
     for (u32 i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
     {
@@ -6473,8 +6497,9 @@ u16 MonTryLearningNewMoveEvolution(struct Pokemon *mon, bool8 firstMove)
     }
     while (learnset[sLearningMoveTableID].move != LEVEL_UP_MOVE_END)
     {
-        while ((learnset[sLearningMoveTableID].level == 0 || learnset[sLearningMoveTableID].level == level)
-             && !(P_EVOLUTION_LEVEL_1_LEARN >= GEN_8 && learnset[sLearningMoveTableID].level == 1))
+        if ((learnset[sLearningMoveTableID].level == 0 || learnset[sLearningMoveTableID].level == level)
+         && !(P_EVOLUTION_LEVEL_1_LEARN >= GEN_8 && learnset[sLearningMoveTableID].level == 1)
+         && IsMoveAllowedByGenCap(learnset[sLearningMoveTableID].move))
         {
             gMoveToLearn = learnset[sLearningMoveTableID].move;
             sLearningMoveTableID++;

@@ -30,6 +30,7 @@
 #include "constants/party_menu.h"
 #include "constants/region_map_sections.h"
 #include "reset_system.h"
+#include "gameplay_data.h"
 
 #define IS_DITTO(species) (gSpeciesInfo[species].eggGroups[0] == EGG_GROUP_DITTO || gSpeciesInfo[species].eggGroups[1] == EGG_GROUP_DITTO)
 
@@ -201,7 +202,7 @@ static void TransferEggMovesFromBoxmonToBoxmon(struct BoxPokemon *receiver, stru
             continue;
         for (u32 j = 0; eggMoveLearnset[j] != MOVE_UNAVAILABLE; j++)
         {
-            if (moveToGive == eggMoveLearnset[j])
+            if (moveToGive == eggMoveLearnset[j] && IsMoveAllowedByGenCap(moveToGive))
             {
                 GiveMoveToBoxMon(receiver, moveToGive);
                 if (GetBoxMonData(receiver, MON_DATA_MOVE4) != MOVE_NONE)
@@ -764,7 +765,7 @@ static void GiveParentEggMoves(struct Pokemon *egg, enum Move *parentMoves, enum
             break;
         for (u32 j = 0; eggMoveLearnset[j] != MOVE_UNAVAILABLE; j++)
         {
-            if (parentMoves[i] == eggMoveLearnset[j])
+            if (parentMoves[i] == eggMoveLearnset[j] && IsMoveAllowedByGenCap(parentMoves[i]))
             {
                 ADD_OR_REPLACE_MOVE(parentMoves[i])
                 break;

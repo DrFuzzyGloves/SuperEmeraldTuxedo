@@ -11504,6 +11504,32 @@ enum BattleTerrain GetBattleTerrainFromOverworldWeather(u32 owWeather)
     return B_TERRAIN_NONE;
 }
 
+// - WWWW - Battle Speed. Classic keeps stock pacing. FAST speeds intro slides,
+// message waits, HP and EXP bars, and the player send-out. Link and recorded
+// battles stay Classic. Send-outs hold Classic so the ball animation stays in sync.
+EWRAM_DATA static bool8 sBattleSpeedForceClassic = FALSE;
+
+void BattleSpeed_HoldClassicForSwitch(void)
+{
+    sBattleSpeedForceClassic = TRUE;
+}
+
+void BattleSpeed_ReleaseClassicForSwitch(void)
+{
+    sBattleSpeedForceClassic = FALSE;
+}
+
+bool32 IsBattleSpeedFast(void)
+{
+    return gSaveBlock2Ptr->optionsBattleSpeed == OPTIONS_BATTLE_SPEED_FAST
+        && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK);
+}
+
+bool32 IsBattleSpeedIntroExtraFrame(void)
+{
+    return IsBattleSpeedFast() && !sBattleSpeedForceClassic;
+}
+
 bool32 IsCommanderActive(enum BattlerId battler)
 {
     return gBattleStruct->battlerState[battler].commanderSpecies != SPECIES_NONE

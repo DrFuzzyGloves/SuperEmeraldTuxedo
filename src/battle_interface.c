@@ -21,6 +21,7 @@
 #include "international_string_util.h"
 #include "safari_zone.h"
 #include "battle_anim.h"
+#include "battle_util.h"
 #include "data.h"
 #include "pokemon_summary_screen.h"
 #include "strings.h"
@@ -828,9 +829,12 @@ static void TryToggleHealboxVisibility(u32 priority, u32 healthboxLeftSpriteId, 
     SyncBattleTypeIcons();
 }
 
-// - WWWW7 - Healthbox visibility during move anims (FAST not wired)
+// - WWWW7 - Keep healthboxes visible during move anims under FAST
 void UpdateOamPriorityInAllHealthboxes(u8 priority, bool32 hideHPBoxes)
 {
+    if (IsBattleSpeedFast())
+        hideHPBoxes = FALSE;
+
     for (enum BattlerId i = 0; i < gBattlersCount; i++)
     {
         u8 healthboxLeftSpriteId = gHealthboxSpriteIds[i];
@@ -2160,8 +2164,8 @@ s32 MoveBattleBar(enum BattlerId battler, u8 healthboxSpriteId, u8 whichBar, u8 
 
     if (whichBar == HEALTH_BAR) // health bar
     {
-        // - WWWW5 - HP bar speed (follows B_FAST_HP_DRAIN; FAST option not wired)
-        u16 hpFraction = B_FAST_HP_DRAIN == FALSE ? 1 : max(gBattleSpritesDataPtr->battleBars[battler].maxValue / (B_HEALTHBAR_PIXELS / 2), 1);
+        // - WWWW5 - FAST uses the fast HP drain. Classic moves 1 pixel a step.
+        u16 hpFraction = !IsBattleSpeedFast() ? 1 : max(gBattleSpritesDataPtr->battleBars[battler].maxValue / (B_HEALTHBAR_PIXELS / 2), 1);
         currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battler].maxValue,
                     gBattleSpritesDataPtr->battleBars[battler].oldValue,
                     gBattleSpritesDataPtr->battleBars[battler].receivedValue,
@@ -2405,8 +2409,8 @@ static u8 GetScaledExpFraction(s32 oldValue, s32 receivedValue, s32 maxValue, u8
     s32 newVal, result;
     s8 oldToMax, newToMax;
 
-    // - WWWW5 - EXP bar speed (follows B_FAST_EXP_GROW; FAST option not wired)
-    scale *= (B_FAST_EXP_GROW) ? 2 : 8;
+    // - WWWW5 - FAST uses the fast EXP grow. Classic stays at stock speed.
+    scale *= IsBattleSpeedFast() ? 2 : 8;
     newVal = SubtractClamped(HP_EMPTY, maxValue, oldValue, receivedValue);
 
     oldToMax = oldValue * scale / maxValue;

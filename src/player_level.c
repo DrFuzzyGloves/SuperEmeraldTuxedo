@@ -410,7 +410,7 @@ u8 GetPlayerFriendBoostRank(void)
     return sFriendBoostByLevel[GetEffectivePlayerLevel()];
 }
 
-// - UUUU5 - Catch boost (not called from the catch code yet)
+// - UUUU5 - Catch boost after a failed shake sequence
 bool8 TryPlayerCatchBoostOverwrite(void)
 {
     u8 rank = GetPlayerCatchBoostRank();

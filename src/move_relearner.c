@@ -22,6 +22,7 @@
 #include "party_menu.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
+#include "gameplay_data.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
@@ -1014,6 +1015,9 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves)
         {
             if (learnset[i].level > level)
                 break;
+            // - XXXX5 - Relearner level-up moves stay within the generation cap
+            if (!IsMoveAllowedByGenCap(learnset[i].move))
+                continue;
 
             if (BoxMonKnowsMove(mon, learnset[i].move))
                 continue;
@@ -1048,6 +1052,8 @@ static u32 GetRelearnerEggMoves(struct BoxPokemon *mon, u16 *moves)
 
     for (u32 i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
     {
+        if (!IsMoveAllowedByGenCap(eggMoves[i]))
+            continue;
         if (!BoxMonKnowsMove(mon, eggMoves[i]))
             moves[numMoves++] = eggMoves[i];
     }
@@ -1136,6 +1142,8 @@ static bool32 HasRelearnerLevelUpMoves(struct BoxPokemon *boxMon)
         {
             if (learnset[i].level > level)
                 break;
+            if (!IsMoveAllowedByGenCap(learnset[i].move))
+                continue;
 
             if (!BoxMonKnowsMove(boxMon, learnset[i].move))
                 return TRUE;
@@ -1163,6 +1171,8 @@ static bool32 HasRelearnerEggMoves(struct BoxPokemon *boxMon)
 
     for (u32 i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
     {
+        if (!IsMoveAllowedByGenCap(eggMoves[i]))
+            continue;
         if (!BoxMonKnowsMove(boxMon, eggMoves[i]))
             return TRUE;
     }
@@ -1328,6 +1338,8 @@ u32 SE_BuildList(struct BoxPokemon *mon, enum MoveRelearnerStates state, u16 *mo
         eggMoves = GetSpeciesEggMoves(species);
         for (i = 0; eggMoves[i] != MOVE_UNAVAILABLE && n < MAX_RELEARNER_MOVES; i++)
         {
+            if (!IsMoveAllowedByGenCap(eggMoves[i]))
+                continue;
             moves[n] = eggMoves[i];
             status[n] = BoxMonKnowsMove(mon, eggMoves[i]) ? SE_ENTRY_KNOWN : SE_ENTRY_EGG;
             aux[n] = 0;

@@ -10,6 +10,7 @@
 #include "battle_interface.h"
 #include "battle_message.h"
 #include "battle_setup.h"
+#include "battle_util.h"
 #include "battle_tv.h"
 #include "cable_club.h"
 #include "event_data.h"
@@ -2018,6 +2019,9 @@ void StartSendOutAnim(enum BattlerId battler, bool32 dontClearTransform, bool32 
     struct Pokemon *mon = GetBattlerMon(battler);
     u32 sendoutType;
 
+    // - WWWW1 - Ball send-outs run at Classic so the throw stays in sync
+    BattleSpeed_HoldClassicForSwitch();
+
     if (IsOnPlayerSide(battler))
     {
         if (doSlideIn)
@@ -2079,6 +2083,8 @@ static void Controller_ReturnMonToBall(enum BattlerId battler)
     switch (gBattleSpritesDataPtr->healthBoxesData[battler].animationState)
     {
     case 0:
+        // - WWWW1 - Hold Classic through the return and the following send-out
+        BattleSpeed_HoldClassicForSwitch();
         if (gBattleSpritesDataPtr->battlerData[battler].behindSubstitute)
             InitAndLaunchSpecialAnimation(battler, battler, battler, B_ANIM_SUBSTITUTE_TO_MON);
 

@@ -95,7 +95,7 @@ bool32 IsSpeciesAllowedByGenCap(enum Species species)
     return gen <= GetMaxAllowedGeneration();
 }
 
-// - XXXX5 - Move generation filter (not called by TMs or learnsets yet)
+// - XXXX5 - Move generation filter for learnsets, TMs, tutors, and egg moves
 bool32 IsMoveAllowedByGenCap(enum Move move)
 {
     u8 gen = GetMoveGeneration(move);

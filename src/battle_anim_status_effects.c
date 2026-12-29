@@ -595,6 +595,8 @@ void LaunchStatusAnimation(enum BattlerId battler, u8 statusAnimId)
 
 static void Task_DoStatusAnimation(u8 taskId)
 {
+    if (gBattleAnimExtraFrame)
+        return;
     gAnimScriptCallback();
     if (!gAnimScriptActive)
     {

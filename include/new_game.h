@@ -35,8 +35,5 @@ void Special_ArmProfessorPrompt(void);
 void Special_MigrateRegionTicket(void);
 void GetPlayerStartRegion(void);
 void SetChosenStartRegion(u8 region);
-void MarkRegionObedienceOff(u8 region);
-bool8 RegionObedienceIsOff(void);
-void Special_MarkCurrentRegionFreshStart(void);
 
 #endif // GUARD_NEW_GAME_H

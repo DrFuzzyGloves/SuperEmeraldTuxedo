@@ -206,54 +206,6 @@ static void ClearFrontierRecord(void)
 
 static EWRAM_DATA u8 sChosenStartRegion;
 
-void MarkRegionObedienceOff(u8 region)
-{
-    switch (region)
-    {
-    case REGION_KANTO:
-        FlagSet(FLAG_SE_OBEDIENCE_OFF_KANTO);
-        break;
-    case REGION_JOHTO:
-        FlagSet(FLAG_SE_OBEDIENCE_OFF_JOHTO);
-        break;
-    case REGION_SINNOH:
-        FlagSet(FLAG_SE_OBEDIENCE_OFF_SINNOH);
-        break;
-    case REGION_HOENN:
-    default:
-        FlagSet(FLAG_SE_OBEDIENCE_OFF_HOENN);
-        break;
-    }
-}
-
-// - PPPP4 / PPPP3 - Per-region obedience switch
-bool8 RegionObedienceIsOff(void)
-{
-    // Route 23, Victory Road, Indigo Plateau, and the Pokemon League can be
-    // reached from either Kanto or Johto. Obedience stays on unless both
-    // regions have it off.
-    if (IsKantoJohtoObedienceArea())
-        return FlagGet(FLAG_SE_OBEDIENCE_OFF_KANTO) && FlagGet(FLAG_SE_OBEDIENCE_OFF_JOHTO);
-
-    switch (GetCurrentRegion())
-    {
-    case REGION_KANTO:
-        return FlagGet(FLAG_SE_OBEDIENCE_OFF_KANTO);
-    case REGION_JOHTO:
-        return FlagGet(FLAG_SE_OBEDIENCE_OFF_JOHTO);
-    case REGION_SINNOH:
-        return FlagGet(FLAG_SE_OBEDIENCE_OFF_SINNOH);
-    case REGION_HOENN:
-    default:
-        return FlagGet(FLAG_SE_OBEDIENCE_OFF_HOENN);
-    }
-}
-
-void Special_MarkCurrentRegionFreshStart(void)
-{
-    MarkRegionObedienceOff(GetCurrentRegion());
-}
-
 // - MMMM1 / PPPP1 - Chosen start region
 void SetChosenStartRegion(u8 region)
 {
@@ -644,8 +596,6 @@ void ResetPlusInitData(void)
     if (sResetPlusRun)
     {
         FlagSet(FLAG_RESET_PLUS_RUN);
-        if (!sProfessorStartOver)
-            MarkRegionObedienceOff(sResetStartRegion);
     }
 
     // - RRRR12 / TTTT10 - Each region path below clears the legend hunt

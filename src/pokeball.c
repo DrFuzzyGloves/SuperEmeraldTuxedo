@@ -408,6 +408,10 @@ static void Task_DoPokeballSendOutAnim(u8 taskId)
     u32 throwXoffset = (B_ENEMY_THROW_BALLS >= GEN_6 && !gTestRunnerHeadless) ? 24 : 0;
     s32 throwYoffset = (B_ENEMY_THROW_BALLS >= GEN_6 && !gTestRunnerHeadless) ? -16 : 24;
 
+    // - WWWW1 - Extra battle-speed task ticks must not double-start a send-out
+    if (gBattleAnimExtraFrame)
+        return;
+
     if (gTasks[taskId].tFrames == 0)
     {
         gTasks[taskId].tFrames++;
