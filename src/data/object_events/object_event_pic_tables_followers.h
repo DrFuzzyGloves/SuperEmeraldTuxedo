@@ -4577,65 +4577,8 @@ static const struct SpriteFrameImage sPicTable_Scatterbug[] = {
 static const struct SpriteFrameImage sPicTable_Spewpa[] = {
     overworld_ascending_frames(gObjectEventPic_Spewpa, 4, 4),
 };
-static const struct SpriteFrameImage sPicTable_VivillonIcySnow[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonIcySnow, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonPolar[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonPolar, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonTundra[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonTundra, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonContinental[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonContinental, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonGarden[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonGarden, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonElegant[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonElegant, 4, 4),
-};
 static const struct SpriteFrameImage sPicTable_VivillonMeadow[] = {
     overworld_ascending_frames(gObjectEventPic_VivillonMeadow, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonModern[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonModern, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonMarine[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonMarine, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonArchipelago[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonArchipelago, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonHighPlains[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonHighPlains, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonSandstorm[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonSandstorm, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonRiver[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonRiver, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonMonsoon[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonMonsoon, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonSavanna[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonSavanna, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonSun[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonSun, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonOcean[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonOcean, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonJungle[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonJungle, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonFancy[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonFancy, 4, 4),
-};
-static const struct SpriteFrameImage sPicTable_VivillonPokeBall[] = {
-    overworld_ascending_frames(gObjectEventPic_VivillonPokeBall, 4, 4),
 };
 #endif //P_FAMILY_SCATTERBUG
 

@@ -19838,193 +19838,22 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_VivillonIcySnow[] = INCGFX_U32("graphics/pokemon/vivillon/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonIcySnow[] = INCGFX_U16("graphics/pokemon/vivillon/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonIcySnow[] = INCGFX_U32("graphics/pokemon/vivillon/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonIcySnow[] = INCGFX_U16("graphics/pokemon/vivillon/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonIcySnow[] = INCGFX_U8("graphics/pokemon/vivillon/icon.png", ".4bpp.rlfast");
-#if P_FOOTPRINTS
-    const u8 gMonFootprint_Vivillon[] = INCGFX_U8("graphics/pokemon/vivillon/footprint.png", ".1bpp");
-#endif //P_FOOTPRINTS
-
-    const u32 gMonFrontPic_VivillonPolar[] = INCGFX_U32("graphics/pokemon/vivillon/polar/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonPolar[] = INCGFX_U16("graphics/pokemon/vivillon/polar/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonPolar[] = INCGFX_U32("graphics/pokemon/vivillon/polar/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonPolar[] = INCGFX_U16("graphics/pokemon/vivillon/polar/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonPolar[] = INCGFX_U8("graphics/pokemon/vivillon/polar/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonTundra[] = INCGFX_U32("graphics/pokemon/vivillon/tundra/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonTundra[] = INCGFX_U16("graphics/pokemon/vivillon/tundra/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonTundra[] = INCGFX_U32("graphics/pokemon/vivillon/tundra/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonTundra[] = INCGFX_U16("graphics/pokemon/vivillon/tundra/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonTundra[] = INCGFX_U8("graphics/pokemon/vivillon/tundra/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonContinental[] = INCGFX_U32("graphics/pokemon/vivillon/continental/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonContinental[] = INCGFX_U16("graphics/pokemon/vivillon/continental/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonContinental[] = INCGFX_U32("graphics/pokemon/vivillon/continental/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonContinental[] = INCGFX_U16("graphics/pokemon/vivillon/continental/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonContinental[] = INCGFX_U8("graphics/pokemon/vivillon/continental/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonGarden[] = INCGFX_U32("graphics/pokemon/vivillon/garden/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonGarden[] = INCGFX_U16("graphics/pokemon/vivillon/garden/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonGarden[] = INCGFX_U32("graphics/pokemon/vivillon/garden/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonGarden[] = INCGFX_U16("graphics/pokemon/vivillon/garden/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonGarden[] = INCGFX_U8("graphics/pokemon/vivillon/garden/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonElegant[] = INCGFX_U32("graphics/pokemon/vivillon/elegant/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonElegant[] = INCGFX_U16("graphics/pokemon/vivillon/elegant/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonElegant[] = INCGFX_U32("graphics/pokemon/vivillon/elegant/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonElegant[] = INCGFX_U16("graphics/pokemon/vivillon/elegant/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonElegant[] = INCGFX_U8("graphics/pokemon/vivillon/elegant/icon.png", ".4bpp.rlfast");
-
     const u32 gMonFrontPic_VivillonMeadow[] = INCGFX_U32("graphics/pokemon/vivillon/meadow/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_VivillonMeadow[] = INCGFX_U16("graphics/pokemon/vivillon/meadow/normal.pal", ".gbapal");
     const u32 gMonBackPic_VivillonMeadow[] = INCGFX_U32("graphics/pokemon/vivillon/meadow/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_VivillonMeadow[] = INCGFX_U16("graphics/pokemon/vivillon/meadow/shiny.pal", ".gbapal");
     const u8 gMonIcon_VivillonMeadow[] = INCGFX_U8("graphics/pokemon/vivillon/meadow/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonModern[] = INCGFX_U32("graphics/pokemon/vivillon/modern/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonModern[] = INCGFX_U16("graphics/pokemon/vivillon/modern/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonModern[] = INCGFX_U32("graphics/pokemon/vivillon/modern/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonModern[] = INCGFX_U16("graphics/pokemon/vivillon/modern/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonModern[] = INCGFX_U8("graphics/pokemon/vivillon/modern/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonMarine[] = INCGFX_U32("graphics/pokemon/vivillon/marine/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonMarine[] = INCGFX_U16("graphics/pokemon/vivillon/marine/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonMarine[] = INCGFX_U32("graphics/pokemon/vivillon/marine/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonMarine[] = INCGFX_U16("graphics/pokemon/vivillon/marine/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonMarine[] = INCGFX_U8("graphics/pokemon/vivillon/marine/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonArchipelago[] = INCGFX_U32("graphics/pokemon/vivillon/archipelago/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonArchipelago[] = INCGFX_U16("graphics/pokemon/vivillon/archipelago/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonArchipelago[] = INCGFX_U32("graphics/pokemon/vivillon/archipelago/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonArchipelago[] = INCGFX_U16("graphics/pokemon/vivillon/archipelago/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonArchipelago[] = INCGFX_U8("graphics/pokemon/vivillon/archipelago/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonHighPlains[] = INCGFX_U32("graphics/pokemon/vivillon/high_plains/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonHighPlains[] = INCGFX_U16("graphics/pokemon/vivillon/high_plains/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonHighPlains[] = INCGFX_U32("graphics/pokemon/vivillon/high_plains/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonHighPlains[] = INCGFX_U16("graphics/pokemon/vivillon/high_plains/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonHighPlains[] = INCGFX_U8("graphics/pokemon/vivillon/high_plains/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonSandstorm[] = INCGFX_U32("graphics/pokemon/vivillon/sandstorm/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonSandstorm[] = INCGFX_U16("graphics/pokemon/vivillon/sandstorm/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonSandstorm[] = INCGFX_U32("graphics/pokemon/vivillon/sandstorm/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonSandstorm[] = INCGFX_U16("graphics/pokemon/vivillon/sandstorm/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonSandstorm[] = INCGFX_U8("graphics/pokemon/vivillon/sandstorm/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonRiver[] = INCGFX_U32("graphics/pokemon/vivillon/river/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonRiver[] = INCGFX_U16("graphics/pokemon/vivillon/river/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonRiver[] = INCGFX_U32("graphics/pokemon/vivillon/river/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonRiver[] = INCGFX_U16("graphics/pokemon/vivillon/river/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonRiver[] = INCGFX_U8("graphics/pokemon/vivillon/river/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonMonsoon[] = INCGFX_U32("graphics/pokemon/vivillon/monsoon/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonMonsoon[] = INCGFX_U16("graphics/pokemon/vivillon/monsoon/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonMonsoon[] = INCGFX_U32("graphics/pokemon/vivillon/monsoon/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonMonsoon[] = INCGFX_U16("graphics/pokemon/vivillon/monsoon/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonMonsoon[] = INCGFX_U8("graphics/pokemon/vivillon/monsoon/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonSavanna[] = INCGFX_U32("graphics/pokemon/vivillon/savanna/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonSavanna[] = INCGFX_U16("graphics/pokemon/vivillon/savanna/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonSavanna[] = INCGFX_U32("graphics/pokemon/vivillon/savanna/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonSavanna[] = INCGFX_U16("graphics/pokemon/vivillon/savanna/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonSavanna[] = INCGFX_U8("graphics/pokemon/vivillon/savanna/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonSun[] = INCGFX_U32("graphics/pokemon/vivillon/sun/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonSun[] = INCGFX_U16("graphics/pokemon/vivillon/sun/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonSun[] = INCGFX_U32("graphics/pokemon/vivillon/sun/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonSun[] = INCGFX_U16("graphics/pokemon/vivillon/sun/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonSun[] = INCGFX_U8("graphics/pokemon/vivillon/sun/icon.png", ".4bpp.rlfast");
-
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Vivillon[] = INCGFX_U8("graphics/pokemon/vivillon/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
 #if OW_POKEMON_OBJECT_EVENTS
-    const u32 gObjectEventPic_VivillonIcySnow[] = INCGFX_COMP("graphics/pokemon/vivillon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonPolar[] = INCGFX_COMP("graphics/pokemon/vivillon/polar/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonTundra[] = INCGFX_COMP("graphics/pokemon/vivillon/tundra/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonContinental[] = INCGFX_COMP("graphics/pokemon/vivillon/continental/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonGarden[] = INCGFX_COMP("graphics/pokemon/vivillon/garden/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonElegant[] = INCGFX_COMP("graphics/pokemon/vivillon/elegant/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u32 gObjectEventPic_VivillonMeadow[] = INCGFX_COMP("graphics/pokemon/vivillon/meadow/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonModern[] = INCGFX_COMP("graphics/pokemon/vivillon/modern/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonMarine[] = INCGFX_COMP("graphics/pokemon/vivillon/marine/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonArchipelago[] = INCGFX_COMP("graphics/pokemon/vivillon/archipelago/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonHighPlains[] = INCGFX_COMP("graphics/pokemon/vivillon/high_plains/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonSandstorm[] = INCGFX_COMP("graphics/pokemon/vivillon/sandstorm/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonRiver[] = INCGFX_COMP("graphics/pokemon/vivillon/river/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonMonsoon[] = INCGFX_COMP("graphics/pokemon/vivillon/monsoon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonSavanna[] = INCGFX_COMP("graphics/pokemon/vivillon/savanna/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonSun[] = INCGFX_COMP("graphics/pokemon/vivillon/sun/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonOcean[] = INCGFX_COMP("graphics/pokemon/vivillon/ocean/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonJungle[] = INCGFX_COMP("graphics/pokemon/vivillon/jungle/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonFancy[] = INCGFX_COMP("graphics/pokemon/vivillon/fancy/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
-    const u32 gObjectEventPic_VivillonPokeBall[] = INCGFX_COMP("graphics/pokemon/vivillon/poke_ball/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-    const u16 gOverworldPalette_VivillonIcySnow[] = INCGFX_U16("graphics/pokemon/vivillon/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonPolar[] = INCGFX_U16("graphics/pokemon/vivillon/polar/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonTundra[] = INCGFX_U16("graphics/pokemon/vivillon/tundra/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonContinental[] = INCGFX_U16("graphics/pokemon/vivillon/continental/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonGarden[] = INCGFX_U16("graphics/pokemon/vivillon/garden/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonElegant[] = INCGFX_U16("graphics/pokemon/vivillon/elegant/overworld_normal.pal", ".gbapal");
     const u16 gOverworldPalette_VivillonMeadow[] = INCGFX_U16("graphics/pokemon/vivillon/meadow/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonModern[] = INCGFX_U16("graphics/pokemon/vivillon/modern/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonMarine[] = INCGFX_U16("graphics/pokemon/vivillon/marine/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonArchipelago[] = INCGFX_U16("graphics/pokemon/vivillon/archipelago/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonHighPlains[] = INCGFX_U16("graphics/pokemon/vivillon/high_plains/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonSandstorm[] = INCGFX_U16("graphics/pokemon/vivillon/sandstorm/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonRiver[] = INCGFX_U16("graphics/pokemon/vivillon/river/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonMonsoon[] = INCGFX_U16("graphics/pokemon/vivillon/monsoon/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonSavanna[] = INCGFX_U16("graphics/pokemon/vivillon/savanna/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonSun[] = INCGFX_U16("graphics/pokemon/vivillon/sun/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonOcean[] = INCGFX_U16("graphics/pokemon/vivillon/ocean/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonJungle[] = INCGFX_U16("graphics/pokemon/vivillon/jungle/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonFancy[] = INCGFX_U16("graphics/pokemon/vivillon/fancy/overworld_normal.pal", ".gbapal");
-    const u16 gOverworldPalette_VivillonPokeBall[] = INCGFX_U16("graphics/pokemon/vivillon/poke_ball/overworld_normal.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonIcySnow[] = INCGFX_U16("graphics/pokemon/vivillon/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonPolar[] = INCGFX_U16("graphics/pokemon/vivillon/polar/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonTundra[] = INCGFX_U16("graphics/pokemon/vivillon/tundra/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonContinental[] = INCGFX_U16("graphics/pokemon/vivillon/continental/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonGarden[] = INCGFX_U16("graphics/pokemon/vivillon/garden/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonElegant[] = INCGFX_U16("graphics/pokemon/vivillon/elegant/overworld_shiny.pal", ".gbapal");
     const u16 gShinyOverworldPalette_VivillonMeadow[] = INCGFX_U16("graphics/pokemon/vivillon/meadow/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonModern[] = INCGFX_U16("graphics/pokemon/vivillon/modern/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonMarine[] = INCGFX_U16("graphics/pokemon/vivillon/marine/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonArchipelago[] = INCGFX_U16("graphics/pokemon/vivillon/archipelago/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonHighPlains[] = INCGFX_U16("graphics/pokemon/vivillon/high_plains/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonSandstorm[] = INCGFX_U16("graphics/pokemon/vivillon/sandstorm/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonRiver[] = INCGFX_U16("graphics/pokemon/vivillon/river/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonMonsoon[] = INCGFX_U16("graphics/pokemon/vivillon/monsoon/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonSavanna[] = INCGFX_U16("graphics/pokemon/vivillon/savanna/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonSun[] = INCGFX_U16("graphics/pokemon/vivillon/sun/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonOcean[] = INCGFX_U16("graphics/pokemon/vivillon/ocean/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonJungle[] = INCGFX_U16("graphics/pokemon/vivillon/jungle/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonFancy[] = INCGFX_U16("graphics/pokemon/vivillon/fancy/overworld_shiny.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_VivillonPokeBall[] = INCGFX_U16("graphics/pokemon/vivillon/poke_ball/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_VivillonOcean[] = INCGFX_U32("graphics/pokemon/vivillon/ocean/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonOcean[] = INCGFX_U16("graphics/pokemon/vivillon/ocean/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonOcean[] = INCGFX_U32("graphics/pokemon/vivillon/ocean/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonOcean[] = INCGFX_U16("graphics/pokemon/vivillon/ocean/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonOcean[] = INCGFX_U8("graphics/pokemon/vivillon/ocean/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonJungle[] = INCGFX_U32("graphics/pokemon/vivillon/jungle/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonJungle[] = INCGFX_U16("graphics/pokemon/vivillon/jungle/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonJungle[] = INCGFX_U32("graphics/pokemon/vivillon/jungle/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonJungle[] = INCGFX_U16("graphics/pokemon/vivillon/jungle/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonJungle[] = INCGFX_U8("graphics/pokemon/vivillon/jungle/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonFancy[] = INCGFX_U32("graphics/pokemon/vivillon/fancy/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonFancy[] = INCGFX_U16("graphics/pokemon/vivillon/fancy/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonFancy[] = INCGFX_U32("graphics/pokemon/vivillon/fancy/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonFancy[] = INCGFX_U16("graphics/pokemon/vivillon/fancy/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonFancy[] = INCGFX_U8("graphics/pokemon/vivillon/fancy/icon.png", ".4bpp.rlfast");
-
-    const u32 gMonFrontPic_VivillonPokeBall[] = INCGFX_U32("graphics/pokemon/vivillon/poke_ball/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_VivillonPokeBall[] = INCGFX_U16("graphics/pokemon/vivillon/poke_ball/normal.pal", ".gbapal");
-    const u32 gMonBackPic_VivillonPokeBall[] = INCGFX_U32("graphics/pokemon/vivillon/poke_ball/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_VivillonPokeBall[] = INCGFX_U16("graphics/pokemon/vivillon/poke_ball/shiny.pal", ".gbapal");
-    const u8 gMonIcon_VivillonPokeBall[] = INCGFX_U8("graphics/pokemon/vivillon/poke_ball/icon.png", ".4bpp.rlfast");
 #endif //P_FAMILY_SCATTERBUG
 
 #if P_FAMILY_LITLEO
