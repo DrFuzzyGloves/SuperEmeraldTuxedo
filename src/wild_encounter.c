@@ -585,21 +585,39 @@ static bool8 TryGenerateFieldWildMon(const struct WildPokemonInfo *wildMonInfo, 
         struct WildZoneRoll roll;
         // - OOOO10 - Random ignores habitat tags
         bool8 ignoreHabitat = WildEncounterIgnoresHabitat();
-        u8 result = RollWildZoneMon(area, ignoreHabitat, &roll);
+        u8 result;
+        u8 level = 0;
+        u8 tries;
+        bool8 levelReady = FALSE;
 
-        if (result == WILD_ZONE_ROLLED)
+        // - OOOO14 - A stage-zone miss bans that family for the rest of this pull
+        ClearWildStageZoneBans();
+        for (tries = 0; tries < WILD_STAGE_BAN_MAX; tries++)
         {
-            // - OOOO5 / OOOO10 - Habitat and Random share the zone level
-            u8 level = ChooseZoneWildLevel();
+            result = RollWildZoneMon(area, ignoreHabitat, &roll);
+            if (result != WILD_ZONE_ROLLED)
+                break;
 
-            if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
-                return FALSE;
-            if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
-                return FALSE;
+            if (!levelReady)
+            {
+                // - OOOO5 / OOOO10 - Habitat and Random share the zone level
+                level = ChooseZoneWildLevel();
+                levelReady = TRUE;
+
+                if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
+                    return FALSE;
+                if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
+                    return FALSE;
+            }
 
             CreateHabitatWildMon(roll.species, level);
             // - OOOO9 / SSSS2 - Stage form roll
             ApplyWildStageForm(roll.family);
+            if (!ResolveWildStageZone(roll.family, area, ignoreHabitat))
+            {
+                BanWildStageZoneFamily(roll.family);
+                continue;
+            }
             if (!IsSpeciesEnabled(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)))
                 return FALSE;
             return TRUE;
@@ -1209,18 +1227,41 @@ void PrepareFishingWildEncounter(u8 rod)
         if (WildEncounterUsesZones())
         {
             struct WildZoneRoll roll;
-            u8 result = RollWildFishingZoneMon(rod, WildEncounterIgnoresHabitat(), &roll);
+            bool8 ignoreHabitat = WildEncounterIgnoresHabitat();
+            u8 result = WILD_ZONE_EMPTY;
+            u8 level = 0;
+            u8 tries;
+            bool8 levelReady = FALSE;
+            bool8 resolved = FALSE;
 
-            if (result == WILD_ZONE_ROLLED)
+            // - OOOO14 - A stage-zone miss bans that family for the rest of this pull
+            ClearWildStageZoneBans();
+            for (tries = 0; tries < WILD_STAGE_BAN_MAX; tries++)
             {
-                CreateHabitatWildMon(roll.species, ChooseZoneWildLevel());
+                result = RollWildFishingZoneMon(rod, ignoreHabitat, &roll);
+                if (result != WILD_ZONE_ROLLED)
+                    break;
+
+                if (!levelReady)
+                {
+                    level = ChooseZoneWildLevel();
+                    levelReady = TRUE;
+                }
+
+                CreateHabitatWildMon(roll.species, level);
                 ApplyWildStageForm(roll.family);
+                if (!ResolveWildStageZone(roll.family, WILD_AREA_FISHING, ignoreHabitat))
+                {
+                    BanWildStageZoneFamily(roll.family);
+                    continue;
+                }
                 species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+                resolved = TRUE;
+                break;
             }
-            else
-            {
+
+            if (!resolved)
                 species = GenerateFishingWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].fishingMonsInfo, rod);
-            }
         }
         else
         {

@@ -74,6 +74,10 @@ struct WildZoneRoll
 u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZoneRoll *out);
 u8 RollWildFishingZoneMon(u8 rod, bool8 ignoreHabitat, struct WildZoneRoll *out);
 void ApplyWildStageForm(const struct WildFamilyInfo *family);
+#define WILD_STAGE_BAN_MAX 8
+void ClearWildStageZoneBans(void);
+void BanWildStageZoneFamily(const struct WildFamilyInfo *family);
+bool8 ResolveWildStageZone(const struct WildFamilyInfo *family, enum WildPokemonArea area, bool8 ignoreHabitat);
 bool8 TryGetZoneEncounterRate(enum WildPokemonArea area, u8 *encounterRate);
 
 u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area);

@@ -12,6 +12,11 @@
 // headbutt  TRUE if a headbutt roll may pull this family. Omitted means FALSE.
 // rockSmash TRUE if a rock smash roll may pull this family. Omitted means FALSE.
 // forms / stageForms  unchanged.
+// stageZones  Optional per-species exclude. Omitted means every stage uses the family exclude.
+//             The family exclude must be loose enough for every stage that should appear.
+//             After evolution and the stage form roll, a species that does not fit this pool
+//             is replaced by a fitting form, or by the nearest fitting earlier stage.
+//             If no listed stage fits, that family is skipped and the pull rolls again.
 //
 #include "constants/wild_families.h"
 
@@ -810,8 +815,8 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS 
     },
     { .spawn = SPECIES_EEVEE,
-        .exclude = X_LAND,
-        .biome = B_FOREST | B_URBAN,
+        .exclude = X_NONE,
+        .biome = B_FOREST | B_URBAN | B_WATER,
         .climate = C_DRY | C_SUNNY | C_HOT,
         .tier = T_4,
         .types = F_NORMAL | F_FAIRY | F_WATER | F_ELECTRIC | F_FIRE | F_PSYCHIC | F_DARK | F_GRASS | F_ICE, 
@@ -825,6 +830,17 @@ const struct WildFamilyInfo gWildFamilies[] =
             { SPECIES_GLACEON,  768,  895 },
             { SPECIES_SYLVEON,  896, 1023 },
 ),
+        .stageZones = STAGE_ZONES(
+            { SPECIES_EEVEE,    X_LAND },
+            { SPECIES_VAPOREON, X_NONE },
+            { SPECIES_JOLTEON,  X_LAND },
+            { SPECIES_FLAREON,  X_LAND },
+            { SPECIES_ESPEON,   X_LAND },
+            { SPECIES_UMBREON,  X_LAND },
+            { SPECIES_LEAFEON,  X_LAND },
+            { SPECIES_GLACEON,  X_LAND },
+            { SPECIES_SYLVEON,  X_LAND },
+        ),
     }, // every form
     { .spawn = SPECIES_PORYGON,
         .exclude = X_LAND,
@@ -915,12 +931,17 @@ const struct WildFamilyInfo gWildFamilies[] =
         .forms = NO_FORMS
     },
     { .spawn = SPECIES_DRATINI,
-        .exclude = X_LAND | X_OPENAIR,
+        .exclude = X_NONE,
         .biome = B_CAVE | B_WATER,
         .climate = C_WET | C_DARK,
         .tier = T_4,
         .types = F_DRAGON | F_FLYING, 
-        .forms = NO_FORMS 
+        .forms = NO_FORMS,
+        .stageZones = STAGE_ZONES(
+            { SPECIES_DRATINI,   X_NONE },
+            { SPECIES_DRAGONAIR, X_NONE },
+            { SPECIES_DRAGONITE, X_LAND },
+        ),
     },
     { .spawn = SPECIES_MEWTWO,
         .exclude = X_LAND,

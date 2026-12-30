@@ -320,9 +320,33 @@ static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family)
 
 static bool8 WildSpeciesCanAppear(enum Species species);
 
+// - OOOO14 - Families banned for the rest of this encounter after a stage zone miss
+static EWRAM_DATA u16 sStageZoneBans[WILD_STAGE_BAN_MAX] = {0};
+static EWRAM_DATA u8 sStageZoneBanCount = 0;
+
+static bool8 FamilyStageZoneBanned(const struct WildFamilyInfo *family)
+{
+    u8 i;
+    u16 id;
+
+    if (family == NULL || sStageZoneBanCount == 0)
+        return FALSE;
+
+    id = family - gWildFamilies;
+    for (i = 0; i < sStageZoneBanCount; i++)
+    {
+        if (sStageZoneBans[i] == id)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 // - OOOO3 - Habitat roster filter
 static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
+    if (FamilyStageZoneBanned(family))
+        return FALSE;
+
     // - XXXX5 - Wild generation filter
     // Gen cap applies to habitat and random; classic/expanded tables ignore this path.
     if (!IsSpeciesAllowedByGenCap(family->spawn))
@@ -1313,4 +1337,164 @@ void ApplyWildStageForm(const struct WildFamilyInfo *family)
     SetMonData(mon, MON_DATA_NICKNAME, GetSpeciesName(formed));
     CalculateMonStats(mon);
     GiveMonInitialMoveset(mon);
+}
+
+// - OOOO14 - Stage zones
+void ClearWildStageZoneBans(void)
+{
+    sStageZoneBanCount = 0;
+}
+
+void BanWildStageZoneFamily(const struct WildFamilyInfo *family)
+{
+    u16 id;
+
+    if (family == NULL || sStageZoneBanCount >= WILD_STAGE_BAN_MAX)
+        return;
+    if (FamilyStageZoneBanned(family))
+        return;
+
+    id = family - gWildFamilies;
+    sStageZoneBans[sStageZoneBanCount++] = id;
+}
+
+static u8 StageZoneExclude(const struct WildFamilyInfo *family, enum Species species)
+{
+    const struct WildStageZone *zone;
+
+    if (family->stageZones == NULL)
+        return family->exclude;
+
+    for (zone = family->stageZones; zone->species != SPECIES_NONE; zone++)
+    {
+        if (zone->species == species)
+            return zone->exclude;
+    }
+    return family->exclude;
+}
+
+static bool8 StageSpeciesFitsPool(const struct WildFamilyInfo *family, enum Species species, const struct WildZonePool *pool)
+{
+    if (!WildSpeciesCanAppear(species))
+        return FALSE;
+    return (StageZoneExclude(family, species) & pool->exclude) == 0;
+}
+
+static void SetWildStageSpecies(struct Pokemon *mon, enum Species species)
+{
+    u8 level;
+    u32 experience;
+
+    level = GetMonData(mon, MON_DATA_LEVEL);
+    if (level < 1)
+        level = 1;
+    if (level > MAX_LEVEL)
+        level = MAX_LEVEL;
+
+    SetMonData(mon, MON_DATA_SPECIES, &species);
+    experience = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+    SetMonData(mon, MON_DATA_EXP, &experience);
+    SetMonData(mon, MON_DATA_NICKNAME, GetSpeciesName(species));
+    CalculateMonStats(mon);
+    GiveMonInitialMoveset(mon);
+}
+
+static bool8 FormListContains(const struct WildFamilyForm *forms, enum Species species)
+{
+    if (forms == NULL)
+        return FALSE;
+
+    while (forms->species != SPECIES_NONE)
+    {
+        if (forms->species == species)
+            return TRUE;
+        forms++;
+    }
+    return FALSE;
+}
+
+// Re-roll the form list, keeping each legal form's share of the 0-1023 range.
+static enum Species RollLegalStageForm(const struct WildFamilyInfo *family, const struct WildZonePool *pool)
+{
+    const struct WildFamilyForm *forms = family->forms;
+    u32 total = 0;
+    u32 roll;
+
+    if (forms == NULL)
+        return SPECIES_NONE;
+
+    while (forms->species != SPECIES_NONE)
+    {
+        if (StageSpeciesFitsPool(family, forms->species, pool) && forms->end >= forms->start)
+            total += (u32)forms->end - forms->start + 1;
+        forms++;
+    }
+    if (total == 0)
+        return SPECIES_NONE;
+
+    roll = Random() % total;
+    forms = family->forms;
+    while (forms->species != SPECIES_NONE)
+    {
+        if (StageSpeciesFitsPool(family, forms->species, pool) && forms->end >= forms->start)
+        {
+            u32 weight = (u32)forms->end - forms->start + 1;
+
+            if (roll < weight)
+                return forms->species;
+            roll -= weight;
+        }
+        forms++;
+    }
+    return SPECIES_NONE;
+}
+
+static enum Species NearestLegalEarlierStage(const struct WildFamilyInfo *family, enum Species species, const struct WildZonePool *pool)
+{
+    u8 steps;
+
+    for (steps = 0; steps < 8; steps++)
+    {
+        enum Species preEvo = GetSpeciesPreEvolution(species);
+
+        if (preEvo == SPECIES_NONE || preEvo == species)
+            return SPECIES_NONE;
+        species = preEvo;
+        if (StageSpeciesFitsPool(family, species, pool))
+            return species;
+    }
+    return SPECIES_NONE;
+}
+
+// After evolution and the stage form roll, keep a fitting species or replace it.
+// FALSE means this family has no stage that fits, and the caller should ban it.
+bool8 ResolveWildStageZone(const struct WildFamilyInfo *family, enum WildPokemonArea area, bool8 ignoreHabitat)
+{
+    const struct WildZonePool *pool;
+    struct Pokemon *mon;
+    enum Species current;
+    enum Species replacement;
+
+    if (ignoreHabitat || family == NULL || family->stageZones == NULL)
+        return TRUE;
+
+    pool = GetZonePool(GetCurrentWildZone(), area);
+    if (pool == NULL)
+        return TRUE;
+
+    mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    current = GetMonData(mon, MON_DATA_SPECIES);
+    if (StageSpeciesFitsPool(family, current, pool))
+        return TRUE;
+
+    if (FormListContains(family->forms, current))
+        replacement = RollLegalStageForm(family, pool);
+    else
+        replacement = NearestLegalEarlierStage(family, current, pool);
+
+    if (replacement == SPECIES_NONE)
+        return FALSE;
+
+    SetWildStageSpecies(mon, replacement);
+    return TRUE;
 }

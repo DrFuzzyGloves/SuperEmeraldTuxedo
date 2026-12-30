@@ -108,6 +108,14 @@ struct WildFamilyStageForms
     const struct WildFamilyForm *forms;
 };
 
+// One species in a family, and the channel veto that species uses.
+// A species missing from the list keeps the family exclude.
+struct WildStageZone
+{
+    enum Species species;
+    u8 exclude;
+};
+
 // - OOOO12 - Family sheet entry
 struct WildFamilyInfo
 {
@@ -121,6 +129,7 @@ struct WildFamilyInfo
     u8 rockSmash; // TRUE if this family can be pulled by a rock smash roll.
     const struct WildFamilyForm *forms;
     const struct WildFamilyStageForms *stageForms;
+    const struct WildStageZone *stageZones; // Omitted means every stage uses the family exclude.
 };
 
 // No extra forms. The spawn is the only Pokémon this family sends out.
@@ -135,6 +144,9 @@ struct WildFamilyInfo
 // A family whose stages each have their own form pool.
 // Same comma rule as FORMS: the last STAGE keeps the comma before the closing paren.
 #define STAGES(...) (const struct WildFamilyStageForms[]){ __VA_ARGS__ { SPECIES_NONE, NULL } }
+
+// Per-species channel vetoes. The last entry keeps the comma before the closing paren.
+#define STAGE_ZONES(...) (const struct WildStageZone[]){ __VA_ARGS__ { SPECIES_NONE, 0 } }
 
 extern const struct WildFamilyInfo gWildFamilies[];
 extern const u32 gWildFamilyCount;
