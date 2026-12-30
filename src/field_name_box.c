@@ -388,6 +388,154 @@ static const u8 sText_NameMaxie[] = _("Maxie");
 static const u8 sText_NameRed[] = _("Red");
 static const u8 sText_NameLeaf[] = _("Leaf");
 
+static const u8 sText_NameQuinty[] = _("Quinty");
+static const u8 sText_NameAnabel[] = _("Anabel");
+static const u8 sText_NameTucker[] = _("Tucker");
+static const u8 sText_NameGreta[] = _("Greta");
+static const u8 sText_NameSpenser[] = _("Spenser");
+static const u8 sText_NameNoland[] = _("Noland");
+static const u8 sText_NameLucy[] = _("Lucy");
+static const u8 sText_NameTeala[] = _("Teala");
+static const u8 sText_NameSidney[] = _("Sidney");
+static const u8 sText_NamePhoebe[] = _("Phoebe");
+static const u8 sText_NameGlacia[] = _("Glacia");
+static const u8 sText_NameDrake[] = _("Drake");
+static const u8 sText_NameRoxanne[] = _("Roxanne");
+static const u8 sText_NameBrawly[] = _("Brawly");
+static const u8 sText_NameWattson[] = _("Wattson");
+static const u8 sText_NameFlannery[] = _("Flannery");
+static const u8 sText_NameNorman[] = _("Norman");
+static const u8 sText_NameWinona[] = _("Winona");
+static const u8 sText_NameLiza[] = _("Liza");
+static const u8 sText_NameTate[] = _("Tate");
+static const u8 sText_NameWallace[] = _("Wallace");
+static const u8 sText_NameJuan[] = _("Juan");
+static const u8 sText_NameBrandon[] = _("Brandon");
+static const u8 sText_NameBlue[] = _("Blue");
+static const u8 sText_NameBill[] = _("Bill");
+static const u8 sText_NameLance[] = _("Lance");
+static const u8 sText_NameAgatha[] = _("Agatha");
+static const u8 sText_NameDaisy[] = _("Daisy");
+static const u8 sText_NameLorelei[] = _("Lorelei");
+static const u8 sText_NameMrFuji[] = _("Mr. Fuji");
+static const u8 sText_NameBruno[] = _("Bruno");
+static const u8 sText_NameBrock[] = _("Brock");
+static const u8 sText_NameMisty[] = _("Misty");
+static const u8 sText_NameLtSurge[] = _("Lt. Surge");
+static const u8 sText_NameErika[] = _("Erika");
+static const u8 sText_NameKoga[] = _("Koga");
+static const u8 sText_NameSabrina[] = _("Sabrina");
+static const u8 sText_NameBlaine[] = _("Blaine");
+static const u8 sText_NameGiovanni[] = _("Giovanni");
+static const u8 sText_NameCelio[] = _("Celio");
+static const u8 sText_NameJanine[] = _("Janine");
+static const u8 sText_NameKaren[] = _("Karen");
+static const u8 sText_NameArcher[] = _("Archer");
+static const u8 sText_NameAriana[] = _("Ariana");
+static const u8 sText_NameBugsy[] = _("Bugsy");
+static const u8 sText_NameChuck[] = _("Chuck");
+static const u8 sText_NameClair[] = _("Clair");
+static const u8 sText_NameEusine[] = _("Eusine");
+static const u8 sText_NameFalkner[] = _("Falkner");
+static const u8 sText_NameGold[] = _("Gold");
+static const u8 sText_NameJasmine[] = _("Jasmine");
+static const u8 sText_NameKurt[] = _("Kurt");
+static const u8 sText_NameMorty[] = _("Morty");
+static const u8 sText_NamePetrel[] = _("Petrel");
+static const u8 sText_NameProton[] = _("Proton");
+static const u8 sText_NamePryce[] = _("Pryce");
+static const u8 sText_NameSilver[] = _("Silver");
+static const u8 sText_NameWhitney[] = _("Whitney");
+static const u8 sText_NameWill[] = _("Will");
+static const u8 sText_NameAaron[] = _("Aaron");
+static const u8 sText_NameBarry[] = _("Barry");
+static const u8 sText_NameBertha[] = _("Bertha");
+static const u8 sText_NameBuck[] = _("Buck");
+static const u8 sText_NameByron[] = _("Byron");
+static const u8 sText_NameCandice[] = _("Candice");
+static const u8 sText_NameCharon[] = _("Charon");
+static const u8 sText_NameCheryl[] = _("Cheryl");
+static const u8 sText_NameCynthia[] = _("Cynthia");
+static const u8 sText_NameCyrus[] = _("Cyrus");
+static const u8 sText_NameDawn[] = _("Dawn");
+static const u8 sText_NameFantina[] = _("Fantina");
+static const u8 sText_NameFlint[] = _("Flint");
+static const u8 sText_NameGardenia[] = _("Gardenia");
+static const u8 sText_NameJupiter[] = _("Jupiter");
+static const u8 sText_NameLooker[] = _("Looker");
+static const u8 sText_NameLucas[] = _("Lucas");
+static const u8 sText_NameLucian[] = _("Lucian");
+static const u8 sText_NameMarley[] = _("Marley");
+static const u8 sText_NameMars[] = _("Mars");
+static const u8 sText_NameMaylene[] = _("Maylene");
+static const u8 sText_NameMira[] = _("Mira");
+static const u8 sText_NamePalmer[] = _("Palmer");
+static const u8 sText_NameRiley[] = _("Riley");
+static const u8 sText_NameRoark[] = _("Roark");
+static const u8 sText_NameSaturn[] = _("Saturn");
+static const u8 sText_NameVolkner[] = _("Volkner");
+static const u8 sText_NameWake[] = _("Wake");
+static const u8 sText_NameAlder[] = _("Alder");
+static const u8 sText_NameClemont[] = _("Clemont");
+static const u8 sText_NameDiantha[] = _("Diantha");
+static const u8 sText_NameGrant[] = _("Grant");
+static const u8 sText_NameIris[] = _("Iris");
+static const u8 sText_NameKorrina[] = _("Korrina");
+static const u8 sText_NameLisia[] = _("Lisia");
+static const u8 sText_NameMrStone[] = _("Mr. Stone");
+static const u8 sText_NameOlympia[] = _("Olympia");
+static const u8 sText_NameRamos[] = _("Ramos");
+static const u8 sText_NameValerie[] = _("Valerie");
+static const u8 sText_NameViola[] = _("Viola");
+static const u8 sText_NameWulfric[] = _("Wulfric");
+static const u8 sText_NameKris[] = _("Kris");
+static const u8 sText_NameKukui[] = _("Kukui");
+static const u8 sText_NameBurnet[] = _("Burnet");
+static const u8 sText_NameHau[] = _("Hau");
+static const u8 sText_NameMallow[] = _("Mallow");
+static const u8 sText_NameLana[] = _("Lana");
+static const u8 sText_NameOlivia[] = _("Olivia");
+static const u8 sText_NameMina[] = _("Mina");
+static const u8 sText_NameGladion[] = _("Gladion");
+static const u8 sText_NameLusamine[] = _("Lusamine");
+static const u8 sText_NameHop[] = _("Hop");
+static const u8 sText_NameLeon[] = _("Leon");
+static const u8 sText_NameMagnolia[] = _("Magnolia");
+static const u8 sText_NameIlima[] = _("Ilima");
+static const u8 sText_NameKiawe[] = _("Kiawe");
+static const u8 sText_NameSophocles[] = _("Sophocles");
+static const u8 sText_NameMolayne[] = _("Molayne");
+static const u8 sText_NameKahili[] = _("Kahili");
+static const u8 sText_NameMilo[] = _("Milo");
+static const u8 sText_NameNessa[] = _("Nessa");
+static const u8 sText_NameKabu[] = _("Kabu");
+static const u8 sText_NameBea[] = _("Bea");
+static const u8 sText_NameAllister[] = _("Allister");
+static const u8 sText_NameOpal[] = _("Opal");
+static const u8 sText_NameBede[] = _("Bede");
+static const u8 sText_NameGordie[] = _("Gordie");
+static const u8 sText_NameMelony[] = _("Melony");
+static const u8 sText_NamePiers[] = _("Piers");
+static const u8 sText_NameMarnie[] = _("Marnie");
+static const u8 sText_NameRaihan[] = _("Raihan");
+static const u8 sText_NameAvery[] = _("Avery");
+static const u8 sText_NameKlara[] = _("Klara");
+static const u8 sText_NameKaty[] = _("Katy");
+static const u8 sText_NameBrassius[] = _("Brassius");
+static const u8 sText_NameIono[] = _("Iono");
+static const u8 sText_NameKofu[] = _("Kofu");
+static const u8 sText_NameLarry[] = _("Larry");
+static const u8 sText_NameRyme[] = _("Ryme");
+static const u8 sText_NameTulip[] = _("Tulip");
+static const u8 sText_NameGrusha[] = _("Grusha");
+static const u8 sText_NameGeeta[] = _("Geeta");
+static const u8 sText_NameZinnia[] = _("Zinnia");
+static const u8 sText_NameAsh[] = _("Ash");
+static const u8 sText_RoleBard[] = _("Bard");
+static const u8 sText_RoleJudge[] = _("Judge");
+static const u8 sText_RoleCameraman[] = _("Cameraman");
+static const u8 sText_RoleHost[] = _("Host");
+
 static bool32 SE_StringStartsWith(const u8 *str, const u8 *prefix)
 {
     u32 i;
@@ -752,6 +900,13 @@ static const u8 *SE_GetPokemonSpeakerName(u16 graphicsId)
     case OBJ_EVENT_GFX_SINNOH_MON_UXIE:
         species = SPECIES_UXIE;
         break;
+    case OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX:
+    case OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY:
+        species = SPECIES_VIGOROTH;
+        break;
+    case OBJ_EVENT_GFX_KECLEON_BRIDGE_SHADOW:
+        species = SPECIES_KECLEON;
+        break;
     default:
         break;
     }
@@ -1093,6 +1248,24 @@ static const u8 *SE_GetRoleLabelFromGraphics(u16 graphicsId)
         return gTrainerClasses[TRAINER_CLASS_SOCIALITE].name;
     case OBJ_EVENT_GFX_SE_DREAMER:
         return sText_RoleDreamer;
+    case OBJ_EVENT_GFX_BARD:
+        return sText_RoleBard;
+    case OBJ_EVENT_GFX_CONTEST_JUDGE:
+        return sText_RoleJudge;
+    case OBJ_EVENT_GFX_CAMERAMAN:
+        return sText_RoleCameraman;
+    case OBJ_EVENT_GFX_TEACHY_TV_HOST:
+        return sText_RoleHost;
+    case OBJ_EVENT_GFX_TRAINER_TOWER_DUDE:
+    case OBJ_EVENT_GFX_BATTLE_TOWER_TRAINER_DUDE_HNS:
+        return sText_RoleAttendant;
+    case OBJ_EVENT_GFX_SINNOH_BRUJA:
+        return gTrainerClasses[TRAINER_CLASS_HEX_MANIAC].name;
+    case OBJ_EVENT_GFX_PLAYER_XY_G_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_XY_G_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_XY_G_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_XY_G_FISHING:
+        return sText_RoleGirl;
     default:
         return NULL;
     }
@@ -1112,8 +1285,38 @@ static const u8 *SE_GetNamedCharacterLabel(u16 graphicsId)
     case OBJ_EVENT_GFX_SINNOH_ROWAN:
         return sText_NameProfRowan;
     case OBJ_EVENT_GFX_MAY_NORMAL:
+    case OBJ_EVENT_GFX_MAY_MACH_BIKE:
+    case OBJ_EVENT_GFX_MAY_ACRO_BIKE:
+    case OBJ_EVENT_GFX_MAY_SURFING:
+    case OBJ_EVENT_GFX_MAY_UNDERWATER:
+    case OBJ_EVENT_GFX_MAY_FIELD_MOVE:
+    case OBJ_EVENT_GFX_MAY_FISHING:
+    case OBJ_EVENT_GFX_MAY_WATERING:
+    case OBJ_EVENT_GFX_MAY_DECORATING:
+    case OBJ_EVENT_GFX_RIVAL_MAY_NORMAL:
+    case OBJ_EVENT_GFX_RIVAL_MAY_MACH_BIKE:
+    case OBJ_EVENT_GFX_RIVAL_MAY_ACRO_BIKE:
+    case OBJ_EVENT_GFX_RIVAL_MAY_SURFING:
+    case OBJ_EVENT_GFX_RIVAL_MAY_FIELD_MOVE:
+    case OBJ_EVENT_GFX_LINK_MAY:
+    case OBJ_EVENT_GFX_LINK_RS_MAY:
         return sText_NameMay;
     case OBJ_EVENT_GFX_BRENDAN_NORMAL:
+    case OBJ_EVENT_GFX_BRENDAN_MACH_BIKE:
+    case OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE:
+    case OBJ_EVENT_GFX_BRENDAN_SURFING:
+    case OBJ_EVENT_GFX_BRENDAN_UNDERWATER:
+    case OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE:
+    case OBJ_EVENT_GFX_BRENDAN_FISHING:
+    case OBJ_EVENT_GFX_BRENDAN_WATERING:
+    case OBJ_EVENT_GFX_BRENDAN_DECORATING:
+    case OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL:
+    case OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE:
+    case OBJ_EVENT_GFX_RIVAL_BRENDAN_ACRO_BIKE:
+    case OBJ_EVENT_GFX_RIVAL_BRENDAN_SURFING:
+    case OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE:
+    case OBJ_EVENT_GFX_LINK_BRENDAN:
+    case OBJ_EVENT_GFX_LINK_RS_BRENDAN:
         return sText_NameBrendan;
     case OBJ_EVENT_GFX_WALLY:
         return sText_NameWally;
@@ -1127,10 +1330,353 @@ static const u8 *SE_GetNamedCharacterLabel(u16 graphicsId)
     case OBJ_EVENT_GFX_MAXIE:
         return sText_NameMaxie;
     case OBJ_EVENT_GFX_RED:
+    case OBJ_EVENT_GFX_RED_NORMAL:
+    case OBJ_EVENT_GFX_RED_BIKE:
+    case OBJ_EVENT_GFX_RED_SURF:
+    case OBJ_EVENT_GFX_RED_FIELD_MOVE:
+    case OBJ_EVENT_GFX_RED_FISH:
+    case OBJ_EVENT_GFX_RED_VS_SEEKER:
+    case OBJ_EVENT_GFX_RED_VS_SEEKER_BIKE:
     case OBJ_EVENT_GFX_RED_NORMAL_HNS:
+    case OBJ_EVENT_GFX_PLAYER_RED_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_RED_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_RED_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_RED_FISHING:
         return sText_NameRed;
     case OBJ_EVENT_GFX_LEAF:
+    case OBJ_EVENT_GFX_GREEN_NORMAL:
+    case OBJ_EVENT_GFX_GREEN_BIKE:
+    case OBJ_EVENT_GFX_GREEN_SURF:
+    case OBJ_EVENT_GFX_GREEN_FIELD_MOVE:
+    case OBJ_EVENT_GFX_GREEN_FISH:
+    case OBJ_EVENT_GFX_GREEN_VS_SEEKER:
+    case OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_LEAF_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_LEAF_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_LEAF_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_LEAF_FISHING:
         return sText_NameLeaf;
+    case OBJ_EVENT_GFX_QUINTY_PLUMP:
+        return sText_NameQuinty;
+    case OBJ_EVENT_GFX_ANABEL:
+        return sText_NameAnabel;
+    case OBJ_EVENT_GFX_TUCKER:
+        return sText_NameTucker;
+    case OBJ_EVENT_GFX_GRETA:
+        return sText_NameGreta;
+    case OBJ_EVENT_GFX_SPENSER:
+        return sText_NameSpenser;
+    case OBJ_EVENT_GFX_NOLAND:
+        return sText_NameNoland;
+    case OBJ_EVENT_GFX_LUCY:
+        return sText_NameLucy;
+    case OBJ_EVENT_GFX_TEALA:
+        return sText_NameTeala;
+    case OBJ_EVENT_GFX_SIDNEY:
+        return sText_NameSidney;
+    case OBJ_EVENT_GFX_PHOEBE:
+        return sText_NamePhoebe;
+    case OBJ_EVENT_GFX_GLACIA:
+        return sText_NameGlacia;
+    case OBJ_EVENT_GFX_DRAKE:
+        return sText_NameDrake;
+    case OBJ_EVENT_GFX_ROXANNE:
+        return sText_NameRoxanne;
+    case OBJ_EVENT_GFX_BRAWLY:
+        return sText_NameBrawly;
+    case OBJ_EVENT_GFX_WATTSON:
+        return sText_NameWattson;
+    case OBJ_EVENT_GFX_FLANNERY:
+        return sText_NameFlannery;
+    case OBJ_EVENT_GFX_NORMAN:
+        return sText_NameNorman;
+    case OBJ_EVENT_GFX_WINONA:
+        return sText_NameWinona;
+    case OBJ_EVENT_GFX_LIZA:
+        return sText_NameLiza;
+    case OBJ_EVENT_GFX_TATE:
+        return sText_NameTate;
+    case OBJ_EVENT_GFX_WALLACE:
+        return sText_NameWallace;
+    case OBJ_EVENT_GFX_JUAN:
+        return sText_NameJuan;
+    case OBJ_EVENT_GFX_BRANDON:
+        return sText_NameBrandon;
+    case OBJ_EVENT_GFX_BLUE:
+    case OBJ_EVENT_GFX_BLUE_HNS:
+        return sText_NameBlue;
+    case OBJ_EVENT_GFX_BILL:
+    case OBJ_EVENT_GFX_BILL_HNS:
+        return sText_NameBill;
+    case OBJ_EVENT_GFX_LANCE:
+    case OBJ_EVENT_GFX_LANCE_HNS:
+        return sText_NameLance;
+    case OBJ_EVENT_GFX_AGATHA:
+        return sText_NameAgatha;
+    case OBJ_EVENT_GFX_DAISY:
+        return sText_NameDaisy;
+    case OBJ_EVENT_GFX_LORELEI:
+        return sText_NameLorelei;
+    case OBJ_EVENT_GFX_MR_FUJI:
+        return sText_NameMrFuji;
+    case OBJ_EVENT_GFX_BRUNO:
+    case OBJ_EVENT_GFX_BRUNO_HNS:
+        return sText_NameBruno;
+    case OBJ_EVENT_GFX_BROCK:
+    case OBJ_EVENT_GFX_BROCK_HNS:
+        return sText_NameBrock;
+    case OBJ_EVENT_GFX_MISTY:
+    case OBJ_EVENT_GFX_MISTY_HNS:
+        return sText_NameMisty;
+    case OBJ_EVENT_GFX_LT_SURGE:
+    case OBJ_EVENT_GFX_SURGE_HNS:
+        return sText_NameLtSurge;
+    case OBJ_EVENT_GFX_ERIKA:
+    case OBJ_EVENT_GFX_ERIKA_HNS:
+        return sText_NameErika;
+    case OBJ_EVENT_GFX_KOGA:
+    case OBJ_EVENT_GFX_KOGA_HNS:
+        return sText_NameKoga;
+    case OBJ_EVENT_GFX_SABRINA:
+    case OBJ_EVENT_GFX_SABRINA_HNS:
+        return sText_NameSabrina;
+    case OBJ_EVENT_GFX_BLAINE:
+    case OBJ_EVENT_GFX_BLAINE_HNS:
+        return sText_NameBlaine;
+    case OBJ_EVENT_GFX_GIOVANNI:
+    case OBJ_EVENT_GFX_GIOVANNI_HNS:
+        return sText_NameGiovanni;
+    case OBJ_EVENT_GFX_CELIO:
+        return sText_NameCelio;
+    case OBJ_EVENT_GFX_JANINE:
+    case OBJ_EVENT_GFX_JANINE_HNS:
+        return sText_NameJanine;
+    case OBJ_EVENT_GFX_KAREN:
+    case OBJ_EVENT_GFX_KAREN_HNS:
+        return sText_NameKaren;
+    case OBJ_EVENT_GFX_ARCHER_HNS:
+        return sText_NameArcher;
+    case OBJ_EVENT_GFX_ARIANA_HNS:
+        return sText_NameAriana;
+    case OBJ_EVENT_GFX_BUGSY_HNS:
+        return sText_NameBugsy;
+    case OBJ_EVENT_GFX_CHUCK_HNS:
+        return sText_NameChuck;
+    case OBJ_EVENT_GFX_CLAIR_HNS:
+        return sText_NameClair;
+    case OBJ_EVENT_GFX_EUSINE_HNS:
+        return sText_NameEusine;
+    case OBJ_EVENT_GFX_FALKNER_HNS:
+        return sText_NameFalkner;
+    case OBJ_EVENT_GFX_GOLD_NORMAL_HNS:
+    case OBJ_EVENT_GFX_PLAYER_GOLD_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_GOLD_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_GOLD_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_GOLD_FISHING:
+        return sText_NameGold;
+    case OBJ_EVENT_GFX_JASMINE_HNS:
+    case OBJ_EVENT_GFX_SINNOH_JASMINE:
+        return sText_NameJasmine;
+    case OBJ_EVENT_GFX_KURT_HNS:
+    case OBJ_EVENT_GFX_KURT_LYING_DOWN_HNS:
+        return sText_NameKurt;
+    case OBJ_EVENT_GFX_MORTY_HNS:
+        return sText_NameMorty;
+    case OBJ_EVENT_GFX_PETREL_HNS:
+        return sText_NamePetrel;
+    case OBJ_EVENT_GFX_PROTON_HNS:
+        return sText_NameProton;
+    case OBJ_EVENT_GFX_PRYCE_HNS:
+        return sText_NamePryce;
+    case OBJ_EVENT_GFX_SILVER_HNS:
+        return sText_NameSilver;
+    case OBJ_EVENT_GFX_WHITNEY_HNS:
+        return sText_NameWhitney;
+    case OBJ_EVENT_GFX_WILL_HNS:
+        return sText_NameWill;
+    case OBJ_EVENT_GFX_SINNOH_AARON:
+        return sText_NameAaron;
+    case OBJ_EVENT_GFX_SINNOH_BARRY:
+        return sText_NameBarry;
+    case OBJ_EVENT_GFX_SINNOH_BERTHA:
+        return sText_NameBertha;
+    case OBJ_EVENT_GFX_SINNOH_BUCK:
+        return sText_NameBuck;
+    case OBJ_EVENT_GFX_SINNOH_BYRON:
+        return sText_NameByron;
+    case OBJ_EVENT_GFX_SINNOH_CANDICE:
+        return sText_NameCandice;
+    case OBJ_EVENT_GFX_SINNOH_CHARON:
+        return sText_NameCharon;
+    case OBJ_EVENT_GFX_SINNOH_CHERYL:
+        return sText_NameCheryl;
+    case OBJ_EVENT_GFX_SINNOH_CYNTHIA:
+        return sText_NameCynthia;
+    case OBJ_EVENT_GFX_SINNOH_CYRUS:
+        return sText_NameCyrus;
+    case OBJ_EVENT_GFX_SINNOH_DAWN:
+        return sText_NameDawn;
+    case OBJ_EVENT_GFX_SINNOH_FANTINA:
+        return sText_NameFantina;
+    case OBJ_EVENT_GFX_SINNOH_FLINT:
+        return sText_NameFlint;
+    case OBJ_EVENT_GFX_SINNOH_GARDENIA:
+        return sText_NameGardenia;
+    case OBJ_EVENT_GFX_SINNOH_JUPITER:
+        return sText_NameJupiter;
+    case OBJ_EVENT_GFX_SINNOH_LOOKER:
+        return sText_NameLooker;
+    case OBJ_EVENT_GFX_SINNOH_LUCAS:
+    case OBJ_EVENT_GFX_PLAYER_LUCAS_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_LUCAS_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_LUCAS_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_LUCAS_FISHING:
+        return sText_NameLucas;
+    case OBJ_EVENT_GFX_SINNOH_LUCIAN:
+        return sText_NameLucian;
+    case OBJ_EVENT_GFX_SINNOH_MARLEY:
+        return sText_NameMarley;
+    case OBJ_EVENT_GFX_SINNOH_MARS:
+        return sText_NameMars;
+    case OBJ_EVENT_GFX_SINNOH_MAYLENE:
+        return sText_NameMaylene;
+    case OBJ_EVENT_GFX_SINNOH_MIRA:
+        return sText_NameMira;
+    case OBJ_EVENT_GFX_SINNOH_PALMER:
+        return sText_NamePalmer;
+    case OBJ_EVENT_GFX_SINNOH_RILEY:
+        return sText_NameRiley;
+    case OBJ_EVENT_GFX_SINNOH_ROARK:
+        return sText_NameRoark;
+    case OBJ_EVENT_GFX_SINNOH_SATURN:
+        return sText_NameSaturn;
+    case OBJ_EVENT_GFX_SINNOH_VOLKNER:
+        return sText_NameVolkner;
+    case OBJ_EVENT_GFX_SINNOH_WAKE:
+        return sText_NameWake;
+    case OBJ_EVENT_GFX_SE_ALDER:
+        return sText_NameAlder;
+    case OBJ_EVENT_GFX_SE_CLEMONT:
+        return sText_NameClemont;
+    case OBJ_EVENT_GFX_SE_DIANTHA:
+        return sText_NameDiantha;
+    case OBJ_EVENT_GFX_SE_GRANT:
+        return sText_NameGrant;
+    case OBJ_EVENT_GFX_SE_IRIS:
+        return sText_NameIris;
+    case OBJ_EVENT_GFX_SE_KORRINA:
+        return sText_NameKorrina;
+    case OBJ_EVENT_GFX_SE_LISIA:
+        return sText_NameLisia;
+    case OBJ_EVENT_GFX_SE_MR_STONE:
+        return sText_NameMrStone;
+    case OBJ_EVENT_GFX_SE_OLYMPIA:
+        return sText_NameOlympia;
+    case OBJ_EVENT_GFX_SE_RAMOS:
+        return sText_NameRamos;
+    case OBJ_EVENT_GFX_SE_VALERIE:
+        return sText_NameValerie;
+    case OBJ_EVENT_GFX_SE_VIOLA:
+        return sText_NameViola;
+    case OBJ_EVENT_GFX_SE_WULFRIC:
+        return sText_NameWulfric;
+    case OBJ_EVENT_GFX_SE_KRIS:
+    case OBJ_EVENT_GFX_PLAYER_KRIS_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_KRIS_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_KRIS_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_KRIS_FISHING:
+        return sText_NameKris;
+    case OBJ_EVENT_GFX_SE_KUKUI:
+        return sText_NameKukui;
+    case OBJ_EVENT_GFX_SE_BURNET:
+        return sText_NameBurnet;
+    case OBJ_EVENT_GFX_SE_HAU:
+        return sText_NameHau;
+    case OBJ_EVENT_GFX_SE_MALLOW:
+        return sText_NameMallow;
+    case OBJ_EVENT_GFX_SE_LANA:
+        return sText_NameLana;
+    case OBJ_EVENT_GFX_SE_OLIVIA:
+        return sText_NameOlivia;
+    case OBJ_EVENT_GFX_SE_MINA:
+        return sText_NameMina;
+    case OBJ_EVENT_GFX_SE_GLADION:
+        return sText_NameGladion;
+    case OBJ_EVENT_GFX_SE_LUSAMINE:
+        return sText_NameLusamine;
+    case OBJ_EVENT_GFX_SE_HOP:
+        return sText_NameHop;
+    case OBJ_EVENT_GFX_SE_LEON:
+        return sText_NameLeon;
+    case OBJ_EVENT_GFX_SE_MAGNOLIA:
+        return sText_NameMagnolia;
+    case OBJ_EVENT_GFX_SE_ILIMA:
+        return sText_NameIlima;
+    case OBJ_EVENT_GFX_SE_KIAWE:
+        return sText_NameKiawe;
+    case OBJ_EVENT_GFX_SE_SOPHOCLES:
+        return sText_NameSophocles;
+    case OBJ_EVENT_GFX_SE_MOLAYNE:
+        return sText_NameMolayne;
+    case OBJ_EVENT_GFX_SE_KAHILI:
+        return sText_NameKahili;
+    case OBJ_EVENT_GFX_SE_MILO:
+        return sText_NameMilo;
+    case OBJ_EVENT_GFX_SE_NESSA:
+        return sText_NameNessa;
+    case OBJ_EVENT_GFX_SE_KABU:
+        return sText_NameKabu;
+    case OBJ_EVENT_GFX_SE_BEA:
+        return sText_NameBea;
+    case OBJ_EVENT_GFX_SE_ALLISTER:
+        return sText_NameAllister;
+    case OBJ_EVENT_GFX_SE_OPAL:
+        return sText_NameOpal;
+    case OBJ_EVENT_GFX_SE_BEDE:
+        return sText_NameBede;
+    case OBJ_EVENT_GFX_SE_GORDIE:
+        return sText_NameGordie;
+    case OBJ_EVENT_GFX_SE_MELONY:
+        return sText_NameMelony;
+    case OBJ_EVENT_GFX_SE_PIERS:
+        return sText_NamePiers;
+    case OBJ_EVENT_GFX_SE_MARNIE:
+        return sText_NameMarnie;
+    case OBJ_EVENT_GFX_SE_RAIHAN:
+        return sText_NameRaihan;
+    case OBJ_EVENT_GFX_SE_AVERY:
+        return sText_NameAvery;
+    case OBJ_EVENT_GFX_SE_KLARA:
+        return sText_NameKlara;
+    case OBJ_EVENT_GFX_SE_KATY:
+        return sText_NameKaty;
+    case OBJ_EVENT_GFX_SE_BRASSIUS:
+        return sText_NameBrassius;
+    case OBJ_EVENT_GFX_SE_IONO:
+        return sText_NameIono;
+    case OBJ_EVENT_GFX_SE_KOFU:
+        return sText_NameKofu;
+    case OBJ_EVENT_GFX_SE_LARRY:
+        return sText_NameLarry;
+    case OBJ_EVENT_GFX_SE_RYME:
+        return sText_NameRyme;
+    case OBJ_EVENT_GFX_SE_TULIP:
+        return sText_NameTulip;
+    case OBJ_EVENT_GFX_SE_GRUSHA:
+        return sText_NameGrusha;
+    case OBJ_EVENT_GFX_SE_GEETA:
+        return sText_NameGeeta;
+    case OBJ_EVENT_GFX_SE_ZINNIA:
+        return sText_NameZinnia;
+    case OBJ_EVENT_GFX_PLAYER_S_ASH_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_S_ASH_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_S_ASH_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_S_ASH_FISHING:
+    case OBJ_EVENT_GFX_PLAYER_H_ASH_NORMAL:
+    case OBJ_EVENT_GFX_PLAYER_H_ASH_MACH_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_H_ASH_ACRO_BIKE:
+    case OBJ_EVENT_GFX_PLAYER_H_ASH_FISHING:
+        return sText_NameAsh;
     default:
         return NULL;
     }
