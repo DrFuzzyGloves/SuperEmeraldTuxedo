@@ -14,6 +14,7 @@ extern EWRAM_DATA const u8 *gSpeakerName;
 extern EWRAM_DATA u8 gSeSpeakerNameBuffers[SE_SPEAKER_INLINE_COUNT][SE_SPEAKER_NAME_LENGTH + 1];
 extern EWRAM_DATA bool8 gSeSpeakerFromScript;
 void SE_MoveSpeakerNamesToNamebox(u8 *str);
+void SE_TryAssignDefaultNpcSpeaker(const u8 *str);
 extern const u8 *const gSpeakerNamesTable[];
 
 void PrepareNamebox(u32 tileNum);

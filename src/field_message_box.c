@@ -123,6 +123,9 @@ bool8 ShowFieldMessageFromBuffer(void)
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
         return FALSE;
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_NORMAL;
+    SE_MoveSpeakerNamesToNamebox(gStringVar4);
+    SE_TryAssignDefaultNpcSpeaker(gStringVar4);
+    TrySpawnNamebox(gStringVar4, NAME_BOX_BASE_TILE_NUM);
     StartDrawFieldMessage();
     return TRUE;
 }
@@ -131,6 +134,7 @@ static void ExpandStringAndStartDrawFieldMessage(const u8 *str, bool32 allowSkip
 {
     StringExpandDialogue(gStringVar4, str);
     SE_MoveSpeakerNamesToNamebox(gStringVar4);
+    SE_TryAssignDefaultNpcSpeaker(gStringVar4);
     TrySpawnNamebox(gStringVar4, NAME_BOX_BASE_TILE_NUM);
     AddTextPrinterForMessage(allowSkippingDelayWithButtonPress);
     CreateTask_DrawFieldMessage();

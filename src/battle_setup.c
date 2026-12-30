@@ -1883,6 +1883,11 @@ const u8 *BattleSetup_GetTrainerPostBattleScript(void)
 
 void ShowTrainerCantBattleSpeech(void)
 {
+    if (OW_NAME_BOX_NPC_TRAINER)
+    {
+        gSpeakerName = GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA);
+        gSeSpeakerFromScript = (gSpeakerName != NULL);
+    }
     ShowFieldMessage(GetTrainerCantBattleSpeech());
 }
 
@@ -1915,14 +1920,20 @@ static const u8 *GetIntroSpeechOfApproachingTrainer(void)
     if (gApproachingTrainerId == 0)
     {
         if (OW_NAME_BOX_NPC_TRAINER)
+        {
             gSpeakerName = GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA);
+            gSeSpeakerFromScript = (gSpeakerName != NULL);
+        }
 
         return ReturnEmptyStringIfNull(TRAINER_BATTLE_PARAM.introTextA);
     }
     else
     {
         if (OW_NAME_BOX_NPC_TRAINER)
+        {
             gSpeakerName = GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentB);
+            gSeSpeakerFromScript = (gSpeakerName != NULL);
+        }
 
         return ReturnEmptyStringIfNull(TRAINER_BATTLE_PARAM.introTextB);
     }
