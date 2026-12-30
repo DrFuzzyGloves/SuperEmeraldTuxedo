@@ -1,6 +1,7 @@
 Route119_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route119_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route119_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Route119_OnLoad
 	.byte 0
 
 Route119_OnResume:
@@ -18,6 +19,13 @@ Route119_OnTransition:
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_EventScript_MoveInstituteWorkersDownstairs
 	special SetRoute119Weather
+	@ Bridge Team Aqua no longer block the crossing
+	setflag FLAG_HIDE_ROUTE_119_BRIDGE_AQUA
+	end
+
+Route119_OnLoad:
+	removeobject LOCALID_ROUTE119_BRIDGE_AQUA_GRUNT_1
+	removeobject LOCALID_ROUTE119_BRIDGE_AQUA_GRUNT_2
 	end
 
 Route119_EventScript_MoveInstituteWorkersDownstairs::

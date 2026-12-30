@@ -313,6 +313,7 @@
       "flag": "FLAG_ITEM_ROUTE_119_HYPER_POTION_1"
     },
     {
+      "local_id": "LOCALID_ROUTE119_BRIDGE_AQUA_GRUNT_1",
       "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
       "x": 13,
       "y": 33,
@@ -323,9 +324,10 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route119_EventScript_BridgeAquaGrunt1",
-      "flag": "FLAG_HIDE_ROUTE_119_TEAM_AQUA"
+      "flag": "FLAG_HIDE_ROUTE_119_BRIDGE_AQUA"
     },
     {
+      "local_id": "LOCALID_ROUTE119_BRIDGE_AQUA_GRUNT_2",
       "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
       "x": 13,
       "y": 34,
@@ -336,7 +338,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route119_EventScript_BridgeAquaGrunt2",
-      "flag": "FLAG_HIDE_ROUTE_119_TEAM_AQUA"
+      "flag": "FLAG_HIDE_ROUTE_119_BRIDGE_AQUA"
     },
     {
       "local_id": "LOCALID_ROUTE119_RIVAL_ON_BIKE",

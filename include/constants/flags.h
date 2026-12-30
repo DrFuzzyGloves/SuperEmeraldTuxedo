@@ -536,7 +536,8 @@
 
 #define FLAG_SE_REGION_TICKET_PENDING        0x1DE // Hall of Fame ticket could not fit in the bag
 #define FLAG_UNUSED_0x1DE                    FLAG_SE_REGION_TICKET_PENDING
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
+#define FLAG_HIDE_ROUTE_119_BRIDGE_AQUA      0x1DF // Super Emerald: Route 119 bridge Team Aqua, independent of the Weather Institute
+#define FLAG_UNUSED_0x1DF                    FLAG_HIDE_ROUTE_119_BRIDGE_AQUA
 #define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
 #define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
 #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag

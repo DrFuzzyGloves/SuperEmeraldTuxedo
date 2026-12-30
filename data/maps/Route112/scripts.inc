@@ -1,10 +1,18 @@
 Route112_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route112_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Route112_OnLoad
 	.byte 0
 
 Route112_OnTransition:
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	setvar VAR_JAGGED_PASS_ASH_WEATHER, 0
+	@ Meteor Falls is already cleared, so these Magma grunts no longer block the route
+	setflag FLAG_HIDE_ROUTE_112_TEAM_MAGMA
+	end
+
+Route112_OnLoad:
+	removeobject LOCALID_ROUTE112_GRUNT_1
+	removeobject LOCALID_ROUTE112_GRUNT_2
 	end
 
 Route112_EventScript_MagmaGrunts::
