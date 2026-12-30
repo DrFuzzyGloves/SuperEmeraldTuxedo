@@ -2517,6 +2517,7 @@ enum
     TAG_ABILITY_POP_UP_OPPONENT2,
     TAG_LAST_BALL_WINDOW,
     TAG_STAGE_INFO,
+    TAG_LAST_BALL_ICON, // Dedicated ball-icon tag so cycling cannot reuse bag/species palettes.
 };
 
 static const u32 sAbilityPopUpGfx[] = INCGFX_U32("graphics/battle_interface/ability_pop_up.png", ".4bpp", "-mwidth 8 -mheight 4");
@@ -3072,6 +3073,69 @@ static const struct SpriteTemplate sSpriteTemplate_StageInfo =
 #define sState     data[0]
 #define sSameBall  data[1]
 
+static EWRAM_DATA struct SpriteTemplate sLastUsedBallIconTemplate = {0};
+
+static void RefreshLastUsedBallIconPalette(u8 spriteId)
+{
+    const u16 *palette = GetItemIconPalette(gBallToDisplay);
+    u32 palSlot = IndexOfSpritePaletteTag(TAG_LAST_BALL_ICON);
+
+    // LoadSpritePalette leaves colors unchanged when the tag is already loaded.
+    // Cycling has to rewrite the slot so the new ball keeps its own colors.
+    if (palSlot == 0xFF)
+    {
+        struct SpritePalette spritePal = { palette, TAG_LAST_BALL_ICON };
+        palSlot = LoadSpritePalette(&spritePal);
+    }
+    else
+    {
+        LoadPalette(palette, OBJ_PLTT_ID(palSlot), PLTT_SIZE_4BPP);
+    }
+
+    if (spriteId < MAX_SPRITES && palSlot != 0xFF)
+        gSprites[spriteId].oam.paletteNum = palSlot;
+}
+
+static u8 CreateLastUsedBallIconSprite(enum Item ballId)
+{
+    struct SpriteSheet spriteSheet;
+    u8 spriteId;
+
+    if (!AllocItemIconTemporaryBuffers())
+        return MAX_SPRITES;
+
+    DecompressDataWithHeaderWram(GetItemIconPic(ballId), gItemIconDecompressionBuffer);
+    CopyItemIconPicTo4x4Buffer(gItemIconDecompressionBuffer, gItemIcon4x4Buffer);
+    spriteSheet.data = gItemIcon4x4Buffer;
+    spriteSheet.size = 0x200;
+    spriteSheet.tag = TAG_LAST_BALL_ICON;
+    if (GetSpriteTileStartByTag(TAG_LAST_BALL_ICON) == 0xFFFF)
+        LoadSpriteSheet(&spriteSheet);
+
+    RefreshLastUsedBallIconPalette(MAX_SPRITES);
+
+    sLastUsedBallIconTemplate = gItemIconSpriteTemplate;
+    sLastUsedBallIconTemplate.tileTag = TAG_LAST_BALL_ICON;
+    sLastUsedBallIconTemplate.paletteTag = TAG_LAST_BALL_ICON;
+    spriteId = CreateSpriteUnchecked(&sLastUsedBallIconTemplate, 0, 0, 0);
+
+    FreeItemIconTemporaryBuffers();
+
+    if (spriteId != MAX_SPRITES)
+        RefreshLastUsedBallIconPalette(spriteId);
+
+    return spriteId;
+}
+
+static void DestroyLastUsedBallIconSprite(struct Sprite *sprite, bool32 freePalette)
+{
+    FreeSpriteTilesByTag(TAG_LAST_BALL_ICON);
+    if (freePalette)
+        FreeSpritePaletteByTag(TAG_LAST_BALL_ICON);
+    DestroySprite(sprite);
+    gBattleStruct->ballSpriteIds[0] = MAX_SPRITES;
+}
+
 bool32 CanThrowLastUsedBall(void)
 {
     if (B_LAST_USED_BALL == FALSE)
@@ -3114,7 +3178,7 @@ void TryAddLastUsedBallItemSprites(void)
     // ball
     if (gBattleStruct->ballSpriteIds[0] == MAX_SPRITES)
     {
-        gBattleStruct->ballSpriteIds[0] = AddItemIconSprite(102, 102, gBallToDisplay);
+        gBattleStruct->ballSpriteIds[0] = CreateLastUsedBallIconSprite(gBallToDisplay);
         if (gBattleStruct->ballSpriteIds[0] != MAX_SPRITES)
         {
             gSprites[gBattleStruct->ballSpriteIds[0]].x = LAST_USED_BALL_X_0;
@@ -3155,10 +3219,7 @@ static void DestroyLastUsedBallWinGfx(struct Sprite *sprite)
 
 static void DestroyLastUsedBallGfx(struct Sprite *sprite)
 {
-    FreeSpriteTilesByTag(102);
-    FreeSpritePaletteByTag(102);
-    DestroySprite(sprite);
-    gBattleStruct->ballSpriteIds[0] = MAX_SPRITES;
+    DestroyLastUsedBallIconSprite(sprite, TRUE);
 }
 
 void TryToAddMoveInfoWindow(void)
@@ -3472,18 +3533,22 @@ static void Task_BounceBall(u8 taskId)
     case 1:  // Destroy Icon
         if (!sprite->sMoving)
         {
-            DestroyLastUsedBallGfx(sprite);
+            // Keep the ball palette slot while cycling. Wild doubles already use
+            // most sprite palettes, and freeing then reallocating can bind the
+            // new icon to another battle palette.
+            DestroyLastUsedBallIconSprite(sprite, FALSE);
             task->sState++;
         }
         [[fallthrough]];
     case 2: //Create New Icon
         if (!sprite->inUse)
         {
-            gBattleStruct->ballSpriteIds[0] = AddItemIconSprite(102, 102, gBallToDisplay);
+            gBattleStruct->ballSpriteIds[0] = CreateLastUsedBallIconSprite(gBallToDisplay);
             if (gBattleStruct->ballSpriteIds[0] != MAX_SPRITES)
             {
                 gSprites[gBattleStruct->ballSpriteIds[0]].x = LAST_USED_BALL_X_F;
                 gSprites[gBattleStruct->ballSpriteIds[0]].y = LAST_USED_BALL_Y_BNC;
+                sprite = &gSprites[gBattleStruct->ballSpriteIds[0]];
             }
             task->sState++;
         }
