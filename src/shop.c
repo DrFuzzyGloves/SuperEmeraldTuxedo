@@ -32,7 +32,9 @@
 #include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
+#include "text.h"
 #include "text_window.h"
+#include "constants/characters.h"
 #include "tv.h"
 #include "window.h"
 #include "shop_criteria.h"
@@ -158,6 +160,8 @@ static void BuyMenuSetListEntry(struct ListMenuItem *, enum Item, u8 *);
 static void BuyMenuAddItemIcon(enum Item, u8);
 static void BuyMenuRemoveItemIcon(enum Item, u8);
 static void BuyMenuPrint(u8 windowId, const u8 *text, u8 x, u8 y, s8 speed, u8 colorSet);
+static bool32 IsShopTmItem(enum Item item);
+static const u8 *BuildShopTmDescription(enum Item item);
 static void BuyMenuDrawMapGraphics(void);
 static void BuyMenuCopyMenuBgToBg1TilemapBuffer(void);
 static void BuyMenuCollectObjectEventData(void);
@@ -861,6 +865,202 @@ static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item, u
     menuItem->id = item;
 }
 
+#define SHOP_TM_DESC_WRAP_CHARS 24
+#define SHOP_TM_DESC_PRINT_X    0
+#define SHOP_TM_DESC_MAX_PIXELS (14 * 8)
+
+static EWRAM_DATA u8 sShopTmDescFlat[128] = {0};
+static EWRAM_DATA u8 sShopTmDescWrapped[160] = {0};
+
+static const u8 sShopTmDesc_Psybeam[] = _(
+    "TM016: Fires a peculiar\n"
+    "ray that may confuse\n"
+    "the foe.");
+static const u8 sShopTmDesc_FireSpin[] = _(
+    "TM024: Traps the foe in\n"
+    "a ring of fire for\n"
+    "4 or 5 turns.");
+static const u8 sShopTmDesc_SeedBomb[] = _(
+    "TM071: A barrage of hard\n"
+    "seeds is fired at\n"
+    "the foe.");
+static const u8 sShopTmDesc_ToxicSpikes[] = _(
+    "TM091: Sets spikes that\n"
+    "poison a foe\n"
+    "switching in.");
+static const u8 sShopTmDesc_FocusPunch[] = _(
+    "Powerful, but fails if\n"
+    "the user is hit\n"
+    "by the foe.");
+static const u8 sShopTmDesc_ShadowBall[] = _(
+    "Hurls a dark lump at the\n"
+    "foe. It may lower\n"
+    "Sp. Def.");
+static const u8 sShopTmDesc_Torment[] = _(
+    "Prevents the foe from\n"
+    "using the same move\n"
+    "in a row.");
+
+static bool32 IsShopTmItem(enum Item item)
+{
+    return item >= ITEM_TM01 && item <= ITEM_TM100;
+}
+
+static void FlattenShopTmDescription(u8 *dst, const u8 *src)
+{
+    u32 dstLen = 0;
+    bool32 pendingSpace = FALSE;
+
+    while (*src != EOS && dstLen < sizeof(sShopTmDescFlat) - 1)
+    {
+        if (*src == CHAR_NEWLINE || *src == CHAR_PROMPT_SCROLL)
+        {
+            // A hyphen at a line end is a wrap hyphen, so rejoin the word.
+            if (dstLen == 0 || dst[dstLen - 1] != CHAR_HYPHEN)
+                pendingSpace = TRUE;
+            src++;
+            continue;
+        }
+
+        if (pendingSpace && dstLen != 0 && dst[dstLen - 1] != CHAR_SPACE)
+            dst[dstLen++] = CHAR_SPACE;
+        pendingSpace = FALSE;
+
+        if (*src != CHAR_SPACE || dstLen == 0 || dst[dstLen - 1] != CHAR_SPACE)
+            dst[dstLen++] = *src;
+        src++;
+    }
+
+    dst[dstLen] = EOS;
+}
+
+static void AppendShopTmLine(u8 *dst, u32 *dstLen, const u8 *line, bool32 addNewline)
+{
+    while (*line != EOS && *dstLen < sizeof(sShopTmDescWrapped) - 2)
+        dst[(*dstLen)++] = *line++;
+    if (addNewline && *dstLen < sizeof(sShopTmDescWrapped) - 1)
+        dst[(*dstLen)++] = CHAR_NEWLINE;
+    dst[*dstLen] = EOS;
+}
+
+static void WrapShopTmDescription(u8 *dst, const u8 *src)
+{
+    u8 line[32];
+    u8 word[32];
+    u8 candidate[40];
+    u32 lineLen = 0;
+    u32 dstLen = 0;
+    const u8 *cursor = src;
+
+    dst[0] = EOS;
+    line[0] = EOS;
+
+    while (*cursor != EOS)
+    {
+        u32 wordLen = 0;
+        u32 candidateLen;
+
+        while (*cursor == CHAR_SPACE)
+            cursor++;
+        if (*cursor == EOS)
+            break;
+
+        while (*cursor != EOS && *cursor != CHAR_SPACE && wordLen < sizeof(word) - 1)
+            word[wordLen++] = *cursor++;
+        word[wordLen] = EOS;
+
+        if (lineLen == 0)
+        {
+            StringCopy(line, word);
+            lineLen = wordLen;
+            continue;
+        }
+
+        candidateLen = lineLen + 1 + wordLen;
+        StringCopy(candidate, line);
+        candidate[lineLen] = CHAR_SPACE;
+        StringCopy(candidate + lineLen + 1, word);
+
+        if (candidateLen <= SHOP_TM_DESC_WRAP_CHARS
+         && GetStringWidth(FONT_NARROW, candidate, 0) <= SHOP_TM_DESC_MAX_PIXELS)
+        {
+            StringCopy(line, candidate);
+            lineLen = candidateLen;
+        }
+        else
+        {
+            AppendShopTmLine(dst, &dstLen, line, TRUE);
+            StringCopy(line, word);
+            lineLen = wordLen;
+        }
+    }
+
+    if (lineLen != 0)
+        AppendShopTmLine(dst, &dstLen, line, FALSE);
+}
+
+static const u8 *GetShopTmFixedDescription(enum Item item)
+{
+    if (IsPlayerLevelSystemActive())
+    {
+        switch (item)
+        {
+        case ITEM_TM16:
+            return sShopTmDesc_Psybeam;
+        case ITEM_TM24:
+            return sShopTmDesc_FireSpin;
+        case ITEM_TM71:
+            return sShopTmDesc_SeedBomb;
+        case ITEM_TM91:
+            return sShopTmDesc_ToxicSpikes;
+        default:
+            return NULL;
+        }
+    }
+
+    switch (item)
+    {
+    case ITEM_TM_FOCUS_PUNCH:
+        return sShopTmDesc_FocusPunch;
+    case ITEM_TM_SHADOW_BALL:
+        return sShopTmDesc_ShadowBall;
+    case ITEM_TM_TORMENT:
+        return sShopTmDesc_Torment;
+    default:
+        return NULL;
+    }
+}
+
+static const u8 *BuildShopTmDescription(enum Item item)
+{
+    const u8 *fixed = GetShopTmFixedDescription(item);
+    u8 number[4];
+
+    if (fixed != NULL)
+        return fixed;
+
+    if (IsPlayerLevelSystemActive() && IsPlayerLevelTmItem(item))
+    {
+        static const u8 sText_TM[] = _("TM");
+        static const u8 sText_ColonSpace[] = _(": ");
+
+        ConvertIntToDecimalStringN(number, GetPlayerLevelTmNumber(item), STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringCopy(sShopTmDescFlat, sText_TM);
+        StringAppend(sShopTmDescFlat, number);
+        StringAppend(sShopTmDescFlat, sText_ColonSpace);
+        StringAppend(sShopTmDescFlat, GetMoveDescription(GetPlayerLevelTmMove(item)));
+        FlattenShopTmDescription(sShopTmDescWrapped, sShopTmDescFlat);
+        StringCopy(sShopTmDescFlat, sShopTmDescWrapped);
+    }
+    else
+    {
+        FlattenShopTmDescription(sShopTmDescFlat, GetItemDescription(item));
+    }
+
+    WrapShopTmDescription(sShopTmDescWrapped, sShopTmDescFlat);
+    return sShopTmDescWrapped;
+}
+
 static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, struct ListMenu *list)
 {
     const u8 *description;
@@ -910,15 +1110,14 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
     }
 
     FillWindowPixelBuffer(WIN_ITEM_DESCRIPTION, PIXEL_FILL(0));
-    // TM auto-wrap: start 3px right of the previous TM origin, and wrap 15px
-    // sooner on the right so the longer move text stays inside the panel.
+    // Shop TM descriptions wrap after 24 characters, and sooner if a line
+    // would pass the right edge of the description box.
     if (item != LIST_CANCEL
      && sMartInfo.martType == MART_TYPE_NORMAL
-     && IsPlayerLevelSystemActive()
-     && IsPlayerLevelTmItem(item))
+     && IsShopTmItem(item))
     {
-        description = BuildPlayerLevelTmDescriptionWrapped(item, 92, 5);
-        BuyMenuPrint(WIN_ITEM_DESCRIPTION, description, 3, 1, 0, COLORID_NORMAL);
+        description = BuildShopTmDescription(item);
+        BuyMenuPrint(WIN_ITEM_DESCRIPTION, description, SHOP_TM_DESC_PRINT_X, 1, 0, COLORID_NORMAL);
     }
     else
     {
@@ -953,7 +1152,7 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 itemId, u8 y)
         }
 
         if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
-            StringCopy(gStringVar4, gText_SoldOut);
+            StringCopy(gStringVar4, gText_Owned);
         else
             StringExpandPlaceholders(gStringVar4, gText_PokedollarVar1);
         x = GetStringRightAlignXOffset(FONT_NARROW, gStringVar4, 120);
