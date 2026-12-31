@@ -30,39 +30,49 @@ static u16 sFanfareCounter;
 
 COMMON_DATA bool8 gDisableMusic = 0;
 
-// - JJJJ13 - Mute gates BGM and SE
+static bool8 IsOptionsMuted(void)
+{
+    return (gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->optionsMute);
+}
+
+// m4aSoundMode ignores a master volume of 0, so mute writes it directly.
+static void SetMasterVolume(u8 level)
+{
+    if (gSoundInfo.ident == ID_NUMBER)
+        gSoundInfo.masterVolume = level;
+}
+
+// - JJJJ13 - Mute silences output only. Songs, SE, and fade waits keep running.
 void ApplyOptionsMute(void)
 {
-    bool8 muted = (gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->optionsMute);
-    bool8 wasMuted = gDisableMusic;
-
-    gDisableMusic = muted;
-    if (muted)
-    {
-        m4aMPlayStop(&gMPlayInfo_BGM);
-    }
-    else if (wasMuted && GetCurrentMapMusic() != 0)
-    {
-        PlayBGM(GetCurrentMapMusic());
-    }
+    if (IsOptionsMuted())
+        SetMasterVolume(0);
+    else
+        ApplyOptionsVolume();
 }
 
 void ApplyOptionsVolume(void)
 {
-    u32 level = 12;
+    u32 level = 12; // label 100%
+
+    if (IsOptionsMuted())
+    {
+        SetMasterVolume(0);
+        return;
+    }
 
     if (gSaveBlock3Ptr != NULL)
     {
         switch (gSaveBlock3Ptr->optionsVolume)
         {
         case OPTIONS_VOLUME_75:
-            level = 9;
+            level = 7; // label 75% -> 60%
             break;
         case OPTIONS_VOLUME_50:
-            level = 6;
+            level = 4; // label 50% -> 30%
             break;
         case OPTIONS_VOLUME_25:
-            level = 3;
+            level = 2; // label 25% -> 15%
             break;
         case OPTIONS_VOLUME_100:
         default:
