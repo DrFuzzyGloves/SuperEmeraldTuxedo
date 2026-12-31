@@ -865,9 +865,9 @@ static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item, u
     menuItem->id = item;
 }
 
-#define SHOP_TM_DESC_WRAP_CHARS 24
-#define SHOP_TM_DESC_PRINT_X    0
-#define SHOP_TM_DESC_MAX_PIXELS (14 * 8)
+#define SHOP_TM_DESC_WRAP_CHARS 23
+#define SHOP_TM_DESC_PRINT_X    2
+#define SHOP_TM_DESC_MAX_PIXELS (14 * 8 - SHOP_TM_DESC_PRINT_X)
 
 static EWRAM_DATA u8 sShopTmDescFlat[128] = {0};
 static EWRAM_DATA u8 sShopTmDescWrapped[160] = {0};
@@ -877,16 +877,16 @@ static const u8 sShopTmDesc_Psybeam[] = _(
     "ray that may confuse\n"
     "the foe.");
 static const u8 sShopTmDesc_SeedBomb[] = _(
-    "TM036: A barrage of hard\n"
-    "seeds is fired at\n"
+    "TM036: A barrage of\n"
+    "hard seeds is fired at\n"
     "the foe.");
 static const u8 sShopTmDesc_ToxicSpikes[] = _(
     "TM067: Sets spikes that\n"
     "poison a foe\n"
     "switching in.");
 static const u8 sShopTmDesc_ShadowBall[] = _(
-    "Hurls a dark lump at the\n"
-    "foe. It may lower\n"
+    "Hurls a dark lump at\n"
+    "the foe. It may lower\n"
     "Sp. Def.");
 
 static bool32 IsShopTmItem(enum Item item)
@@ -1083,8 +1083,8 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
     }
 
     FillWindowPixelBuffer(WIN_ITEM_DESCRIPTION, PIXEL_FILL(0));
-    // Shop TM descriptions wrap after 24 characters, and sooner if a line
-    // would pass the right edge of the description box.
+    // Shop TM descriptions wrap after 23 characters, and sooner if a line
+    // would pass the right edge of the description box. Text starts 2px in.
     if (item != LIST_CANCEL
      && sMartInfo.martType == MART_TYPE_NORMAL
      && IsShopTmItem(item))
