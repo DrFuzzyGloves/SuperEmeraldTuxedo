@@ -16,6 +16,7 @@
 #include "constants/pokemon.h"
 #include "constants/regions.h"
 #include "constants/wild_families.h"
+#include "constants/tuning_values.h"
 
 //================================================================//
 // - HHHH - Level Scaling
@@ -115,14 +116,14 @@ u8 GetObedienceBadgeCount(void)
 // The floor is 15, and the total caps at 100.
 u8 GetObedienceLevel(void)
 {
-    u16 level = 15;
+    u16 level = OBEDIENCE_LEVEL_FLOOR;
     u8 region;
     u8 playerLevel = GetEffectivePlayerLevel();
 
     for (region = REGION_KANTO; region <= REGION_SINNOH; region++)
-        level += (u16)CountRegionBadges(region) * 3;
+        level += (u16)CountRegionBadges(region) * OBEDIENCE_PER_BADGE;
     if (playerLevel > 1)
-        level += (u16)(playerLevel - 1) * 3;
+        level += (u16)(playerLevel - 1) * OBEDIENCE_PER_PLAYER_LEVEL;
     if (level > MAX_LEVEL)
         level = MAX_LEVEL;
     return (u8)level;
@@ -143,13 +144,13 @@ void Special_GetGymObedienceMessage(void)
 // - HHHH1 - Badge scale base: 5 + 6 per badge
 u8 GetBadgeLevelBase(void)
 {
-    return 5 + (6 * GetCurrentRegionBadgeCount());
+    return BADGE_LEVEL_BASE + (BADGE_LEVEL_PER_BADGE * GetCurrentRegionBadgeCount());
 }
 
 // - GGGG7 - Badge-based XP Cap base
 u8 GetBadgeXpCapBase(void)
 {
-    return 15 + (6 * GetCurrentRegionBadgeCount());
+    return XP_CAP_BADGE_BASE + (XP_CAP_PER_BADGE * GetCurrentRegionBadgeCount());
 }
 
 // - HHHH2 - Seeded level variance for seeded rosters
@@ -181,9 +182,9 @@ static u16 LevelRoll1024(void)
     if (sLevelRollSeeded)
     {
         sLevelRollSeed = (sLevelRollSeed * 1103515245u) + 12345u;
-        return (sLevelRollSeed >> 16) & 1023;
+        return (sLevelRollSeed >> 16) & LEVEL_VARIANCE_ROLL_MASK;
     }
-    return Random() & 1023;
+    return Random() & LEVEL_VARIANCE_ROLL_MASK;
 }
 
 // - HHHH2 - Level variance of -1 / 0 / +1
@@ -196,9 +197,9 @@ static u8 ApplyExistingVariance(u8 level)
         return ApplyEncounterLevelVariance(level);
 
     roll = LevelRoll1024();
-    if (roll <= 255)
+    if (roll <= LEVEL_VARIANCE_MINUS_MAX)
         varied--;
-    else if (roll >= 767)
+    else if (roll >= LEVEL_VARIANCE_PLUS_MIN)
         varied++;
     return ClampLevel(varied);
 }
@@ -407,29 +408,29 @@ static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
     // before the species, and the code has no separate T5-7 or legendary bonus.
     // Legendary stays on the scale point. The old +7 pushed a weighted point of
     // 33 up to the 20% ceiling.
-    static const u8 sWildLower[8] = {20, 20, 20, 20, 20, 20, 20, 20};
-    static const u8 sWildUpper[8] = {20, 20, 20, 20, 20, 20, 20, 20};
-    static const s8 sWildFlat[8] = {-9, -7, -4, -2, 1, 3, 5, 0};
-    static const s8 sWildPercent[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+    static const u8 sWildLower[8] = LEVEL_BAND_WILD_LOWER;
+    static const u8 sWildUpper[8] = LEVEL_BAND_WILD_UPPER;
+    static const s8 sWildFlat[8] = LEVEL_BAND_WILD_FLAT;
+    static const s8 sWildPercent[8] = LEVEL_BAND_WILD_PERCENT;
     // - HHHH2 / HHHH13 - Trainer level band
-    static const u8 sTrainerLower[8] = {11, 10, 9, 8, 7, 6, 5, 4};
-    static const u8 sTrainerUpper[8] = {4, 5, 6, 7, 8, 8, 8, 9};
-    static const s8 sTrainerFlat[8] = {-3, -2, -1, 0, 1, 2, 3, 4};
-    static const s8 sTrainerPercent[8] = {-6, -4, -2, 0, 2, 4, 6, 8};
+    static const u8 sTrainerLower[8] = LEVEL_BAND_TRAINER_LOWER;
+    static const u8 sTrainerUpper[8] = LEVEL_BAND_TRAINER_UPPER;
+    static const s8 sTrainerFlat[8] = LEVEL_BAND_TRAINER_FLAT;
+    static const s8 sTrainerPercent[8] = LEVEL_BAND_TRAINER_PERCENT;
     // - HHHH7 / KKKK21 / HHHH13 - Boss and elite level band
-    static const u8 sBossLower[8] = {13, 12, 11, 10, 9, 8, 7, 6};
-    static const u8 sBossUpper[8] = {6, 7, 8, 9, 10, 11, 12, 13};
-    static const s8 sBossFlat[8] = {-3, -2, -1, 0, 1, 2, 3, 4};
-    static const s8 sBossPercent[8] = {-7, -5, -3, 0, 3, 5, 8, 10};
+    static const u8 sBossLower[8] = LEVEL_BAND_BOSS_LOWER;
+    static const u8 sBossUpper[8] = LEVEL_BAND_BOSS_UPPER;
+    static const s8 sBossFlat[8] = LEVEL_BAND_BOSS_FLAT;
+    static const s8 sBossPercent[8] = LEVEL_BAND_BOSS_PERCENT;
     // - HHHH14 - Static legendary level band
     // Placeholders for the static legendary band. These match the committed
     // normal wild band until the player fills in the static values.
     // Lower and upper are signed so a negative bound can sit past the scale point.
     // Random wilds, including T5-7, and Legend Hunt stay on the wild band.
-    static const s8 sStaticLower[8] = {20, 20, 20, 20, 20, 20, 20, 20};
-    static const s8 sStaticUpper[8] = {20, 20, 20, 20, 20, 20, 20, 20};
-    static const s8 sStaticFlat[8] = {-9, -7, -4, -2, 1, 3, 5, 0};
-    static const s8 sStaticPercent[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+    static const s8 sStaticLower[8] = LEVEL_BAND_STATIC_LOWER;
+    static const s8 sStaticUpper[8] = LEVEL_BAND_STATIC_UPPER;
+    static const s8 sStaticFlat[8] = LEVEL_BAND_STATIC_FLAT;
+    static const s8 sStaticPercent[8] = LEVEL_BAND_STATIC_PERCENT;
     u8 diff = gSaveBlock2Ptr->diffLevel;
     s16 lowerPct = sTrainerLower[0];
     s16 upperPct = sTrainerUpper[0];

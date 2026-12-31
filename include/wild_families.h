@@ -3,10 +3,10 @@
 
 #include "constants/wild_families.h"
 #include "constants/regions.h"
+#include "constants/tuning_values.h"
 #include "pokemon.h"
 
-// - OOOO7 / VVVV5 - Home-region ticket weight (no habitat flags; gen→region from national dex).
-#define REGION_HOME_TICKET_MULT 3
+// - OOOO7 / VVVV5 - Home-region ticket weight lives in include/constants/tuning_values.h
 
 enum Region GetSpeciesHomeRegion(enum Species species);
 u8 GetRegionHomeTicketMult(enum Species species);

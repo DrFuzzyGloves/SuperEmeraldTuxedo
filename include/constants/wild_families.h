@@ -1,6 +1,8 @@
 #ifndef GUARD_CONSTANTS_WILD_FAMILIES_H
 #define GUARD_CONSTANTS_WILD_FAMILIES_H
 
+#include "constants/tuning_values.h"
+
 // - OOOO3 / OOOO12 - Wild family tags
 // Three-layer wild tags. Join flags within a layer with |.
 //
@@ -89,9 +91,9 @@
 #define F_STELLAR   (1u << TYPE_STELLAR)
 
 // - OOOO9 / SSSS2 - Form rolls
-// A same-species form roll. Rolls are 0 through 1023.
+// A same-species form roll. Rolls are 0 through WILD_FORM_LAST.
 // start and end are the first and last roll that still picks that form.
-#define WILD_FORM_LAST 1023
+// WILD_FORM_LAST lives in include/constants/tuning_values.h
 
 struct WildFamilyForm
 {

@@ -65,6 +65,7 @@
 #include "constants/enemy_rosters.h"
 #include "constants/gameplay_data.h"
 #include "constants/tuxedo_wild.h"
+#include "constants/tuning_values.h"
 #include "constants/vars.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
@@ -407,7 +408,7 @@ void NewGameInitData(void)
     ResetGabbyAndTy();
     ClearSecretBases();
     ClearBerryTrees();
-    SetMoney(&gSaveBlock1Ptr->money, 3000);
+    SetMoney(&gSaveBlock1Ptr->money, NEW_GAME_START_MONEY);
     SetCoins(0);
     ResetLinkContestBoolean();
     ResetGameStats();
@@ -724,7 +725,7 @@ void Special_BeginProfessorStartOver(void)
 // - RRRR7 / RRRR10 - Fresh cash and XP after start over
 void Special_FinishProfessorStartOver(void)
 {
-    SetMoney(&gSaveBlock1Ptr->money, 3000);
+    SetMoney(&gSaveBlock1Ptr->money, NEW_GAME_START_MONEY);
     gSaveBlock2Ptr->playerXp = 0;
     gSaveBlock2Ptr->playerLevel = PLAYER_LEVEL_MIN;
     FlagClear(FLAG_SE_OBEY_HIGHEST_BADGES);

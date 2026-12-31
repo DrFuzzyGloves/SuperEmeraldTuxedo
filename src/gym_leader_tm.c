@@ -13,8 +13,9 @@
 #include "constants/items.h"
 #include "constants/pokemon.h"
 #include "constants/vars.h"
+#include "constants/tuning_values.h"
 
-static const u16 sGymTmPrices[] = {3000, 7500, 12000, 20000};
+static const u16 sGymTmPrices[] = GYM_TM_PRICES;
 
 static u8 CountRegionBadges(u8 region)
 {
@@ -58,11 +59,11 @@ static u8 CountRegionBadges(u8 region)
 
 static u8 TierFromBadgeCount(u8 badges)
 {
-    if (badges <= 2)
+    if (badges <= GYM_TM_TIER1_BADGES)
         return 1;
-    if (badges <= 4)
+    if (badges <= GYM_TM_TIER2_BADGES)
         return 2;
-    if (badges <= 6)
+    if (badges <= GYM_TM_TIER3_BADGES)
         return 3;
     return 4;
 }

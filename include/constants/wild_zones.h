@@ -2,6 +2,7 @@
 #define GUARD_CONSTANTS_WILD_ZONES_H
 
 #include "constants/wild_families.h"
+#include "constants/tuning_values.h"
 
 // - OOOO6 - Zone sheet layout
 // One battle kind on a map.
@@ -71,7 +72,7 @@ struct WildZoneInfo
 // gives the preferred one. A T_5..T_7 family is only boosted in its own tier.
 // Wild Weights Off still admits the family, with one ticket like any other.
 // Random modes ignore this field.
-#define WILD_PREFERRED_MAX           8
+// WILD_PREFERRED_MAX lives in include/constants/tuning_values.h
 
 // The list ends with SPECIES_NONE so the roll knows where to stop.
 #define PREFERRED(...) (const enum Species[]){ __VA_ARGS__, SPECIES_NONE }
@@ -101,15 +102,9 @@ struct WildZoneInfo
 // 5. Home region: (tickets + WILD_HOME_BONUS_TICKETS) * WILD_HOME_TICKET_MULT.
 // Wild Weights Off stays one flat ticket. Random mode returns 1 and ignores
 // preferredType.
-// - OOOO7 - The home-region numbers below apply to wild rolls only.
+// - OOOO7 - The home-region ticket numbers apply to wild rolls only.
 // - OOOO13 - WILD_PREFERRED_BONUS_TICKETS is the preferred species bonus.
-#define WILD_BASE_TICKETS            1
-#define WILD_PREFERRED_BONUS_TICKETS 20
-#define WILD_CLIMATE_MATCH_TICKETS   4
-#define WILD_PREFERRED_TYPE_TICKETS  4
-#define WILD_PREFERRED_TYPE_MULT     2
-#define WILD_HOME_BONUS_TICKETS      5
-#define WILD_HOME_TICKET_MULT        2
+// Ticket counts live in include/constants/tuning_values.h
 
 extern const struct WildZoneInfo gWildZones[];
 extern const u32 gWildZoneCount;

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "nuzlocke.h"
 #include "player_level.h"
+#include "constants/tuning_values.h"
 #include "overworld_wild.h"
 #include "battle_main.h"
 #include "battle_script_commands.h"
@@ -7378,15 +7379,15 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
     if (xpRate == OPTIONS_XP_RATE_CLASSIC || xpRate == OPTIONS_XP_RATE_FLAT)
     {
         if (IsTradedMon(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
-            *expAmount = (*expAmount * 150) / 100;
+            *expAmount = (*expAmount * XP_CLASSIC_FLAT_BONUS_NUM) / XP_CLASSIC_FLAT_BONUS_DEN;
         if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
-            *expAmount = (*expAmount * 150) / 100;
+            *expAmount = (*expAmount * XP_CLASSIC_FLAT_BONUS_NUM) / XP_CLASSIC_FLAT_BONUS_DEN;
         if (GetConfig(B_UNEVOLVED_EXP_MULTIPLIER) >= GEN_6 && IsMonPastEvolutionLevel(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
-            *expAmount = (*expAmount * 4915) / 4096;
+            *expAmount = (*expAmount * XP_CLASSIC_FLAT_GEN6_NUM) / XP_CLASSIC_FLAT_GEN6_DEN;
         if (GetConfig(B_AFFECTION_MECHANICS) == TRUE && GetMonAffectionHearts(&gParties[B_TRAINER_PLAYER][expGetterMonId]) >= AFFECTION_FOUR_HEARTS)
-            *expAmount = (*expAmount * 4915) / 4096;
+            *expAmount = (*expAmount * XP_CLASSIC_FLAT_GEN6_NUM) / XP_CLASSIC_FLAT_GEN6_DEN;
         if (CheckBagHasItem(ITEM_EXP_CHARM, 1))
-            *expAmount = (*expAmount * 150) / 100;
+            *expAmount = (*expAmount * XP_CLASSIC_FLAT_BONUS_NUM) / XP_CLASSIC_FLAT_BONUS_DEN;
 
         if (xpRate == OPTIONS_XP_RATE_CLASSIC
          && GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
@@ -7400,27 +7401,27 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
             *expAmount = value + 1;
         }
 
-        if (*expAmount < 1)
-            *expAmount = 1;
+        if (*expAmount < XP_CLASSIC_FLAT_FLOOR)
+            *expAmount = XP_CLASSIC_FLAT_FLOOR;
         return;
     }
 
     // - GGGG1 - Additive bonus pool (Smooth / Steep)
     {
-        u32 modifierPool = 100;
+        u32 modifierPool = XP_POOL_BASE;
 
         if (IsTradedMon(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
-            modifierPool += 30;
+            modifierPool += XP_POOL_TRADED;
         if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
-            modifierPool += 30;
+            modifierPool += XP_POOL_LUCKY_EGG;
         if (GetConfig(B_UNEVOLVED_EXP_MULTIPLIER) >= GEN_6 && IsMonPastEvolutionLevel(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
-            modifierPool += 20;
+            modifierPool += XP_POOL_UNEVOLVED;
         if (GetConfig(B_AFFECTION_MECHANICS) == TRUE && GetMonAffectionHearts(&gParties[B_TRAINER_PLAYER][expGetterMonId]) >= AFFECTION_FOUR_HEARTS)
-            modifierPool += 20;
+            modifierPool += XP_POOL_AFFECTION;
         if (CheckBagHasItem(ITEM_EXP_CHARM, 1))
-            modifierPool += 30;
+            modifierPool += XP_POOL_EXP_CHARM;
 
-        *expAmount = (*expAmount * modifierPool) / 100;
+        *expAmount = (*expAmount * modifierPool) / XP_POOL_DEN;
     }
 
     // - GGGG2 - Dynamic scaled formula (Smooth / Steep)
@@ -7441,7 +7442,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
         enum GrowthRate growthRate;
 
         // - IIII1 - Old experience factor. Smooth/Steep divide here; Classic/Flat divide at the yield.
-        value = value / 7;
+        value = value / XP_YIELD_DIVISOR;
         baseNormalizedExp = value;
 
         levelNpc = gBattleMons[faintedBattler].level;
@@ -7450,26 +7451,26 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
         // - GGGG3 - Blunting factor
         if (xpRate == OPTIONS_XP_RATE_STEEP)
         {
-            smoothK = 15;
-            bluntPct = 145;
+            smoothK = XP_STEEP_K;
+            bluntPct = XP_STEEP_BLUNT_PCT;
         }
         else
         {
-            smoothK = 38;
-            bluntPct = 115;
+            smoothK = XP_SMOOTH_K;
+            bluntPct = XP_SMOOTH_BLUNT_PCT;
         }
 
-        bluntedPlayer = (levelPlayer * bluntPct) / 100;
-        if (bluntedPlayer < 1)
-            bluntedPlayer = 1;
+        bluntedPlayer = (levelPlayer * bluntPct) / XP_BLUNT_PCT_DEN;
+        if (bluntedPlayer < XP_BLUNT_PLAYER_FLOOR)
+            bluntedPlayer = XP_BLUNT_PLAYER_FLOOR;
 
         value = (value * ((smoothK * levelNpc) + (bluntedPlayer * (levelNpc - levelPlayer)))) / (smoothK * bluntedPlayer);
 
         // - GGGG4 - Floor of 1 and 3x ceiling
-        if (value < 1)
-            value = 1;
+        if (value < XP_SMOOTH_STEEP_FLOOR)
+            value = XP_SMOOTH_STEEP_FLOOR;
 
-        maxAllowedExp = baseNormalizedExp * 3;
+        maxAllowedExp = baseNormalizedExp * XP_SMOOTH_STEEP_CEILING_MULT;
         if (value > maxAllowedExp)
             value = maxAllowedExp;
 
@@ -7483,22 +7484,22 @@ void ApplyExperienceMultipliers(s32 *expAmount, enum PartySlot expGetterMonId, e
                 xpToNext = 1;
 
             if (xpRate == OPTIONS_XP_RATE_STEEP)
-                pctHundredths = 60 + 30 * (levelNpc - levelPlayer);
+                pctHundredths = XP_SOFTCAP_BASE + XP_STEEP_SOFTCAP_STEP * (levelNpc - levelPlayer);
             else
-                pctHundredths = 60 + 15 * (levelNpc - levelPlayer);
+                pctHundredths = XP_SOFTCAP_BASE + XP_SMOOTH_SOFTCAP_STEP * (levelNpc - levelPlayer);
             if (pctHundredths < 0)
                 pctHundredths = 0;
 
-            variance = 9500 + (Random() & 1023);
-            softLevelCap = (xpToNext * pctHundredths * variance) / (100 * 10000);
-            if (softLevelCap < 1)
-                softLevelCap = 1;
+            variance = XP_SOFTCAP_VARIANCE_BASE + (Random() & XP_SOFTCAP_VARIANCE_MASK);
+            softLevelCap = (xpToNext * pctHundredths * variance) / (XP_SOFTCAP_PCT_DEN * XP_SOFTCAP_VARIANCE_DEN);
+            if (softLevelCap < XP_SOFTCAP_FLOOR)
+                softLevelCap = XP_SOFTCAP_FLOOR;
             if (value > softLevelCap)
                 value = softLevelCap;
         }
 
-        if (value < 1)
-            value = 1;
+        if (value < XP_SMOOTH_STEEP_FLOOR)
+            value = XP_SMOOTH_STEEP_FLOOR;
 
         *expAmount = (s32)value;
     }

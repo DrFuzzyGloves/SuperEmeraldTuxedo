@@ -1,6 +1,8 @@
 #ifndef GUARD_PLAYER_LEVEL_H
 #define GUARD_PLAYER_LEVEL_H
 
+#include "constants/tuning_values.h"
+
   //================================================================//
  // - UUUU - Player Level                                           //
 //================================================================//
@@ -8,24 +10,8 @@
 // - UUUU1 - Mode  UUUU2 - Level and XP  UUUU3 - XP awards  UUUU4 - Trainer card
 // - UUUU5 - Catch boost  UUUU6 - Friend boost  UUUU7 - Shop catalog  UUUU8 - Shop prices
 
-// - UUUU2 - Player level range
-#define PLAYER_LEVEL_MIN            1
-#define PLAYER_LEVEL_MAX            15
-
-// - UUUU3 - XP award amounts
-#define PLAYER_XP_CATCH             1
-#define PLAYER_XP_CATCH_T5          3 // sub-legend
-#define PLAYER_XP_CATCH_T6          4 // legend
-#define PLAYER_XP_CATCH_T7          5 // mythical
-#define PLAYER_XP_CATCH_LEGEND      PLAYER_XP_CATCH_T5 // legacy alias
-#define PLAYER_XP_NEW_DEX           1 // new Pokédex caught entry (stacks with catch XP)
-#define PLAYER_XP_WIN_WILD          1
-#define PLAYER_XP_WIN_TRAINER       2
-#define PLAYER_XP_WIN_RIVAL         4
-#define PLAYER_XP_WIN_TEAM          4
-#define PLAYER_XP_WIN_GYM           4
-#define PLAYER_XP_WIN_ELITE         5
-#define PLAYER_XP_WIN_CHAMP         10
+// - UUUU2 - Player level range lives in include/constants/tuning_values.h
+// - UUUU3 - XP award amounts live in include/constants/tuning_values.h
 
 u16 GetPlayerXpForCatch(enum Species species);
 u16 AwardPlayerXp(u16 amount); // returns amount actually awarded (0 if Classic/none)

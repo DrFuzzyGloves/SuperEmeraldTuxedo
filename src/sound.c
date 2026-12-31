@@ -8,6 +8,7 @@
 #include "pokemon.h"
 #include "constants/cries.h"
 #include "constants/songs.h"
+#include "constants/tuning_values.h"
 #include "task.h"
 #include "test_runner.h"
 
@@ -53,7 +54,7 @@ void ApplyOptionsMute(void)
 
 void ApplyOptionsVolume(void)
 {
-    u32 level = 12; // label 100%
+    u32 level = OPTIONS_VOLUME_INTERNAL_100; // label 100%
 
     if (IsOptionsMuted())
     {
@@ -66,17 +67,17 @@ void ApplyOptionsVolume(void)
         switch (gSaveBlock3Ptr->optionsVolume)
         {
         case OPTIONS_VOLUME_75:
-            level = 7; // label 75% -> 60%
+            level = OPTIONS_VOLUME_INTERNAL_75; // label 75% -> 60%
             break;
         case OPTIONS_VOLUME_50:
-            level = 4; // label 50% -> 30%
+            level = OPTIONS_VOLUME_INTERNAL_50; // label 50% -> 30%
             break;
         case OPTIONS_VOLUME_25:
-            level = 2; // label 25% -> 15%
+            level = OPTIONS_VOLUME_INTERNAL_25; // label 25% -> 15%
             break;
         case OPTIONS_VOLUME_100:
         default:
-            level = 12;
+            level = OPTIONS_VOLUME_INTERNAL_100;
             break;
         }
     }

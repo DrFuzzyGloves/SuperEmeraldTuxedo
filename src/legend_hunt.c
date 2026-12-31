@@ -27,18 +27,7 @@
 // 0x4F drops a hunt record from before this roster, including 0x4E.
 // The party and the dex stay. Only the hunt's own record is rebuilt.
 #define LEGEND_HUNT_MAGIC 0x4F
-#define LEGEND_HUNT_PRESSURE_START 50
-#define LEGEND_HUNT_PRESSURE_STEP 1
-#define LEGEND_HUNT_PRESSURE_ENCOUNTER 50
-#define LEGEND_HUNT_PRESSURE_CAP 500
-#define LEGEND_HUNT_ROLL_RANGE 1024
-#define LEGEND_HUNT_SUB_CUTOFF 600
-#define LEGEND_HUNT_LEGEND_CUTOFF 900
-#define LEGEND_HUNT_RATING_CAP 10
-#define LEGEND_HUNT_RATING_LEGEND 5
-#define LEGEND_HUNT_RATING_MYTHICAL 10
-#define LEGEND_HUNT_POINTS_SUB 1
-#define LEGEND_HUNT_POINTS_LEGEND 2
+// Pressure, cutoffs, ratings, and points live in include/constants/tuning_values.h
 
 enum {
     LEGEND_TIER_SUB,
@@ -131,10 +120,10 @@ static u8 LegendRegionWeight(enum Species species)
     u8 region = GetCurrentRegion();
 
     if (region == REGION_KANTO && dex >= NATIONAL_DEX_BULBASAUR && dex <= NATIONAL_DEX_MEW)
-        return 5;
+        return LEGEND_HUNT_HOME_WEIGHT;
     if (region == REGION_HOENN && dex >= NATIONAL_DEX_TREECKO && dex <= NATIONAL_DEX_DEOXYS)
-        return 5;
-    return 1;
+        return LEGEND_HUNT_HOME_WEIGHT;
+    return LEGEND_HUNT_AWAY_WEIGHT;
 }
 
 static u16 LegendHuntCount(void)

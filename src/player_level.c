@@ -14,44 +14,16 @@
 // - UUUU2 - XP curve
 // Total XP required to reach each level. Index 0 unused; level 1 starts at 0.
 // Level 2 costs 20, and each later level costs 8 more than the one before.
-static const u16 sPlayerLevelTotalXp[PLAYER_LEVEL_MAX + 1] =
-{
-    [1]  = 0,
-    [2]  = 20,
-    [3]  = 48,
-    [4]  = 84,
-    [5]  = 128,
-    [6]  = 180,
-    [7]  = 240,
-    [8]  = 308,
-    [9]  = 384,
-    [10] = 468,
-    [11] = 560,
-    [12] = 660,
-    [13] = 768,
-    [14] = 884,
-    [15] = 1008,
-};
-
-#define PLAYER_XP_CAP 1008
+// Values live in include/constants/tuning_values.h.
+static const u16 sPlayerLevelTotalXp[PLAYER_LEVEL_MAX + 1] = PLAYER_LEVEL_TOTAL_XP;
 
 // - UUUU5 - Catch boost table
 // Catch overwrite rank: 1%..10% at levels 6..15 (TryPlayerCatchBoostOverwrite).
-static const u8 sCatchBoostByLevel[PLAYER_LEVEL_MAX + 1] =
-{
-    [1] = 0, [2] = 0, [3] = 0, [4] = 0, [5] = 0,
-    [6] = 1, [7] = 2, [8] = 3, [9] = 4, [10] = 5,
-    [11] = 6, [12] = 7, [13] = 8, [14] = 9, [15] = 10,
-};
+static const u8 sCatchBoostByLevel[PLAYER_LEVEL_MAX + 1] = PLAYER_CATCH_BOOST_BY_LEVEL;
 
 // - UUUU6 - Friend boost table
 // Friend boost: off until Player Level 15, then +10 flat on each positive gain.
-static const u8 sFriendBoostByLevel[PLAYER_LEVEL_MAX + 1] =
-{
-    [1] = 0, [2] = 0, [3] = 0, [4] = 0, [5] = 0,
-    [6] = 0, [7] = 0, [8] = 0, [9] = 0, [10] = 0,
-    [11] = 0, [12] = 0, [13] = 0, [14] = 0, [15] = 10,
-};
+static const u8 sFriendBoostByLevel[PLAYER_LEVEL_MAX + 1] = PLAYER_FRIEND_BOOST_BY_LEVEL;
 
 struct UnlockLabel
 {
@@ -338,7 +310,7 @@ u16 AwardPlayerXp(u16 amount)
         return 0;
 
     if (gSaveBlock2Ptr->playerLevelMode == OPTIONS_PLAYER_LEVEL_FAST)
-        amount *= 2;
+        amount *= PLAYER_XP_FAST_MULT;
 
     oldLevel = GetPlayerLevel();
     xp = gSaveBlock2Ptr->playerXp + amount;
@@ -363,9 +335,9 @@ static u8 GetPlayerLevelPerkBonus(void)
 {
     u8 level = GetEffectivePlayerLevel();
 
-    if (!IsPlayerLevelSystemActive() || level < 6)
+    if (!IsPlayerLevelSystemActive() || level < PLAYER_PERK_START_LEVEL)
         return 0;
-    return (level - 5) * 5;
+    return (level - PLAYER_PERK_LEVEL_BIAS) * PLAYER_PERK_STEP;
 }
 
 u8 GetPlayerIncomeBonusPct(void)
@@ -382,9 +354,9 @@ u8 GetPlayerTmTier(void)
 {
     u8 level = GetEffectivePlayerLevel();
 
-    if (!IsPlayerLevelSystemActive() || level < 6)
+    if (!IsPlayerLevelSystemActive() || level < PLAYER_TM_TIER_START_LEVEL)
         return 0;
-    return level - 5;
+    return level - PLAYER_TM_TIER_LEVEL_BIAS;
 }
 
 // - UUUU9 - Evolution threshold drop. Values live in include/constants/tuning_values.h.
@@ -424,7 +396,7 @@ bool8 TryPlayerCatchBoostOverwrite(void)
         return FALSE;
 
     // ~rank% chance to force a catch after a failed shake sequence.
-    return (Random() % 1023) < (10 * rank);
+    return (Random() % PLAYER_CATCH_OVERWRITE_ROLL) < (PLAYER_CATCH_OVERWRITE_STEP * rank);
 }
 
 // - UUUU9 - Skills screen unlock names

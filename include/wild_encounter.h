@@ -3,6 +3,7 @@
 
 #include "rtc.h"
 #include "constants/wild_encounter.h"
+#include "constants/tuning_values.h"
 #include "wild_encounter_ow.h"
 
 #define HEADER_NONE 0xFFFF
@@ -74,7 +75,7 @@ struct WildZoneRoll
 u8 RollWildZoneMon(enum WildPokemonArea area, bool8 ignoreHabitat, struct WildZoneRoll *out);
 u8 RollWildFishingZoneMon(u8 rod, bool8 ignoreHabitat, struct WildZoneRoll *out);
 void ApplyWildStageForm(const struct WildFamilyInfo *family);
-#define WILD_STAGE_BAN_MAX 8
+// - OOOO14 - Stage-zone ban count lives in include/constants/tuning_values.h
 void ClearWildStageZoneBans(void);
 void BanWildStageZoneFamily(const struct WildFamilyInfo *family);
 bool8 ResolveWildStageZone(const struct WildFamilyInfo *family, enum WildPokemonArea area, bool8 ignoreHabitat);

@@ -4,33 +4,34 @@
 #include "caps.h"
 #include "pokemon.h"
 #include "constants/flags.h"
+#include "constants/tuning_values.h"
 #include "level_scale.h"
 
 // - GGGG7 - Next uncleared gym/champion ace level (from boss roster aces).
 static const u32 sGymAceLevelCapMap[][2] =
 {
-    {FLAG_BADGE01_GET, 15}, // Roxanne
-    {FLAG_BADGE02_GET, 19}, // Brawly
-    {FLAG_BADGE03_GET, 24}, // Wattson
-    {FLAG_BADGE04_GET, 29}, // Flannery
-    {FLAG_BADGE05_GET, 31}, // Norman
-    {FLAG_BADGE06_GET, 33}, // Winona
-    {FLAG_BADGE07_GET, 42}, // Tate & Liza
-    {FLAG_BADGE08_GET, 46}, // Juan
-    {FLAG_IS_CHAMPION, 58}, // Wallace
+    {FLAG_BADGE01_GET, XP_CAP_ACE_ROXANNE}, // Roxanne
+    {FLAG_BADGE02_GET, XP_CAP_ACE_BRAWLY}, // Brawly
+    {FLAG_BADGE03_GET, XP_CAP_ACE_WATTSON}, // Wattson
+    {FLAG_BADGE04_GET, XP_CAP_ACE_FLANNERY}, // Flannery
+    {FLAG_BADGE05_GET, XP_CAP_ACE_NORMAN}, // Norman
+    {FLAG_BADGE06_GET, XP_CAP_ACE_WINONA}, // Winona
+    {FLAG_BADGE07_GET, XP_CAP_ACE_TATE_LIZA}, // Tate & Liza
+    {FLAG_BADGE08_GET, XP_CAP_ACE_JUAN}, // Juan
+    {FLAG_IS_CHAMPION, XP_CAP_ACE_WALLACE}, // Wallace
 };
 
 // - GGGG7 - XP Cap offset per setting
 // Classic unused; Rookie…Expert = +3…-2 vs ace.
 static const s8 sXpCapOffsets[] =
 {
-    [OPTIONS_XP_CAP_CLASSIC]     = 0,
-    [OPTIONS_XP_CAP_ROOKIE]      = 4,
-    [OPTIONS_XP_CAP_NOVICE]      = 3,
-    [OPTIONS_XP_CAP_AVERAGE]     = 2,
-    [OPTIONS_XP_CAP_EXPERIENCED] = 1,
-    [OPTIONS_XP_CAP_VETERAN]     = 0,
-    [OPTIONS_XP_CAP_EXPERT]      = -1,
+    [OPTIONS_XP_CAP_CLASSIC]     = XP_CAP_OFFSET_CLASSIC,
+    [OPTIONS_XP_CAP_ROOKIE]      = XP_CAP_OFFSET_ROOKIE,
+    [OPTIONS_XP_CAP_NOVICE]      = XP_CAP_OFFSET_NOVICE,
+    [OPTIONS_XP_CAP_AVERAGE]     = XP_CAP_OFFSET_AVERAGE,
+    [OPTIONS_XP_CAP_EXPERIENCED] = XP_CAP_OFFSET_EXPERIENCED,
+    [OPTIONS_XP_CAP_VETERAN]     = XP_CAP_OFFSET_VETERAN,
+    [OPTIONS_XP_CAP_EXPERT]      = XP_CAP_OFFSET_EXPERT,
 };
 
 // - GGGG7 - Classic leaves the XP Cap off
@@ -73,15 +74,15 @@ u32 GetCurrentLevelCap(void)
     {
         static const u32 sLevelCapFlagMap[][2] =
         {
-            {FLAG_BADGE01_GET, 15},
-            {FLAG_BADGE02_GET, 19},
-            {FLAG_BADGE03_GET, 24},
-            {FLAG_BADGE04_GET, 29},
-            {FLAG_BADGE05_GET, 31},
-            {FLAG_BADGE06_GET, 33},
-            {FLAG_BADGE07_GET, 42},
-            {FLAG_BADGE08_GET, 46},
-            {FLAG_IS_CHAMPION, 58},
+            {FLAG_BADGE01_GET, XP_CAP_ACE_ROXANNE},
+            {FLAG_BADGE02_GET, XP_CAP_ACE_BRAWLY},
+            {FLAG_BADGE03_GET, XP_CAP_ACE_WATTSON},
+            {FLAG_BADGE04_GET, XP_CAP_ACE_FLANNERY},
+            {FLAG_BADGE05_GET, XP_CAP_ACE_NORMAN},
+            {FLAG_BADGE06_GET, XP_CAP_ACE_WINONA},
+            {FLAG_BADGE07_GET, XP_CAP_ACE_TATE_LIZA},
+            {FLAG_BADGE08_GET, XP_CAP_ACE_JUAN},
+            {FLAG_IS_CHAMPION, XP_CAP_ACE_WALLACE},
         };
 
         if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
@@ -107,8 +108,8 @@ u32 GetCurrentLevelCap(void)
         return MAX_LEVEL;
 
     cap = (s32)base + sXpCapOffsets[mode];
-    if (cap < 1)
-        cap = 1;
+    if (cap < XP_CAP_FLOOR)
+        cap = XP_CAP_FLOOR;
     if (cap > MAX_LEVEL)
         cap = MAX_LEVEL;
     return (u32)cap;
