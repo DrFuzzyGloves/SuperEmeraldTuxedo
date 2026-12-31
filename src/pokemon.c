@@ -40,6 +40,7 @@
 #include "ow_abilities.h"
 #include "party_menu.h"
 #include "player_level.h"
+#include "constants/tuning_values.h"
 #include "gameplay_data.h"
 #include "pokedex.h"
 #include "pokeblock.h"
@@ -4817,7 +4818,7 @@ static u16 GetPlayerAdjustedEvolutionLevel(u16 required)
     u8 reduction = GetPlayerEvolutionLevelReduction();
 
     if (required <= reduction)
-        return 1;
+        return PLAYER_EVOLVE_MIN_LEVEL;
     return required - reduction;
 }
 

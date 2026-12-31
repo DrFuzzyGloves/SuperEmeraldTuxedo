@@ -10,6 +10,7 @@ void SE_CountCompletedBattle(void);
 #include "battle_setup.h"
 #include "constants/battle_setup.h"
 #include "boss_roster.h"
+#include "constants/tuning_values.h"
 #include "wild_encounter.h"
 #include "level_scale.h"
 #include "nuzlocke.h"

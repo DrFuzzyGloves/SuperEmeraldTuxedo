@@ -12,6 +12,7 @@
 #include "strings.h"
 #include "constants/characters.h"
 #include "boss_roster.h"
+#include "constants/tuning_values.h"
 #include "pokedex.h"
 #include "pokenav.h"
 #include "wild_encounter.h"

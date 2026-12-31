@@ -24,6 +24,7 @@
 #include "constants/pokemon.h"
 #include "wild_encounter.h"
 #include "level_scale.h"
+#include "constants/tuning_values.h"
 
 //================================================================//
 // - KKKK - Boss battles
@@ -626,7 +627,7 @@ static void StartHabitatWildAtBase(struct Pokemon *mon)
 // - KKKK22 - Boss evolution
 // - HHHH8 - Level Scaling - Boss evolve and devolve
 // zeroEvoLevel is the stand-in when the data lists 0. A real level uses its own number.
-// Wilds pass EVO_ZERO_LEVEL_WILD. Trainers pass 30 and bosses pass 25.
+// Wilds pass EVO_ZERO_LEVEL_WILD. Trainers pass EVO_ZERO_LEVEL_TRAINER and bosses pass EVO_ZERO_LEVEL_BOSS.
 static void ApplyForwardEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
 {
     u16 currentSpecies = GetMonData(mon, MON_DATA_SPECIES);
@@ -724,7 +725,7 @@ static void ApplyForwardEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
                 else
                 {
                     // - HHHH11 - Evolution items / stones on scaled wild/trainer/boss mons
-                    requiredLevel = 50;
+                    requiredLevel = EVO_ALT_METHOD_LEVEL;
                     evoType = 2;
                 }
 
@@ -751,27 +752,27 @@ static void ApplyForwardEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
             // level-method curve, which is what leaves only a small Gastly chance
             // once the line is past its level.
             if (zeroEvoLevel == EVO_ZERO_LEVEL_WILD && evoType != 0)
-                evoChance = 200 + ((level - evoReq) * 20);
+                evoChance = EVO_CHANCE_WILD_BASE + ((level - evoReq) * EVO_CHANCE_WILD_GAIN);
             else if (evoType == 0)
-                evoChance = 700 + ((level - evoReq) * 70);
+                evoChance = EVO_CHANCE_BOSS_BASE + ((level - evoReq) * EVO_CHANCE_BOSS_GAIN);
             else if (evoType == 1)
-                evoChance = 400 + ((level - evoReq) * 40);
+                evoChance = EVO_CHANCE_TRAINER_BASE + ((level - evoReq) * EVO_CHANCE_TRAINER_GAIN);
             else
-                evoChance = 200 + ((level - evoReq) * 20);
+                evoChance = EVO_CHANCE_WILD_BASE + ((level - evoReq) * EVO_CHANCE_WILD_GAIN);
 
-            if (evoChance < 0)
-                evoChance = 0;
+            if (evoChance < EVO_CHANCE_MIN)
+                evoChance = EVO_CHANCE_MIN;
             if (evoType == 2)
             {
-                if (evoChance > 500)
-                    evoChance = 500;
+                if (evoChance > EVO_CHANCE_ITEM_CAP)
+                    evoChance = EVO_CHANCE_ITEM_CAP;
             }
-            else if (evoChance > 1010)
+            else if (evoChance > EVO_CHANCE_CAP)
             {
-                evoChance = 1010;
+                evoChance = EVO_CHANCE_CAP;
             }
 
-            u16 roll = Random() & 1023;
+            u16 roll = Random() & EVO_CHANCE_ROLL_MASK;
 
             if (roll < evoChance)
             {
@@ -786,7 +787,7 @@ static void ApplyForwardEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
 
                 evolved = TRUE;
             }
-            else if (evoType == 0 && evoChance == 1000 && GetMonData(mon, MON_DATA_HELD_ITEM) == ITEM_NONE)
+            else if (evoType == 0 && evoChance == EVO_EVERSTONE_CHANCE && GetMonData(mon, MON_DATA_HELD_ITEM) == ITEM_NONE)
             {
                 u16 everstone = ITEM_EVERSTONE;
                 SetMonData(mon, MON_DATA_HELD_ITEM, &everstone);

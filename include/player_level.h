@@ -46,7 +46,7 @@ bool8 TryPlayerCatchBoostOverwrite(void);
 u8 GetPlayerIncomeBonusPct(void);   // 0..50, +5 per level from 6
 u8 GetPlayerLuckBonus(void);        // 0..50, lowers wild tier thresholds
 u8 GetPlayerTmTier(void);           // 0 until Lv 6, then 1..10
-u8 GetPlayerEvolutionLevelReduction(void); // 0 until Lv 6, then 1..10
+u8 GetPlayerEvolutionLevelReduction(void); // values in include/constants/tuning_values.h
 u32 ApplyPlayerIncomeBonus(u32 money);
 const u8 *GetPlayerUnlockTrainName(void);
 const u8 *GetPlayerUnlockCatchPctName(void);

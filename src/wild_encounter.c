@@ -37,6 +37,7 @@
 #include "constants/layouts.h"
 #include "constants/weather.h"
 #include "constants/tuxedo_wild.h"
+#include "constants/tuning_values.h"
 #include "boss_roster.h"
 #include "overworld_wild.h"
 #include "level_scale.h"

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "player_level.h"
+#include "constants/tuning_values.h"
 #include "constants/global.h"
 #include "constants/wild_families.h"
 #include "pokemon.h"
@@ -386,10 +387,14 @@ u8 GetPlayerTmTier(void)
     return level - 5;
 }
 
-// - UUUU - Evolution threshold drop: -1 at level 6 through -10 at level 15.
+// - UUUU9 - Evolution threshold drop. Values live in include/constants/tuning_values.h.
 u8 GetPlayerEvolutionLevelReduction(void)
 {
-    return GetPlayerTmTier();
+    u8 level = GetEffectivePlayerLevel();
+
+    if (!IsPlayerLevelSystemActive() || level < PLAYER_EVOLVE_START_LEVEL)
+        return 0;
+    return level - PLAYER_EVOLVE_LEVEL_BIAS;
 }
 
 u32 ApplyPlayerIncomeBonus(u32 money)

@@ -6,6 +6,7 @@
 #include "constants/species.h"
 #include "constants/moves.h"
 #include "constants/items.h"
+#include "constants/tuning_values.h"
 
 u8 GetLeaderIdFromTrainerId(u16 trainerId);
 
@@ -170,10 +171,7 @@ enum BossRosterId {
     BOSS_ROSTER_COUNT,
 };
 
-// - HHHH6 / HHHH8 / HHHH9 / KKKK22 - Stand-in levels for evolutions listed at 0
-#define EVO_ZERO_LEVEL_BOSS 25
-#define EVO_ZERO_LEVEL_TRAINER 30
-#define EVO_ZERO_LEVEL_WILD 35
+// - HHHH6 / HHHH8 / HHHH9 / KKKK22 - Stand-in levels live in include/constants/tuning_values.h
 
 // - KKKK2 - Static rosters live in src/data/boss_rosters.h
 extern const struct BossRosterPool gRoxanneBossPool;
