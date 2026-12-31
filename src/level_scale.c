@@ -322,9 +322,13 @@ static u8 ScaleHighestLevel(enum LevelScaleKind kind, bool8 isAce)
 static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
 {
     // - HHHH5 / HHHH13 - Wild level band
+    // Normal wilds, including T5-7 zone rolls, share this band. Level is chosen
+    // before the species, and the code has no separate T5-7 or legendary bonus.
+    // Legendary stays on the scale point. The old +7 pushed a weighted point of
+    // 33 up to the 20% ceiling.
     static const u8 sWildLower[8] = {20, 20, 20, 20, 20, 20, 20, 20};
     static const u8 sWildUpper[8] = {20, 20, 20, 20, 20, 20, 20, 20};
-    static const s8 sWildFlat[8] = {-9, -7, -4, -2, 1, 3, 5, 7};
+    static const s8 sWildFlat[8] = {-9, -7, -4, -2, 1, 3, 5, 0};
     // - HHHH2 / HHHH13 - Trainer level band
     static const u8 sTrainerLower[8] = {11, 10, 9, 8, 7, 6, 5, 4};
     static const u8 sTrainerUpper[8] = {4, 5, 6, 7, 8, 8, 8, 9};

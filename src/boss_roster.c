@@ -626,6 +626,7 @@ static void StartHabitatWildAtBase(struct Pokemon *mon)
 // - KKKK22 - Boss evolution
 // - HHHH8 - Level Scaling - Boss evolve and devolve
 // zeroEvoLevel is the stand-in when the data lists 0. A real level uses its own number.
+// Wilds pass EVO_ZERO_LEVEL_WILD. Trainers pass 30 and bosses pass 25.
 static void ApplyForwardEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
 {
     u16 currentSpecies = GetMonData(mon, MON_DATA_SPECIES);
@@ -696,10 +697,20 @@ static void ApplyForwardEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
                 }
 
                 // 0 means a condition or a trade. 1 is that path, 0 is a real level, 2 is a stone or other item.
+                // evoType follows the evolution method. It is not chosen from wild, trainer, or boss.
                 if (param == 0)
                 {
                     requiredLevel = zeroEvoLevel;
                     evoType = 1;
+                    // - HHHH6 - A wild stand-in cannot replace a real level requirement.
+                    // Haunter's trade path lists 0, but Stat & Evolve also lists level 42 for Gengar.
+                    if (zeroEvoLevel == EVO_ZERO_LEVEL_WILD)
+                    {
+                        u8 levelReq = GetRequiredEvolutionLevel(currentSpecies, target);
+
+                        if (levelReq > 0)
+                            requiredLevel = levelReq;
+                    }
                 }
                 else if (EvolutionLevelTrigger(method, param) > 0)
                 {
@@ -735,7 +746,13 @@ static void ApplyForwardEvolution(struct Pokemon *mon, u8 zeroEvoLevel)
             u16 evoType = possibleEvoTypes[choice];
             s16 evoChance;
 
-            if (evoType == 0)
+            // Wilds use the wild stand-in and the wild chance. Trainers and bosses
+            // keep the method curves below. A wild level evolution still uses the
+            // level-method curve, which is what leaves only a small Gastly chance
+            // once the line is past its level.
+            if (zeroEvoLevel == EVO_ZERO_LEVEL_WILD && evoType != 0)
+                evoChance = 200 + ((level - evoReq) * 20);
+            else if (evoType == 0)
                 evoChance = 700 + ((level - evoReq) * 70);
             else if (evoType == 1)
                 evoChance = 400 + ((level - evoReq) * 40);
