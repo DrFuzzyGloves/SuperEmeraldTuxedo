@@ -13793,7 +13793,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .teachableLearnset = sDeinoTeachableLearnset,
         .eggMoveLearnset = sDeinoEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_ZWEILOUS}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_ZWEILOUS}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_ZWEILOUS}),
     },
 
     [SPECIES_ZWEILOUS] =
@@ -13869,7 +13869,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sZweilousLevelUpLearnset,
         .teachableLearnset = sZweilousTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 64, SPECIES_HYDREIGON}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 64, SPECIES_HYDREIGON}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 48, SPECIES_HYDREIGON}),
     },
 
     [SPECIES_HYDREIGON] =

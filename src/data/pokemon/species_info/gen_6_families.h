@@ -5658,9 +5658,9 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
                             ),
         .rebalancedEvolutions = EVOLUTION(
                             #if P_HISUIAN_FORMS
-                                {EVO_LEVEL, 40, SPECIES_SLIGGOO_HISUI, CONDITIONS({IF_HOLD_REGION_ITEM, REGION_HISUI})},
+                                {EVO_LEVEL, 27, SPECIES_SLIGGOO_HISUI, CONDITIONS({IF_HOLD_REGION_ITEM, REGION_HISUI})},
                             #endif
-                                {EVO_LEVEL, 40, SPECIES_SLIGGOO}
+                                {EVO_LEVEL, 27, SPECIES_SLIGGOO}
                             ),
     },
 
@@ -5741,8 +5741,9 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .formSpeciesIdTable = sSliggooFormSpeciesIdTable,
         .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_GOODRA, CONDITIONS({IF_WEATHER, WEATHER_RAIN})},
                                 {EVO_LEVEL, 50, SPECIES_GOODRA, CONDITIONS({IF_WEATHER, WEATHER_FOG})}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_GOODRA, CONDITIONS({IF_WEATHER, WEATHER_RAIN})},
-                                {EVO_LEVEL, 50, SPECIES_GOODRA, CONDITIONS({IF_WEATHER, WEATHER_FOG})}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_GOODRA, CONDITIONS({IF_WEATHER, WEATHER_RAIN})},
+                                {EVO_LEVEL, 42, SPECIES_GOODRA, CONDITIONS({IF_WEATHER, WEATHER_FOG})},
+                                {EVO_LEVEL, 47, SPECIES_GOODRA}),
     },
 
     [SPECIES_GOODRA] =
@@ -5899,8 +5900,9 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .formSpeciesIdTable = sSliggooFormSpeciesIdTable,
         .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_GOODRA_HISUI, CONDITIONS({IF_WEATHER, WEATHER_RAIN})},
                                 {EVO_LEVEL, 50, SPECIES_GOODRA_HISUI, CONDITIONS({IF_WEATHER, WEATHER_FOG})}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_GOODRA_HISUI, CONDITIONS({IF_WEATHER, WEATHER_RAIN})},
-                                {EVO_LEVEL, 50, SPECIES_GOODRA_HISUI, CONDITIONS({IF_WEATHER, WEATHER_FOG})}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_GOODRA_HISUI, CONDITIONS({IF_WEATHER, WEATHER_RAIN})},
+                                {EVO_LEVEL, 42, SPECIES_GOODRA_HISUI, CONDITIONS({IF_WEATHER, WEATHER_FOG})},
+                                {EVO_LEVEL, 47, SPECIES_GOODRA_HISUI}),
 
     },
 
@@ -8179,15 +8181,15 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .baseHP        = 80,
         .rebalancedHP           = 80,
         .baseAttack    = 160,
-        .rebalancedAttack       = 160,
+        .rebalancedAttack       = 180,
         .baseDefense   = 60,
-        .rebalancedDefense      = 60,
+        .rebalancedDefense      = 80,
         .baseSpeed     = 80,
         .rebalancedSpeed        = 80,
         .baseSpAttack  = 170,
-        .rebalancedSpAttack     = 170,
+        .rebalancedSpAttack     = 190,
         .baseSpDefense = 130,
-        .rebalancedSpDefense    = 130,
+        .rebalancedSpDefense    = 150,
         .types = MON_TYPES(TYPE_PSYCHIC, TYPE_DARK),
         .rebalancedTypes        = MON_TYPES(TYPE_PSYCHIC, TYPE_DARK),
         .catchRate = 3,
@@ -8263,13 +8265,13 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .baseAttack    = 110,
         .rebalancedAttack       = 110,
         .baseDefense   = 120,
-        .rebalancedDefense      = 120,
+        .rebalancedDefense      = 130,
         .baseSpeed     = 70,
-        .rebalancedSpeed        = 70,
+        .rebalancedSpeed        = 50,
         .baseSpAttack  = 130,
-        .rebalancedSpAttack     = 130,
+        .rebalancedSpAttack     = 140,
         .baseSpDefense = 90,
-        .rebalancedSpDefense    = 90,
+        .rebalancedSpDefense    = 100,
         .types = MON_TYPES(TYPE_FIRE, TYPE_WATER),
         .rebalancedTypes        = MON_TYPES(TYPE_FIRE, TYPE_WATER),
         .catchRate = 3,

@@ -3,7 +3,6 @@
   "name": "RocketHideout_B4F_Frlg",
   "layout": "LAYOUT_ROCKET_HIDEOUT_B4F",
   "music": "MUS_RG_ROCKET_HIDEOUT",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_ROCKET_HIDEOUT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -59,8 +58,8 @@
       "flag": "FLAG_HIDE_ROCKET_HIDEOUT_B4F_CALCIUM"
     },
     {
-      "type": "object",
       "local_id": "LOCALID_SE_FINAL_GIOVANNI",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_GIOVANNI",
       "x": 19,
       "y": 4,
@@ -119,5 +118,6 @@
       "quantity": 1,
       "underfoot": false
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }

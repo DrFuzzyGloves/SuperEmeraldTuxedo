@@ -11,6 +11,7 @@
   "allow_escaping": false,
   "allow_running": true,
   "show_map_name": true,
+  "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
@@ -31,6 +32,7 @@
   ],
   "object_events": [
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_RICH_BOY",
       "x": 24,
       "y": 36,
@@ -44,6 +46,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_COLLECTOR",
       "x": 29,
       "y": 78,
@@ -57,6 +60,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_COLLECTOR",
       "x": 27,
       "y": 44,
@@ -70,6 +74,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_RUIN_MANIAC",
       "x": 12,
       "y": 50,
@@ -83,6 +88,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_RUIN_MANIAC",
       "x": 19,
       "y": 68,
@@ -96,6 +102,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_COLLECTOR",
       "x": 17,
       "y": 60,
@@ -109,6 +116,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BEAUTY",
       "x": 29,
       "y": 47,
@@ -122,6 +130,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_PSYCHIC_M",
       "x": 29,
       "y": 53,
@@ -135,6 +144,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_PSYCHIC_F",
       "x": 19,
       "y": 19,
@@ -148,6 +158,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG",
       "x": 10,
       "y": 41,
@@ -161,6 +172,7 @@
       "flag": "FLAG_TEMP_11"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG",
       "x": 9,
       "y": 41,
@@ -174,6 +186,7 @@
       "flag": "FLAG_TEMP_12"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 29,
       "y": 6,
@@ -187,6 +200,7 @@
       "flag": "FLAG_SN_ITEM_ABANDONED_SHIP_ROOMS_2_B1F_DIVE_BALL"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 23,
       "y": 38,
@@ -200,6 +214,7 @@
       "flag": "FLAG_SN_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM_ICE_BEAM"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 20,
       "y": 85,
@@ -213,6 +228,7 @@
       "flag": "FLAG_SN_ITEM_ABANDONED_SHIP_ROOMS_2_1F_REVIVE"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 22,
       "y": 60,
@@ -226,6 +242,7 @@
       "flag": "FLAG_SN_ITEM_ABANDONED_SHIP_CAPTAINS_OFFICE_STORAGE_KEY"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 9,
       "y": 46,
@@ -239,6 +256,7 @@
       "flag": "FLAG_SN_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_3_WATER_STONE"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 26,
       "y": 19,
@@ -252,6 +270,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 27,
       "y": 19,
@@ -265,6 +284,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 28,
       "y": 19,
@@ -278,6 +298,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 29,
       "y": 19,
@@ -291,6 +312,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SE_HONEY_TREE",
       "x": 24,
       "y": 82,
@@ -351,7 +373,9 @@
       "y": 54,
       "elevation": 3,
       "item": "ITEM_CARBOS",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_1"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_1",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -359,7 +383,9 @@
       "y": 41,
       "elevation": 3,
       "item": "ITEM_BIG_MUSHROOM",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_117_REPEL"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_117_REPEL",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -367,8 +393,9 @@
       "y": 63,
       "elevation": 3,
       "item": "ITEM_RAZOR_FANG",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_121_FULL_HEAL"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_121_FULL_HEAL",
+      "quantity": 0,
+      "underfoot": false
     }
-  ],
-  "floor_number": 0
+  ]
 }

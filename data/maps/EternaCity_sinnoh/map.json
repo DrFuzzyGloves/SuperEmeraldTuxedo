@@ -11,6 +11,7 @@
   "allow_escaping": false,
   "allow_running": true,
   "show_map_name": true,
+  "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
@@ -31,6 +32,7 @@
   ],
   "object_events": [
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BREEDER_M",
       "x": 14,
       "y": 45,
@@ -44,6 +46,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
       "x": 11,
       "y": 35,
@@ -57,6 +60,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_FRLG",
       "x": 41,
       "y": 14,
@@ -70,6 +74,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_MIDDLE_AGED_WOMAN",
       "x": 24,
       "y": 36,
@@ -83,6 +88,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_ACE_TRAINER_F",
       "x": 18,
       "y": 37,
@@ -96,6 +102,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BUG_CATCHER",
       "x": 13,
       "y": 25,
@@ -109,6 +116,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BREEDER_F",
       "x": 21,
       "y": 10,
@@ -122,6 +130,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BUG_CATCHER",
       "x": 8,
       "y": 18,
@@ -135,6 +144,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_MIDDLE_AGED_WOMAN",
       "x": 13,
       "y": 48,
@@ -148,6 +158,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG",
       "x": 15,
       "y": 8,
@@ -161,6 +172,7 @@
       "flag": "FLAG_TEMP_11"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG",
       "x": 16,
       "y": 8,
@@ -174,6 +186,7 @@
       "flag": "FLAG_TEMP_12"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG",
       "x": 17,
       "y": 8,
@@ -187,6 +200,7 @@
       "flag": "FLAG_TEMP_13"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG",
       "x": 24,
       "y": 3,
@@ -200,6 +214,7 @@
       "flag": "FLAG_TEMP_14"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 11,
       "y": 3,
@@ -213,6 +228,7 @@
       "flag": "FLAG_SE_DUPLICATE_ITEM_REMOVED"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 27,
       "y": 45,
@@ -226,6 +242,7 @@
       "flag": "FLAG_SN_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 37,
       "y": 5,
@@ -365,7 +382,9 @@
       "y": 9,
       "elevation": 3,
       "item": "ITEM_DRACO_PLATE",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_113_ETHER"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_113_ETHER",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -373,8 +392,9 @@
       "y": 6,
       "elevation": 3,
       "item": "ITEM_MOON_STONE",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_114_CARBOS"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_114_CARBOS",
+      "quantity": 0,
+      "underfoot": false
     }
-  ],
-  "floor_number": 0
+  ]
 }

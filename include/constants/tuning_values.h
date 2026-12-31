@@ -21,7 +21,7 @@
 #define EVO_ZERO_LEVEL_WILD            35 // Wild stand-in when the table lists 0
 
 // - HHHH11 - Floor for stone, item, and other alternative evolution methods
-#define EVO_ALT_METHOD_LEVEL           50 // Level required before a stone or item evolution can roll
+#define EVO_ALT_METHOD_LEVEL           40 // Level required before a stone or item evolution can roll
 
 // - HHHH6 / HHHH8 / HHHH9 / KKKK22 - Evolution chance curves
 // Chance is base + (levels past the requirement * gain), then clamped.
@@ -29,8 +29,8 @@
 // A real level evolution uses the boss curve for wilds, trainers, and bosses.
 // A trainer or boss alternative path uses the trainer curve.
 // A wild alternative path, and any stone or item evolution, uses the wild curve.
-#define EVO_CHANCE_BOSS_BASE          700 // Level-method chance at the required level
-#define EVO_CHANCE_BOSS_GAIN           70 // Level-method chance added per level past the requirement
+#define EVO_CHANCE_BOSS_BASE          710 // Level-method chance at the required level
+#define EVO_CHANCE_BOSS_GAIN          100 // Level-method chance added per level past the requirement
 #define EVO_CHANCE_TRAINER_BASE       400 // Trainer/boss alternative-path chance at the stand-in level
 #define EVO_CHANCE_TRAINER_GAIN        40 // Trainer/boss alternative-path chance added per extra level
 #define EVO_CHANCE_WILD_BASE          200 // Wild alternative-path and stone/item chance at the requirement
@@ -60,22 +60,22 @@
 // before the species, and the code has no separate T5-7 or legendary bonus.
 // Legendary stays on the scale point. The old +7 pushed a weighted point of
 // 33 up to the 20% ceiling.
-#define LEVEL_BAND_WILD_LOWER          {20, 20, 20, 20, 20, 20, 20, 20}
-#define LEVEL_BAND_WILD_UPPER          {20, 20, 20, 20, 20, 20, 20, 20}
-#define LEVEL_BAND_WILD_FLAT           {-9, -7, -4, -2, 1, 3, 5, 0}
+#define LEVEL_BAND_WILD_LOWER          {20, 16, 12, 10, 9, 8, 7, 6}
+#define LEVEL_BAND_WILD_UPPER          {0, 1, 2, 3, 4, 5, 7, 9}
+#define LEVEL_BAND_WILD_FLAT           {-10, -8, -6, -4, -2, -1, 0, 1}
 #define LEVEL_BAND_WILD_PERCENT        {0, 0, 0, 0, 0, 0, 0, 0}
 
 // - HHHH2 / HHHH13 - Trainer level band
-#define LEVEL_BAND_TRAINER_LOWER       {11, 10, 9, 8, 7, 6, 5, 4}
-#define LEVEL_BAND_TRAINER_UPPER       {4, 5, 6, 7, 8, 8, 8, 9}
-#define LEVEL_BAND_TRAINER_FLAT        {-3, -2, -1, 0, 1, 2, 3, 4}
-#define LEVEL_BAND_TRAINER_PERCENT     {-6, -4, -2, 0, 2, 4, 6, 8}
+#define LEVEL_BAND_TRAINER_LOWER       {12, 11, 10, 9, 8, 7, 6, 5}
+#define LEVEL_BAND_TRAINER_UPPER       {2, 4, 6, 8, 9, 10, 11, 12}
+#define LEVEL_BAND_TRAINER_FLAT        {-4, -3, -2, -1, 0, 0, 1, 2}
+#define LEVEL_BAND_TRAINER_PERCENT     {-8, -6, -4, -2, -1, 0, 1, 2}
 
 // - HHHH7 / KKKK21 / HHHH13 - Boss and elite level band
-#define LEVEL_BAND_BOSS_LOWER          {13, 12, 11, 10, 9, 8, 7, 6}
+#define LEVEL_BAND_BOSS_LOWER          {10, 9, 8, 7, 6, 5, 4, 3}
 #define LEVEL_BAND_BOSS_UPPER          {6, 7, 8, 9, 10, 11, 12, 13}
-#define LEVEL_BAND_BOSS_FLAT           {-3, -2, -1, 0, 1, 2, 3, 4}
-#define LEVEL_BAND_BOSS_PERCENT        {-7, -5, -3, 0, 3, 5, 8, 10}
+#define LEVEL_BAND_BOSS_FLAT           {-4, -3, -2, -1, 0, 1, 2, 3}
+#define LEVEL_BAND_BOSS_PERCENT        {-5, -3, -2, -1, 0, 1, 2, 3}
 #define LEVEL_BAND_ELITE_LOWER         LEVEL_BAND_BOSS_LOWER
 #define LEVEL_BAND_ELITE_UPPER         LEVEL_BAND_BOSS_UPPER
 #define LEVEL_BAND_ELITE_FLAT          LEVEL_BAND_BOSS_FLAT
@@ -86,10 +86,10 @@
 // normal wild band until the player fills in the static values.
 // Lower and upper are signed so a negative bound can sit past the scale point.
 // Random wilds, including T5-7, and Legend Hunt stay on the wild band.
-#define LEVEL_BAND_STATIC_LOWER        {20, 20, 20, 20, 20, 20, 20, 20}
-#define LEVEL_BAND_STATIC_UPPER        {20, 20, 20, 20, 20, 20, 20, 20}
-#define LEVEL_BAND_STATIC_FLAT         {-9, -7, -4, -2, 1, 3, 5, 0}
-#define LEVEL_BAND_STATIC_PERCENT      {0, 0, 0, 0, 0, 0, 0, 0}
+#define LEVEL_BAND_STATIC_LOWER        {4, 0, -2, -4, -6, -8, -10, -12}
+#define LEVEL_BAND_STATIC_UPPER        {8, 10, 12, 14, 16, 18, 20, 25}
+#define LEVEL_BAND_STATIC_FLAT         {-1, 0, 1, 2, 3, 4, 5, 6}
+#define LEVEL_BAND_STATIC_PERCENT      {0, 1, 2, 3, 4, 5, 6, 7}
 
 // - HHHH1 - Badge scale base: BADGE_LEVEL_BASE + BADGE_LEVEL_PER_BADGE per badge
 #define BADGE_LEVEL_BASE                5
@@ -113,8 +113,8 @@
 
 // - OOOO2 - Tier roll cutoffs (0-1023)
 #define WILD_TIER_1_END               475
-#define WILD_TIER_2_END               825
-#define WILD_TIER_3_END               975
+#define WILD_TIER_2_END               850
+#define WILD_TIER_3_END               985
 
 // - OOOO2 - Rod and legend tier cutoffs
 // Habitat and Random rod tiers while wild weighting is on. Rolls are 0-1023.
@@ -126,11 +126,11 @@
 #define WILD_GOOD_ROD_T3_END         1000
 #define WILD_SUPER_ROD_T1_END         400
 #define WILD_SUPER_ROD_T2_END         700
-#define WILD_SUPER_ROD_T3_END         900
-#define WILD_LEGEND_T4_END            750
-#define WILD_LEGEND_T5_END            950
-#define WILD_ALL_T4_END               700
-#define WILD_ALL_T5_END               900
+#define WILD_SUPER_ROD_T3_END         950
+#define WILD_LEGEND_T4_END            900
+#define WILD_LEGEND_T5_END            990
+#define WILD_ALL_T4_END               850
+#define WILD_ALL_T5_END               925
 #define WILD_ALL_T6_END               985
 
 // - OOOO3 / OOOO7 / OOOO13 - Wild tickets (Habitat modes with Wild Weights on)

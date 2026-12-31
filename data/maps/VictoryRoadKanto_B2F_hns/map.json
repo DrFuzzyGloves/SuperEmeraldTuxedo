@@ -101,6 +101,7 @@
     },
     {
       "local_id": "LOCALID_SE_LEG_RESHIRAM",
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(RESHIRAM)",
       "x": 16,
       "y": 17,

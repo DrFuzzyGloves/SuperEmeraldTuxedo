@@ -7432,7 +7432,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sDreepyTeachableLearnset,
         .eggMoveLearnset = sDreepyEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_DRAKLOAK}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_DRAKLOAK}),     //50
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 29, SPECIES_DRAKLOAK}),     //50
     },
 
     [SPECIES_DRAKLOAK] =
@@ -7505,7 +7505,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .levelUpLearnset = sDrakloakLevelUpLearnset,
         .teachableLearnset = sDrakloakTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 60, SPECIES_DRAGAPULT}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_DRAGAPULT}),    //60
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 46, SPECIES_DRAGAPULT}),    //60
     },
 
     [SPECIES_DRAGAPULT] =
@@ -7513,13 +7513,13 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .baseHP        = 88,
         .rebalancedHP           = 88,
         .baseAttack    = 120,
-        .rebalancedAttack       = 120,
+        .rebalancedAttack       = 110,
         .baseDefense   = 75,
         .rebalancedDefense      = 75,
         .baseSpeed     = 142,
-        .rebalancedSpeed        = 142,
+        .rebalancedSpeed        = 147,
         .baseSpAttack  = 100,
-        .rebalancedSpAttack     = 100,
+        .rebalancedSpAttack     = 105,
         .baseSpDefense = 75,
         .rebalancedSpDefense    = 75,
         .types = MON_TYPES(TYPE_DRAGON, TYPE_GHOST),

@@ -12391,7 +12391,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sMagnemiteLevelUpLearnset,
         .teachableLearnset = sMagnemiteTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_MAGNETON}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_MAGNETON}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_MAGNETON}),
     },
 
     [SPECIES_MAGNETON] =
@@ -13763,7 +13763,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sGastlyTeachableLearnset,
         .eggMoveLearnset = sGastlyEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_HAUNTER}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_HAUNTER}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 22, SPECIES_HAUNTER}),
     },
 
     [SPECIES_HAUNTER] =
@@ -13869,11 +13869,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     [SPECIES_GENGAR] =
     {
         .baseHP        = 60,
-        .rebalancedHP           = 60,
+        .rebalancedHP           = 65,
         .baseAttack    = 65,
-        .rebalancedAttack       = 65,
+        .rebalancedAttack       = 55,
         .baseDefense   = 60,
-        .rebalancedDefense      = 70,
+        .rebalancedDefense      = 80,
         .baseSpeed     = 110,
         .rebalancedSpeed        = 110,
         .baseSpAttack  = 130,
@@ -13891,7 +13891,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
         .abilities = GENGAR_ABILITIES,
-        .rebalancedAbilities = GENGAR_ABILITIES,
+        .rebalancedAbilities = { ABILITY_LEVITATE, ABILITY_CLEAR_BODY, ABILITY_SHADOW_TAG },
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Gengar"),
         .cryId = CRY_GENGAR,
@@ -13947,17 +13947,17 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     [SPECIES_GENGAR_MEGA] =
     {
         .baseHP        = 60,
-        .rebalancedHP           = 60,
+        .rebalancedHP           = 65,
         .baseAttack    = 65,
-        .rebalancedAttack       = 65,
+        .rebalancedAttack       = 105,
         .baseDefense   = 80,
         .rebalancedDefense      = 100,
         .baseSpeed     = 130,
         .rebalancedSpeed        = 80,
         .baseSpAttack  = 170,
-        .rebalancedSpAttack     = 170,
+        .rebalancedSpAttack     = 140,
         .baseSpDefense = 95,
-        .rebalancedSpDefense    = 125,
+        .rebalancedSpDefense    = 115,
         .types = MON_TYPES(TYPE_GHOST, TYPE_POISON),
         .rebalancedTypes        = MON_TYPES(TYPE_GHOST, TYPE_POISON),
         .catchRate = 45,
@@ -16551,7 +16551,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sRhyhornTeachableLearnset,
         .eggMoveLearnset = sRhyhornEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_RHYDON}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_RHYDON}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_RHYDON}),
     },
 
     [SPECIES_RHYDON] =
@@ -17711,7 +17711,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sGoldeenTeachableLearnset,
         .eggMoveLearnset = sGoldeenEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 33, SPECIES_SEAKING}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 33, SPECIES_SEAKING}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 27, SPECIES_SEAKING}),
     },
 
     [SPECIES_SEAKING] =
@@ -18129,10 +18129,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sMimeJrLevelUpLearnset,
         .teachableLearnset = sMimeJrTeachableLearnset,
         .eggMoveLearnset = sMimeJrEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_MR_MIME, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC}, {IF_NOT_REGION, REGION_GALAR})}
+        .evolutions = EVOLUTION(
                             #if P_GALARIAN_FORMS
-                                ,{EVO_LEVEL, 0, SPECIES_MR_MIME_GALAR, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC}, {IF_REGION, REGION_GALAR})}
+                                {EVO_LEVEL, 0, SPECIES_MR_MIME_GALAR, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC}, {IF_HOLD_REGION_ITEM, REGION_GALAR})},
                             #endif
+                                {EVO_LEVEL, 0, SPECIES_MR_MIME, CONDITIONS({IF_KNOWS_MOVE, MOVE_MIMIC})}
                             ),
         .rebalancedEvolutions = EVOLUTION(
                             #if P_GALARIAN_FORMS
@@ -18836,8 +18837,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sSmoochumLevelUpLearnset,
         .teachableLearnset = sSmoochumTeachableLearnset,
         .eggMoveLearnset = sSmoochumEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_JYNX}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_JYNX}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_JYNX, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_JYNX, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
     },
 #endif //P_GEN_2_CROSS_EVOS
 
@@ -19002,8 +19003,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sElekidLevelUpLearnset,
         .teachableLearnset = sElekidTeachableLearnset,
         .eggMoveLearnset = sElekidEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_ELECTABUZZ}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_ELECTABUZZ}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_ELECTABUZZ, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_ELECTABUZZ, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
     },
 #endif //P_GEN_2_CROSS_EVOS
 
@@ -19087,7 +19088,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     #if P_GEN_4_CROSS_EVOS
         .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_ELECTIVIRE, CONDITIONS({IF_HOLD_ITEM, ITEM_ELECTIRIZER})},
                                 {EVO_ITEM, ITEM_ELECTIRIZER, SPECIES_ELECTIVIRE}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 40, SPECIES_ELECTIVIRE, CONDITIONS({IF_HOLD_ITEM, ITEM_ELECTIRIZER})},
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_ELECTIVIRE, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})},
                                 {EVO_TRADE, 0, SPECIES_ELECTIVIRE, CONDITIONS({IF_HOLD_ITEM, ITEM_ELECTIRIZER})},
                                 {EVO_ITEM, ITEM_ELECTIRIZER, SPECIES_ELECTIVIRE}),
     #endif
@@ -19099,15 +19100,15 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .baseHP        = 75,
         .rebalancedHP           = 75,
         .baseAttack    = 123,
-        .rebalancedAttack       = 123,
+        .rebalancedAttack       = 133,
         .baseDefense   = 67,
         .rebalancedDefense      = 67,
         .baseSpeed     = 95,
-        .rebalancedSpeed        = 95,
+        .rebalancedSpeed        = 90,
         .baseSpAttack  = 95,
         .rebalancedSpAttack     = 95,
         .baseSpDefense = 85,
-        .rebalancedSpDefense    = 85,
+        .rebalancedSpDefense    = 80,
         .types = MON_TYPES(TYPE_ELECTRIC),
         .rebalancedTypes        = MON_TYPES(TYPE_ELECTRIC),
         .catchRate = 30,
@@ -19257,8 +19258,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sMagbyLevelUpLearnset,
         .teachableLearnset = sMagbyTeachableLearnset,
         .eggMoveLearnset = sMagbyEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_MAGMAR}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_MAGMAR}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_MAGMAR, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_MAGMAR, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
     },
 #endif //P_GEN_2_CROSS_EVOS
 
@@ -19338,7 +19339,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     #if P_GEN_4_CROSS_EVOS
         .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_MAGMORTAR, CONDITIONS({IF_HOLD_ITEM, ITEM_MAGMARIZER})},
                                 {EVO_ITEM, ITEM_MAGMARIZER, SPECIES_MAGMORTAR}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_MAGMORTAR, CONDITIONS({IF_HOLD_ITEM, ITEM_MAGMARIZER})},
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_MAGMORTAR, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})},
                                 {EVO_TRADE, 0, SPECIES_MAGMORTAR, CONDITIONS({IF_HOLD_ITEM, ITEM_MAGMARIZER})},
                                 {EVO_ITEM, ITEM_MAGMARIZER, SPECIES_MAGMORTAR}),
     #endif
@@ -20013,7 +20014,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sMagikarpLevelUpLearnset,
         .teachableLearnset = sMagikarpTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_GYARADOS}),
-        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_GYARADOS}),
+        .rebalancedEvolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_GYARADOS, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
     },
 
     [SPECIES_GYARADOS] =
@@ -23342,11 +23343,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .baseAttack    = 150,
         .rebalancedAttack       = 50,
         .baseDefense   = 70,
-        .rebalancedDefense      = 70,
+        .rebalancedDefense      = 80,
         .baseSpeed     = 140,
         .rebalancedSpeed        = 160,
         .baseSpAttack  = 194,
-        .rebalancedSpAttack     = 234,
+        .rebalancedSpAttack     = 214,
         .baseSpDefense = 120,
         .rebalancedSpDefense    = 160,
         .types = MON_TYPES(TYPE_PSYCHIC),

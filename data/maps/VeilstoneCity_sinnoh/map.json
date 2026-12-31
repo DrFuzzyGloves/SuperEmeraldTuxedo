@@ -11,6 +11,7 @@
   "allow_escaping": false,
   "allow_running": true,
   "show_map_name": true,
+  "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
@@ -26,6 +27,7 @@
   ],
   "object_events": [
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_GUITARIST",
       "x": 46,
       "y": 39,
@@ -39,6 +41,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_POKEFAN_M",
       "x": 30,
       "y": 39,
@@ -52,6 +55,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BATTLE_GIRL",
       "x": 25,
       "y": 43,
@@ -65,6 +69,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_LADY",
       "x": 23,
       "y": 32,
@@ -78,6 +83,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BATTLE_GIRL",
       "x": 34,
       "y": 31,
@@ -91,6 +97,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BIKER",
       "x": 33,
       "y": 38,
@@ -104,6 +111,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_GUITARIST",
       "x": 35,
       "y": 49,
@@ -117,6 +125,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BATTLE_GIRL",
       "x": 29,
       "y": 56,
@@ -130,6 +139,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_GUITARIST",
       "x": 19,
       "y": 39,
@@ -143,6 +153,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 14,
       "y": 37,
@@ -156,6 +167,7 @@
       "flag": "FLAG_SN_ITEM_MOSSDEEP_CITY_NET_BALL"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 34,
       "y": 10,
@@ -169,6 +181,7 @@
       "flag": "FLAG_SN_ITEM_METEOR_FALLS_1F_1R_TM_IRON_TAIL"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 17,
       "y": 10,
@@ -182,6 +195,7 @@
       "flag": "FLAG_SN_ITEM_METEOR_FALLS_1F_1R_FULL_HEAL"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BIKER",
       "x": 11,
       "y": 48,
@@ -195,6 +209,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_LOOKER",
       "x": 33,
       "y": 34,
@@ -394,7 +409,9 @@
       "y": 18,
       "elevation": 3,
       "item": "ITEM_CALCIUM",
-      "flag": "FLAG_SN_HIDDEN_ITEM_UNDERWATER_127_RED_SHARD"
+      "flag": "FLAG_SN_HIDDEN_ITEM_UNDERWATER_127_RED_SHARD",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -402,8 +419,9 @@
       "y": 25,
       "elevation": 4,
       "item": "ITEM_PP_UP",
-      "flag": "FLAG_SN_HIDDEN_ITEM_UNDERWATER_128_PROTEIN"
+      "flag": "FLAG_SN_HIDDEN_ITEM_UNDERWATER_128_PROTEIN",
+      "quantity": 0,
+      "underfoot": false
     }
-  ],
-  "floor_number": 0
+  ]
 }

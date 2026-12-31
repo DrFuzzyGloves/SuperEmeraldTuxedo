@@ -11,6 +11,7 @@
   "allow_escaping": false,
   "allow_running": true,
   "show_map_name": true,
+  "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
@@ -26,6 +27,7 @@
   ],
   "object_events": [
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BREEDER_M",
       "x": 14,
       "y": 60,
@@ -39,6 +41,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BREEDER_F",
       "x": 46,
       "y": 44,
@@ -52,6 +55,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER_FRLG",
       "x": 52,
       "y": 23,
@@ -65,6 +69,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M",
       "x": 32,
       "y": 50,
@@ -78,6 +83,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M",
       "x": 53,
       "y": 50,
@@ -91,6 +97,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_POKE_KID",
       "x": 44,
       "y": 57,
@@ -104,6 +111,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
       "x": 36,
       "y": 54,
@@ -117,6 +125,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
       "x": 37,
       "y": 54,
@@ -130,6 +139,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BEAUTY",
       "x": 53,
       "y": 18,
@@ -143,6 +153,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_GUITARIST",
       "x": 53,
       "y": 17,
@@ -156,6 +167,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_POKEFAN_M",
       "x": 62,
       "y": 19,
@@ -169,6 +181,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG",
       "x": 65,
       "y": 24,
@@ -182,6 +195,7 @@
       "flag": "FLAG_TEMP_11"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 19,
       "y": 42,
@@ -195,6 +209,7 @@
       "flag": "FLAG_SN_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 49,
       "y": 55,
@@ -208,6 +223,7 @@
       "flag": "FLAG_SN_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 64,
       "y": 25,
@@ -221,6 +237,7 @@
       "flag": "FLAG_SE_DUPLICATE_ITEM_REMOVED"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 42,
       "y": 8,
@@ -234,6 +251,7 @@
       "flag": "FLAG_SN_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 60,
       "y": 62,
@@ -247,6 +265,7 @@
       "flag": "FLAG_SE_DUPLICATE_ITEM_REMOVED"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 48,
       "y": 37,
@@ -260,6 +279,7 @@
       "flag": "FLAG_SN_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 22,
       "y": 46,
@@ -273,6 +293,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 23,
       "y": 46,
@@ -286,6 +307,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 58,
       "y": 30,
@@ -299,6 +321,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 59,
       "y": 30,
@@ -312,6 +335,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FISHER",
       "x": 23,
       "y": 62,
@@ -325,6 +349,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SE_HONEY_TREE",
       "x": 43,
       "y": 41,
@@ -338,6 +363,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 63,
       "y": 25,
@@ -351,6 +377,7 @@
       "flag": "FLAG_ITEM_SN_ROUTE209_TM47"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 61,
       "y": 62,
@@ -364,6 +391,7 @@
       "flag": "FLAG_ITEM_SN_ROUTE209_TM19"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
       "x": 61,
       "y": 15,
@@ -425,7 +453,9 @@
       "y": 27,
       "elevation": 2,
       "item": "ITEM_STARDUST",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_121_HP_UP"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_121_HP_UP",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -433,7 +463,9 @@
       "y": 48,
       "elevation": 3,
       "item": "ITEM_GREAT_BALL",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_121_NUGGET"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_121_NUGGET",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -441,7 +473,9 @@
       "y": 44,
       "elevation": 3,
       "item": "ITEM_REVIVE",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_123_REVIVE"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_123_REVIVE",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -449,7 +483,9 @@
       "y": 56,
       "elevation": 3,
       "item": "ITEM_SUPER_REPEL",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_114_REVIVE"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_114_REVIVE",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "sign",
@@ -483,6 +519,5 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route209_EventScript_SNTower"
     }
-  ],
-  "floor_number": 0
+  ]
 }

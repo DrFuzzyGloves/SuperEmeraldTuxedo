@@ -11,6 +11,7 @@
   "allow_escaping": false,
   "allow_running": true,
   "show_map_name": true,
+  "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
@@ -31,6 +32,7 @@
   ],
   "object_events": [
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_FRLG",
       "x": 26,
       "y": 25,
@@ -44,6 +46,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_FRLG",
       "x": 14,
       "y": 26,
@@ -57,6 +60,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
       "x": 22,
       "y": 64,
@@ -70,6 +74,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_GIRL_FRLG",
       "x": 21,
       "y": 64,
@@ -83,6 +88,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_FRLG",
       "x": 36,
       "y": 16,
@@ -96,6 +102,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M",
       "x": 35,
       "y": 79,
@@ -109,6 +116,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BREEDER_M",
       "x": 18,
       "y": 58,
@@ -122,6 +130,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BREEDER_F",
       "x": 27,
       "y": 56,
@@ -135,6 +144,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER_FRLG",
       "x": 27,
       "y": 71,
@@ -148,6 +158,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_HIKER_FRLG",
       "x": 27,
       "y": 70,
@@ -161,6 +172,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_HIKER_FRLG",
       "x": 19,
       "y": 82,
@@ -174,6 +186,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 12,
       "y": 33,
@@ -187,6 +200,7 @@
       "flag": "FLAG_SN_ITEM_AQUA_HIDEOUT_B1F_MAX_ELIXIR"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 18,
       "y": 53,
@@ -200,6 +214,7 @@
       "flag": "FLAG_SN_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 37,
       "y": 0,
@@ -213,6 +228,7 @@
       "flag": "FLAG_SN_ITEM_MT_PYRE_EXTERIOR_MAX_POTION"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 26,
       "y": 20,
@@ -226,6 +242,7 @@
       "flag": "FLAG_SN_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 34,
       "y": 82,
@@ -239,6 +256,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 35,
       "y": 82,
@@ -252,6 +270,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 36,
       "y": 82,
@@ -265,6 +284,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 37,
       "y": 82,
@@ -278,6 +298,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_ACE_TRAINER_F",
       "x": 30,
       "y": 67,
@@ -291,6 +312,7 @@
       "flag": "0"
     },
     {
+      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SE_HONEY_TREE",
       "x": 34,
       "y": 65,
@@ -351,7 +373,9 @@
       "y": 28,
       "elevation": 3,
       "item": "ITEM_FULL_HEAL",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_116_SUPER_POTION"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_116_SUPER_POTION",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -359,7 +383,9 @@
       "y": 17,
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_106_STARDUST"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_106_STARDUST",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -367,7 +393,9 @@
       "y": 62,
       "elevation": 3,
       "item": "ITEM_RARE_CANDY",
-      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_106_HEART_SCALE"
+      "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_106_HEART_SCALE",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -375,7 +403,9 @@
       "y": 26,
       "elevation": 3,
       "item": "ITEM_HYPER_POTION",
-      "flag": "FLAG_SN_HIDDEN_ITEM_GRANITE_CAVE_B2F_EVERSTONE_1"
+      "flag": "FLAG_SN_HIDDEN_ITEM_GRANITE_CAVE_B2F_EVERSTONE_1",
+      "quantity": 0,
+      "underfoot": false
     },
     {
       "type": "hidden_item",
@@ -383,8 +413,9 @@
       "y": 15,
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
-      "flag": "FLAG_SN_HIDDEN_ITEM_GRANITE_CAVE_B2F_EVERSTONE_2"
+      "flag": "FLAG_SN_HIDDEN_ITEM_GRANITE_CAVE_B2F_EVERSTONE_2",
+      "quantity": 0,
+      "underfoot": false
     }
-  ],
-  "floor_number": 0
+  ]
 }

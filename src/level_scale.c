@@ -404,24 +404,21 @@ bool8 StaticEncounterUsesStaticBand(u16 species)
 static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
 {
     // - HHHH5 / HHHH13 - Wild level band
-    // Normal wilds, including T5-7 zone rolls, share this band. Level is chosen
-    // before the species, and the code has no separate T5-7 or legendary bonus.
-    // Legendary stays on the scale point. The old +7 pushed a weighted point of
-    // 33 up to the 20% ceiling.
-    static const u8 sWildLower[8] = LEVEL_BAND_WILD_LOWER;
-    static const u8 sWildUpper[8] = LEVEL_BAND_WILD_UPPER;
-    static const s8 sWildFlat[8] = LEVEL_BAND_WILD_FLAT;
+    // Legendary wilds must not take the old +7. This rewrite uses flat +1.
+    static const u8 sWildLower[8] = LEVEL_BAND_WILD_LOWER;           //% floor from scale point
+    static const u8 sWildUpper[8] = LEVEL_BAND_WILD_UPPER;           //% ceiling from scale point
+    static const s8 sWildFlat[8] = LEVEL_BAND_WILD_FLAT;             //flat alteration
     static const s8 sWildPercent[8] = LEVEL_BAND_WILD_PERCENT;
     // - HHHH2 / HHHH13 - Trainer level band
-    static const u8 sTrainerLower[8] = LEVEL_BAND_TRAINER_LOWER;
-    static const u8 sTrainerUpper[8] = LEVEL_BAND_TRAINER_UPPER;
-    static const s8 sTrainerFlat[8] = LEVEL_BAND_TRAINER_FLAT;
-    static const s8 sTrainerPercent[8] = LEVEL_BAND_TRAINER_PERCENT;
+    static const u8 sTrainerLower[8] = LEVEL_BAND_TRAINER_LOWER;         //% floor from scale point
+    static const u8 sTrainerUpper[8] = LEVEL_BAND_TRAINER_UPPER;         //% ceiling from scale point
+    static const s8 sTrainerFlat[8] = LEVEL_BAND_TRAINER_FLAT;           //flat alteration
+    static const s8 sTrainerPercent[8] = LEVEL_BAND_TRAINER_PERCENT;     //% alteration
     // - HHHH7 / KKKK21 / HHHH13 - Boss and elite level band
-    static const u8 sBossLower[8] = LEVEL_BAND_BOSS_LOWER;
-    static const u8 sBossUpper[8] = LEVEL_BAND_BOSS_UPPER;
-    static const s8 sBossFlat[8] = LEVEL_BAND_BOSS_FLAT;
-    static const s8 sBossPercent[8] = LEVEL_BAND_BOSS_PERCENT;
+    static const u8 sBossLower[8] = LEVEL_BAND_BOSS_LOWER;              //% floor from scale point
+    static const u8 sBossUpper[8] = LEVEL_BAND_BOSS_UPPER;           //% ceiling from scale point
+    static const s8 sBossFlat[8] = LEVEL_BAND_BOSS_FLAT;            // flat alteration
+    static const s8 sBossPercent[8] = LEVEL_BAND_BOSS_PERCENT;         //% alteration
     // - HHHH14 - Static legendary level band
     // Placeholders for the static legendary band. These match the committed
     // normal wild band until the player fills in the static values.
