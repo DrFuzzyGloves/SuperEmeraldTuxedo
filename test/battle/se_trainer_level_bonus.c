@@ -5,7 +5,7 @@
 #include "malloc.h"
 #include "constants/trainers.h"
 
-// Super Emerald: Sinnoh story trainers are 6 levels stronger once the player is the KANTO CHAMPION.
+// Super Emerald: after the scale point, only the matching band and the ±1 roll change a level.
 static u32 LevelAfterBonus(bool32 kantoChampion, u16 trainerNum)
 {
     struct Pokemon *party = AllocZeroed(PARTY_SIZE * sizeof(struct Pokemon));
@@ -23,11 +23,11 @@ static u32 LevelAfterBonus(bool32 kantoChampion, u16 trainerNum)
     return level;
 }
 
-TEST("SE level bonus: Sinnoh story trainers gain 6 levels after the player beats RED")
+TEST("SE level bonus: Sinnoh story trainers keep the scaled level after the player beats RED")
 {
     EXPECT_EQ(LevelAfterBonus(FALSE, TRAINER_SE_CHAMPION_CYNTHIA), 70);
-    EXPECT_EQ(LevelAfterBonus(TRUE, TRAINER_SE_CHAMPION_CYNTHIA), 76);
-    EXPECT_EQ(LevelAfterBonus(TRUE, TRAINER_SE_LEADER_ROARK), 76);
+    EXPECT_EQ(LevelAfterBonus(TRUE, TRAINER_SE_CHAMPION_CYNTHIA), 70);
+    EXPECT_EQ(LevelAfterBonus(TRUE, TRAINER_SE_LEADER_ROARK), 70);
 }
 
 TEST("SE level bonus: rematches and other regions are not affected")

@@ -10,9 +10,12 @@
 #include "wild_encounter.h"
 #include "new_game.h"
 #include "player_level.h"
+#include "wild_families.h"
 #include "constants/enemy_rosters.h"
 #include "constants/flags.h"
+#include "constants/pokemon.h"
 #include "constants/regions.h"
+#include "constants/wild_families.h"
 
 //================================================================//
 // - HHHH - Level Scaling
@@ -290,36 +293,113 @@ static enum LevelScaleKind LevelScaleKindForLeader(u8 leaderId)
     return LEVEL_SCALE_BOSS;
 }
 
-// - HHHH1 / HHHH2 - Highest mode: top party level plus a difficulty offset
-// - HHHH5 / HHHH7 / KKKK21 - Highest mode wild and boss offsets
-// - HHHH14 - Highest mode static legendaries use the wild offset until the player sets one
-static u8 ScaleHighestLevel(enum LevelScaleKind kind, bool8 isAce)
+static bool8 FormListHasSpecies(const struct WildFamilyForm *forms, enum Species species)
 {
-    u8 diff = gSaveBlock2Ptr->diffLevel;
-    s16 level = GetHighestPartyLevel();
+    if (forms == NULL)
+        return FALSE;
+    for (; forms->species != SPECIES_NONE; forms++)
+    {
+        if (forms->species == species)
+            return TRUE;
+    }
+    return FALSE;
+}
 
-    if (diff > 7)
-        diff = 7;
+static bool8 FamilyListsSpecies(const struct WildFamilyInfo *family, enum Species species)
+{
+    const struct WildFamilyStageForms *stages;
 
-    // Casual -5, then +1 per difficulty through Impossible +2.
-    level += (s16)diff - 5;
-    if (level < 2)
-        level = 2;
+    if (family->spawn == species || FormListHasSpecies(family->forms, species))
+        return TRUE;
 
-    if (kind == LEVEL_SCALE_WILD || kind == LEVEL_SCALE_STATIC)
-        level -= 3;
-    else if (kind == LEVEL_SCALE_TRAINER)
-        level -= 2;
-    else if (kind == LEVEL_SCALE_BOSS)
-        level += isAce ? 1 : -1;
-    else if (isAce)
-        level += 1;
+    stages = family->stageForms;
+    if (stages == NULL)
+        return FALSE;
+    for (; stages->stage != SPECIES_NONE; stages++)
+    {
+        if (stages->stage == species || FormListHasSpecies(stages->forms, species))
+            return TRUE;
+    }
+    return FALSE;
+}
 
-    return ApplyExistingVariance(ClampLevel(level));
+static bool8 SpeciesEvolvesInto(enum Species from, enum Species target, u8 depth)
+{
+    const struct Evolution *evo;
+
+    if (from == SPECIES_NONE || target == SPECIES_NONE || depth > 8)
+        return FALSE;
+    if (from == target)
+        return TRUE;
+
+    evo = GetSpeciesEvolutions(from);
+    if (evo == NULL)
+        return FALSE;
+    for (; evo->method != EVOLUTIONS_END; evo++)
+    {
+        if (SpeciesEvolvesInto(evo->targetSpecies, target, depth + 1))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool8 FamilyOwnsSpecies(const struct WildFamilyInfo *family, enum Species species)
+{
+    const struct WildFamilyStageForms *stages;
+
+    if (FamilyListsSpecies(family, species))
+        return TRUE;
+    if (SpeciesEvolvesInto(family->spawn, species, 0))
+        return TRUE;
+
+    stages = family->stageForms;
+    if (stages == NULL)
+        return FALSE;
+    for (; stages->stage != SPECIES_NONE; stages++)
+    {
+        if (SpeciesEvolvesInto(stages->stage, species, 0))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static const struct WildFamilyInfo *FindFamilyForSpecies(enum Species species)
+{
+    enum Species base = GET_BASE_SPECIES_ID(species);
+    u32 i;
+
+    if (species == SPECIES_NONE || species >= NUM_SPECIES)
+        return NULL;
+
+    for (i = 0; i < gWildFamilyCount; i++)
+    {
+        if (FamilyOwnsSpecies(&gWildFamilies[i], species)
+         || (base != species && FamilyOwnsSpecies(&gWildFamilies[i], base)))
+            return &gWildFamilies[i];
+    }
+    return NULL;
+}
+
+// - HHHH14 - T1-4 statics keep the script level. T5-7 and unlisted legendary
+// or mythical bosses use the static band.
+bool8 StaticEncounterUsesStaticBand(u16 species)
+{
+    const struct WildFamilyInfo *family = FindFamilyForSpecies(species);
+
+    if (family != NULL)
+        return family->tier >= T_5;
+
+    if (species == SPECIES_NONE || species >= NUM_SPECIES)
+        return FALSE;
+
+    return gSpeciesInfo[species].isRestrictedLegendary
+        || gSpeciesInfo[species].isSubLegendary
+        || gSpeciesInfo[species].isMythical;
 }
 
 // - HHHH2 - Shift the enemy toward the scale base
 // - HHHH13 - Lower/upper bound % per Enemy Level (index 0 Casual .. 7 Legendary)
+// After the scale point, only this band and the ±1 roll change the level.
 static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
 {
     // - HHHH5 / HHHH13 - Wild level band
@@ -330,6 +410,7 @@ static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
     static const u8 sWildLower[8] = {20, 20, 20, 20, 20, 20, 20, 20};
     static const u8 sWildUpper[8] = {20, 20, 20, 20, 20, 20, 20, 20};
     static const s8 sWildFlat[8] = {-9, -7, -4, -2, 1, 3, 5, 0};
+    static const s8 sWildPercent[8] = {0, 0, 0, 0, 0, 0, 0, 0};
     // - HHHH2 / HHHH13 - Trainer level band
     static const u8 sTrainerLower[8] = {11, 10, 9, 8, 7, 6, 5, 4};
     static const u8 sTrainerUpper[8] = {4, 5, 6, 7, 8, 8, 8, 9};
@@ -343,47 +424,51 @@ static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
     // - HHHH14 - Static legendary level band
     // Placeholders for the static legendary band. These match the committed
     // normal wild band until the player fills in the static values.
+    // Lower and upper are signed so a negative bound can sit past the scale point.
     // Random wilds, including T5-7, and Legend Hunt stay on the wild band.
-    static const u8 sStaticLower[8] = {20, 20, 20, 20, 20, 20, 20, 20};
-    static const u8 sStaticUpper[8] = {20, 20, 20, 20, 20, 20, 20, 20};
+    static const s8 sStaticLower[8] = {20, 20, 20, 20, 20, 20, 20, 20};
+    static const s8 sStaticUpper[8] = {20, 20, 20, 20, 20, 20, 20, 20};
     static const s8 sStaticFlat[8] = {-9, -7, -4, -2, 1, 3, 5, 0};
     static const s8 sStaticPercent[8] = {0, 0, 0, 0, 0, 0, 0, 0};
     u8 diff = gSaveBlock2Ptr->diffLevel;
-    const u8 *lower = sTrainerLower;
-    const u8 *upper = sTrainerUpper;
+    s16 lowerPct = sTrainerLower[0];
+    s16 upperPct = sTrainerUpper[0];
     const s8 *flat = sTrainerFlat;
     const s8 *percent = sTrainerPercent;
-    u8 minBound;
-    u8 maxBound;
+    s16 minBound;
+    s16 maxBound;
     s16 target;
 
     if (diff > 7)
         diff = 7;
 
+    lowerPct = sTrainerLower[diff];
+    upperPct = sTrainerUpper[diff];
+
     if (kind == LEVEL_SCALE_WILD)
     {
-        lower = sWildLower;
-        upper = sWildUpper;
+        lowerPct = sWildLower[diff];
+        upperPct = sWildUpper[diff];
         flat = sWildFlat;
-        percent = NULL;
+        percent = sWildPercent;
     }
     else if (kind == LEVEL_SCALE_BOSS || kind == LEVEL_SCALE_ELITE)
     {
-        lower = sBossLower;
-        upper = sBossUpper;
+        lowerPct = sBossLower[diff];
+        upperPct = sBossUpper[diff];
         flat = sBossFlat;
         percent = sBossPercent;
     }
     else if (kind == LEVEL_SCALE_STATIC)
     {
-        lower = sStaticLower;
-        upper = sStaticUpper;
+        lowerPct = sStaticLower[diff];
+        upperPct = sStaticUpper[diff];
         flat = sStaticFlat;
         percent = sStaticPercent;
     }
 
-    minBound = ((u32)base * (100 - lower[diff])) / 100;
-    maxBound = ((u32)base * (100 + upper[diff])) / 100;
+    minBound = ((s32)base * (100 - lowerPct)) / 100;
+    maxBound = ((s32)base * (100 + upperPct)) / 100;
     target = base;
     if (target < minBound)
         target = minBound;
@@ -391,8 +476,7 @@ static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
         target = maxBound;
 
     target += flat[diff];
-    if (percent != NULL)
-        target += (target * percent[diff]) / 100;
+    target += (target * percent[diff]) / 100;
 
     if (target < minBound)
         target = minBound;
@@ -402,12 +486,12 @@ static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
     return ApplyExistingVariance(ClampLevel(target));
 }
 
-// - HHHH2 - Level for one encounter
+// - HHHH1 / HHHH2 - Level for one encounter
+// Highest uses the party's top level as the scale point, then the matching band.
 u8 ScaleEncounterLevel(enum LevelScaleKind kind, bool8 isAce)
 {
+    (void)isAce;
     EnsureEnemyLvlScale();
-    if (gSaveBlock2Ptr->enemyLvlScale == ENEMY_LVL_HIGHEST)
-        return ScaleHighestLevel(kind, isAce);
     return ScaleFromBase(kind, GetScaleBase());
 }
 

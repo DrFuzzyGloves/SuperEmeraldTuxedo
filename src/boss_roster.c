@@ -1779,65 +1779,6 @@ static inline u8 GetBestBossMonCounter(struct Pokemon *playerMon, struct Pokemon
 }
 
 
-static bool8 IsRoute103Rival(u16 trainerId)
-{
-    switch (trainerId)
-    {
-    case TRAINER_BRENDAN_ROUTE_103_TREECKO:
-    case TRAINER_BRENDAN_ROUTE_103_TORCHIC:
-    case TRAINER_BRENDAN_ROUTE_103_MUDKIP:
-    case TRAINER_MAY_ROUTE_103_TREECKO:
-    case TRAINER_MAY_ROUTE_103_TORCHIC:
-    case TRAINER_MAY_ROUTE_103_MUDKIP:
-    case TRAINER_RIVAL_OAKS_LAB_SQUIRTLE:
-    case TRAINER_RIVAL_OAKS_LAB_BULBASAUR:
-    case TRAINER_RIVAL_OAKS_LAB_CHARMANDER:
-        return TRUE;
-    default:
-        return FALSE;
-    }
-}
-
-// - KKKK36 / KKKK21 - Route 103 rival level cap
-static void CapRoute103RivalLevels(struct Pokemon *pool, u8 poolSize)
-{
-    u8 playerAvg;
-    u8 cap;
-    u8 diffLevel = gSaveBlock2Ptr->diffLevel;
-    u8 i;
-
-    playerAvg = GetPlayerEffectiveAverage();
-    if (diffLevel >= 4) // Experienced through Impossible
-        cap = playerAvg;
-    else // Casual through Average
-        cap = (playerAvg > 1) ? playerAvg - 1 : 1;
-
-    for (i = 0; i < poolSize; i++)
-    {
-        u8 level;
-        u16 species;
-        u32 newExp;
-        u16 maxHP;
-
-        if (GetMonData(&pool[i], MON_DATA_SPECIES) == SPECIES_NONE
-         || GetMonData(&pool[i], MON_DATA_IS_EGG))
-            continue;
-
-        level = GetMonData(&pool[i], MON_DATA_LEVEL);
-        if (level <= cap)
-            continue;
-
-        SetMonData(&pool[i], MON_DATA_LEVEL, &cap);
-        species = GetMonData(&pool[i], MON_DATA_SPECIES);
-        newExp = gExperienceTables[gSpeciesInfo[species].growthRate][cap];
-        SetMonData(&pool[i], MON_DATA_EXP, &newExp);
-        CalculateMonStats(&pool[i]);
-        maxHP = GetMonData(&pool[i], MON_DATA_MAX_HP);
-        SetMonData(&pool[i], MON_DATA_HP, &maxHP);
-    }
-}
-
-
 // - KKKK15 - Build the party
 bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Pokemon *enemyParty)
 {
@@ -1875,8 +1816,6 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
     }
 
     ApplyDynamicBossScaling(tempBossPool, sDraftCount, trainerId, leaderId);
-    if (IsRoute103Rival(trainerId))
-        CapRoute103RivalLevels(tempBossPool, sDraftCount);
 
     for (i = 0; i < sDraftCount; i++)
     {

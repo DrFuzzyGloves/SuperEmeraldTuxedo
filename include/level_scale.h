@@ -41,5 +41,6 @@ void ApplyScaledLevelToMon(struct Pokemon *mon, u8 level, bool8 refreshDefaultMo
 void ApplyScaledTrainerParty(struct Pokemon *party, u16 trainerId);
 void ApplyScaledBossPool(struct Pokemon *pool, u8 poolSize, const bool8 *isAce, u16 trainerId, u8 leaderId);
 void ApplyScaledStaticLegendaryParty(void);
+bool8 StaticEncounterUsesStaticBand(u16 species);
 
 #endif // GUARD_LEVEL_SCALE_H

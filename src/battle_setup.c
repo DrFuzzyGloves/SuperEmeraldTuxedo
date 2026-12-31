@@ -71,7 +71,6 @@ void SE_CountCompletedBattle(void);
 #include "constants/weather.h"
 #include "fishing.h"
 #include "bxpy.h"
-#include "data/se_sinnoh_story_trainers.h"
 
 enum TransitionType
 {
@@ -612,10 +611,17 @@ void StartMarowakBattle(void)
     Nuzlocke_NoteWildEncounter(TRUE);
 }
 
-// - HHHH14 - Story statics use the static band. Legend Hunt does not.
+// - HHHH14 - T5-7 story statics use the static band. T1-4 statics and Legend
+// Hunt keep the script level.
 static void ApplyStoryStaticLegendaryLevels(void)
 {
+    u16 species;
+
     if (LegendHunt_IsHuntBattle())
+        return;
+
+    species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+    if (!StaticEncounterUsesStaticBand(species))
         return;
     ApplyScaledStaticLegendaryParty();
 }
@@ -2414,22 +2420,11 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     Free(trainerGen);
 }
 
-// - HHHH2 / HHHH9 - Sinnoh +6 after Kanto Champion
-// Super Emerald: once the player is the KANTO CHAMPION (beat RED), the trainers of the SINNOH story
-// (routes, GYMS, LUCAS, the ELITE FOUR and CYNTHIA) bring stronger teams. Rematches are not affected.
-#define SE_KANTO_CHAMPION_LEVEL_BONUS 6
-
+// - HHHH2 - Sinnoh story trainers no longer gain a post-scale +6.
+// The matching band and the ±1 roll are the only level changes after the scale point.
 static u32 GetSeTrainerLevelBonus(u16 trainerNum)
 {
-    u32 i;
-
-    if (!FlagGet(FLAG_SE_KANTO_CHAMPION))
-        return 0;
-    for (i = 0; i < ARRAY_COUNT(sSeSinnohStoryTrainers); i++)
-    {
-        if (sSeSinnohStoryTrainers[i] == trainerNum)
-            return SE_KANTO_CHAMPION_LEVEL_BONUS;
-    }
+    (void)trainerNum;
     return 0;
 }
 
@@ -2496,7 +2491,7 @@ void ApplyDynamicTrainerScaling(struct Pokemon *party, u16 trainerId)
     ApplyScaledTrainerParty(party, trainerId);
 }
 
-// - HHHH2 / HHHH3 / HHHH4 - Apply the Sinnoh +6 bonus
+// - HHHH2 / HHHH3 / HHHH4 - Former Sinnoh +6 bonus. It no longer changes a level.
 void ApplySeTrainerLevelBonus(struct Pokemon *party, u16 trainerNum)
 {
     u32 i, bonus = GetSeTrainerLevelBonus(trainerNum);
@@ -2579,7 +2574,6 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         // - VVVV4 / HHHH2 / HHHH9 - Roster swap, then level scale, then evolution
         TryApplyEnemyRosters(party, trainerNum, partySize);
         ApplyDynamicTrainerScaling(party, trainerNum);
-        ApplySeTrainerLevelBonus(party, trainerNum);
         ApplyDynamicTrainerEvolution(party);
         return;
     }
@@ -2600,7 +2594,6 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     // - VVVV4 / HHHH2 / HHHH9 - Roster swap, then level scale, then evolution
     TryApplyEnemyRosters(party, trainerNum, partySize);
     ApplyDynamicTrainerScaling(party, trainerNum);
-    ApplySeTrainerLevelBonus(party, trainerNum);
     ApplyDynamicTrainerEvolution(party);
 }
 

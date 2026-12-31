@@ -388,29 +388,11 @@ static u32 ChooseWildMonIndex_Fishing(u8 rod)
 }
 
 // - HHHH5 - Wild level band
+// After the scale point, only the wild band and the ±1 roll change the level.
 static u8 ChooseScaledWildLevel(void)
 {
-    u8 level;
-
     BeginEncounterLevelRolls(0, FALSE);
-    level = ScaleEncounterLevel(LEVEL_SCALE_WILD, FALSE);
-
-    if (LURE_STEP_COUNT != 0)
-    {
-        if (level < MAX_LEVEL)
-            level++;
-        return level;
-    }
-
-    if (!GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SANITY_IS_EGG))
-    {
-        enum Ability ability = GetMonAbility(&gParties[B_TRAINER_PLAYER][0]);
-        if ((ability == ABILITY_HUSTLE || ability == ABILITY_VITAL_SPIRIT || ability == ABILITY_PRESSURE)
-         && Random() % 2 == 0
-         && level < MAX_LEVEL)
-            level++;
-    }
-    return level;
+    return ScaleEncounterLevel(LEVEL_SCALE_WILD, FALSE);
 }
 
 // - HHHH5 - Classic table wild level
