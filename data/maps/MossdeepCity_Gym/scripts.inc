@@ -96,17 +96,19 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
 	end
 
 MossdeepCity_Gym_EventScript_GiveCalmMind2::
-	giveitem ITEM_TM_CALM_MIND
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, TYPE_PSYCHIC
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_CALM_MIND
 	release
 	end
 
 MossdeepCity_Gym_EventScript_GiveCalmMind::
-	giveitem ITEM_TM_CALM_MIND
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, TYPE_PSYCHIC
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_CALM_MIND
 	return
 
@@ -581,13 +583,10 @@ MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tate:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} You should also take this, too.$"
 
 MossdeepCity_Gym_Text_ExplainCalmMind:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tate:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That TM04 contains…\n"
-	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Liza:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} CALM MIND!\p"
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tate:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It raises SP. ATK and…\n"
-	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Liza:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It raises SP. DEF!\p"
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tate:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It's a move that's perfect…\n"
-	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Liza:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} For PSYCHIC Pokémon!\p"
-	.string "… … … … … …$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tate:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That TM contains…\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Liza:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} A PSYCHIC technique!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Tate:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Teach it to a Pokémon…\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Liza:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That can learn the move!$"
 
 MossdeepCity_Gym_Text_RegisteredTateAndLiza:
 	.string "Registered gym leaders Tate & Liza\n"

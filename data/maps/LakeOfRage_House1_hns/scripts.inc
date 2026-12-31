@@ -14,7 +14,7 @@ SE_J_LakeOfRage_House1_hns_LakeOfRage_House1_EventScript_HiddenPowerGuy::
 	faceplayer
 	goto_if_set FLAG_SE_GOT_HIDDEN_POWER_TM, LakeOfRage_House1_EventScript_HiddenPowerGuyAfter
 	msgbox HiddenPowerGuy_Text_Intro, MSGBOX_DEFAULT
-	giveitem ITEM_TM_HIDDEN_POWER
+	giveitem ITEM_TM_SWIFT
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_GOT_HIDDEN_POWER_TM
 LakeOfRage_House1_EventScript_HiddenPowerGuyAfter::
@@ -23,7 +23,7 @@ LakeOfRage_House1_EventScript_HiddenPowerGuyAfter::
 	end
 
 HiddenPowerGuy_Text_After::
-	.string "HIDDEN POWER changes with each\n"
-	.string "Pokémon that learns it.\p"
+	.string "SWIFT never misses, no matter which\n"
+	.string "Pokémon learns it.\p"
 	.string "Seek the power hidden within\n"
 	.string "your Pokémon.$"

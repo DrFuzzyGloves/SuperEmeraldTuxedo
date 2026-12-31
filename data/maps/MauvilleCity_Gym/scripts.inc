@@ -113,17 +113,19 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	end
 
 MauvilleCity_Gym_EventScript_GiveShockWave2::
-	giveitem ITEM_TM_SHOCK_WAVE
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, TYPE_ELECTRIC
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
 	release
 	end
 
 MauvilleCity_Gym_EventScript_GiveShockWave::
-	giveitem ITEM_TM_SHOCK_WAVE
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, TYPE_ELECTRIC
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
 	return
 
@@ -363,10 +365,9 @@ MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
 	.string "You should take this, too!$"
 
 MauvilleCity_Gym_Text_ExplainShockWave:
-	.string "That TM34 there contains SHOCK WAVE.\p"
-	.string "It's a trustworthy move that never\n"
-	.string "misses! You can count on it!\p"
-	.string "… … … … … …$"
+	.string "That TM is an ELECTRIC-type technique\n"
+	.string "from this GYM.\p"
+	.string "Teach it to a Pokémon that can use it!$"
 
 MauvilleCity_Gym_Text_RegisteredWattson:
 	.string "Registered gym leader Wattson\n"

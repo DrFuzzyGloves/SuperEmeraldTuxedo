@@ -81,7 +81,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_TAUNT",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_NASTY_PLOT",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SE_DUPLICATE_ITEM_REMOVED"
     },
@@ -94,7 +94,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM12",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM28",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SN_ROUTE211_WEST_TM12"
     }

@@ -149,12 +149,9 @@ static const u8 sText_SubSpecific[] = _("SPECIFIC");
 static const u8 sText_SubMega[] = _("MEGA");
 static const u8 sText_SubBoost[] = _("BOOST");
 static const u8 sText_SubFriendship[] = _("FRIENDSHIP");
-static const u8 sText_SubTm01[] = _("TM 01-39");
-static const u8 sText_SubTm40[] = _("TM 40-79");
-static const u8 sText_SubTm80[] = _("TM 80-119");
-static const u8 sText_SubTm120[] = _("TM 120-159");
-static const u8 sText_SubTm160[] = _("TM 160-199");
-static const u8 sText_SubTm200[] = _("TM 200-239");
+static const u8 sText_SubTmPhysical[] = _("PHYSICAL");
+static const u8 sText_SubTmSpecial[] = _("SPECIAL");
+static const u8 sText_SubTmUtility[] = _("UTILITY");
 static const u8 sText_SubHm[] = _("HM");
 
 static const u8 sText_DescGeneral[] = _("Common balls for\neveryday catching.");
@@ -177,12 +174,9 @@ static const u8 sText_DescSpecific[] = _("Held items for a\nspecific POKéMON.")
 static const u8 sText_DescMega[] = _("Mega Stones and\nrelated gear.");
 static const u8 sText_DescBoost[] = _("Berries that raise\nstats in a pinch.");
 static const u8 sText_DescFriendship[] = _("Berries that affect\nfriendship.");
-static const u8 sText_DescTm01[] = _("TMs numbered\n01 through 39.");
-static const u8 sText_DescTm40[] = _("TMs numbered\n40 through 79.");
-static const u8 sText_DescTm80[] = _("TMs numbered\n80 through 119.");
-static const u8 sText_DescTm120[] = _("TMs numbered\n120 through 159.");
-static const u8 sText_DescTm160[] = _("TMs numbered\n160 through 199.");
-static const u8 sText_DescTm200[] = _("TMs numbered\n200 through 239.");
+static const u8 sText_DescTmPhysical[] = _("TMs for physical\nattacks.");
+static const u8 sText_DescTmSpecial[] = _("TMs for special\nattacks.");
+static const u8 sText_DescTmUtility[] = _("TMs that do not\ndeal damage.");
 static const u8 sText_DescHm[] = _("Hidden Machines for\nfield moves.");
 static const u8 sText_DescBerryHealth[] = _("Berries that restore\nHP.");
 static const u8 sText_DescBerryStatus[] = _("Berries that cure\nstatus problems.");
@@ -211,12 +205,9 @@ static const u8 *const sSubDescs[PSHOP_SUB_COUNT] =
     [PSHOP_SUB_BERRY_STATUS] = sText_DescBerryStatus,
     [PSHOP_SUB_BERRY_BOOST] = sText_DescBoost,
     [PSHOP_SUB_BERRY_FRIENDSHIP] = sText_DescFriendship,
-    [PSHOP_SUB_TM_01_39] = sText_DescTm01,
-    [PSHOP_SUB_TM_40_79] = sText_DescTm40,
-    [PSHOP_SUB_TM_80_119] = sText_DescTm80,
-    [PSHOP_SUB_TM_120_159] = sText_DescTm120,
-    [PSHOP_SUB_TM_160_199] = sText_DescTm160,
-    [PSHOP_SUB_TM_200_239] = sText_DescTm200,
+    [PSHOP_SUB_TM_PHYSICAL] = sText_DescTmPhysical,
+    [PSHOP_SUB_TM_SPECIAL] = sText_DescTmSpecial,
+    [PSHOP_SUB_TM_UTILITY] = sText_DescTmUtility,
     [PSHOP_SUB_HM] = sText_DescHm,
 };
 
@@ -246,12 +237,9 @@ static const u8 *PShop_SubName(u8 sub)
     case PSHOP_SUB_BERRY_STATUS: return sText_SubStatus;
     case PSHOP_SUB_BERRY_BOOST: return sText_SubBoost;
     case PSHOP_SUB_BERRY_FRIENDSHIP: return sText_SubFriendship;
-    case PSHOP_SUB_TM_01_39: return sText_SubTm01;
-    case PSHOP_SUB_TM_40_79: return sText_SubTm40;
-    case PSHOP_SUB_TM_80_119: return sText_SubTm80;
-    case PSHOP_SUB_TM_120_159: return sText_SubTm120;
-    case PSHOP_SUB_TM_160_199: return sText_SubTm160;
-    case PSHOP_SUB_TM_200_239: return sText_SubTm200;
+    case PSHOP_SUB_TM_PHYSICAL: return sText_SubTmPhysical;
+    case PSHOP_SUB_TM_SPECIAL: return sText_SubTmSpecial;
+    case PSHOP_SUB_TM_UTILITY: return sText_SubTmUtility;
     case PSHOP_SUB_HM: return sText_SubHm;
     default: return gText_EmptyString6;
     }
@@ -266,7 +254,7 @@ static const u8 sCategorySubs[PSHOP_CAT_COUNT][8] =
     [PSHOP_CAT_BATTLE]    = { PSHOP_SUB_BATTLE_1USE, PSHOP_SUB_BATTLE_GENERIC, PSHOP_SUB_BATTLE_TYPED, PSHOP_SUB_BATTLE_SPECIFIC, PSHOP_SUB_BATTLE_MEGA, 0 },
     [PSHOP_CAT_BERRIES]   = { PSHOP_SUB_BERRY_HEALTH, PSHOP_SUB_BERRY_STATUS, PSHOP_SUB_BERRY_BOOST, PSHOP_SUB_BERRY_FRIENDSHIP, 0 },
     [PSHOP_CAT_REPEL]     = { 0 },
-    [PSHOP_CAT_TMS]       = { PSHOP_SUB_TM_01_39, PSHOP_SUB_TM_40_79, PSHOP_SUB_TM_80_119, PSHOP_SUB_TM_120_159, PSHOP_SUB_TM_160_199, PSHOP_SUB_TM_200_239, PSHOP_SUB_HM, 0 },
+    [PSHOP_CAT_TMS]       = { PSHOP_SUB_TM_PHYSICAL, PSHOP_SUB_TM_SPECIAL, PSHOP_SUB_TM_UTILITY, PSHOP_SUB_HM, 0 },
     [PSHOP_CAT_UPGRADES]  = { 0 },
 };
 

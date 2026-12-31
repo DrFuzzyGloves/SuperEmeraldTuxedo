@@ -191,7 +191,7 @@ PastoriaCity_Gym_Text_LeaderPostBattle::
 	.string "the end, whether I win or lose!$"
 
 PastoriaCity_Gym_EventScript_GiveTM::
-	giveitem ITEM_TM55
+	giveitem ITEM_TM26
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_ITEM_TM55_FROM_WAKE
 	msgbox PastoriaCity_Gym_Text_ExplainTM, MSGBOX_DEFAULT

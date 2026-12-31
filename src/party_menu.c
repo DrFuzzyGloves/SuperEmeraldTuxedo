@@ -5664,8 +5664,8 @@ enum Move ItemIdToBattleMoveId(enum Item item)
     if (GetItemPocket(item) != POCKET_TM_HM)
         return MOVE_NONE;
 
-    // Player Level uses the Gen 9 SV TM list; Classic keeps FOREACH_TM.
-    if (IsPlayerLevelSystemActive() && IsPlayerLevelTmItem(item))
+    // Player Level and Classic share the same TM01-TM100 list.
+    if (IsPlayerLevelTmItem(item))
         return GetPlayerLevelTmMove(item);
 
     return GetItemTMHMMoveId(item);

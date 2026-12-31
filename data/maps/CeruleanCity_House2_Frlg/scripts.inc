@@ -6,7 +6,7 @@ CeruleanCity_House2_EventScript_Hiker::
 	faceplayer
 	goto_if_set FLAG_GOT_TM28_FROM_ROCKET, CeruleanCity_House2_EventScript_HikerGotTM28
 	msgbox CeruleanCity_House2_Text_RocketsStoleTMForDig
-	giveitem ITEM_TM28
+	giveitem ITEM_TM90
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_GOT_TM28_FROM_ROCKET
 	msgbox CeruleanCity_House2_Text_TeachDiglettDigWithoutTM
@@ -28,7 +28,7 @@ CeruleanCity_House2_EventScript_WallHole::
 
 CeruleanCity_House2_Text_RocketsStoleTMForDig::
 	.string "Years ago, Team Rocket broke into\n"
-	.string "my house and stole a TM for DIG!\p"
+	.string "my house and stole an EARTHQUAKE TM!\p"
 	.string "The POLICE got it back for me,\n"
 	.string "but I don't need it anymore.\p"
 	.string "You look like a strong trainer.\n"

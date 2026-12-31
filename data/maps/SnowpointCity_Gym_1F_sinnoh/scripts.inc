@@ -54,7 +54,7 @@ SnowpointCity_Gym_1F_Text_LeaderPostBattle::
 	.string "That sort of thing I have trouble with.$"
 
 SnowpointCity_Gym_1F_EventScript_GiveTM::
-	giveitem ITEM_TM72
+	giveitem ITEM_TM64
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_ITEM_TM72_FROM_CANDICE
 	msgbox SnowpointCity_Gym_1F_Text_ExplainTM, MSGBOX_DEFAULT

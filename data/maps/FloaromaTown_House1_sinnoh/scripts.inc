@@ -63,7 +63,7 @@ FloaromaTown_House1_EventScript_TMGirl::
 	msgbox FloaromaTown_House1_Text_TMGirl, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, FloaromaTown_House1_EventScript_TMGirlNo
 	msgbox FloaromaTown_House1_Text_TMGirlYes, MSGBOX_DEFAULT
-	giveitem ITEM_TM_AERIAL_ACE
+	giveitem ITEM_TM_DRILL_PECK
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_FLOAROMA_TM
 	release

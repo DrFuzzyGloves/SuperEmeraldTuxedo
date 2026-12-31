@@ -36,10 +36,10 @@ TEST("SE move lists: TMs are listed owned or not, and known moves are marked")
     struct Pokemon mon;
     CreateMon(&mon, SPECIES_PIKACHU, 50, 0, OTID_STRUCT_PRESET(0));
     SetMoves(&mon, MOVE_THUNDERBOLT, MOVE_QUICK_ATTACK, MOVE_NONE, MOVE_NONE);
-    AddBagItem(ITEM_TM_IRON_TAIL, 1);
+    AddBagItem(ITEM_TM_BRICK_BREAK, 1);
 
-    EXPECT_EQ(StatusOf(&mon.box, MOVE_RELEARNER_TM_MOVES, MOVE_IRON_TAIL), SE_ENTRY_OK);
-    EXPECT_EQ(StatusOf(&mon.box, MOVE_RELEARNER_TM_MOVES, MOVE_DIG), SE_ENTRY_TM_MISSING);
+    EXPECT_EQ(StatusOf(&mon.box, MOVE_RELEARNER_TM_MOVES, MOVE_BRICK_BREAK), SE_ENTRY_OK);
+    EXPECT_EQ(StatusOf(&mon.box, MOVE_RELEARNER_TM_MOVES, MOVE_SHOCK_WAVE), SE_ENTRY_TM_MISSING);
     EXPECT_EQ(StatusOf(&mon.box, MOVE_RELEARNER_TM_MOVES, MOVE_THUNDERBOLT), SE_ENTRY_KNOWN);
     // not compatible: not listed at all
     EXPECT_EQ(StatusOf(&mon.box, MOVE_RELEARNER_TM_MOVES, MOVE_FLAMETHROWER), 0xFF);

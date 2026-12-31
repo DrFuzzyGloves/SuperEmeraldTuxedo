@@ -385,7 +385,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_TOXIC",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_TOXIC_SPIKES",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SE_DUPLICATE_ITEM_REMOVED"
     },
@@ -515,7 +515,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM84",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM66",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SN_ROUTE212_SOUTH_TM84"
     },
@@ -528,7 +528,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM62",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM27",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SN_ROUTE212_SOUTH_TM62"
     },
@@ -541,7 +541,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM06",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM67",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SN_ROUTE212_SOUTH_TM06"
     },

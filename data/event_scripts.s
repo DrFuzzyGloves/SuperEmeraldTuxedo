@@ -1076,6 +1076,7 @@ gStdScripts_End::
 	.include "data/maps/SafariZone_Top_Right_hns/scripts.inc"
 	.include "data/scripts/se_johto_hns.inc"
 	.include "data/scripts/se_johto_state.inc"
+	.include "data/scripts/gym_leader_tm.inc"
 	.include "data/scripts/se_johto.inc"
 	.include "data/scripts/se_kanto_frlg_texts.inc"
 	.include "data/scripts/bug_contest.inc"

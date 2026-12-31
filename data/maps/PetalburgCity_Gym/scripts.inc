@@ -139,10 +139,11 @@ PetalburgCity_Gym_EventScript_NormanBattle::
 	end
 
 PetalburgCity_Gym_EventScript_GiveFacade::
-	giveitem ITEM_TM_FACADE
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, TYPE_NORMAL
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	setflag FLAG_RECEIVED_TM_FACADE
-	msgbox PetalburgCity_Gym_Text_ExplainFacade, MSGBOX_DEFAULT
 	return
 
 PetalburgCity_Gym_EventScript_WallysDadArrivesNorth::
@@ -813,12 +814,10 @@ PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
 	.string "sure you can use it correctly.$"
 
 PetalburgCity_Gym_Text_ExplainFacade:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} TM42 contains FACADE.\p"
-	.string "It doubles the power of moves if\n"
-	.string "the Pokémon is poisoned, paralyzed,\l"
-	.string "or burned.\p"
-	.string "It might be able to turn a bad\n"
-	.string "situation into an advantage.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That TM is a NORMAL-type\n"
+	.string "technique from this GYM.\p"
+	.string "Teach it to a Pokémon that can\n"
+	.string "learn the move inside.$"
 
 PetalburgCity_Gym_Text_DadHappyAndSad:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Norman:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} As the gym leader, I can't\n"

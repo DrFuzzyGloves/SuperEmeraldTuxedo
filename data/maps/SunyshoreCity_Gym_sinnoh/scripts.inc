@@ -327,7 +327,7 @@ SunyshoreCity_Gym_Text_LeaderPostBattle::
 	.string "pushed to fend off your challenge!$"
 
 SunyshoreCity_Gym_EventScript_GiveTM::
-	giveitem ITEM_TM57
+	giveitem ITEM_TM07
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_ITEM_TM57_FROM_VOLKNER
 	msgbox SunyshoreCity_Gym_Text_ExplainTM, MSGBOX_DEFAULT

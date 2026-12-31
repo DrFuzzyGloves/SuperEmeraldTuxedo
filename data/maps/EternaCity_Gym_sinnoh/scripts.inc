@@ -115,7 +115,7 @@ EternaCity_Gym_Text_GardeniaPost::
 
 EternaCity_Gym_EventScript_GiveTM::
 	msgbox EternaCity_Gym_Text_GiveTM, MSGBOX_DEFAULT
-	giveitem ITEM_TM86
+	giveitem ITEM_TM36
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SN_RECEIVED_TM_GIGA_DRAIN
 	msgbox EternaCity_Gym_Text_TMInfo, MSGBOX_DEFAULT

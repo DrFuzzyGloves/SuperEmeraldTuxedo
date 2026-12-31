@@ -51,17 +51,19 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
 	end
 
 FortreeCity_Gym_EventScript_GiveAerialAce2::
-	giveitem ITEM_TM_AERIAL_ACE
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, TYPE_FLYING
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_AERIAL_ACE
 	release
 	end
 
 FortreeCity_Gym_EventScript_GiveAerialAce::
-	giveitem ITEM_TM_AERIAL_ACE
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, TYPE_FLYING
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_AERIAL_ACE
 	return
 
@@ -259,10 +261,10 @@ FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
 	.string "This is a gift from me.$"
 
 FortreeCity_Gym_Text_ExplainAerialAce:
-	.string "TM40 contains AERIAL ACE.\p"
-	.string "Its speed…\n"
-	.string "No Pokémon should be able to avoid it.\p"
-	.string "… … … … … …$"
+	.string "That TM is a FLYING-type technique\n"
+	.string "from this GYM.\p"
+	.string "Teach it to a Pokémon that can\n"
+	.string "learn the move inside.$"
 
 FortreeCity_Gym_Text_RegisteredWinona:
 	.string "Registered gym leader Winona\n"

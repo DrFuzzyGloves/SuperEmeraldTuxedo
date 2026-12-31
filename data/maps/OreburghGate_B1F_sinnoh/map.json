@@ -38,7 +38,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM01",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM31",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_OREBURGHGATE_B1F_TM01"
     },
@@ -80,7 +80,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM70",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM11",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_OREBURGHGATE_B1F_TM70"
     },

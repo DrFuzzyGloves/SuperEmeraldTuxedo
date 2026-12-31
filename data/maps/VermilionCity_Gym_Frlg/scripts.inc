@@ -225,12 +225,11 @@ VermilionCity_Gym_EventScript_ShowOaksAide::
 	return
 
 VermilionCity_Gym_EventScript_GiveTM34::
-	msgbox VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis
-	checkitemspace ITEM_TM34
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, TYPE_ELECTRIC
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, VermilionCity_Gym_EventScript_NoRoomForTM34
-	giveitem_msg VermilionCity_Gym_Text_ReceivedTM34FromLtSurge, ITEM_TM34
 	setflag FLAG_GOT_TM34_FROM_SURGE
-	msgbox VermilionCity_Gym_Text_ExplainTM34
 	release
 	end
 
@@ -314,8 +313,8 @@ VermilionCity_Gym_Text_ReceivedTM34FromLtSurge::
 	.string "from Lt. Surge.$"
 
 VermilionCity_Gym_Text_ExplainTM34::
-	.string "TM34 contains SHOCK WAVE!\p"
-	.string "Teach it to an ELECTRIC Pokémon!$"
+	.string "That TM contains an ELECTRIC move!\p"
+	.string "Teach it to a Pokémon that can learn it!$"
 
 VermilionCity_Gym_Text_MakeRoomInYourBag::
 	.string "Yo, kid, make room in your Bag!$"

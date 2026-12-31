@@ -7,7 +7,7 @@ Route213_House3_EventScript_PtNpc1::
 	faceplayer
 	goto_if_set FLAG_RECEIVED_SN_GRAND_LAKE_ROUTE_213_NORTHWEST_HOUSE_TM92, Route213_House3_EventScript_PtNpc1_ExplainTrickRoom
 	msgbox Route213_House3_Text_PtNpc1_0, MSGBOX_DEFAULT
-	giveitem ITEM_TM92, 1
+	giveitem ITEM_TM69, 1
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_SN_GRAND_LAKE_ROUTE_213_NORTHWEST_HOUSE_TM92
 	goto Route213_House3_EventScript_PtNpc1_ExplainTrickRoom
@@ -18,12 +18,12 @@ Route213_House3_EventScript_PtNpc1_ExplainTrickRoom::
 	end
 
 Route213_House3_Text_PtNpc1_1::
-	.string "TRICK ROOM is a doozy of a weird\n"
-	.string "time-twister move.\p"
-	.string "Use it, and for a while afterward, the\n"
-	.string "slowest Pokémon move first!\p"
-	.string "Before the faster can move, the\n"
-	.string "slowest gets to attack!\p"
+	.string "PSYCHIC TERRAIN is a doozy of a weird\n"
+	.string "move.\p"
+	.string "It covers the field in strange power\n"
+	.string "and boosts PSYCHIC-type moves.\p"
+	.string "Grounded Pokémon also won't be hit by\n"
+	.string "priority moves while it lasts.\p"
 	.string "How you use the move is up to you,\n"
 	.string "trainer…$"
 

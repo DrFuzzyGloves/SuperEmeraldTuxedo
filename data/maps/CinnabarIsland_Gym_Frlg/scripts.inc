@@ -65,12 +65,11 @@ CinnabarIsland_Gym_EventScript_DefeatedBlaine::
 	end
 
 CinnabarIsland_Gym_EventScript_GiveTM38::
-	msgbox CinnabarIsland_Gym_Text_ExplainVolcanoBadge
-	checkitemspace ITEM_TM38
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, TYPE_FIRE
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, CinnabarIsland_Gym_EventScript_NoRoomForTM38
-	giveitem_msg CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine, ITEM_TM38
 	setflag FLAG_GOT_TM38_FROM_BLAINE
-	msgbox CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove
 	release
 	end
 
@@ -740,10 +739,10 @@ CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine::
 	.string "from Blaine.$"
 
 CinnabarIsland_Gym_Text_BlainePostBattle::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Blaine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} TM38 contains FIRE BLAST.\n"
-	.string "Teach it to FIRE-type Pokémon.\p"
-	.string "Vulpix or Charmeleon would be\n"
-	.string "ideal for that move.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Blaine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That TM contains a FIRE move.\n"
+	.string "Teach it to a Pokémon that can learn it.\p"
+	.string "A FIRE-type would be a natural\n"
+	.string "choice for that technique.$"
 
 CinnabarIsland_Gym_Text_MakeSpaceForThis::
 	.string "Make space for this, child!$"

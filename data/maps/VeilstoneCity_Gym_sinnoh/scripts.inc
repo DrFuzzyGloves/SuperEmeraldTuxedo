@@ -275,7 +275,7 @@ VeilstoneCity_Gym_Text_LeaderPostBattle::
 	.string "making the effort, doesn't it?$"
 
 VeilstoneCity_Gym_EventScript_GiveTM::
-	giveitem ITEM_TM60
+	giveitem ITEM_TM31
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_ITEM_TM60_FROM_MAYLENE
 	msgbox VeilstoneCity_Gym_Text_ExplainTM, MSGBOX_DEFAULT

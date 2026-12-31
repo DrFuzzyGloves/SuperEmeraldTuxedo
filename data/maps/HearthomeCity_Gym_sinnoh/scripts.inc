@@ -127,7 +127,7 @@ HearthomeCity_Gym_Text_LeaderPostBattle::
 	.string "stronger, one at a time.$"
 
 HearthomeCity_Gym_EventScript_GiveTM::
-	giveitem ITEM_TM65
+	giveitem ITEM_TM61
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_ITEM_TM65_FROM_FANTINA
 	msgbox HearthomeCity_Gym_Text_ExplainTM, MSGBOX_DEFAULT

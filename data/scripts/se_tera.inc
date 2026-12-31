@@ -93,7 +93,7 @@ SE_TERA_EventScript_GeetaRoute26Later::
 SE_TERA_EventScript_GiveTeraBlastTM:
 	goto_if_set FLAG_SE_TERA_BLAST_TM_RECEIVED, SE_TERA_EventScript_TeraBlastTMDone
 	msgbox SE_TERA_Text_TeraBlastTM
-	giveitem ITEM_TM_TERA_BLAST
+	giveitem ITEM_TM_HYPER_VOICE
 	goto_if_eq VAR_RESULT, FALSE, SE_TERA_EventScript_TeraBlastTMDone
 	setflag FLAG_SE_TERA_BLAST_TM_RECEIVED
 SE_TERA_EventScript_TeraBlastTMDone:
@@ -247,9 +247,9 @@ SE_TERA_Text_GeetaOrbExplain:
 	.string "You can see it in its summary.$"
 
 SE_TERA_Text_TeraBlastTM:
-	.string "This TM teaches Tera Blast.\p"
-	.string "When a Pokémon Terastallizes, the\n"
-	.string "move changes to its Tera Type.$"
+	.string "This TM teaches Hyper Voice.\p"
+	.string "It lets out a terribly loud shout\n"
+	.string "that strikes every foe.$"
 
 SE_TERA_Text_GeetaAskBattle:
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Geeta:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Why not try it right away? A short\n"

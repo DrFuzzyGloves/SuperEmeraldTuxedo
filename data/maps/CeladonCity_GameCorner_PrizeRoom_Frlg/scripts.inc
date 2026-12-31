@@ -262,28 +262,28 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_ChoosePrizeTM::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_TM13::
-	setvar VAR_TEMP_1, ITEM_TM13
+	setvar VAR_TEMP_1, ITEM_TM92
 	setvar VAR_TEMP_2, 4000
 	buffermovename STR_VAR_2, MOVE_ICE_BEAM
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_TM23::
-	setvar VAR_TEMP_1, ITEM_TM23
+	setvar VAR_TEMP_1, ITEM_TM25
 	setvar VAR_TEMP_2, 3500
-	buffermovename STR_VAR_2, MOVE_IRON_TAIL
+	buffermovename STR_VAR_2, MOVE_METAL_CLAW
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_TM24::
-	setvar VAR_TEMP_1, ITEM_TM24
+	setvar VAR_TEMP_1, ITEM_TM80
 	setvar VAR_TEMP_2, 4000
 	buffermovename STR_VAR_2, MOVE_THUNDERBOLT
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_TM30::
-	setvar VAR_TEMP_1, ITEM_TM30
+	setvar VAR_TEMP_1, ITEM_TM61
 	setvar VAR_TEMP_2, 4500
 	buffermovename STR_VAR_2, MOVE_SHADOW_BALL
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM

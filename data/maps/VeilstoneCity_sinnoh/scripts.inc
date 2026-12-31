@@ -108,7 +108,7 @@ VeilstoneCity_EventScript_PtNpc10::
 	faceplayer
 	goto_if_set FLAG_RECEIVED_SN_VEILSTONE_CITY_TM63, VeilstoneCity_EventScript_PtNpc10_EmbargoMakesItemsUnusable
 	msgbox VeilstoneCity_Text_PtNpc10_0, MSGBOX_DEFAULT
-	giveitem ITEM_TM63, 1
+	giveitem ITEM_TM28, 1
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_SN_VEILSTONE_CITY_TM63
 	goto VeilstoneCity_EventScript_PtNpc10_EmbargoMakesItemsUnusable
@@ -119,9 +119,9 @@ VeilstoneCity_EventScript_PtNpc10_EmbargoMakesItemsUnusable::
 	end
 
 VeilstoneCity_Text_PtNpc10_1::
-	.string "If someone uses EMBARGO on your\n"
-	.string "Pokémon, it becomes impossible to\p"
-	.string "use any items on it.\p"
+	.string "NASTY PLOT sharply raises the\n"
+	.string "user's SP. ATK.\p"
+	.string "It's a nasty little trick, but it works.\p"
 	.string "Anyway, enjoy your visit to Veilstone,\n"
 	.string "the city of…well, stone.$"
 

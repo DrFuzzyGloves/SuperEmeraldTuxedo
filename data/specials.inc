@@ -770,3 +770,5 @@ gSpecials::
 	def_special Special_LegendHunt_RegisterIan
 	def_special SE_TrySetProfessorRespawn
 	def_special HeadbuttWildEncounter
+	def_special Special_ChooseGymLeaderTM
+	def_special Special_GiveGymLeaderTMMoney

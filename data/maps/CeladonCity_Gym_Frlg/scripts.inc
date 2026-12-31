@@ -21,12 +21,11 @@ CeladonCity_Gym_EventScript_DefeatedErika::
 	end
 
 CeladonCity_Gym_EventScript_GiveTM19::
-	msgbox CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis
-	checkitemspace ITEM_TM19
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, TYPE_GRASS
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_Gym_EventScript_NoRoomForTM19
-	giveitem_msg CeladonCity_Gym_Text_ReceivedTM19FromErika, ITEM_TM19
 	setflag FLAG_GOT_TM19_FROM_ERIKA
-	msgbox CeladonCity_Gym_Text_ExplainTM19
 	release
 	end
 
@@ -121,11 +120,9 @@ CeladonCity_Gym_Text_ReceivedTM19FromErika::
 	.string "from Erika.$"
 
 CeladonCity_Gym_Text_ExplainTM19::
-	.string "TM19 contains GIGA DRAIN.\p"
-	.string "Half the damage it inflicts is\n"
-	.string "drained to heal your Pokémon.\p"
-	.string "Wouldn't you agree that it's a\n"
-	.string "wonderful move?$"
+	.string "That TM contains a GRASS-type move.\p"
+	.string "Teach it to a Pokémon that can\n"
+	.string "learn the technique inside.$"
 
 CeladonCity_Gym_Text_ShouldMakeRoomForThis::
 	.string "You should make room for this.$"

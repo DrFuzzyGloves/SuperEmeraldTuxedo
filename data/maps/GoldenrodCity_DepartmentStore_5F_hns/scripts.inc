@@ -20,7 +20,7 @@ SE_J_GoldenrodCity_DepartmentStore_5F_hns_GoldenrodDeptStore5_EventScript_Recept
 
 GoldenrodDeptStore5_EventScript_ReceptionistReturn::
 	msgbox GoldenrodDeptStore_Text_5FReceptionistLovesYou, MSGBOX_DEFAULT
-	giveitem ITEM_TM_RETURN
+	giveitem ITEM_TM_BODY_SLAM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_GOLDENROD_TM_LADY
 	msgbox GoldenrodDeptStore_Text_5FReceptionistDone, MSGBOX_DEFAULT
@@ -29,7 +29,7 @@ GoldenrodDeptStore5_EventScript_ReceptionistReturn::
 
 GoldenrodDeptStore5_EventScript_ReceptionistFrustration::
 	msgbox GoldenrodDeptStore_Text_5FReceptionistUnhappy, MSGBOX_DEFAULT
-	giveitem ITEM_TM_FRUSTRATION
+	giveitem ITEM_TM_BODY_SLAM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_GOLDENROD_TM_LADY
 	msgbox GoldenrodDeptStore_Text_5FReceptionistDone, MSGBOX_DEFAULT
@@ -67,7 +67,7 @@ GoldenrodDeptStore5_EventScript_Girl::
 	end
 
 GoldenrodDeptStore_Text_Girl::
-	.string "The lady gave me RETURN!\n"
+	.string "The lady gave me BODY SLAM!\n"
 	.string "My Pokémon must really like me!$"
 
 GoldenrodDeptStore5_EventScript_Lass::
@@ -109,13 +109,13 @@ SE_J_GoldenrodCity_DepartmentStore_5F_hns_GoldenrodDeptStore5_EventScript_Clerk:
 
 	.align 2
 GoldenrodDeptStore5_Pokemart_TMs:
-	.2byte ITEM_TM52
-	.2byte ITEM_TM54
-	.2byte ITEM_TM56
-	.2byte ITEM_TM60
-	.2byte ITEM_TM61
+	.2byte ITEM_TM83
 	.2byte ITEM_TM65
-	.2byte ITEM_TM66
+	.2byte ITEM_TM18
+	.2byte ITEM_TM31
+	.2byte ITEM_TM34
+	.2byte ITEM_TM61
+	.2byte ITEM_TM04
 	pokemartlistend
 
 GoldenrodDeptStore5_EventScript_Sign::

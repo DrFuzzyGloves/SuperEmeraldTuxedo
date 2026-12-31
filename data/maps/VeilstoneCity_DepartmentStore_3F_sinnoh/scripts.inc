@@ -48,10 +48,10 @@ VeilstoneCity_DepartmentStore_3F_EventScript_PtNpc4::
 
 	.align 2
 VeilstoneDeptStore3_Pokemart_TMs1:
+	.2byte ITEM_TM64
+	.2byte ITEM_TM73
 	.2byte ITEM_TM72
-	.2byte ITEM_TM74
-	.2byte ITEM_TM76
-	.2byte ITEM_TM91
+	.2byte ITEM_TM47
 	pokemartlistend
 
 VeilstoneCity_DepartmentStore_3F_EventScript_PtNpc5::
@@ -66,9 +66,9 @@ VeilstoneCity_DepartmentStore_3F_EventScript_PtNpc5::
 
 	.align 2
 VeilstoneDeptStore3_Pokemart_TMs2:
-	.2byte ITEM_TM78
-	.2byte ITEM_TM83
-	.2byte ITEM_TM88
+	.2byte ITEM_TM08
+	.2byte ITEM_TM14
+	.2byte ITEM_TM12
 	pokemartlistend
 
 VeilstoneCity_DepartmentStore_3F_EventScript_PtNpc6::

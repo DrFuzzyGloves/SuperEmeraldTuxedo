@@ -25,7 +25,7 @@ SE_J_Route32_hns_Route32_EventScript_Roar::
 	faceplayer
 	goto_if_set FLAG_SE_GOT_ROUTE32_ROAR, Route32_EventScript_RoarAfter
 	msgbox Route32_Text_RoarIntro, MSGBOX_DEFAULT
-	giveitem ITEM_TM_ROAR
+	giveitem ITEM_TM_WORK_UP
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_GOT_ROUTE32_ROAR
 Route32_EventScript_RoarAfter::
@@ -47,7 +47,7 @@ Route32_EventScript_GreatBall::
 	end
 
 SE_J_Route32_hns_Route32_EventScript_Item_Bullet_Seed::
-	finditem ITEM_TM_BULLET_SEED
+	finditem ITEM_TM_TRAILBLAZE
 	end
 
 Route32_EventScript_YoungsterAlbert::

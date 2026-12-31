@@ -268,7 +268,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_AERIAL_ACE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_DRILL_PECK",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SE_DUPLICATE_ITEM_REMOVED"
     },
@@ -320,7 +320,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM_ROAR",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_WORK_UP",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SE_DUPLICATE_ITEM_REMOVED"
     },
@@ -424,7 +424,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM40",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM60",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SN_ROUTE213_TM40"
     },
@@ -437,7 +437,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM05",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM19",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SN_ROUTE213_TM05"
     }

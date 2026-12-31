@@ -20,12 +20,11 @@ FuchsiaCity_Gym_EventScript_DefeatedKoga::
 	end
 
 FuchsiaCity_Gym_EventScript_GiveTM06::
-	msgbox FuchsiaCity_Gym_Text_KogaExplainSoulBadge
-	checkitemspace ITEM_TM06
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, TYPE_POISON
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_Gym_EventScript_NoRoomForTM06
-	giveitem_msg FuchsiaCity_Gym_Text_ReceivedTM06FromKoga, ITEM_TM06
 	setflag FLAG_GOT_TM06_FROM_KOGA
-	msgbox FuchsiaCity_Gym_Text_KogaExplainTM06
 	release
 	end
 
@@ -126,10 +125,10 @@ FuchsiaCity_Gym_Text_ReceivedTM06FromKoga::
 	.string "from Janine.$"
 
 FuchsiaCity_Gym_Text_KogaExplainTM06::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Janine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Sealed within that TM06 lies\n"
-	.string "TOXIC!\p"
-	.string "It is a secret technique dating\n"
-	.string "back some four hundred years.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Janine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Sealed within that TM lies a\n"
+	.string "POISON-type technique.\p"
+	.string "Teach it to a Pokémon that can\n"
+	.string "learn the move inside.$"
 
 FuchsiaCity_Gym_Text_MakeSpaceForThis::
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Janine:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Make space for this, child!$"

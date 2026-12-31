@@ -32,12 +32,11 @@ ViridianCity_Gym_EventScript_DefeatedGiovanni::
 	end
 
 ViridianCity_Gym_EventScript_GiveTM26::
-	msgbox ViridianCity_Gym_Text_ExplainEarthBadgeTakeThis
-	checkitemspace ITEM_TM26
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, TYPE_GROUND
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, ViridianCity_Gym_EventScript_NoRoomForTM26
-	giveitem_msg ViridianCity_Gym_Text_ReceivedTM26FromGiovanni, ITEM_TM26
 	setflag FLAG_GOT_TM26_FROM_GIOVANNI
-	msgbox ViridianCity_Gym_Text_ExplainTM26
 	release
 	end
 
@@ -152,9 +151,9 @@ ViridianCity_Gym_Text_ReceivedTM26FromGiovanni::
 	.string "from Blue.$"
 
 ViridianCity_Gym_Text_ExplainTM26::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Blue:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} TM26 contains EARTHQUAKE.\p"
-	.string "It's a powerful attack that causes\n"
-	.string "a massive tremor.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Blue:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That TM contains a GROUND move.\p"
+	.string "Teach it to a Pokémon that can\n"
+	.string "learn the technique inside.$"
 
 ViridianCity_Gym_Text_YouDoNotHaveSpace::
 	.string "You do not have space for this!$"

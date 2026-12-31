@@ -9,6 +9,9 @@ Route111_Text_MakingRoomUseTMToMakeYourOwn:
 Route111_Text_ExplainSecretPower:
 	.string "Find a big tree that looks like it might\n"
 	.string "drop some vines.\p"
+	.string "This TM teaches BODY SLAM.\n"
+	.string "SECRET BASES still open when a\l"
+	.string "Pokémon uses SECRET POWER.\p"
 	.string "Use SECRET POWER in front of the tree.\n"
 	.string "Some vines should get free and drop\l"
 	.string "down, so you can climb the tree.\p"
@@ -43,7 +46,7 @@ Route111_EventScript_SecretPowerMan::
 	end
 
 Route111_EventScript_GiveSecretPower::
-	giveitem ITEM_TM_SECRET_POWER
+	giveitem ITEM_TM_BODY_SLAM
 	goto_if_eq VAR_RESULT, FALSE, Route111_EventScript_NoRoomForSecretPower
 	msgbox Route111_Text_ExplainSecretPower, MSGBOX_DEFAULT
 	closemessage

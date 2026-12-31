@@ -873,33 +873,21 @@ static EWRAM_DATA u8 sShopTmDescFlat[128] = {0};
 static EWRAM_DATA u8 sShopTmDescWrapped[160] = {0};
 
 static const u8 sShopTmDesc_Psybeam[] = _(
-    "TM016: Fires a peculiar\n"
+    "TM044: Fires a peculiar\n"
     "ray that may confuse\n"
     "the foe.");
-static const u8 sShopTmDesc_FireSpin[] = _(
-    "TM024: Traps the foe in\n"
-    "a ring of fire for\n"
-    "4 or 5 turns.");
 static const u8 sShopTmDesc_SeedBomb[] = _(
-    "TM071: A barrage of hard\n"
+    "TM036: A barrage of hard\n"
     "seeds is fired at\n"
     "the foe.");
 static const u8 sShopTmDesc_ToxicSpikes[] = _(
-    "TM091: Sets spikes that\n"
+    "TM067: Sets spikes that\n"
     "poison a foe\n"
     "switching in.");
-static const u8 sShopTmDesc_FocusPunch[] = _(
-    "Powerful, but fails if\n"
-    "the user is hit\n"
-    "by the foe.");
 static const u8 sShopTmDesc_ShadowBall[] = _(
     "Hurls a dark lump at the\n"
     "foe. It may lower\n"
     "Sp. Def.");
-static const u8 sShopTmDesc_Torment[] = _(
-    "Prevents the foe from\n"
-    "using the same move\n"
-    "in a row.");
 
 static bool32 IsShopTmItem(enum Item item)
 {
@@ -1001,31 +989,16 @@ static void WrapShopTmDescription(u8 *dst, const u8 *src)
 
 static const u8 *GetShopTmFixedDescription(enum Item item)
 {
-    if (IsPlayerLevelSystemActive())
-    {
-        switch (item)
-        {
-        case ITEM_TM16:
-            return sShopTmDesc_Psybeam;
-        case ITEM_TM24:
-            return sShopTmDesc_FireSpin;
-        case ITEM_TM71:
-            return sShopTmDesc_SeedBomb;
-        case ITEM_TM91:
-            return sShopTmDesc_ToxicSpikes;
-        default:
-            return NULL;
-        }
-    }
-
     switch (item)
     {
-    case ITEM_TM_FOCUS_PUNCH:
-        return sShopTmDesc_FocusPunch;
+    case ITEM_TM_PSYBEAM:
+        return sShopTmDesc_Psybeam;
+    case ITEM_TM_SEED_BOMB:
+        return sShopTmDesc_SeedBomb;
+    case ITEM_TM_TOXIC_SPIKES:
+        return sShopTmDesc_ToxicSpikes;
     case ITEM_TM_SHADOW_BALL:
         return sShopTmDesc_ShadowBall;
-    case ITEM_TM_TORMENT:
-        return sShopTmDesc_Torment;
     default:
         return NULL;
     }

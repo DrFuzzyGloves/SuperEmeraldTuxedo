@@ -284,10 +284,11 @@ SE_EventScript_FalknerDefeated::
 	end
 
 SE_EventScript_FalknerGiveTM::
-	giveitem ITEM_TM_STEEL_WING
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, TYPE_FLYING
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_JOHTO_TM1
-	msgbox SE_Text_FalknerPost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -320,10 +321,11 @@ SE_EventScript_BugsyDefeated::
 	end
 
 SE_EventScript_BugsyGiveTM::
-	giveitem ITEM_TM_GIGA_DRAIN
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, TYPE_BUG
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_JOHTO_TM2
-	msgbox SE_Text_BugsyPost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -356,10 +358,11 @@ SE_EventScript_WhitneyDefeated::
 	end
 
 SE_EventScript_WhitneyGiveTM::
-	giveitem ITEM_TM_ATTRACT
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, TYPE_NORMAL
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_JOHTO_TM3
-	msgbox SE_Text_WhitneyPost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -391,7 +394,9 @@ SE_EventScript_MortyDefeated::
 	end
 
 SE_EventScript_MortyGiveTM::
-	giveitem ITEM_TM_SHADOW_BALL
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, TYPE_GHOST
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_JOHTO_TM4
 	goto SE_EventScript_MortyPostOrWing
@@ -444,10 +449,11 @@ SE_EventScript_ChuckDefeated::
 	end
 
 SE_EventScript_ChuckGiveTM::
-	giveitem ITEM_TM_FOCUS_PUNCH
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, TYPE_FIGHTING
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_JOHTO_TM5
-	msgbox SE_Text_ChuckPost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -479,7 +485,9 @@ SE_EventScript_JasmineDefeated::
 	end
 
 SE_EventScript_JasmineGiveTM::
-	giveitem ITEM_TM_IRON_TAIL
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, TYPE_STEEL
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_JOHTO_TM6
 	goto SE_EventScript_JasminePostOrWing
@@ -547,10 +555,11 @@ SE_EventScript_PryceDefeated::
 	end
 
 SE_EventScript_PryceGiveTM::
-	giveitem ITEM_TM_HAIL
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, TYPE_ICE
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_JOHTO_TM7
-	msgbox SE_Text_PrycePost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -583,10 +592,11 @@ SE_EventScript_ClairDefeated::
 	end
 
 SE_EventScript_ClairGiveTM::
-	giveitem ITEM_TM_DRAGON_CLAW
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, TYPE_DRAGON
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_JOHTO_TM8
-	msgbox SE_Text_ClairPost, MSGBOX_DEFAULT
 	release
 	end
 

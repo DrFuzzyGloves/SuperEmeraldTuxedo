@@ -447,10 +447,11 @@ SE_EventScript_RoarkDefeated::
 	end
 
 SE_EventScript_RoarkGiveTM::
-	giveitem ITEM_TM_ROCK_TOMB
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, TYPE_ROCK
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_SINNOH_TM1
-	msgbox SE_Text_RoarkPost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -483,10 +484,11 @@ SE_EventScript_GardeniaDefeated::
 	end
 
 SE_EventScript_GardeniaGiveTM::
-	giveitem ITEM_TM_SOLAR_BEAM
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, TYPE_GRASS
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_SINNOH_TM2
-	msgbox SE_Text_GardeniaPost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -519,10 +521,11 @@ SE_EventScript_MayleneDefeated::
 	end
 
 SE_EventScript_MayleneGiveTM::
-	giveitem ITEM_TM_BULK_UP
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, TYPE_FIGHTING
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_SINNOH_TM3
-	msgbox SE_Text_MaylenePost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -555,10 +558,11 @@ SE_EventScript_WakeDefeated::
 	end
 
 SE_EventScript_WakeGiveTM::
-	giveitem ITEM_TM_WATER_PULSE
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, TYPE_WATER
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_SINNOH_TM4
-	msgbox SE_Text_WakePost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -591,10 +595,11 @@ SE_EventScript_FantinaDefeated::
 	end
 
 SE_EventScript_FantinaGiveTM::
-	giveitem ITEM_TM_SHADOW_BALL
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, TYPE_GHOST
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_SINNOH_TM5
-	msgbox SE_Text_FantinaPost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -627,10 +632,11 @@ SE_EventScript_ByronDefeated::
 	end
 
 SE_EventScript_ByronGiveTM::
-	giveitem ITEM_TM_IRON_TAIL
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, TYPE_STEEL
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_SINNOH_TM6
-	msgbox SE_Text_ByronPost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -663,10 +669,11 @@ SE_EventScript_CandiceDefeated::
 	end
 
 SE_EventScript_CandiceGiveTM::
-	giveitem ITEM_TM_BLIZZARD
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, TYPE_ICE
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_SINNOH_TM7
-	msgbox SE_Text_CandicePost, MSGBOX_DEFAULT
 	release
 	end
 
@@ -699,10 +706,11 @@ SE_EventScript_VolknerDefeated::
 	end
 
 SE_EventScript_VolknerGiveTM::
-	giveitem ITEM_TM_THUNDERBOLT
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8005, TYPE_ELECTRIC
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SE_RECEIVED_SINNOH_TM8
-	msgbox SE_Text_VolknerPost, MSGBOX_DEFAULT
 	release
 	end
 

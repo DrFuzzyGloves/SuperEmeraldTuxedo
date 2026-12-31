@@ -3,7 +3,7 @@ Route27_House_hns_MapScripts::
 
 
 SandstormHouse_Text_TM37Description::
-    .string "TM37 teaches SANDSTORM. The sand\n"
+    .string "TM46 teaches SANDSTORM. The sand\n"
     .string "buffets most Pokémon each turn.\p"
     .string "Rock, Ground, and Steel types can\n"
     .string "weather it just fine.$"

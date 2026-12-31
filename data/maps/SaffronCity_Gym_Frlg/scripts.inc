@@ -21,12 +21,11 @@ SaffronCity_Gym_EventScript_DefeatedSabrina::
 	end
 
 SaffronCity_Gym_EventScript_GiveTM04::
-	msgbox SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis
-	checkitemspace ITEM_TM04
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, TYPE_PSYCHIC
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_Gym_EventScript_NoRoomForTM04
-	giveitem_msg SaffronCity_Gym_Text_ReceivedTM04FromSabrina, ITEM_TM04
 	setflag FLAG_GOT_TM04_FROM_SABRINA
-	msgbox SaffronCity_Gym_Text_SabrinaPostBattle
 	release
 	end
 
@@ -127,9 +126,9 @@ SaffronCity_Gym_Text_ReceivedTM04FromSabrina::
 	.string "Sabrina.$"
 
 SaffronCity_Gym_Text_ExplainTM04::
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sabrina:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} TM04 is CALM MIND.\p"
-	.string "It makes the Pokémon concentrate\n"
-	.string "to raise both SP. ATK and SP. DEF.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Sabrina:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That TM holds a PSYCHIC move.\p"
+	.string "Teach it to a Pokémon that can\n"
+	.string "learn the technique inside.$"
 
 SaffronCity_Gym_Text_BagFullOfOtherItems::
 	.string "Your Bag is full of other items.$"

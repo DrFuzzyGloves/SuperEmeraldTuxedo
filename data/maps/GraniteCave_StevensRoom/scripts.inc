@@ -8,7 +8,7 @@ GraniteCave_StevensRoom_EventScript_Steven::
 	checkitem ITEM_LETTER
 	call_if_eq VAR_RESULT, TRUE, GraniteCave_StevensRoom_EventScript_TakeLetter
 	setflag FLAG_DELIVERED_STEVEN_LETTER
-	giveitem ITEM_TM_STEEL_WING
+	giveitem ITEM_TM_IRON_HEAD
 	call_if_eq VAR_RESULT, FALSE, GraniteCave_StevensRoom_EventScript_BagFull
 	closemessage
 	delay 30

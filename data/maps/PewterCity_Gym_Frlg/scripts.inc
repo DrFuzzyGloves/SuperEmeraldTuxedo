@@ -21,12 +21,11 @@ PewterCity_Gym_EventScript_DefeatedBrock::
 	end
 
 PewterCity_Gym_EventScript_GiveTM39::
-	msgbox PewterCity_Gym_Text_TakeThisWithYou
-	checkitemspace ITEM_TM39
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, TYPE_ROCK
+	call Common_EventScript_TryGiveGymLeaderTM
 	goto_if_eq VAR_RESULT, FALSE, PewterCity_Gym_EventScript_NoRoomForTM39
-	giveitem_msg PewterCity_Gym_Text_ReceivedTM39FromBrock, ITEM_TM39
 	setflag FLAG_GOT_TM39_FROM_BROCK
-	msgbox PewterCity_Gym_Text_ExplainTM39
 	release
 	end
 
@@ -124,9 +123,9 @@ PewterCity_Gym_Text_ExplainTM39::
 	.string "You can use a TM as much as you\n"
 	.string "want.\p"
 	.string "Anyways…\n"
-	.string "TM39 contains ROCK TOMB.\p"
-	.string "It hurls boulders at the foe and\n"
-	.string "lowers its SPEED.$"
+	.string "This TM holds a ROCK-type move.\p"
+	.string "Teach it to a Pokémon that can\n"
+	.string "learn that technique.$"
 
 PewterCity_Gym_Text_BrockPostBattle::
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brock:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} There are all kinds of trainers in\n"

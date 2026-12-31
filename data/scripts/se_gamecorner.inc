@@ -42,16 +42,16 @@ SE_GC_EventScript_Johto_ROCK_SLIDE:
 	end
 
 SE_GC_EventScript_Johto_U_TURN:
-	setvar VAR_TEMP_1, ITEM_TM_U_TURN
+	setvar VAR_TEMP_1, ITEM_TM_MEGAHORN
 	setvar VAR_TEMP_2, 4000
-	buffermovename STR_VAR_2, MOVE_U_TURN
+	buffermovename STR_VAR_2, MOVE_MEGAHORN
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
 	end
 
 SE_GC_EventScript_Johto_STONE_EDGE:
-	setvar VAR_TEMP_1, ITEM_TM_STONE_EDGE
+	setvar VAR_TEMP_1, ITEM_TM_ROCK_SLIDE
 	setvar VAR_TEMP_2, 4500
-	buffermovename STR_VAR_2, MOVE_STONE_EDGE
+	buffermovename STR_VAR_2, MOVE_ROCK_SLIDE
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
 	end
 
@@ -75,9 +75,9 @@ SE_GC_EventScript_SinnohPrizeClerkTMs::
 	end
 
 SE_GC_EventScript_Sinnoh_WILL_O_WISP:
-	setvar VAR_TEMP_1, ITEM_TM_WILL_O_WISP
+	setvar VAR_TEMP_1, ITEM_TM_SUNNY_DAY
 	setvar VAR_TEMP_2, 3000
-	buffermovename STR_VAR_2, MOVE_WILL_O_WISP
+	buffermovename STR_VAR_2, MOVE_SUNNY_DAY
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
 	end
 
@@ -96,9 +96,9 @@ SE_GC_EventScript_Sinnoh_CALM_MIND:
 	end
 
 SE_GC_EventScript_Sinnoh_SUBSTITUTE:
-	setvar VAR_TEMP_1, ITEM_TM_SUBSTITUTE
+	setvar VAR_TEMP_1, ITEM_TM_SWORDS_DANCE
 	setvar VAR_TEMP_2, 4000
-	buffermovename STR_VAR_2, MOVE_SUBSTITUTE
+	buffermovename STR_VAR_2, MOVE_SWORDS_DANCE
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
 	end
 

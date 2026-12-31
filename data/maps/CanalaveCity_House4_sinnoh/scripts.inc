@@ -19,7 +19,7 @@ CanalaveCity_House4_EventScript_PtNpc2::
 	faceplayer
 	goto_if_set FLAG_RECEIVED_SN_CANALAVE_CITY_SOUTHEAST_HOUSE_TM48, CanalaveCity_House4_EventScript_PtNpc2_ExplainSkillSwap
 	msgbox CanalaveCity_House4_Text_PtNpc2_0, MSGBOX_DEFAULT
-	giveitem ITEM_TM48, 1
+	giveitem ITEM_TM43, 1
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_SN_CANALAVE_CITY_SOUTHEAST_HOUSE_TM48
 	goto CanalaveCity_House4_EventScript_PtNpc2_ExplainSkillSwap
@@ -34,10 +34,9 @@ CanalaveCity_House4_EventScript_PtNpc2_ExplainSkillSwap::
 CanalaveCity_House4_Text_PtNpc2_1::
 	.string "You know how Pokémon have their own\n"
 	.string "abilities?\p"
-	.string "Well, the move SKILL SWAP exchanges the\n"
-	.string "user's ability with that of its\p"
-	.string "target Pokémon.\p"
-	.string "How you use SKILL SWAP is a measure of\n"
+	.string "Well, the move AMNESIA sharply raises\n"
+	.string "the user's SP. DEF.\p"
+	.string "How you use AMNESIA is a measure of\n"
 	.string "your expertise as a trainer.$"
 
 CanalaveCity_House4_Text_PtNpc2_0::
