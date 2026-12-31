@@ -1376,6 +1376,8 @@ enum TrainerClassID GetUnionRoomTrainerClass(void)
     return gFacilityClassToTrainerClass[gUnionRoomFacilityClasses[arrId]];
 }
 
+// - LLLL2 - Event legendary mons start at the script level. The story battle
+// start then replaces that level with the HHHH14 static band.
 void CreateEnemyEventMon(void)
 {
     s32 species = gSpecialVar_0x8004;

@@ -122,7 +122,9 @@ bool8 DoesPartyHaveEnigmaBerry(void)
     return hasItem;
 }
 
-// - LLLL2 - Legendary/scripted wild levels come from the script (no HHHH wild band)
+// - LLLL2 - Scripted wilds start at the script level. Story legendary battles then
+// replace that level with the HHHH14 static band. Legend Hunt and ordinary
+// scripted wilds keep the script level.
 void CreateScriptedWildMon(enum Species species, u8 level, enum Item item)
 {
     u8 heldItem[2];

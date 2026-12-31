@@ -13,6 +13,7 @@ enum LevelScaleKind
     LEVEL_SCALE_TRAINER,
     LEVEL_SCALE_BOSS,
     LEVEL_SCALE_ELITE,
+    LEVEL_SCALE_STATIC,
 };
 
 // - HHHH1 - Scale base options
@@ -39,5 +40,6 @@ void ApplyScaledLevelToMon(struct Pokemon *mon, u8 level, bool8 refreshDefaultMo
 
 void ApplyScaledTrainerParty(struct Pokemon *party, u16 trainerId);
 void ApplyScaledBossPool(struct Pokemon *pool, u8 poolSize, const bool8 *isAce, u16 trainerId, u8 leaderId);
+void ApplyScaledStaticLegendaryParty(void);
 
 #endif // GUARD_LEVEL_SCALE_H

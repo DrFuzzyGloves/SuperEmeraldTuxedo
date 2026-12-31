@@ -292,6 +292,7 @@ static enum LevelScaleKind LevelScaleKindForLeader(u8 leaderId)
 
 // - HHHH1 / HHHH2 - Highest mode: top party level plus a difficulty offset
 // - HHHH5 / HHHH7 / KKKK21 - Highest mode wild and boss offsets
+// - HHHH14 - Highest mode static legendaries use the wild offset until the player sets one
 static u8 ScaleHighestLevel(enum LevelScaleKind kind, bool8 isAce)
 {
     u8 diff = gSaveBlock2Ptr->diffLevel;
@@ -305,7 +306,7 @@ static u8 ScaleHighestLevel(enum LevelScaleKind kind, bool8 isAce)
     if (level < 2)
         level = 2;
 
-    if (kind == LEVEL_SCALE_WILD)
+    if (kind == LEVEL_SCALE_WILD || kind == LEVEL_SCALE_STATIC)
         level -= 3;
     else if (kind == LEVEL_SCALE_TRAINER)
         level -= 2;
@@ -339,6 +340,14 @@ static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
     static const u8 sBossUpper[8] = {6, 7, 8, 9, 10, 11, 12, 13};
     static const s8 sBossFlat[8] = {-3, -2, -1, 0, 1, 2, 3, 4};
     static const s8 sBossPercent[8] = {-7, -5, -3, 0, 3, 5, 8, 10};
+    // - HHHH14 - Static legendary level band
+    // Placeholders for the static legendary band. These match the committed
+    // normal wild band until the player fills in the static values.
+    // Random wilds, including T5-7, and Legend Hunt stay on the wild band.
+    static const u8 sStaticLower[8] = {20, 20, 20, 20, 20, 20, 20, 20};
+    static const u8 sStaticUpper[8] = {20, 20, 20, 20, 20, 20, 20, 20};
+    static const s8 sStaticFlat[8] = {-9, -7, -4, -2, 1, 3, 5, 0};
+    static const s8 sStaticPercent[8] = {0, 0, 0, 0, 0, 0, 0, 0};
     u8 diff = gSaveBlock2Ptr->diffLevel;
     const u8 *lower = sTrainerLower;
     const u8 *upper = sTrainerUpper;
@@ -364,6 +373,13 @@ static u8 ScaleFromBase(enum LevelScaleKind kind, u8 base)
         upper = sBossUpper;
         flat = sBossFlat;
         percent = sBossPercent;
+    }
+    else if (kind == LEVEL_SCALE_STATIC)
+    {
+        lower = sStaticLower;
+        upper = sStaticUpper;
+        flat = sStaticFlat;
+        percent = sStaticPercent;
     }
 
     minBound = ((u32)base * (100 - lower[diff])) / 100;
@@ -484,5 +500,19 @@ void ApplyScaledBossPool(struct Pokemon *pool, u8 poolSize, const bool8 *isAce, 
         if (GetMonData(&pool[i], MON_DATA_SPECIES) == SPECIES_NONE)
             continue;
         ApplyScaledLevelToMon(&pool[i], ScaleEncounterLevel(kind, isAce != NULL && isAce[i]), FALSE);
+    }
+}
+
+// - HHHH14 - Scale a one-time static legendary or mythical battle
+void ApplyScaledStaticLegendaryParty(void)
+{
+    u8 i;
+
+    BeginEncounterLevelRolls(0, FALSE);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        ApplyScaledLevelToMon(&gParties[B_TRAINER_OPPONENT_A][i], ScaleEncounterLevel(LEVEL_SCALE_STATIC, FALSE), TRUE);
     }
 }
