@@ -370,10 +370,20 @@ check: $(TESTELF)
 	$(PATCHELF) $(HEADLESSELF) gTestRunnerHeadless '\x01' gTestRunnerSkipIsFail "$(TEST_SKIP_IS_FAIL)"
 	$(ROMTESTHYDRA) $(ROMTEST) $(OBJCOPY) $(HEADLESSELF)
 
+# Export default ROM to Google Drive (Windows path; use PowerShell from WSL).
+DRIVE_ROM_PATH := G:\My Drive\1. Personal Rom Hack\poketuxedosuper.gba
+
 # Other rules
 rom: $(ROM)
 ifeq ($(COMPARE),1)
 	@$(SHA1) rom.sha1
+endif
+ifeq ($(TEST),0)
+ifeq ($(ROM),poketuxedosuper.gba)
+	@test -f $(ROM)
+	@ROM_WIN=$$(wslpath -w "$$(pwd)/$(ROM)"); \
+	powershell.exe -NoProfile -Command "Copy-Item -LiteralPath \"$$ROM_WIN\" -Destination '$(DRIVE_ROM_PATH)' -Force -ErrorAction Stop"
+endif
 endif
 
 syms: $(SYM)
