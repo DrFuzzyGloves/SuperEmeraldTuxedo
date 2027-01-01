@@ -18,6 +18,7 @@
 #include "task.h"
 #include "constants/field_tasks.h"
 #include "constants/items.h"
+#include "constants/maps.h"
 #include "constants/songs.h"
 #include "constants/metatile_labels.h"
 
@@ -32,7 +33,9 @@
  *      . SootopolisGymIcePerStepCallback: Cracks/breaks ice in Sootopolis Gym that the player steps on.
  *      . EndTruckSequence: Sets the moving truck boxes to their final position when the truck sequence ends.
  *      . SecretBasePerStepCallback: Records the decorations in a friend's secret base that the player steps on.
- *      . CrackedFloorPerStepCallback: Breaks cracked floors that the player steps on.
+ *      . CrackedFloorPerStepCallback: Breaks cracked floors. Mirage Tower and Sky Pillar
+ *        break when the player steps off. Other maps still break on contact unless
+ *        the Mach Bike is at full speed.
  *
  *  NOTE: "PerStep" is perhaps misleading. One function in sPerStepCallbacks is called
  *        every frame while in the overworld by Task_RunPerStepCallback regardless of
@@ -805,6 +808,23 @@ static void SetCrackedFloorHoleMetatile(s16 x, s16 y)
     CurrentMapDrawMetatileAt(x, y);
 }
 
+static bool32 CrackedFloorBreaksOnStepOff(void)
+{
+    u32 map = ((u32)gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    switch (map)
+    {
+    case MAP_MIRAGE_TOWER_2F:
+    case MAP_MIRAGE_TOWER_3F:
+    case MAP_SKY_PILLAR_2F:
+    case MAP_SKY_PILLAR_4F:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+#define tStepOffInit data[1]
 #define tPrevX       data[2]
 #define tPrevY       data[3]
 #define tFloor1Delay data[4]
@@ -821,6 +841,31 @@ static void CrackedFloorPerStepCallback(u8 taskId)
     s16 *data = gTasks[taskId].data;
     PlayerGetDestCoords(&x, &y);
     behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    // Mirage Tower and Sky Pillar stay solid while stood on, then break behind you.
+    if (CrackedFloorBreaksOnStepOff())
+    {
+        if (MetatileBehavior_IsCrackedFloorHole(behavior))
+            VarSet(VAR_ICE_STEP_COUNT, 0); // this var does double duty
+
+        if (!tStepOffInit)
+        {
+            tPrevX = x;
+            tPrevY = y;
+            tStepOffInit = TRUE;
+            return;
+        }
+
+        if (x == tPrevX && y == tPrevY)
+            return;
+
+        if (MetatileBehavior_IsCrackedFloor(MapGridGetMetatileBehaviorAt(tPrevX, tPrevY)))
+            SetCrackedFloorHoleMetatile(tPrevX, tPrevY);
+
+        tPrevX = x;
+        tPrevY = y;
+        return;
+    }
 
     // Update up to 2 previous cracked floor spaces
     if (tFloor1Delay != 0 && (--tFloor1Delay) == 0)
@@ -857,6 +902,7 @@ static void CrackedFloorPerStepCallback(u8 taskId)
     }
 }
 
+#undef tStepOffInit
 #undef tPrevX
 #undef tPrevY
 #undef tFloor1Delay
