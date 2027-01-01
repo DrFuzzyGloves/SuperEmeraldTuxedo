@@ -229,8 +229,36 @@ static enum Species PickFromFamilies(const u16 *indices, u8 count, u8 mode, cons
     return gWildFamilies[indices[count - 1]].spawn;
 }
 
+static bool8 FamilyMatchesTeamPool(const struct WildFamilyInfo *family, u32 include, u32 exclude)
+{
+    if ((family->types & exclude) != 0)
+        return FALSE;
+    return (family->types & include) != 0;
+}
+
+// - VVVV7 - Magma and Aqua grunt pools
+// Seeded and Dynamic Magma and Aqua grunts roll from the team types, not the stock party or gym.
+static void GetTeamRosterPool(u16 trainerId, u32 *include, u32 *exclude)
+{
+    u8 trainerClass = GetTrainerStructFromId(trainerId)->trainerClass;
+
+    *include = 0;
+    *exclude = 0;
+
+    if (trainerClass == TRAINER_CLASS_TEAM_MAGMA)
+    {
+        *include = F_FIRE | F_GROUND | F_ROCK;
+        *exclude = F_WATER | F_ICE;
+    }
+    else if (trainerClass == TRAINER_CLASS_TEAM_AQUA)
+    {
+        *include = F_WATER | F_DARK | F_FIGHTING;
+        *exclude = F_FIRE | F_GROUND | F_ROCK;
+    }
+}
+
 // - VVVV3 - Species swap by type and tier
-static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const enum Species *used, u8 usedCount, enum Type gymType)
+static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const enum Species *used, u8 usedCount, enum Type gymType, u32 teamInclude, u32 teamExclude)
 {
     u16 exact[ENEMY_ROSTER_POOL_MAX];
     u16 near[ENEMY_ROSTER_POOL_MAX];
@@ -258,7 +286,12 @@ static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const en
     }
 
     srcFamily = FindFamilyForSpecies(stock);
-    if (gymType != TYPE_NONE)
+    if (teamInclude != 0)
+    {
+        primary = TYPE_NONE;
+        secondary = TYPE_NONE;
+    }
+    else if (gymType != TYPE_NONE)
     {
         primary = gymType;
         secondary = gymType;
@@ -288,7 +321,13 @@ static enum Species PickReplacementSpecies(enum Species stock, u8 mode, const en
         if (family->tier < T_1 || family->tier > T_4)
             continue;
         // Dual-types can draw from either type's same-tier pool.
-        if (!FamilyTypeMatchesStock(family, primary, secondary))
+        // Team pools need one included type and none of the excluded types.
+        if (teamInclude != 0)
+        {
+            if (!FamilyMatchesTeamPool(family, teamInclude, teamExclude))
+                continue;
+        }
+        else if (!FamilyTypeMatchesStock(family, primary, secondary))
             continue;
 
         if (family->tier == tier && exactCount < ENEMY_ROSTER_POOL_MAX)
@@ -333,6 +372,8 @@ void TryApplyEnemyRosters(struct Pokemon *party, u16 trainerId, u8 partySize)
     u8 usedCount = 0;
     u8 i;
     enum Type gymType = TYPE_NONE;
+    u32 teamInclude = 0;
+    u32 teamExclude = 0;
 
     // - VVVV1 - Classic bypass
     if (mode == ENEMY_ROSTERS_CLASSIC)
@@ -350,10 +391,15 @@ void TryApplyEnemyRosters(struct Pokemon *party, u16 trainerId, u8 partySize)
     if (mode == ENEMY_ROSTERS_SEEDED)
         InitEnemyRosterSeed(trainerId);
 
-    // - VVVV6 - Gym trainers use the leader type
-    // Seeded and dynamic gym trainers use the leader's type, not the stock party's types.
+    // - VVVV7 / VVVV6 - Team pools beat the gym type. Random keeps any T1-T4 family.
+    // Seeded and Dynamic Magma and Aqua grunts use the team pool. Other Seeded and Dynamic
+    // gym trainers use the leader's type, not the stock party's types.
     if (mode == ENEMY_ROSTERS_SEEDED || mode == ENEMY_ROSTERS_DYNAMIC)
-        gymType = GetCurrentGymPrimaryType();
+    {
+        GetTeamRosterPool(trainerId, &teamInclude, &teamExclude);
+        if (teamInclude == 0)
+            gymType = GetCurrentGymPrimaryType();
+    }
 
     for (i = 0; i < partySize; i++)
     {
@@ -364,7 +410,7 @@ void TryApplyEnemyRosters(struct Pokemon *party, u16 trainerId, u8 partySize)
             continue;
 
         // - VVVV3 - Species pick by type+tier (or T1-T4 for Random)
-        pick = PickReplacementSpecies(stock, mode, used, usedCount, gymType);
+        pick = PickReplacementSpecies(stock, mode, used, usedCount, gymType, teamInclude, teamExclude);
         if (pick != SPECIES_NONE)
         {
             ReplacePartyMonSpecies(&party[i], pick);
