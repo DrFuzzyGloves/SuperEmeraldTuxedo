@@ -48,6 +48,10 @@
 //    },
 #include "constants/wild_families.h"
 
+#ifndef ARRAY_COUNT
+#define ARRAY_COUNT(array) (sizeof(array) / sizeof((array)[0]))
+#endif
+
 const struct WildFamilyInfo gWildFamilies[] =
 {
     // Generation 1

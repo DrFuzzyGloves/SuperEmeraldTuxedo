@@ -1,6 +1,9 @@
 #ifndef GUARD_CONSTANTS_WILD_FAMILIES_H
 #define GUARD_CONSTANTS_WILD_FAMILIES_H
 
+#include "gba/types.h"
+#include "constants/species.h"
+#include "constants/pokemon.h"
 #include "constants/tuning_values.h"
 
 // - OOOO3 / OOOO12 - Wild family tags
