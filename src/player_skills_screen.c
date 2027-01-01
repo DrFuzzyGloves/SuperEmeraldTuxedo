@@ -350,13 +350,13 @@ static void PrintPage0Content(void)
 
     FillWindowPixelBuffer(WIN_STATS_LEFT, PIXEL_FILL(0));
     x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_Income, 42);
-    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 1, sTextColors[1], TEXT_SKIP_DRAW, sText_Income);
+    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 0, sTextColors[1], TEXT_SKIP_DRAW, sText_Income);
     x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_TmTier, 42);
     AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 12, sTextColors[1], TEXT_SKIP_DRAW, sText_TmTier);
     x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_Evolve, 42);
-    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 23, sTextColors[1], TEXT_SKIP_DRAW, sText_Evolve);
+    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 24, sTextColors[1], TEXT_SKIP_DRAW, sText_Evolve);
     x = 6 + GetStringCenterAlignXOffset(FONT_SMALL, sText_ObeyLvl, 42);
-    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 34, sTextColors[1], TEXT_SKIP_DRAW, sText_ObeyLvl);
+    AddTextPrinterParameterized3(WIN_STATS_LEFT, FONT_SMALL, x, 36, sTextColors[1], TEXT_SKIP_DRAW, sText_ObeyLvl);
     PutWindowTilemap(WIN_STATS_LEFT);
     CopyWindowToVram(WIN_STATS_LEFT, COPYWIN_FULL);
 
@@ -375,7 +375,7 @@ static void PrintPage0Content(void)
     buffer[0] = CHAR_PLUS;
     ConvertIntToDecimalStringN(buffer + 1, GetPlayerIncomeBonusPct(), STR_CONV_MODE_LEFT_ALIGN, 2);
     StringAppend(buffer, sText_Percent);
-    PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, buffer, FONT_SMALL, 48, 1);
+    PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, buffer, FONT_SMALL, 48, 0);
     if (GetPlayerTmTier() == 0)
         unlockName = sText_Dashes;
     else
@@ -392,9 +392,9 @@ static void PrintPage0Content(void)
         ConvertIntToDecimalStringN(buffer + 1, GetPlayerEvolutionLevelReduction(), STR_CONV_MODE_LEFT_ALIGN, 2);
         unlockName = buffer;
     }
-    PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, unlockName, FONT_SMALL, 48, 23);
+    PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, unlockName, FONT_SMALL, 48, 24);
     ConvertIntToDecimalStringN(buffer, GetObedienceLevel(), STR_CONV_MODE_LEFT_ALIGN, 3);
-    PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, buffer, FONT_SMALL, 48, 34);
+    PrintCenteredValue(WIN_UNLOCK_VALS_LEFT, buffer, FONT_SMALL, 48, 36);
     PutWindowTilemap(WIN_UNLOCK_VALS_LEFT);
     CopyWindowToVram(WIN_UNLOCK_VALS_LEFT, COPYWIN_FULL);
 
