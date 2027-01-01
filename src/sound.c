@@ -8,7 +8,6 @@
 #include "pokemon.h"
 #include "constants/cries.h"
 #include "constants/songs.h"
-#include "constants/tuning_values.h"
 #include "task.h"
 #include "test_runner.h"
 
@@ -31,57 +30,127 @@ static u16 sFanfareCounter;
 
 COMMON_DATA bool8 gDisableMusic = 0;
 
+#define OPTIONS_AUDIO_GAIN_FULL     256
+#define OPTIONS_AUDIO_GAIN_QUARTER   64
+#define OPTIONS_AUDIO_GAIN_MUTE       0
+
 static bool8 IsOptionsMuted(void)
 {
     return (gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->optionsMute);
 }
 
-// m4aSoundMode ignores a master volume of 0, so mute writes it directly.
-static void SetMasterVolume(u8 level)
+// Old saves used 0=100, 1=75, 2=50, 3=25. Map 1, 2, and 3 to Quiet once.
+void MigrateOptionsVolume(void)
 {
-    if (gSoundInfo.ident == ID_NUMBER)
-        gSoundInfo.masterVolume = level;
+    if (gSaveBlock3Ptr == NULL || gSaveBlock3Ptr->optionsVolumeMigrated)
+        return;
+
+    if (gSaveBlock3Ptr->optionsVolume != OPTIONS_VOLUME_FULL)
+        gSaveBlock3Ptr->optionsVolume = OPTIONS_VOLUME_QUIET;
+
+    gSaveBlock3Ptr->optionsVolumeMigrated = TRUE;
 }
 
-// - JJJJ13 - Mute silences output only. Songs, SE, and fade waits keep running.
+static bool8 IsOptionsMusicPlayer(struct MusicPlayerInfo *mplayInfo)
+{
+    return mplayInfo == &gMPlayInfo_BGM;
+}
+
+static bool8 IsOptionsSoundEffectPlayer(struct MusicPlayerInfo *mplayInfo)
+{
+    u8 i;
+
+    if (mplayInfo == &gMPlayInfo_SE1
+     || mplayInfo == &gMPlayInfo_SE2
+     || mplayInfo == &gMPlayInfo_SE3)
+        return TRUE;
+
+    for (i = 0; i < MAX_POKEMON_CRIES; i++)
+    {
+        if (mplayInfo == &gPokemonCryMusicPlayers[i])
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+// - JJJJ13 - 256 is 100%, 64 is 25%, 0 is mute. Cries follow the sound-effect level.
+u16 GetOptionsAudioGain(struct MusicPlayerInfo *mplayInfo)
+{
+    u8 mode;
+    bool8 music;
+
+    MigrateOptionsVolume();
+
+    if (IsOptionsMuted())
+        return OPTIONS_AUDIO_GAIN_MUTE;
+
+    mode = OPTIONS_VOLUME_FULL;
+    if (gSaveBlock3Ptr != NULL)
+        mode = gSaveBlock3Ptr->optionsVolume;
+
+    music = IsOptionsMusicPlayer(mplayInfo);
+
+    switch (mode)
+    {
+    case OPTIONS_VOLUME_QUIET:
+        return OPTIONS_AUDIO_GAIN_QUARTER;
+    case OPTIONS_VOLUME_SFX_LOW:
+        // SE1, SE2, SE3, and Pokemon cries use the sound-effect level.
+        return IsOptionsSoundEffectPlayer(mplayInfo) ? OPTIONS_AUDIO_GAIN_QUARTER : OPTIONS_AUDIO_GAIN_FULL;
+    case OPTIONS_VOLUME_MUSIC_LOW:
+        return music ? OPTIONS_AUDIO_GAIN_QUARTER : OPTIONS_AUDIO_GAIN_FULL;
+    case OPTIONS_VOLUME_FULL:
+    default:
+        return OPTIONS_AUDIO_GAIN_FULL;
+    }
+}
+
+static void MarkPlayerTracksVolumeChanged(struct MusicPlayerInfo *mplayInfo)
+{
+    u8 i;
+    struct MusicPlayerTrack *track;
+
+    if (mplayInfo == NULL || mplayInfo->tracks == NULL || mplayInfo->ident != ID_NUMBER)
+        return;
+
+    mplayInfo->ident++;
+    track = mplayInfo->tracks;
+    for (i = 0; i < mplayInfo->trackCount; i++, track++)
+    {
+        if (track->flags & MPT_FLG_EXIST)
+            track->flags |= MPT_FLG_VOLCHG;
+    }
+    mplayInfo->ident = ID_NUMBER;
+}
+
+static void RefreshOptionsAudioTracks(void)
+{
+    u8 i;
+
+    MarkPlayerTracksVolumeChanged(&gMPlayInfo_BGM);
+    MarkPlayerTracksVolumeChanged(&gMPlayInfo_SE1);
+    MarkPlayerTracksVolumeChanged(&gMPlayInfo_SE2);
+    MarkPlayerTracksVolumeChanged(&gMPlayInfo_SE3);
+    for (i = 0; i < MAX_POKEMON_CRIES; i++)
+        MarkPlayerTracksVolumeChanged(&gPokemonCryMusicPlayers[i]);
+}
+
+// - JJJJ13 - Mute silences every sound. Songs, SE, and fade waits keep running.
+static void ApplyOptionsAudioLive(void)
+{
+    MigrateOptionsVolume();
+    RefreshOptionsAudioTracks();
+}
+
 void ApplyOptionsMute(void)
 {
-    if (IsOptionsMuted())
-        SetMasterVolume(0);
-    else
-        ApplyOptionsVolume();
+    ApplyOptionsAudioLive();
 }
 
 void ApplyOptionsVolume(void)
 {
-    u32 level = OPTIONS_VOLUME_INTERNAL_100; // label 100%
-
-    if (IsOptionsMuted())
-    {
-        SetMasterVolume(0);
-        return;
-    }
-
-    if (gSaveBlock3Ptr != NULL)
-    {
-        switch (gSaveBlock3Ptr->optionsVolume)
-        {
-        case OPTIONS_VOLUME_75:
-            level = OPTIONS_VOLUME_INTERNAL_75; // label 75% -> 60%
-            break;
-        case OPTIONS_VOLUME_50:
-            level = OPTIONS_VOLUME_INTERNAL_50; // label 50% -> 30%
-            break;
-        case OPTIONS_VOLUME_25:
-            level = OPTIONS_VOLUME_INTERNAL_25; // label 25% -> 15%
-            break;
-        case OPTIONS_VOLUME_100:
-        default:
-            level = OPTIONS_VOLUME_INTERNAL_100;
-            break;
-        }
-    }
-    m4aSoundMode(level << SOUND_MODE_MASVOL_SHIFT);
+    ApplyOptionsAudioLive();
 }
 
 void ApplyOptionsSoundLive(void)

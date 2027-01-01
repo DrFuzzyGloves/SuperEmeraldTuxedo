@@ -704,14 +704,14 @@ static const u8 sDesc_SoundStereo[] = _("Sound plays in stereo.");
 static const u8 *const sSoundDescs[] = { sDesc_SoundMono, sDesc_SoundStereo };
 
 static const u8 sDesc_MuteOff[] = _("Music and sound effects play.");
-static const u8 sDesc_MuteOn[] = _("Music and sound effects are silenced.");
+static const u8 sDesc_MuteOn[] = _("All sounds are silenced.");
 static const u8 *const sMuteDescs[] = { sDesc_MuteOff, sDesc_MuteOn };
 
-static const u8 sDesc_Vol100[] = _("Full volume.");
-static const u8 sDesc_Vol75[] = _("Volume at 75 percent.");
-static const u8 sDesc_Vol50[] = _("Volume at 50 percent.");
-static const u8 sDesc_Vol25[] = _("Volume at 25 percent.");
-static const u8 *const sVolumeDescs[] = { sDesc_Vol100, sDesc_Vol75, sDesc_Vol50, sDesc_Vol25 };
+static const u8 sDesc_VolFull[] = _("Music and sound effects play at full volume.");
+static const u8 sDesc_VolQuiet[] = _("Music and sound effects play at 25 percent.");
+static const u8 sDesc_VolSfxLow[] = _("Sound effects play at 25 percent. Music stays full.");
+static const u8 sDesc_VolMusicLow[] = _("Music plays at 25 percent. Sound effects stay full.");
+static const u8 *const sVolumeDescs[] = { sDesc_VolFull, sDesc_VolQuiet, sDesc_VolSfxLow, sDesc_VolMusicLow };
 
 static const u8 sDesc_FrameType[] = _("Choose the window border style.");
 // Edit this line anytime — shown under {PKMN} FOLLOWER in Appearance.
@@ -1115,16 +1115,16 @@ static const u8 *const sFollowerStrings[] =
     sText_FollowerSmart,
 };
 
-static const u8 sText_Vol100[] = _("100%");
-static const u8 sText_Vol75[] = _("75%");
-static const u8 sText_Vol50[] = _("50%");
-static const u8 sText_Vol25[] = _("25%");
+static const u8 sText_VolFull[] = _("Full");
+static const u8 sText_VolQuiet[] = _("Quiet");
+static const u8 sText_VolSfxLow[] = _("SFX Low");
+static const u8 sText_VolMusicLow[] = _("Music Low");
 static const u8 *const sVolumeStrings[] =
 {
-    sText_Vol100,
-    sText_Vol75,
-    sText_Vol50,
-    sText_Vol25,
+    sText_VolFull,
+    sText_VolQuiet,
+    sText_VolSfxLow,
+    sText_VolMusicLow,
 };
 
 static const u8 *const sXpRateStrings[] =
@@ -1845,9 +1845,10 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tRunShoes = gSaveBlock2Ptr->optionsRunShoes;
         gTasks[taskId].tPlayerLevelMode = gSaveBlock2Ptr->playerLevelMode;
         sMute = gSaveBlock2Ptr->optionsMute;
+        MigrateOptionsVolume();
         sVolume = gSaveBlock3Ptr->optionsVolume;
-        if (sVolume > OPTIONS_VOLUME_25)
-            sVolume = OPTIONS_VOLUME_100;
+        if (sVolume > OPTIONS_VOLUME_MUSIC_LOW)
+            sVolume = OPTIONS_VOLUME_FULL;
         // One-time migrate followers from legacy SaveBlock2 bit into SaveBlock3.
         if (!gSaveBlock3Ptr->followersMigrated)
         {
@@ -3638,18 +3639,18 @@ static u8 Volume_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (selection < OPTIONS_VOLUME_25)
+        if (selection < OPTIONS_VOLUME_MUSIC_LOW)
             selection++;
         else
-            selection = OPTIONS_VOLUME_100;
+            selection = OPTIONS_VOLUME_FULL;
         sArrowPressed = TRUE;
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (selection > OPTIONS_VOLUME_100)
+        if (selection > OPTIONS_VOLUME_FULL)
             selection--;
         else
-            selection = OPTIONS_VOLUME_25;
+            selection = OPTIONS_VOLUME_MUSIC_LOW;
         sArrowPressed = TRUE;
     }
     return selection;

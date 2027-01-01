@@ -1,6 +1,7 @@
 #include "global.h"
 #include "gba/m4a_internal.h"
 #include "global.h"
+#include "sound.h"
 
 extern const u8 gCgb3Vol[];
 
@@ -731,6 +732,9 @@ void TrkVolPitSet(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *tr
             y = -128;
         else if (y > 127)
             y = 127;
+
+        // Option gain sits on top of track, fade, and game volume. 256 is 100%.
+        x = (u32)(x * GetOptionsAudioGain(mplayInfo)) >> 8;
 
         track->volMR = (u32)((y + 128) * x) >> 8;
         track->volML = (u32)((127 - y) * x) >> 8;

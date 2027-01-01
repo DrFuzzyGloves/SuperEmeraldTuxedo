@@ -48,5 +48,8 @@ void Task_DuckBGMForPokemonCry(u8 taskId);
 void ApplyOptionsMute(void);
 void ApplyOptionsVolume(void);
 void ApplyOptionsSoundLive(void);
+void MigrateOptionsVolume(void);
+struct MusicPlayerInfo;
+u16 GetOptionsAudioGain(struct MusicPlayerInfo *mplayInfo);
 
 #endif // GUARD_SOUND_H

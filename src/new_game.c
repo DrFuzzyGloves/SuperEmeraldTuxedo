@@ -492,7 +492,8 @@ void NewGameInitData(void)
     gSaveBlock3Ptr->shinyOdds = OPTIONS_SHINY_CLASSIC;
     gSaveBlock3Ptr->xpShare = OPTIONS_XP_SHARE_ON;
     gSaveBlock3Ptr->optionsFollowers = OPTIONS_FOLLOWERS_SMART;
-    gSaveBlock3Ptr->optionsVolume = OPTIONS_VOLUME_100;
+    gSaveBlock3Ptr->optionsVolume = OPTIONS_VOLUME_FULL;
+    gSaveBlock3Ptr->optionsVolumeMigrated = TRUE;
     gSaveBlock3Ptr->followersMigrated = TRUE;
     gSaveBlock3Ptr->bossResetCount = 0;
     memset(&gNuzlockeSave, 0, sizeof(gNuzlockeSave));

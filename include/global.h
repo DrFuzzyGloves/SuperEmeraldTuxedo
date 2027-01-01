@@ -400,6 +400,7 @@ struct SaveBlock3
     u8 bossResetCount; // - KKKK11 - Seeded boss draft; wraps 0-15 on R.E.S.E.T.
     u8 xpShare; // - GGGG - XP Share
     u16 bankedPlayerXp; // - RRRR7 / UUUU2 - Player XP stored during a reset
+    u8 optionsVolumeMigrated; // JJJJ13 one-time map of old 25/50/75 volume to Quiet
 }; /* max size 1624 bytes */
 
 // - YYYY1 - Where NuzlockeSave is stored
