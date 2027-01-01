@@ -593,7 +593,7 @@
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_ABOMASITE",
+      "trainer_sight_or_berry_tree_id": "ITEM_GRASSITE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SFR_ITEM_ABOMASITE"
     },
@@ -606,7 +606,7 @@
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_GYARADOSITE",
+      "trainer_sight_or_berry_tree_id": "ITEM_WATERITE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SFR_ITEM_GYARADOSITE"
     }

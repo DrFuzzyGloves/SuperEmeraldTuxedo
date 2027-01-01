@@ -107,7 +107,7 @@ SE_EventScript_StevenSinnoh::
 	trainerbattle_no_intro TRAINER_SE_STEVEN_SINNOH, SE_Text_StevenSinnohDefeat
 SE_EventScript_StevenSinnoh_Reward::
 	msgbox SE_Text_StevenSinnohAfter, MSGBOX_DEFAULT
-	giveitem ITEM_METAGROSSITE
+	giveitem ITEM_STEELITE
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_QuestBagFull
 	msgbox SE_Text_StevenSinnohBye, MSGBOX_DEFAULT
 	setvar VAR_SE_STEVEN_QUEST, 3

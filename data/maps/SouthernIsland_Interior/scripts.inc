@@ -102,11 +102,11 @@ SouthernIsland_Interior_EventScript_Sign::
 	end
 
 SouthernIsland_Interior_EventScript_SetLatiosBattleVars::
-	seteventmon SPECIES_LATIOS, 75, ITEM_LATIOSITE
+	seteventmon SPECIES_LATIOS, 75, ITEM_DRAGITE
 	return
 
 SouthernIsland_Interior_EventScript_SetLatiasBattleVars::
-	seteventmon SPECIES_LATIAS, 75, ITEM_LATIASITE
+	seteventmon SPECIES_LATIAS, 75, ITEM_DRAGITE
 	return
 
 SouthernIsland_Interior_Movement_CameraPanUp:

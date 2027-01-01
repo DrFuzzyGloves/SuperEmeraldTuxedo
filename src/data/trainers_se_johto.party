@@ -1379,7 +1379,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Foul Play
 - Roost
 
-Houndoom @ Houndoominite
+Houndoom @ Darkite
 Ability: Flash Fire
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1434,7 +1434,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Dragon Dance
 
-Houndoom @ Houndoominite
+Houndoom @ Darkite
 Ability: Flash Fire
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1526,7 +1526,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Pain Split
 - Will-O-Wisp
 
-Banette @ Banettite
+Banette @ Ghostite
 Ability: Frisk
 Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1582,7 +1582,7 @@ Items: Full Restore / Full Restore / Full Restore
 Double Battle: No
 AI: Check Bad Move / Try To Faint / Check Viability
 
-Gengar @ Gengarite
+Gengar @ Ghostite
 Ability: Cursed Body
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1704,7 +1704,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Dragon Dance
 
-Houndoom @ Houndoominite
+Houndoom @ Darkite
 Ability: Flash Fire
 Timid Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -1963,7 +1963,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Megahorn
 - Ice Punch
 
-Kangaskhan @ Kangaskhanite
+Kangaskhan @ Normite
 Ability: Scrappy
 Jolly Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -2181,7 +2181,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Fire Blast
 
-Salamence @ Salamencite
+Salamence @ Dragite
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double-Edge
 - Dragon Claw

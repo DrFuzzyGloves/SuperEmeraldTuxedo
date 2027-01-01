@@ -5,7 +5,7 @@ SINGLE_BATTLE_TEST("Eelevate activates when targeted by ground type moves")
 {
     GIVEN {
         ASSUME(GetMoveType(MOVE_MUD_SLAP) == TYPE_GROUND);
-        PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_EELEKTROSSITE); }
+        PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_ELECTITE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_MUD_SLAP); }
@@ -19,7 +19,7 @@ SINGLE_BATTLE_TEST("Eelevate does not activate if protected")
 {
     GIVEN {
         ASSUME(GetMoveType(MOVE_MUD_SLAP) == TYPE_GROUND);
-        PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_EELEKTROSSITE); }
+        PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_ELECTITE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_MUD_SLAP); }
@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Eelevate does not activate on status moves")
     GIVEN {
         ASSUME(GetMoveType(MOVE_SAND_ATTACK) == TYPE_GROUND);
         ASSUME(GetMoveCategory(MOVE_SAND_ATTACK) == DAMAGE_CATEGORY_STATUS);
-        PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_EELEKTROSSITE); }
+        PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_ELECTITE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_SAND_ATTACK); }
@@ -50,7 +50,7 @@ SINGLE_BATTLE_TEST("Eelevate does not activate if attacked by an opponent with M
 {
     GIVEN {
         ASSUME(GetMoveType(MOVE_MUD_SLAP) == TYPE_GROUND);
-        PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_EELEKTROSSITE); }
+        PLAYER(SPECIES_EELEKTROSS) { Item(ITEM_ELECTITE); }
         OPPONENT(SPECIES_TINKATON) { Ability(ABILITY_MOLD_BREAKER); }
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_MUD_SLAP); }
@@ -157,7 +157,7 @@ SINGLE_BATTLE_TEST("Eelevate doesn't trigger if user is fainted")
         ASSUME(GetMovePower(MOVE_SCRATCH) > 0);
         PLAYER(SPECIES_WHIMSICOTT) { HP(1); Ability(ABILITY_PRANKSTER); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_EELEKTROSS) { Item(ITEM_EELEKTROSSITE); }
+        OPPONENT(SPECIES_EELEKTROSS) { Item(ITEM_ELECTITE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_DESTINY_BOND); MOVE(opponent, MOVE_SCRATCH, gimmick: GIMMICK_MEGA); SEND_OUT(player, 1); SEND_OUT(opponent, 1); }

@@ -8614,6 +8614,17 @@ bool32 DoesSpeciesUseHoldItemToChangeForm(enum Species species, enum Item heldIt
         switch (method)
         {
         case FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM:
+        {
+            struct FormChangeContext ctx =
+            {
+                .method = method,
+                .currentSpecies = species,
+                .heldItem = heldItemId,
+            };
+            if (DoesMegaStoneMatchFormChange(ctx, &formChanges[i]))
+                return TRUE;
+            break;
+        }
         case FORM_CHANGE_BATTLE_PRIMAL_REVERSION:
         case FORM_CHANGE_BATTLE_ULTRA_BURST:
         case FORM_CHANGE_ITEM_HOLD:
@@ -8781,6 +8792,9 @@ enum Species GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormC
         .hp = gBattleMons[battler].hp,
         .maxHP = gBattleMons[battler].maxHP,
         .teraType = GetBattlerTeraType(battler),
+        .type1 = gBattleMons[battler].types[0],
+        .type2 = gBattleMons[battler].types[1],
+        .hasCurrentTypes = TRUE,
         .level = gBattleMons[battler].level,
     };
 

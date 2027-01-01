@@ -671,8 +671,11 @@ struct FormChangeContext
     u16 maxHP;
     u32 gmaxFactor:1;
     enum Type teraType;
+    enum Type type1;
+    enum Type type2;
     u32 level:7;
-    u32 padding:8;
+    u32 hasCurrentTypes:1;
+    u32 padding:7;
 };
 
 enum FusionExtraMoveHandling
@@ -868,6 +871,8 @@ bool32 SpeciesHasEggMove(enum Species species, enum Move move);
 const struct Evolution *GetSpeciesEvolutions(enum Species species);
 const u16 *GetSpeciesFormTable(enum Species species);
 const struct FormChange *GetSpeciesFormChanges(enum Species species);
+bool32 DoesMegaStoneMatchFormChange(struct FormChangeContext ctx, const struct FormChange *formChange);
+enum Item GetMegaStoneForSpecies(enum Species species);
 u8 CalculatePPWithBonus(enum Move move, u8 ppBonuses, enum MoveSlot moveIndex);
 void RemoveMonPPBonus(struct Pokemon *mon, enum MoveSlot moveIndex);
 void RemoveBoxMonPPBonus(struct BoxPokemon *mon, enum MoveSlot moveIndex);

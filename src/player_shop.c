@@ -147,6 +147,7 @@ static const u8 sText_SubGeneric[] = _("GENERIC");
 static const u8 sText_SubTyped[] = _("TYPED");
 static const u8 sText_SubSpecific[] = _("SPECIFIC");
 static const u8 sText_SubMega[] = _("MEGA");
+static const u8 sText_SubZMove[] = _("Z-MOVE");
 static const u8 sText_SubBoost[] = _("BOOST");
 static const u8 sText_SubFriendship[] = _("FRIENDSHIP");
 static const u8 sText_SubTmPhysical[] = _("PHYSICAL");
@@ -172,6 +173,7 @@ static const u8 sText_DescGeneric[] = _("Held items for\ngeneral battles.");
 static const u8 sText_DescTyped[] = _("Held items that\nboost a type.");
 static const u8 sText_DescSpecific[] = _("Held items for a\nspecific POKéMON.");
 static const u8 sText_DescMega[] = _("Mega Stones and\nrelated gear.");
+static const u8 sText_DescZMove[] = _("Z-Crystals for\nZ-Moves.");
 static const u8 sText_DescBoost[] = _("Berries that raise\nstats in a pinch.");
 static const u8 sText_DescFriendship[] = _("Berries that affect\nfriendship.");
 static const u8 sText_DescTmPhysical[] = _("TMs for physical\nattacks.");
@@ -201,6 +203,7 @@ static const u8 *const sSubDescs[PSHOP_SUB_COUNT] =
     [PSHOP_SUB_BATTLE_TYPED] = sText_DescTyped,
     [PSHOP_SUB_BATTLE_SPECIFIC] = sText_DescSpecific,
     [PSHOP_SUB_BATTLE_MEGA] = sText_DescMega,
+    [PSHOP_SUB_BATTLE_ZMOVE] = sText_DescZMove,
     [PSHOP_SUB_BERRY_HEALTH] = sText_DescBerryHealth,
     [PSHOP_SUB_BERRY_STATUS] = sText_DescBerryStatus,
     [PSHOP_SUB_BERRY_BOOST] = sText_DescBoost,
@@ -233,6 +236,7 @@ static const u8 *PShop_SubName(u8 sub)
     case PSHOP_SUB_BATTLE_TYPED: return sText_SubTyped;
     case PSHOP_SUB_BATTLE_SPECIFIC: return sText_SubSpecific;
     case PSHOP_SUB_BATTLE_MEGA: return sText_SubMega;
+    case PSHOP_SUB_BATTLE_ZMOVE: return sText_SubZMove;
     case PSHOP_SUB_BERRY_HEALTH: return sText_SubHealth;
     case PSHOP_SUB_BERRY_STATUS: return sText_SubStatus;
     case PSHOP_SUB_BERRY_BOOST: return sText_SubBoost;
@@ -251,7 +255,7 @@ static const u8 sCategorySubs[PSHOP_CAT_COUNT][8] =
     [PSHOP_CAT_RESTORE]   = { PSHOP_SUB_RESTORE_HEALTH, PSHOP_SUB_RESTORE_STATUS, PSHOP_SUB_RESTORE_PP, 0 },
     [PSHOP_CAT_TRAIN]     = { PSHOP_SUB_TRAIN_FEATHER, PSHOP_SUB_TRAIN_VITAMIN, PSHOP_SUB_TRAIN_XP, PSHOP_SUB_TRAIN_MINT, PSHOP_SUB_TRAIN_MISC, 0 },
     [PSHOP_CAT_EVOLVE]    = { PSHOP_SUB_EVOLVE_STONES, PSHOP_SUB_EVOLVE_HELD, PSHOP_SUB_EVOLVE_USED, 0 },
-    [PSHOP_CAT_BATTLE]    = { PSHOP_SUB_BATTLE_1USE, PSHOP_SUB_BATTLE_GENERIC, PSHOP_SUB_BATTLE_TYPED, PSHOP_SUB_BATTLE_SPECIFIC, PSHOP_SUB_BATTLE_MEGA, 0 },
+    [PSHOP_CAT_BATTLE]    = { PSHOP_SUB_BATTLE_1USE, PSHOP_SUB_BATTLE_GENERIC, PSHOP_SUB_BATTLE_TYPED, PSHOP_SUB_BATTLE_SPECIFIC, PSHOP_SUB_BATTLE_MEGA, PSHOP_SUB_BATTLE_ZMOVE, 0 },
     [PSHOP_CAT_BERRIES]   = { PSHOP_SUB_BERRY_HEALTH, PSHOP_SUB_BERRY_STATUS, PSHOP_SUB_BERRY_BOOST, PSHOP_SUB_BERRY_FRIENDSHIP, 0 },
     [PSHOP_CAT_REPEL]     = { 0 },
     [PSHOP_CAT_TMS]       = { PSHOP_SUB_TM_PHYSICAL, PSHOP_SUB_TM_SPECIAL, PSHOP_SUB_TM_UTILITY, PSHOP_SUB_HM, 0 },

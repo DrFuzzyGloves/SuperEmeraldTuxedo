@@ -332,7 +332,7 @@ TEST("SE format lifecycle: a crystal holder keeps its Z-Move and an eligible tea
     EXPECT_EQ(GetMonData(&party[0], MON_DATA_DYNAMAX_LEVEL), MAX_DYNAMAX_LEVEL);
     EXPECT_EQ(GetMonData(&party[1], MON_DATA_DYNAMAX_LEVEL), BLOCK_AI_DYNAMAX);
 
-    item = ITEM_CHARIZARDITE_X;
+    item = ITEM_MEGITE_X;
     SetMonData(&party[0], MON_DATA_HELD_ITEM, &item);
     SetMonData(&party[1], MON_DATA_HELD_ITEM, &item);
     SE_ApplyFormatDynamaxAce(party, ARRAY_COUNT(party));

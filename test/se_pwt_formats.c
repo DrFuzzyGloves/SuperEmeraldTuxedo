@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("SE PWT: after a Mega Evolution, Tactical blocks Dynamax and 
     PARAMETRIZE { format = SE_PWT_FORMAT_FREE; }
     SetPwtFormat(TRUE, format);
     GIVEN {
-        PLAYER(SPECIES_VENUSAUR) { Item(ITEM_VENUSAURITE); }
+        PLAYER(SPECIES_VENUSAUR) { Item(ITEM_GRASSITE); }
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -76,7 +76,7 @@ SINGLE_BATTLE_TEST("SE PWT: the opponent follows the Tactical rules too")
     SetPwtFormat(TRUE, format);
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_VENUSAUR) { Item(ITEM_VENUSAURITE); }
+        OPPONENT(SPECIES_VENUSAUR) { Item(ITEM_GRASSITE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(player, MOVE_CELEBRATE); }
@@ -103,7 +103,7 @@ DOUBLE_BATTLE_TEST("SE PWT: in Tactical doubles both Pokemon share the one gimmi
     PARAMETRIZE { format = SE_PWT_FORMAT_FREE; }
     SetPwtFormat(TRUE, format);
     GIVEN {
-        PLAYER(SPECIES_VENUSAUR) { Item(ITEM_VENUSAURITE); }
+        PLAYER(SPECIES_VENUSAUR) { Item(ITEM_GRASSITE); }
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WYNAUT);
@@ -146,7 +146,7 @@ SINGLE_BATTLE_TEST("SE PWT: Standard blocks Terastallization, Tactical counts it
     PARAMETRIZE { format = SE_PWT_FORMAT_FREE; }
     SetPwtFormat(TRUE, format);
     GIVEN {
-        PLAYER(SPECIES_VENUSAUR) { Item(ITEM_VENUSAURITE); }
+        PLAYER(SPECIES_VENUSAUR) { Item(ITEM_GRASSITE); }
         PLAYER(SPECIES_WOBBUFFET) { TeraType(TYPE_FLYING); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {

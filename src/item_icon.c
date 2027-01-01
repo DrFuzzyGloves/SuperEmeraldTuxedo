@@ -169,6 +169,8 @@ const void *GetItemIconPic(enum Item itemId)
             return gItemIcon_HM;
         return gItemIcon_TM;
     }
+    if (itemId >= ITEM_FIREITE && itemId <= ITEM_POISONITE)
+        return gItemIcon_MegaStone;
 
     return gItemsInfo[itemId].iconPic;
 }
@@ -181,6 +183,8 @@ const u16 *GetItemIconPalette(enum Item itemId)
         return gItemsInfo[0].iconPalette;
     if (gItemsInfo[itemId].pocket == POCKET_TM_HM)
         return gTypesInfo[GetMoveType(ItemIdToBattleMoveId(itemId))].paletteTMHM;
+    if (itemId >= ITEM_FIREITE && itemId <= ITEM_POISONITE)
+        return gTypesInfo[gItemsInfo[itemId].secondaryId].paletteTMHM;
 
     return gItemsInfo[itemId].iconPalette;
 }

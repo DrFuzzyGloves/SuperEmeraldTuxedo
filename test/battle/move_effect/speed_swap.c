@@ -64,7 +64,7 @@ SINGLE_BATTLE_TEST("Speed Swap doesn't get overwritten upon Mega Evolution (Cham
 {
     GIVEN {
         WITH_CONFIG(B_MEGA_EVO_SPEED_SWAP, GEN_CHAMPIONS);
-        PLAYER(SPECIES_CAMERUPT) { Item(ITEM_CAMERUPTITE); }
+        PLAYER(SPECIES_CAMERUPT) { Item(ITEM_FIREITE); }
         OPPONENT(SPECIES_PHEROMOSA) {};
     } WHEN {
         TURN { MOVE(opponent, MOVE_SPEED_SWAP); MOVE(player, MOVE_CELEBRATE); }

@@ -13,7 +13,7 @@ SINGLE_BATTLE_TEST("Aura Guard halves damage taken from moves that make direct c
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_SKILL_SWAP; }
     GIVEN {
-        PLAYER(SPECIES_LUCARIO) { Item(ITEM_LUCARIONITE_Z); }
+        PLAYER(SPECIES_LUCARIO) { Item(ITEM_FIGHTITE); }
         OPPONENT(SPECIES_WOBBUFFET) {};
     } WHEN {
         TURN {

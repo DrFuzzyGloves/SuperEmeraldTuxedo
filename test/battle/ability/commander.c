@@ -708,7 +708,7 @@ DOUBLE_BATTLE_TEST("Commander will not activate if Tatsugiri is about to switch 
 DOUBLE_BATTLE_TEST("Commander cancels Tatsugiri's pending Mega Evolution")
 {
     GIVEN {
-        PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); Item(ITEM_TATSUGIRINITE); }
+        PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); Item(ITEM_DRAGITE); }
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_DONDOZO);
         OPPONENT(SPECIES_WOBBUFFET);

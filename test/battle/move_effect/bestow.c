@@ -64,14 +64,14 @@ SINGLE_BATTLE_TEST("Bestow fails if the user is holding Mail")
 SINGLE_BATTLE_TEST("Bestow fails if the user's held item is a Mega Stone")
 {
     GIVEN {
-        PLAYER(SPECIES_BLAZIKEN) { Item(ITEM_BLAZIKENITE); }
+        PLAYER(SPECIES_BLAZIKEN) { Item(ITEM_FIREITE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_BESTOW); }
     } SCENE {
         MESSAGE("But it failed!");
     } THEN {
-        EXPECT(player->item == ITEM_BLAZIKENITE);
+        EXPECT(player->item == ITEM_FIREITE);
         EXPECT(opponent->item == ITEM_NONE);
     }
 }

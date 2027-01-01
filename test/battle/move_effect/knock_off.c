@@ -273,7 +273,7 @@ SINGLE_BATTLE_TEST("Knock Off does knock off Mega Stones from Pokemon that don't
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ABSOLITE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_DARKITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
@@ -285,7 +285,7 @@ SINGLE_BATTLE_TEST("Knock Off doesn't knock off Mega Stones from Pokemon that ac
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_ABSOL) { Item(ITEM_ABSOLITE); }
+        OPPONENT(SPECIES_ABSOL) { Item(ITEM_DARKITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_KNOCK_OFF); }
     } SCENE {
@@ -550,7 +550,7 @@ SINGLE_BATTLE_TEST("Knock Off does not remove items that can change the form of 
     enum Item item;
     
     PARAMETRIZE { item = ITEM_MASTER_BALL; }
-    PARAMETRIZE { item = ITEM_MALAMARITE; }
+    PARAMETRIZE { item = ITEM_DARKITE; }
 
     GIVEN {
         WITH_CONFIG(B_KNOCK_OFF_REMOVAL, GEN_9);
@@ -561,9 +561,9 @@ SINGLE_BATTLE_TEST("Knock Off does not remove items that can change the form of 
     } SCENE {
         NOT MESSAGE("Malamar knocked off the opposing Wobbuffet's Malamarite!");
     } THEN {
-        if (item == ITEM_MALAMARITE)
+        if (item == ITEM_DARKITE)
         {
-            EXPECT(opponent->item == ITEM_MALAMARITE);
+            EXPECT(opponent->item == ITEM_DARKITE);
         }
     } FINALLY {
         EXPECT_MUL_EQ(results[1].damage, UQ_4_12(1.5), results[0].damage);
@@ -575,7 +575,7 @@ SINGLE_BATTLE_TEST("Knock Off remove items that can change the form of the Knock
     enum Item item;
     
     PARAMETRIZE { item = ITEM_MASTER_BALL; }
-    PARAMETRIZE { item = ITEM_MALAMARITE; }
+    PARAMETRIZE { item = ITEM_DARKITE; }
 
     GIVEN {
         WITH_CONFIG(B_KNOCK_OFF_REMOVAL, GEN_CHAMPIONS);

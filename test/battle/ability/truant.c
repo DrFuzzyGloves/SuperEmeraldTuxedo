@@ -709,7 +709,7 @@ SINGLE_BATTLE_TEST("Gaining Truant after Mega Evolution causes an immediate loaf
     GIVEN {
         WITH_CONFIG(B_TRUANT, GEN_5);
         ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
-        PLAYER(SPECIES_SALAMENCE) { Ability(ABILITY_INTIMIDATE); Item(ITEM_SALAMENCITE); Speed(1); }
+        PLAYER(SPECIES_SALAMENCE) { Ability(ABILITY_INTIMIDATE); Item(ITEM_DRAGITE); Speed(1); }
         OPPONENT(SPECIES_SLAKING) { Ability(ABILITY_TRUANT); Speed(2); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_SKILL_SWAP); }

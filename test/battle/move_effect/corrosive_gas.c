@@ -139,7 +139,7 @@ SINGLE_BATTLE_TEST("Corrosive Gas doesn't destroy items required for the target'
     enum Species species;
     enum Item item;
 
-    PARAMETRIZE { species = SPECIES_BLAZIKEN;            item = ITEM_BLAZIKENITE; }
+    PARAMETRIZE { species = SPECIES_BLAZIKEN;            item = ITEM_FIREITE; }
     PARAMETRIZE { species = SPECIES_GROUDON;             item = ITEM_RED_ORB; }
     PARAMETRIZE { species = SPECIES_NECROZMA_DUSK_MANE; item = ITEM_ULTRANECROZIUM_Z; }
     PARAMETRIZE { species = SPECIES_GIRATINA_ORIGIN;     item = ITEM_GRISEOUS_CORE; }

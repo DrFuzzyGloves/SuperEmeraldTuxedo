@@ -99,7 +99,7 @@ SINGLE_BATTLE_TEST("Fling fails if the item changes the Pokémon's form")
 SINGLE_BATTLE_TEST("Fling works if the item changes a Pokémon's form but not the one holding it")
 {
     GIVEN {
-        PLAYER(SPECIES_VENUSAUR) { Item(ITEM_BLASTOISINITE); }
+        PLAYER(SPECIES_VENUSAUR) { Item(ITEM_WATERITE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_FLING); }
@@ -538,8 +538,8 @@ SINGLE_BATTLE_TEST("Fling deals damage based on items fling power")
 
     GIVEN {
         ASSUME(GetMovePower(MOVE_CRUNCH) == 80);
-        ASSUME(gItemsInfo[ITEM_VENUSAURITE].flingPower == 80);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_VENUSAURITE); }
+        ASSUME(gItemsInfo[ITEM_GRASSITE].flingPower == 80);
+        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_GRASSITE); }
         OPPONENT(SPECIES_REGIROCK);
     } WHEN {
         TURN { MOVE(player, MOVE_FLING); }

@@ -10,7 +10,7 @@ SINGLE_BATTLE_TEST("Spicy Spray burns the attacker")
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_SCOVILLAINITE); }
+        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_GRASSITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(player, move); }
     } SCENE {
@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Spicy Spray burns the attacker even if the attacker is behin
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_SCOVILLAINITE); }
+        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_GRASSITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(player, MOVE_SUBSTITUTE); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, move); }
@@ -50,7 +50,7 @@ SINGLE_BATTLE_TEST("Spicy Spray does not burn the attacker if the defender is be
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_SCOVILLAINITE); }
+        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_GRASSITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE, gimmick: GIMMICK_MEGA); MOVE(player, move); }
     } SCENE {
@@ -72,7 +72,7 @@ SINGLE_BATTLE_TEST("Spicy Spray burns the attacker even if the attacker has Shee
         ASSUME(MoveMakesContact(MOVE_CRUNCH));
         ASSUME(!MoveMakesContact(MOVE_ICE_BEAM));
         PLAYER(SPECIES_FERALIGATR) { Ability(ABILITY_SHEER_FORCE); }
-        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_SCOVILLAINITE); }
+        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_GRASSITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(player, move); }
     } SCENE {
@@ -87,7 +87,7 @@ SINGLE_BATTLE_TEST("Spicy Spray burns the attacker even if the defender faints")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_SCOVILLAINITE); HP(1); }
+        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_GRASSITE); HP(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -103,7 +103,7 @@ SINGLE_BATTLE_TEST("Spicy Spray burns the attacker even if the defender behind a
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE));
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_SCOVILLAINITE); }
+        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_GRASSITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE, gimmick: GIMMICK_MEGA); MOVE(player, MOVE_HYPER_VOICE); }
     } SCENE {
@@ -119,7 +119,7 @@ SINGLE_BATTLE_TEST("Spicy Spray does not activate if Future Sight attacker is no
         ASSUME(GetMoveEffect(MOVE_FUTURE_SIGHT) == EFFECT_FUTURE_SIGHT);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_SCOVILLAINITE); }
+        OPPONENT(SPECIES_SCOVILLAIN) { Item(ITEM_GRASSITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(player, MOVE_FUTURE_SIGHT); }
         TURN { SWITCH(player, 1); }

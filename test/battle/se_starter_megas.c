@@ -5,9 +5,9 @@
 SINGLE_BATTLE_TEST("SE starter Mega Stones: Sceptile, Blaziken and Swampert Mega Evolve")
 {
     u32 species = 0, item = 0, mega = 0;
-    PARAMETRIZE { species = SPECIES_SCEPTILE; item = ITEM_SCEPTILITE;  mega = SPECIES_SCEPTILE_MEGA; }
-    PARAMETRIZE { species = SPECIES_BLAZIKEN; item = ITEM_BLAZIKENITE; mega = SPECIES_BLAZIKEN_MEGA; }
-    PARAMETRIZE { species = SPECIES_SWAMPERT; item = ITEM_SWAMPERTITE; mega = SPECIES_SWAMPERT_MEGA; }
+    PARAMETRIZE { species = SPECIES_SCEPTILE; item = ITEM_GRASSITE;  mega = SPECIES_SCEPTILE_MEGA; }
+    PARAMETRIZE { species = SPECIES_BLAZIKEN; item = ITEM_FIREITE; mega = SPECIES_BLAZIKEN_MEGA; }
+    PARAMETRIZE { species = SPECIES_SWAMPERT; item = ITEM_WATERITE; mega = SPECIES_SWAMPERT_MEGA; }
     GIVEN {
         PLAYER(species) { Item(item); }
         OPPONENT(SPECIES_WOBBUFFET);

@@ -6223,6 +6223,109 @@ enum Species GetFormChangeTargetSpecies(struct Pokemon *mon, enum FormChanges me
     return GetFormChangeTargetSpeciesBoxMon(&mon->box, method);
 }
 
+static bool32 MegaStoneMatchesCurrentTypes(struct FormChangeContext ctx)
+{
+    enum Type stoneType;
+    enum Type type1;
+    enum Type type2;
+
+    if (ctx.heldItem < ITEM_FIREITE || ctx.heldItem > ITEM_POISONITE)
+        return FALSE;
+
+    stoneType = gItemsInfo[ctx.heldItem].secondaryId;
+    if (ctx.hasCurrentTypes)
+    {
+        type1 = ctx.type1;
+        type2 = ctx.type2;
+    }
+    else
+    {
+        type1 = GetSpeciesType(ctx.currentSpecies, 0);
+        type2 = GetSpeciesType(ctx.currentSpecies, 1);
+    }
+    return stoneType == type1 || stoneType == type2;
+}
+
+bool32 DoesMegaStoneMatchFormChange(struct FormChangeContext ctx, const struct FormChange *formChange)
+{
+    if (formChange->param1 == ITEM_MEGITE_X)
+        return ctx.heldItem == ITEM_MEGITE_X;
+    if (formChange->param1 == ITEM_MEGITE_Y)
+        return ctx.heldItem == ITEM_MEGITE_Y;
+    return MegaStoneMatchesCurrentTypes(ctx);
+}
+
+enum Item GetMegaStoneForSpecies(enum Species species)
+{
+    const struct FormChange *formChanges = GetSpeciesFormChanges(species);
+    enum Species baseSpecies = species;
+    u32 i;
+    bool32 hasNormalMega = FALSE;
+
+    if (formChanges == NULL)
+    {
+        // Mega formes store the revert species on FORM_CHANGE_END_BATTLE.
+        return ITEM_NONE;
+    }
+
+    for (i = 0; formChanges[i].method != FORM_CHANGE_TERMINATOR; i++)
+    {
+        if (formChanges[i].method == FORM_CHANGE_END_BATTLE && formChanges[i].targetSpecies != SPECIES_NONE)
+            baseSpecies = formChanges[i].targetSpecies;
+    }
+
+    if (baseSpecies != species)
+        formChanges = GetSpeciesFormChanges(baseSpecies);
+    if (formChanges == NULL)
+        return ITEM_NONE;
+
+    for (i = 0; formChanges[i].method != FORM_CHANGE_TERMINATOR; i++)
+    {
+        if (formChanges[i].method != FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM)
+            continue;
+        if (species != baseSpecies && formChanges[i].targetSpecies != species)
+            continue;
+        if (formChanges[i].param1 == ITEM_MEGITE_X || formChanges[i].param1 == ITEM_MEGITE_Y)
+            return formChanges[i].param1;
+        hasNormalMega = TRUE;
+    }
+
+    if (!hasNormalMega)
+        return ITEM_NONE;
+
+    if (GetSpeciesType(baseSpecies, 0) < NUMBER_OF_MON_TYPES)
+    {
+        static const u16 sTypeStones[] =
+        {
+            [TYPE_NORMAL] = ITEM_NORMITE,
+            [TYPE_FIGHTING] = ITEM_FIGHTITE,
+            [TYPE_FLYING] = ITEM_FLYITE,
+            [TYPE_POISON] = ITEM_POISONITE,
+            [TYPE_GROUND] = ITEM_GROUNDITE,
+            [TYPE_ROCK] = ITEM_ROCKITE,
+            [TYPE_BUG] = ITEM_BUGITE,
+            [TYPE_GHOST] = ITEM_GHOSTITE,
+            [TYPE_STEEL] = ITEM_STEELITE,
+            [TYPE_FIRE] = ITEM_FIREITE,
+            [TYPE_WATER] = ITEM_WATERITE,
+            [TYPE_GRASS] = ITEM_GRASSITE,
+            [TYPE_ELECTRIC] = ITEM_ELECTITE,
+            [TYPE_PSYCHIC] = ITEM_PSYCHITE,
+            [TYPE_ICE] = ITEM_ICEITE,
+            [TYPE_DRAGON] = ITEM_DRAGITE,
+            [TYPE_DARK] = ITEM_DARKITE,
+            [TYPE_FAIRY] = ITEM_FAIRITE,
+        };
+        enum Type type1 = GetSpeciesType(baseSpecies, 0);
+        enum Type type2 = GetSpeciesType(baseSpecies, 1);
+        if (type1 < ARRAY_COUNT(sTypeStones) && sTypeStones[type1] != ITEM_NONE)
+            return sTypeStones[type1];
+        if (type2 < ARRAY_COUNT(sTypeStones) && sTypeStones[type2] != ITEM_NONE)
+            return sTypeStones[type2];
+    }
+    return ITEM_NORMITE;
+}
+
 enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
 {
     u32 i;
@@ -6337,6 +6440,9 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
             }
             break;
         case FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM:
+            if (targetSpecies == ctx.currentSpecies && DoesMegaStoneMatchFormChange(ctx, &formChanges[i]))
+                targetSpecies = formChanges[i].targetSpecies;
+            break;
         case FORM_CHANGE_BATTLE_PRIMAL_REVERSION:
         case FORM_CHANGE_BATTLE_ULTRA_BURST:
             if (ctx.heldItem == formChanges[i].param1)

@@ -5645,1660 +5645,1681 @@ const struct ItemInfo gItemsInfo[] =
 
 // Mega Stones
 
-    [ITEM_VENUSAURITE] =
+    [ITEM_FIREITE] =
     {
-        .name = ITEM_NAME("Venusaurite"),
+        .name = ITEM_NAME("Fireite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Venusaur to Mega\n"
-            "Evolve in battle."),
+            "Fire-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Venusaurite,
-        .iconPalette = gItemIconPalette_Venusaurite,
+        .secondaryId = TYPE_FIRE,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_FireTMHM,
     },
 
-    [ITEM_CHARIZARDITE_X] =
+    [ITEM_WATERITE] =
     {
-        .name = ITEM_NAME("Charizardite X"),
+        .name = ITEM_NAME("Waterite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Charizard to Mega\n"
-            "Evolve in battle."),
+            "Water-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_CharizarditeX,
-        .iconPalette = gItemIconPalette_CharizarditeX,
+        .secondaryId = TYPE_WATER,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_WaterTMHM,
     },
 
-    [ITEM_CHARIZARDITE_Y] =
+    [ITEM_GRASSITE] =
     {
-        .name = ITEM_NAME("Charizardite Y"),
+        .name = ITEM_NAME("Grassite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Charizard to Mega\n"
-            "Evolve in battle."),
+            "Grass-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_CharizarditeY,
-        .iconPalette = gItemIconPalette_CharizarditeY,
+        .secondaryId = TYPE_GRASS,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_GrassTMHM,
     },
 
-    [ITEM_BLASTOISINITE] =
+    [ITEM_ELECTITE] =
     {
-        .name = ITEM_NAME("Blastoisinite"),
+        .name = ITEM_NAME("Electite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Blastoise to Mega\n"
-            "Evolve in battle."),
+            "Electric-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Blastoisinite,
-        .iconPalette = gItemIconPalette_Blastoisinite,
+        .secondaryId = TYPE_ELECTRIC,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_ElectricTMHM,
     },
 
-    [ITEM_BEEDRILLITE] =
+    [ITEM_STEELITE] =
     {
-        .name = ITEM_NAME("Beedrillite"),
+        .name = ITEM_NAME("Steelite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Beedrill to Mega\n"
-            "Evolve in battle."),
+            "Steel-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Beedrillite,
-        .iconPalette = gItemIconPalette_Beedrillite,
+        .secondaryId = TYPE_STEEL,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_SteelTMHM,
     },
 
-    [ITEM_PIDGEOTITE] =
+    [ITEM_FLYITE] =
     {
-        .name = ITEM_NAME("Pidgeotite"),
+        .name = ITEM_NAME("Flyite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Pidgeot to Mega\n"
-            "Evolve in battle."),
+            "Flying-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Pidgeotite,
-        .iconPalette = gItemIconPalette_Pidgeotite,
+        .secondaryId = TYPE_FLYING,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_FlyingTMHM,
     },
 
-    [ITEM_ALAKAZITE] =
+    [ITEM_BUGITE] =
     {
-        .name = ITEM_NAME("Alakazite"),
+        .name = ITEM_NAME("Bugite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Alakazam to Mega\n"
-            "Evolve in battle."),
+            "Bug-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Alakazite,
-        .iconPalette = gItemIconPalette_Alakazite,
+        .secondaryId = TYPE_BUG,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_BugTMHM,
     },
 
-    [ITEM_SLOWBRONITE] =
+    [ITEM_PSYCHITE] =
     {
-        .name = ITEM_NAME("Slowbronite"),
+        .name = ITEM_NAME("Psychite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Slowbro to Mega\n"
-            "Evolve in battle."),
+            "Psychic-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Slowbronite,
-        .iconPalette = gItemIconPalette_Slowbronite,
+        .secondaryId = TYPE_PSYCHIC,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_PsychicTMHM,
     },
 
-    [ITEM_GENGARITE] =
+    [ITEM_DARKITE] =
     {
-        .name = ITEM_NAME("Gengarite"),
+        .name = ITEM_NAME("Darkite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Gengar to Mega\n"
-            "Evolve in battle."),
+            "Dark-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Gengarite,
-        .iconPalette = gItemIconPalette_Gengarite,
+        .secondaryId = TYPE_DARK,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_DarkTMHM,
     },
 
-    [ITEM_KANGASKHANITE] =
+    [ITEM_GHOSTITE] =
     {
-        .name = ITEM_NAME("Kangaskhanite"),
+        .name = ITEM_NAME("Ghostite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Kangaskhan to Mega\n"
-            "Evolve in battle."),
+            "Ghost-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Kangaskhanite,
-        .iconPalette = gItemIconPalette_Kangaskhanite,
+        .secondaryId = TYPE_GHOST,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_GhostTMHM,
     },
 
-    [ITEM_PINSIRITE] =
+    [ITEM_DRAGITE] =
     {
-        .name = ITEM_NAME("Pinsirite"),
+        .name = ITEM_NAME("Dragite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Pinsir to Mega\n"
-            "Evolve in battle."),
+            "Dragon-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Pinsirite,
-        .iconPalette = gItemIconPalette_Pinsirite,
+        .secondaryId = TYPE_DRAGON,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_DragonTMHM,
     },
 
-    [ITEM_GYARADOSITE] =
+    [ITEM_FAIRITE] =
     {
-        .name = ITEM_NAME("Gyaradosite"),
+        .name = ITEM_NAME("Fairite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Gyarados to Mega\n"
-            "Evolve in battle."),
+            "Fairy-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Gyaradosite,
-        .iconPalette = gItemIconPalette_Gyaradosite,
+        .secondaryId = TYPE_FAIRY,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_FairyTMHM,
     },
 
-    [ITEM_AERODACTYLITE] =
+    [ITEM_GROUNDITE] =
     {
-        .name = ITEM_NAME("Aerodactylite"),
+        .name = ITEM_NAME("Groundite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Aerodactyl to Mega\n"
-            "Evolve in battle."),
+            "Ground-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Aerodactylite,
-        .iconPalette = gItemIconPalette_Aerodactylite,
+        .secondaryId = TYPE_GROUND,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_GroundTMHM,
     },
 
-    [ITEM_MEWTWONITE_X] =
+    [ITEM_ROCKITE] =
     {
-        .name = ITEM_NAME("Mewtwonite X"),
+        .name = ITEM_NAME("Rockite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Mewtwo to Mega\n"
-            "Evolve in battle."),
+            "Rock-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_MewtwoniteX,
-        .iconPalette = gItemIconPalette_MewtwoniteX,
+        .secondaryId = TYPE_ROCK,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_RockTMHM,
     },
 
-    [ITEM_MEWTWONITE_Y] =
+    [ITEM_FIGHTITE] =
     {
-        .name = ITEM_NAME("Mewtwonite Y"),
+        .name = ITEM_NAME("Fightite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Mewtwo to Mega\n"
-            "Evolve in battle."),
+            "Fighting-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_MewtwoniteY,
-        .iconPalette = gItemIconPalette_MewtwoniteY,
+        .secondaryId = TYPE_FIGHTING,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_FightingTMHM,
     },
 
-    [ITEM_AMPHAROSITE] =
+    [ITEM_NORMITE] =
     {
-        .name = ITEM_NAME("Ampharosite"),
+        .name = ITEM_NAME("Normite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Ampharos to Mega\n"
-            "Evolve in battle."),
+            "Normal-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Ampharosite,
-        .iconPalette = gItemIconPalette_Ampharosite,
+        .secondaryId = TYPE_NORMAL,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_NormalTMHM,
     },
 
-    [ITEM_STEELIXITE] =
+    [ITEM_ICEITE] =
     {
-        .name = ITEM_NAME("Steelixite"),
+        .name = ITEM_NAME("Iceite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Steelix to Mega\n"
-            "Evolve in battle."),
+            "Ice-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Steelixite,
-        .iconPalette = gItemIconPalette_Steelixite,
+        .secondaryId = TYPE_ICE,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_IceTMHM,
     },
 
-    [ITEM_SCIZORITE] =
+    [ITEM_POISONITE] =
     {
-        .name = ITEM_NAME("Scizorite"),
+        .name = ITEM_NAME("Poisonite"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Scizor to Mega\n"
-            "Evolve in battle."),
+            "Poison-type stone.\n"
+            "A matching Pokemon\n"
+            "can Mega Evolve."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Scizorite,
-        .iconPalette = gItemIconPalette_Scizorite,
+        .secondaryId = TYPE_POISON,
+        .iconPic = gItemIcon_MegaStone,
+        .iconPalette = gItemIconPalette_PoisonTMHM,
     },
 
-    [ITEM_HERACRONITE] =
+    [ITEM_MEGITE_Y] =
     {
-        .name = ITEM_NAME("Heracronite"),
+        .name = ITEM_NAME("Megite Y"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Heracross to Mega\n"
-            "Evolve in battle."),
+            "Mega Stone for\n"
+            "Pokemon with a\n"
+            "Mega Y form."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Heracronite,
-        .iconPalette = gItemIconPalette_Heracronite,
+        .iconPic = gItemIcon_MegiteY,
+        .iconPalette = gItemIconPalette_MegiteY,
     },
 
-    [ITEM_HOUNDOOMINITE] =
+    [ITEM_MEGITE_X] =
     {
-        .name = ITEM_NAME("Houndoominite"),
+        .name = ITEM_NAME("Megite X"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Houndoom to Mega\n"
-            "Evolve in battle."),
+            "Mega Stone for\n"
+            "Pokemon with a\n"
+            "Mega X form."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Houndoominite,
-        .iconPalette = gItemIconPalette_Houndoominite,
+        .iconPic = gItemIcon_MegiteX,
+        .iconPalette = gItemIconPalette_MegiteX,
     },
 
-    [ITEM_TYRANITARITE] =
+    [ITEM_PLACEHOLDER1] =
     {
-        .name = ITEM_NAME("Tyranitarite"),
+        .name = ITEM_NAME("Placeholder1"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Tyranitar to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Tyranitarite,
-        .iconPalette = gItemIconPalette_Tyranitarite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_SCEPTILITE] =
+    [ITEM_PLACEHOLDER2] =
     {
-        .name = ITEM_NAME("Sceptilite"),
+        .name = ITEM_NAME("Placeholder2"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Sceptile to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Sceptilite,
-        .iconPalette = gItemIconPalette_Sceptilite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_BLAZIKENITE] =
+    [ITEM_PLACEHOLDER3] =
     {
-        .name = ITEM_NAME("Blazikenite"),
+        .name = ITEM_NAME("Placeholder3"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Blaziken to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Blazikenite,
-        .iconPalette = gItemIconPalette_Blazikenite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_SWAMPERTITE] =
+    [ITEM_PLACEHOLDER4] =
     {
-        .name = ITEM_NAME("Swampertite"),
+        .name = ITEM_NAME("Placeholder4"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Swampert to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Swampertite,
-        .iconPalette = gItemIconPalette_Swampertite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_GARDEVOIRITE] =
+    [ITEM_PLACEHOLDER5] =
     {
-        .name = ITEM_NAME("Gardevoirite"),
+        .name = ITEM_NAME("Placeholder5"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Gardevoir to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Gardevoirite,
-        .iconPalette = gItemIconPalette_Gardevoirite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_SABLENITE] =
+    [ITEM_PLACEHOLDER6] =
     {
-        .name = ITEM_NAME("Sablenite"),
+        .name = ITEM_NAME("Placeholder6"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Sableye to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Sablenite,
-        .iconPalette = gItemIconPalette_Sablenite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_MAWILITE] =
+    [ITEM_PLACEHOLDER7] =
     {
-        .name = ITEM_NAME("Mawilite"),
+        .name = ITEM_NAME("Placeholder7"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Mawile to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Mawilite,
-        .iconPalette = gItemIconPalette_Mawilite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_AGGRONITE] =
+    [ITEM_PLACEHOLDER8] =
     {
-        .name = ITEM_NAME("Aggronite"),
+        .name = ITEM_NAME("Placeholder8"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Aggron to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Aggronite,
-        .iconPalette = gItemIconPalette_Aggronite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_MEDICHAMITE] =
+    [ITEM_PLACEHOLDER9] =
     {
-        .name = ITEM_NAME("Medichamite"),
+        .name = ITEM_NAME("Placeholder9"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Medicham to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Medichamite,
-        .iconPalette = gItemIconPalette_Medichamite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_MANECTITE] =
+    [ITEM_PLACEHOLDER10] =
     {
-        .name = ITEM_NAME("Manectite"),
+        .name = ITEM_NAME("Placeholder10"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Manectric to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Manectite,
-        .iconPalette = gItemIconPalette_Manectite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_SHARPEDONITE] =
+    [ITEM_PLACEHOLDER11] =
     {
-        .name = ITEM_NAME("Sharpedonite"),
+        .name = ITEM_NAME("Placeholder11"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Sharpedo to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Sharpedonite,
-        .iconPalette = gItemIconPalette_Sharpedonite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_CAMERUPTITE] =
+    [ITEM_PLACEHOLDER12] =
     {
-        .name = ITEM_NAME("Cameruptite"),
+        .name = ITEM_NAME("Placeholder12"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Camerupt to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Cameruptite,
-        .iconPalette = gItemIconPalette_Cameruptite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_ALTARIANITE] =
+    [ITEM_PLACEHOLDER13] =
     {
-        .name = ITEM_NAME("Altarianite"),
+        .name = ITEM_NAME("Placeholder13"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Altaria to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Altarianite,
-        .iconPalette = gItemIconPalette_Altarianite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_BANETTITE] =
+    [ITEM_PLACEHOLDER14] =
     {
-        .name = ITEM_NAME("Banettite"),
+        .name = ITEM_NAME("Placeholder14"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Banette to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Banettite,
-        .iconPalette = gItemIconPalette_Banettite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_ABSOLITE] =
+    [ITEM_PLACEHOLDER15] =
     {
-        .name = ITEM_NAME("Absolite"),
+        .name = ITEM_NAME("Placeholder15"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Absol to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Absolite,
-        .iconPalette = gItemIconPalette_Absolite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_GLALITITE] =
+    [ITEM_PLACEHOLDER16] =
     {
-        .name = ITEM_NAME("Glalitite"),
+        .name = ITEM_NAME("Placeholder16"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Glalie to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Glalitite,
-        .iconPalette = gItemIconPalette_Glalitite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_SALAMENCITE] =
+    [ITEM_PLACEHOLDER17] =
     {
-        .name = ITEM_NAME("Salamencite"),
+        .name = ITEM_NAME("Placeholder17"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Salamence to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Salamencite,
-        .iconPalette = gItemIconPalette_Salamencite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_METAGROSSITE] =
+    [ITEM_PLACEHOLDER18] =
     {
-        .name = ITEM_NAME("Metagrossite"),
+        .name = ITEM_NAME("Placeholder18"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Metagross to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Metagrossite,
-        .iconPalette = gItemIconPalette_Metagrossite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_LATIASITE] =
+    [ITEM_PLACEHOLDER19] =
     {
-        .name = ITEM_NAME("Latiasite"),
+        .name = ITEM_NAME("Placeholder19"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Latias to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Latiasite,
-        .iconPalette = gItemIconPalette_Latiasite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_LATIOSITE] =
+    [ITEM_PLACEHOLDER20] =
     {
-        .name = ITEM_NAME("Latiosite"),
+        .name = ITEM_NAME("Placeholder20"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Latios to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Latiosite,
-        .iconPalette = gItemIconPalette_Latiosite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_LOPUNNITE] =
+    [ITEM_PLACEHOLDER21] =
     {
-        .name = ITEM_NAME("Lopunnite"),
+        .name = ITEM_NAME("Placeholder21"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Lopunny to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Lopunnite,
-        .iconPalette = gItemIconPalette_Lopunnite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_GARCHOMPITE] =
+    [ITEM_PLACEHOLDER22] =
     {
-        .name = ITEM_NAME("Garchompite"),
+        .name = ITEM_NAME("Placeholder22"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Garchomp to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Garchompite,
-        .iconPalette = gItemIconPalette_Garchompite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_LUCARIONITE] =
+    [ITEM_PLACEHOLDER23] =
     {
-        .name = ITEM_NAME("Lucarionite"),
+        .name = ITEM_NAME("Placeholder23"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Lucario to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Lucarionite,
-        .iconPalette = gItemIconPalette_Lucarionite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_ABOMASITE] =
+    [ITEM_PLACEHOLDER24] =
     {
-        .name = ITEM_NAME("Abomasite"),
+        .name = ITEM_NAME("Placeholder24"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Abomasnow to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Abomasite,
-        .iconPalette = gItemIconPalette_Abomasite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_GALLADITE] =
+    [ITEM_PLACEHOLDER25] =
     {
-        .name = ITEM_NAME("Galladite"),
+        .name = ITEM_NAME("Placeholder25"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Gallade to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Galladite,
-        .iconPalette = gItemIconPalette_Galladite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_AUDINITE] =
+    [ITEM_PLACEHOLDER26] =
     {
-        .name = ITEM_NAME("Audinite"),
+        .name = ITEM_NAME("Placeholder26"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Audino to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Audinite,
-        .iconPalette = gItemIconPalette_Audinite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_DIANCITE] =
+    [ITEM_PLACEHOLDER27] =
     {
-        .name = ITEM_NAME("Diancite"),
+        .name = ITEM_NAME("Placeholder27"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Diancie to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Diancite,
-        .iconPalette = gItemIconPalette_Diancite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_CLEFABLITE] =
+
+    // Placeholder mega-stone items
+
+    [ITEM_PLACEHOLDER28] =
     {
-        .name = ITEM_NAME("Clefablite"),
+        .name = ITEM_NAME("Placeholder28"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Clefable to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Clefablite,
-        .iconPalette = gItemIconPalette_Clefablite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_VICTREEBELITE] =
+    [ITEM_PLACEHOLDER29] =
     {
-        .name = ITEM_NAME("Victreebelite"),
+        .name = ITEM_NAME("Placeholder29"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Victreebel to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Victreebelite,
-        .iconPalette = gItemIconPalette_Victreebelite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_STARMINITE] =
+    [ITEM_PLACEHOLDER30] =
     {
-        .name = ITEM_NAME("Starminite"),
+        .name = ITEM_NAME("Placeholder30"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Starmie to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Starminite,
-        .iconPalette = gItemIconPalette_Starminite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_DRAGONINITE] =
+    [ITEM_PLACEHOLDER31] =
     {
-        .name = ITEM_NAME("Dragoninite"),
+        .name = ITEM_NAME("Placeholder31"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Dragonite to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Dragoninite,
-        .iconPalette = gItemIconPalette_Dragoninite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_MEGANIUMITE] =
+    [ITEM_PLACEHOLDER32] =
     {
-        .name = ITEM_NAME("Meganiumite"),
+        .name = ITEM_NAME("Placeholder32"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Meganium to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Meganiumite,
-        .iconPalette = gItemIconPalette_Meganiumite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_FERALIGITE] =
+    [ITEM_PLACEHOLDER33] =
     {
-        .name = ITEM_NAME("Feraligite"),
+        .name = ITEM_NAME("Placeholder33"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Feraligatr to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Feraligite,
-        .iconPalette = gItemIconPalette_Feraligite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_SKARMORITE] =
+    [ITEM_PLACEHOLDER34] =
     {
-        .name = ITEM_NAME("Skarmorite"),
+        .name = ITEM_NAME("Placeholder34"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Skarmory to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Skarmorite,
-        .iconPalette = gItemIconPalette_Skarmorite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_FROSLASSITE] =
+    [ITEM_PLACEHOLDER35] =
     {
-        .name = ITEM_NAME("Froslassite"),
+        .name = ITEM_NAME("Placeholder35"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Froslass to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Froslassite,
-        .iconPalette = gItemIconPalette_Froslassite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_EMBOARITE] =
+    [ITEM_PLACEHOLDER36] =
     {
-        .name = ITEM_NAME("Emboarite"),
+        .name = ITEM_NAME("Placeholder36"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Emboar to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Emboarite,
-        .iconPalette = gItemIconPalette_Emboarite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_EXCADRITE] =
+    [ITEM_PLACEHOLDER37] =
     {
-        .name = ITEM_NAME("Excadrite"),
+        .name = ITEM_NAME("Placeholder37"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Excadrill to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Excadrite,
-        .iconPalette = gItemIconPalette_Excadrite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_SCOLIPITE] =
+    [ITEM_PLACEHOLDER38] =
     {
-        .name = ITEM_NAME("Scolipite"),
+        .name = ITEM_NAME("Placeholder38"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Scolipede to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Scolipite,
-        .iconPalette = gItemIconPalette_Scolipite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_SCRAFTINITE] =
+    [ITEM_PLACEHOLDER39] =
     {
-        .name = ITEM_NAME("Scraftinite"),
+        .name = ITEM_NAME("Placeholder39"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Scrafty to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Scraftinite,
-        .iconPalette = gItemIconPalette_Scraftinite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_EELEKTROSSITE] =
+    [ITEM_PLACEHOLDER40] =
     {
-        .name = ITEM_NAME("Eelektrossite"),
+        .name = ITEM_NAME("Placeholder40"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Eelektross to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Eelektrossite,
-        .iconPalette = gItemIconPalette_Eelektrossite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_CHANDELURITE] =
+    [ITEM_PLACEHOLDER41] =
     {
-        .name = ITEM_NAME("Chandelurite"),
+        .name = ITEM_NAME("Placeholder41"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Chandelure to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Chandelurite,
-        .iconPalette = gItemIconPalette_Chandelurite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_CHESNAUGHTITE] =
+    [ITEM_PLACEHOLDER42] =
     {
-        .name = ITEM_NAME("Chesnaughtite"),
+        .name = ITEM_NAME("Placeholder42"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Chesnaught to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Chesnaughtite,
-        .iconPalette = gItemIconPalette_Chesnaughtite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_DELPHOXITE] =
+    [ITEM_PLACEHOLDER43] =
     {
-        .name = ITEM_NAME("Delphoxite"),
+        .name = ITEM_NAME("Placeholder43"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Delphox to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Delphoxite,
-        .iconPalette = gItemIconPalette_Delphoxite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_GRENINJITE] =
+    [ITEM_PLACEHOLDER44] =
     {
-        .name = ITEM_NAME("Greninjite"),
+        .name = ITEM_NAME("Placeholder44"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Greninja to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Greninjite,
-        .iconPalette = gItemIconPalette_Greninjite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_PYROARITE] =
+    [ITEM_PLACEHOLDER45] =
     {
-        .name = ITEM_NAME("Pyroarite"),
+        .name = ITEM_NAME("Placeholder45"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Pyroar to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Pyroarite,
-        .iconPalette = gItemIconPalette_Pyroarite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_FLOETTITE] =
+    [ITEM_PLACEHOLDER46] =
     {
-        .name = ITEM_NAME("Floettite"),
+        .name = ITEM_NAME("Placeholder46"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Floette to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Floettite,
-        .iconPalette = gItemIconPalette_Floettite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_MALAMARITE] =
+    [ITEM_PLACEHOLDER47] =
     {
-        .name = ITEM_NAME("Malamarite"),
+        .name = ITEM_NAME("Placeholder47"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Malamar to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Malamarite,
-        .iconPalette = gItemIconPalette_Malamarite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_BARBARACITE] =
+    [ITEM_PLACEHOLDER48] =
     {
-        .name = ITEM_NAME("Barbaracite"),
+        .name = ITEM_NAME("Placeholder48"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Barbaracle to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Barbaracite,
-        .iconPalette = gItemIconPalette_Barbaracite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_DRAGALGITE] =
+    [ITEM_PLACEHOLDER49] =
     {
-        .name = ITEM_NAME("Dragalgite"),
+        .name = ITEM_NAME("Placeholder49"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Dragalge to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Dragalgite,
-        .iconPalette = gItemIconPalette_Dragalgite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_HAWLUCHANITE] =
+    [ITEM_PLACEHOLDER50] =
     {
-        .name = ITEM_NAME("Hawluchanite"),
+        .name = ITEM_NAME("Placeholder50"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Hawlucha to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Hawluchanite,
-        .iconPalette = gItemIconPalette_Hawluchanite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_ZYGARDITE] =
+    [ITEM_PLACEHOLDER51] =
     {
-        .name = ITEM_NAME("Zygardite"),
+        .name = ITEM_NAME("Placeholder51"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Zygarde to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Zygardite,
-        .iconPalette = gItemIconPalette_Zygardite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_DRAMPANITE] =
+    [ITEM_PLACEHOLDER52] =
     {
-        .name = ITEM_NAME("Drampanite"),
+        .name = ITEM_NAME("Placeholder52"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Drampa to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Drampanite,
-        .iconPalette = gItemIconPalette_Drampanite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_FALINKSITE] =
+    [ITEM_PLACEHOLDER53] =
     {
-        .name = ITEM_NAME("Falinksite"),
+        .name = ITEM_NAME("Placeholder53"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Falinks to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Falinksite,
-        .iconPalette = gItemIconPalette_Falinksite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_HEATRANITE] =
+    [ITEM_PLACEHOLDER54] =
     {
-        .name = ITEM_NAME("Heatranite"),
+        .name = ITEM_NAME("Placeholder54"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Heatran to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Heatranite,
-        .iconPalette = gItemIconPalette_Heatranite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_DARKRANITE] =
+    [ITEM_PLACEHOLDER55] =
     {
-        .name = ITEM_NAME("Darkranite"),
+        .name = ITEM_NAME("Placeholder55"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Darkrai to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Darkranite,
-        .iconPalette = gItemIconPalette_Darkranite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_ZERAORITE] =
+    [ITEM_PLACEHOLDER56] =
     {
-        .name = ITEM_NAME("Zeraorite"),
+        .name = ITEM_NAME("Placeholder56"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Zeraora to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Zeraorite,
-        .iconPalette = gItemIconPalette_Zeraorite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_RAICHUNITE_X] =
+    [ITEM_PLACEHOLDER57] =
     {
-        .name = ITEM_NAME("Raichunite X"),
+        .name = ITEM_NAME("Placeholder57"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Raichu to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_RaichuniteX,
-        .iconPalette = gItemIconPalette_RaichuniteX,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_RAICHUNITE_Y] =
+    [ITEM_PLACEHOLDER58] =
     {
-        .name = ITEM_NAME("Raichunite Y"),
+        .name = ITEM_NAME("Placeholder58"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Raichu to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_RaichuniteY,
-        .iconPalette = gItemIconPalette_RaichuniteY,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_CHIMECHITE] =
+    [ITEM_PLACEHOLDER59] =
     {
-        .name = ITEM_NAME("Chimechite"),
+        .name = ITEM_NAME("Placeholder59"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Chimecho to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Chimechite,
-        .iconPalette = gItemIconPalette_Chimechite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_ABSOLITE_Z] =
+    [ITEM_PLACEHOLDER60] =
     {
-        .name = ITEM_NAME("Absolite Z"),
+        .name = ITEM_NAME("Placeholder60"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Absol to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_AbsoliteZ,
-        .iconPalette = gItemIconPalette_AbsoliteZ,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_STARAPTITE] =
+    [ITEM_PLACEHOLDER61] =
     {
-        .name = ITEM_NAME("Staraptite"),
+        .name = ITEM_NAME("Placeholder61"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Staraptor to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Staraptite,
-        .iconPalette = gItemIconPalette_Staraptite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_GARCHOMPITE_Z] =
+    [ITEM_PLACEHOLDER62] =
     {
-        .name = ITEM_NAME("Garchompite Z"),
+        .name = ITEM_NAME("Placeholder62"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Garchomp to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_GarchompiteZ,
-        .iconPalette = gItemIconPalette_GarchompiteZ,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_LUCARIONITE_Z] =
+    [ITEM_PLACEHOLDER63] =
     {
-        .name = ITEM_NAME("Lucarionite Z"),
+        .name = ITEM_NAME("Placeholder63"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Lucario to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_LucarioniteZ,
-        .iconPalette = gItemIconPalette_LucarioniteZ,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_GOLURKITE] =
+    [ITEM_PLACEHOLDER64] =
     {
-        .name = ITEM_NAME("Golurkite"),
+        .name = ITEM_NAME("Placeholder64"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Golurk to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Golurkite,
-        .iconPalette = gItemIconPalette_Golurkite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_MEOWSTICITE] =
+    [ITEM_PLACEHOLDER65] =
     {
-        .name = ITEM_NAME("Meowsticite"),
+        .name = ITEM_NAME("Placeholder65"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Meowstic to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Meowsticite,
-        .iconPalette = gItemIconPalette_Meowsticite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_CRABOMINITE] =
+    [ITEM_PLACEHOLDER66] =
     {
-        .name = ITEM_NAME("Crabominite"),
+        .name = ITEM_NAME("Placeholder66"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Crabominable to\n"
-            "Mega in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Crabominite,
-        .iconPalette = gItemIconPalette_Crabominite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_GOLISOPITE] =
+    [ITEM_PLACEHOLDER67] =
     {
-        .name = ITEM_NAME("Golisopite"),
+        .name = ITEM_NAME("Placeholder67"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Golisopod to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Golisopite,
-        .iconPalette = gItemIconPalette_Golisopite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_MAGEARNITE] =
+    [ITEM_PLACEHOLDER68] =
     {
-        .name = ITEM_NAME("Magearnite"),
+        .name = ITEM_NAME("Placeholder68"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Magearna to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Magearnite,
-        .iconPalette = gItemIconPalette_Magearnite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_SCOVILLAINITE] =
+    [ITEM_PLACEHOLDER69] =
     {
-        .name = ITEM_NAME("Scovillainite"),
+        .name = ITEM_NAME("Placeholder69"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Scovillain to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Scovillainite,
-        .iconPalette = gItemIconPalette_Scovillainite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_BAXCALIBRITE] =
+    [ITEM_PLACEHOLDER70] =
     {
-        .name = ITEM_NAME("Baxcalibrite"),
+        .name = ITEM_NAME("Placeholder70"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Baxcalibur to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Baxcalibrite,
-        .iconPalette = gItemIconPalette_Baxcalibrite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_TATSUGIRINITE] =
+    [ITEM_PLACEHOLDER71] =
     {
-        .name = ITEM_NAME("Tatsugirinite"),
+        .name = ITEM_NAME("Placeholder71"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Tatsugiri to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Tatsugirinite,
-        .iconPalette = gItemIconPalette_Tatsugirinite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
-    [ITEM_GLIMMORANITE] =
+    [ITEM_PLACEHOLDER72] =
     {
-        .name = ITEM_NAME("Glimmoranite"),
+        .name = ITEM_NAME("Placeholder72"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .holdEffect = HOLD_EFFECT_NONE,
         .description = COMPOUND_STRING(
-            "This stone enables\n"
-            "Glimmora to Mega\n"
-            "Evolve in battle."),
+            "A stone with no\n"
+            "known Mega power.\n"
+            "It cannot be sold."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_UNCATEGORIZED,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 80,
-        .iconPic = gItemIcon_Glimmoranite,
-        .iconPalette = gItemIconPalette_Glimmoranite,
+        .iconPic = gItemIcon_HardStone,
+        .iconPalette = gItemIconPalette_HardStone,
     },
 
 // Gems

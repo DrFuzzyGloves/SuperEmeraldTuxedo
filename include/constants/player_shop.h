@@ -54,6 +54,8 @@ enum PlayerShopSub
     PSHOP_SUB_TM_UTILITY,
     PSHOP_SUB_HM,
 
+    PSHOP_SUB_BATTLE_ZMOVE,
+
     PSHOP_SUB_COUNT,
 };
 

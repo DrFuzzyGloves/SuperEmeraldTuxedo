@@ -855,6 +855,11 @@ extern const u16 gItemIconPalette_RedOrb[];
 extern const u32 gItemIcon_BlueOrb[];
 extern const u16 gItemIconPalette_BlueOrb[];
 // Mega Stones
+extern const u32 gItemIcon_MegaStone[];
+extern const u32 gItemIcon_MegiteX[];
+extern const u16 gItemIconPalette_MegiteX[];
+extern const u32 gItemIcon_MegiteY[];
+extern const u16 gItemIconPalette_MegiteY[];
 extern const u32 gItemIcon_Venusaurite[];
 extern const u16 gItemIconPalette_Venusaurite[];
 extern const u32 gItemIcon_CharizarditeX[];

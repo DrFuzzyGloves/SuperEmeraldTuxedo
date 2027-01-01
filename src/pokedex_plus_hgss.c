@@ -3483,7 +3483,7 @@ static u8 PrintPreEvolutions(u8 taskId, enum Species species)
                 sPokedexView->sEvoScreenData.numAllEvolutions += numPreEvolutions;
                 sPokedexView->sEvoScreenData.isMega = TRUE;
 
-                CopyItemName(GetSpeciesFormChanges(species)->param1, gStringVar2); //item
+                CopyItemName(GetMegaStoneForSpecies(species), gStringVar2); //item
                 CreateCaughtBallEvolutionScreen(preEvolutionOne, base_x - 9 - 8, base_y + base_y_offset*(numPreEvolutions - 1), 0);
                 HandlePreEvolutionSpeciesPrint(taskId, preEvolutionOne, species, base_x - 8, base_y, base_y_offset, numPreEvolutions - 1);
                 return numPreEvolutions;

@@ -735,6 +735,12 @@ const u16 gItemIconPalette_BlueOrb[] = INCGFX_U16("graphics/items/icon_palettes/
 
 // Mega Stones
 
+const u32 gItemIcon_MegaStone[] = INCGFX_U32("graphics/items/icons/mega_stone.png", ".4bpp.smol");
+const u32 gItemIcon_MegiteX[] = INCGFX_U32("graphics/items/icons/megite_x.png", ".4bpp.smol");
+const u16 gItemIconPalette_MegiteX[] = INCGFX_U16("graphics/items/icon_palettes/megite_x.pal", ".gbapal");
+const u32 gItemIcon_MegiteY[] = INCGFX_U32("graphics/items/icons/megite_y.png", ".4bpp.smol");
+const u16 gItemIconPalette_MegiteY[] = INCGFX_U16("graphics/items/icon_palettes/megite_y.pal", ".gbapal");
+
 const u32 gItemIcon_Venusaurite[] = INCGFX_U32("graphics/items/icons/venusaurite.png", ".4bpp.smol");
 const u16 gItemIconPalette_Venusaurite[] = INCGFX_U16("graphics/items/icon_palettes/venusaurite.pal", ".gbapal");
 

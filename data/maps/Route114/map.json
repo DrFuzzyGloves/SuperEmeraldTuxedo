@@ -385,7 +385,7 @@
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_BLAZIKENITE",
+      "trainer_sight_or_berry_tree_id": "ITEM_FIREITE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SFR_ITEM_BLAZIKENITE"
     },
@@ -398,7 +398,7 @@
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_SCEPTILITE",
+      "trainer_sight_or_berry_tree_id": "ITEM_GRASSITE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SFR_ITEM_SCEPTILITE"
     },
@@ -411,7 +411,7 @@
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_SWAMPERTITE",
+      "trainer_sight_or_berry_tree_id": "ITEM_WATERITE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SFR_ITEM_SWAMPERTITE"
     },

@@ -1219,23 +1219,6 @@ static void ApplyAceBandLoadout(struct Pokemon *mon, const struct BossAceEntry *
     SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
 }
 
-// First mega stone listed for the species, or ITEM_NONE.
-static enum Item GetMegaStoneForSpecies(enum Species species)
-{
-    const struct FormChange *formChanges = GetSpeciesFormChanges(species);
-    u32 i;
-
-    if (formChanges == NULL)
-        return ITEM_NONE;
-
-    for (i = 0; formChanges[i].method != FORM_CHANGE_TERMINATOR; i++)
-    {
-        if (formChanges[i].method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM)
-            return formChanges[i].param1;
-    }
-    return ITEM_NONE;
-}
-
 static bool8 SpeciesCanMegaEvolve(enum Species species)
 {
     if (GetMegaStoneForSpecies(species) != ITEM_NONE)
