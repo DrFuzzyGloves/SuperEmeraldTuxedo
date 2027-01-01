@@ -226,11 +226,19 @@
     [11] = 0, [12] = 0, [13] = 0, [14] = 0, [15] = 10, \
 }
 
-// - UUUU / UUUU8 - Income and luck perks
-// +5 per level from 6 through 15 (0 before that). Shared by income and luck.
-#define PLAYER_PERK_START_LEVEL         6
-#define PLAYER_PERK_LEVEL_BIAS          5
-#define PLAYER_PERK_STEP                5
+// - UUUU8 - Income perk (prize money and Pay Day on the skills screen)
+// Off before start level; then (level - bias) * step percent bonus.
+#define PLAYER_INCOME_START_LEVEL       6
+#define PLAYER_INCOME_LEVEL_BIAS        5 // Subtracted from level before the step is applied
+#define PLAYER_INCOME_STEP              5
+
+// - OOOO - Luck perk (lowers wild tier roll cutoffs on the skills screen)
+// Off before start level; then (level - bias) * step is subtracted from each cutoff.
+#define PLAYER_LUCK_START_LEVEL         6
+#define PLAYER_LUCK_LEVEL_BIAS          5 // Subtracted from level before the step is applied
+#define PLAYER_LUCK_STEP                5
+
+// - UUUU7 - Player TM tier (skills screen; shop uses per-TM unlock levels)
 #define PLAYER_TM_TIER_START_LEVEL      6 // TM tier is 0 before this, then level minus the bias
 #define PLAYER_TM_TIER_LEVEL_BIAS       5
 

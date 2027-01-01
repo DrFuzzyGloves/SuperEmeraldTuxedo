@@ -329,25 +329,23 @@ u8 GetPlayerCatchBoostRank(void)
     return sCatchBoostByLevel[GetEffectivePlayerLevel()];
 }
 
-// - UUUU - Income and luck perks
-// +5 per level from 6 through 15 (0 before that). Shared by income and luck.
-static u8 GetPlayerLevelPerkBonus(void)
+// - UUUU8 / OOOO - Income and luck perks (tuned separately in tuning_values.h)
+u8 GetPlayerIncomeBonusPct(void)
 {
     u8 level = GetEffectivePlayerLevel();
 
-    if (!IsPlayerLevelSystemActive() || level < PLAYER_PERK_START_LEVEL)
+    if (!IsPlayerLevelSystemActive() || level < PLAYER_INCOME_START_LEVEL)
         return 0;
-    return (level - PLAYER_PERK_LEVEL_BIAS) * PLAYER_PERK_STEP;
-}
-
-u8 GetPlayerIncomeBonusPct(void)
-{
-    return GetPlayerLevelPerkBonus();
+    return (level - PLAYER_INCOME_LEVEL_BIAS) * PLAYER_INCOME_STEP;
 }
 
 u8 GetPlayerLuckBonus(void)
 {
-    return GetPlayerLevelPerkBonus();
+    u8 level = GetEffectivePlayerLevel();
+
+    if (!IsPlayerLevelSystemActive() || level < PLAYER_LUCK_START_LEVEL)
+        return 0;
+    return (level - PLAYER_LUCK_LEVEL_BIAS) * PLAYER_LUCK_STEP;
 }
 
 u8 GetPlayerTmTier(void)
