@@ -11,7 +11,6 @@
   "allow_escaping": false,
   "allow_running": true,
   "show_map_name": true,
-  "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
@@ -22,7 +21,6 @@
   ],
   "object_events": [
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_BIRD_KEEPER",
       "x": 15,
       "y": 8,
@@ -36,7 +34,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_HIKER",
       "x": 27,
       "y": 14,
@@ -50,7 +47,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_FRLG",
       "x": 9,
       "y": 10,
@@ -64,7 +60,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG",
       "x": 29,
       "y": 12,
@@ -78,7 +73,6 @@
       "flag": "FLAG_TEMP_11"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 16,
       "y": 18,
@@ -92,7 +86,6 @@
       "flag": "FLAG_SE_DUPLICATE_ITEM_REMOVED"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 15,
       "y": 18,
@@ -101,7 +94,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM28",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM12",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SN_ROUTE211_WEST_TM12"
     }
@@ -143,5 +136,6 @@
       "quantity": 0,
       "underfoot": false
     }
-  ]
+  ],
+  "floor_number": 0
 }

@@ -11,12 +11,10 @@
   "allow_escaping": true,
   "allow_running": true,
   "show_map_name": true,
-  "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "object_events": [
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 8,
       "y": 3,
@@ -30,7 +28,6 @@
       "flag": "FLAG_ITEM_FIERY_PATH_TM_TOXIC"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
       "x": 10,
       "y": 15,
@@ -44,7 +41,6 @@
       "flag": "FLAG_TEMP_11"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
       "x": 17,
       "y": 15,
@@ -58,7 +54,6 @@
       "flag": "FLAG_TEMP_12"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
       "x": 8,
       "y": 11,
@@ -72,7 +67,6 @@
       "flag": "FLAG_TEMP_13"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
       "x": 3,
       "y": 12,
@@ -86,7 +80,6 @@
       "flag": "FLAG_TEMP_14"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
       "x": 6,
       "y": 23,
@@ -100,7 +93,6 @@
       "flag": "FLAG_TEMP_15"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
       "x": 5,
       "y": 24,
@@ -114,7 +106,6 @@
       "flag": "FLAG_TEMP_16"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 7,
       "y": 32,
@@ -128,7 +119,6 @@
       "flag": "FLAG_ITEM_FIERY_PATH_FIRE_STONE"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 9,
       "y": 32,
@@ -143,7 +133,6 @@
     },
     {
       "local_id": "LOCALID_SE_LEG_VOLCANION",
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(VOLCANION)",
       "x": 19,
       "y": 18,
@@ -175,5 +164,6 @@
   ],
   "coord_events": [],
   "bg_events": [],
+  "floor_number": 0,
   "region": "REGION_HOENN"
 }
