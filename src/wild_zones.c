@@ -305,7 +305,10 @@ static bool8 FamilyBlockedByBiomeClimate(const struct WildFamilyInfo *family, co
 
 // - OOOO3 - Climate exclusions
 // Hot zones exclude cold-tagged families. Cold zones exclude hot-tagged families.
+// A zone with neither hot nor cold still allows hot and cold families, and those
+// families get no temperature match or temperature multiplier.
 // Wet, dry, sunny, dark, and mild zones do not exclude the opposite tag.
+// The empty-pool fallback and preferred families still use this bar.
 static bool8 FamilyBlockedByClimate(const struct WildFamilyInfo *family)
 {
     u8 zoneClim = sRollZoneClimate;
@@ -344,6 +347,9 @@ static bool8 FamilyStageZoneBanned(const struct WildFamilyInfo *family)
 // - OOOO3 - Habitat roster filter
 static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct WildZonePool *pool, bool8 ignoreHabitat, bool8 ignoreClimate)
 {
+    // Ticket weights still honor ignoreClimate. The roster filter does not.
+    (void)ignoreClimate;
+
     if (FamilyStageZoneBanned(family))
         return FALSE;
 
@@ -370,9 +376,11 @@ static bool8 FamilyFitsZone(const struct WildFamilyInfo *family, const struct Wi
         return FALSE;
 
     // 3) Biome climate bans, then hot/cold exclusions. Other climate tags add tickets instead.
+    // ignoreClimate skips ticket weights only. The hot/cold bar stays, including
+    // the empty-pool fallback.
     if (FamilyBlockedByBiomeClimate(family, pool))
         return FALSE;
-    if (!ignoreClimate && FamilyBlockedByClimate(family))
+    if (FamilyBlockedByClimate(family))
         return FALSE;
 
     // No type filter. An absent type list does not reject the family.
@@ -401,7 +409,9 @@ static u32 FamilyTickets(const struct WildFamilyInfo *family, const struct WildZ
     // without raising the multiplier, and they are not added on top of a real
     // full or partial match for the same group. Evening and morning still give
     // only one partial light match. Mild is still a full temperature match
-    // when neither the family nor the zone is hot or cold. A full light match
+    // when neither the family nor the zone is hot or cold. A hot or cold family
+    // in a zone with neither hot nor cold gets no temperature match and no
+    // temperature multiplier. A full light match
     // hides a partial one. No full match multiplies by 1.
     if (!ignoreClimate)
     {
@@ -1231,10 +1241,13 @@ static void BeginPreferredRoll(const struct WildZonePool *pool, u8 maxTier, bool
         if (i < count)
             continue;
 
-        // Ignoring habitat here keeps only the generation cap, enabled species,
-        // tier range, and caught legend checks.
+        // Ignoring habitat here keeps the generation cap, enabled species,
+        // tier range, and caught legend checks. The hot/cold bar still applies,
+        // including the empty-pool fallback.
         family = &gWildFamilies[id];
         if (!FamilyInMode(family, pool, maxTier, TRUE, ignoreClimate))
+            continue;
+        if (FamilyBlockedByClimate(family))
             continue;
 
         if (flat)
@@ -1274,7 +1287,8 @@ static u8 RollWildZoneMonWithRod(enum WildPokemonArea area, bool8 ignoreHabitat,
     else
         result = TryRollWildZoneMon(pool, ignoreHabitat, FALSE, rod, out);
 
-    // Habitat modes: exclude → biome → climate → tiers; if empty, drop hot/cold exclusions and climate tickets once.
+    // Habitat modes: exclude → biome → climate → tiers; if empty, drop climate tickets once.
+    // The hot/cold bar stays: a hot zone still excludes cold families, and a cold zone still excludes hot families.
     if (result != WILD_ZONE_EMPTY || ignoreHabitat)
         return result;
 

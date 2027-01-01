@@ -63,9 +63,10 @@ struct WildZoneInfo
 // A family listed twice counts once, and it spawns at its usual stage and form.
 // At most WILD_PREFERRED_MAX families are used per pool.
 //
-// Habitat modes: a preferred family skips the exclude, biome, biome-ban, and
-// hot/cold filters, and needs no headbutt or rockSmash flag. The generation cap,
-// disabled species, the mode's max tier, and caught legends still apply.
+// Habitat modes: a preferred family skips the exclude, biome, and biome-ban
+// filters, and needs no headbutt or rockSmash flag. The hot/cold bar still
+// applies. The generation cap, disabled species, the mode's max tier, and
+// caught legends still apply.
 // It starts with WILD_PREFERRED_BONUS_TICKETS, plus WILD_BASE_TICKETS when the
 // family would normally fit the pool, then uses the ticket formula below.
 // A T_1..T_4 family joins every T_1..T_4 roll, so a tier with no other family

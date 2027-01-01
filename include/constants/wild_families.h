@@ -35,6 +35,8 @@
 // A family with neither sunny nor dark can enter a cave. A family with neither wet nor dry can enter water.
 // Each group gives at most one match: wet/dry, sunny/dark, and hot/cold/mild.
 // Mild matches when neither the zone nor the family is hot or cold.
+// A zone with neither hot nor cold still allows hot and cold families.
+// Those families get no temperature match and no temperature multiplier.
 // tickets = (tickets + 4 * matches) * full matches (x1 with no full match).
 // A dark zone matches dark families at every hour. A sunny zone shifts:
 //   Day      sunny is full.
@@ -49,6 +51,7 @@
 // zone has wet or dry. A family that has sunny, dark, wet, or dry keeps the
 // full or partial rules above.
 // Those tags do not exclude the opposite, except hot zones exclude cold and cold zones exclude hot.
+// The empty-pool fallback still keeps that hot/cold bar.
 #define C_NONE          0
 #define C_WET           (1 << 0)
 #define C_DRY           (1 << 1)

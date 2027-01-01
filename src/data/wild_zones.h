@@ -11,7 +11,10 @@
 //               Headbutt is an open-air tree pool. Rock smash stays on rock.
 // biome         Prefer one B_* (Cave/Forest/Safari/Rocky/Water/Urban/Grass).
 // climate       C_WET xor C_DRY; C_SUNNY xor C_DARK; C_HOT or C_COLD or neither.
-//               Hot excludes cold, cold excludes hot.
+//               Hot excludes cold, cold excludes hot. A zone with neither still
+//               allows hot and cold families, with no temperature match or
+//               temperature multiplier. Mild matches when neither is hot nor cold.
+//               The empty-pool fallback still keeps the hot/cold bar.
 //               Cave excludes sunny-tagged families. Water excludes dry-tagged families.
 // encounterRate  unchanged.
 //
@@ -44,9 +47,10 @@
 //               Each species picks its wild family, so an evolved, baby, or
 //               alternate member works too. The family spawns as usual.
 //               Up to WILD_PREFERRED_MAX (8) families per pool.
-//               It ignores this pool's exclude, biome, and climate filters and
-//               needs no headbutt or rockSmash flag. Generation cap, disabled
-//               species, max tier, and caught legend rules still apply.
+//               It ignores this pool's exclude, biome, and climate ticket filters
+//               and needs no headbutt or rockSmash flag. The hot/cold bar still
+//               applies. Generation cap, disabled species, max tier, and caught
+//               legend rules still apply.
 //               It starts with WILD_PREFERRED_BONUS_TICKETS (20) tickets, or 21
 //               if it fits the pool anyway, before the climate, preferred type,
 //               and home steps. A preferred family still gets the preferred type
@@ -1555,7 +1559,7 @@ const struct WildZoneInfo gWildZones[] =
 .land = ZONE(
 .exclude = X_OPENAIR | X_UNDERWATER,
 .biome = B_CAVE,
-.climate = C_DRY | C_DARK,
+.climate = C_DRY | C_DARK | C_HOT,
 .encounterRate = 10,
 ),
 },
@@ -1563,7 +1567,7 @@ const struct WildZoneInfo gWildZones[] =
 .land = ZONE(
 .exclude = X_OPENAIR | X_UNDERWATER,
 .biome = B_CAVE,
-.climate = C_DRY | C_DARK,
+.climate = C_DRY | C_DARK | C_HOT,
 .encounterRate = 10,
 ),
 },
@@ -1571,7 +1575,7 @@ const struct WildZoneInfo gWildZones[] =
 .land = ZONE(
 .exclude = X_OPENAIR | X_UNDERWATER,
 .biome = B_CAVE,
-.climate = C_DRY | C_DARK,
+.climate = C_DRY | C_DARK | C_HOT,
 .encounterRate = 10,
 ),
 },
@@ -1579,7 +1583,7 @@ const struct WildZoneInfo gWildZones[] =
 .land = ZONE(
 .exclude = X_OPENAIR | X_UNDERWATER,
 .biome = B_CAVE,
-.climate = C_DRY | C_DARK,
+.climate = C_DRY | C_DARK | C_HOT,
 .encounterRate = 10,
 ),
 },
@@ -1587,7 +1591,7 @@ const struct WildZoneInfo gWildZones[] =
 .land = ZONE(
 .exclude = X_OPENAIR | X_UNDERWATER,
 .biome = B_CAVE,
-.climate = C_DRY | C_DARK,
+.climate = C_DRY | C_DARK | C_HOT,
 .encounterRate = 10,
 ),
 },
