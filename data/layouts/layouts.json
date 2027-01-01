@@ -12663,6 +12663,19 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_SEAWARD_CAVE_1F_SINNOH",
+      "name": "Seaward_cave_1f_Layout_Sinnoh",
+      "width": 30,
+      "height": 30,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Sinnoh",
+      "secondary_tileset": "gTileset_Cave_Sinnoh",
+      "border_filepath": "data/layouts/Seaward_cave_1f_sinnoh/border.bin",
+      "blockdata_filepath": "data/layouts/Seaward_cave_1f_sinnoh/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_TURNBACK_CAVE_ENTRANCE_SINNOH",
       "name": "TurnbackCave_Entrance_Layout_Sinnoh",
       "width": 25,

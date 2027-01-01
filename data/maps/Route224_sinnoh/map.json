@@ -316,6 +316,20 @@
       "elevation": 0,
       "dest_map": "MAP_SINNOH_VICTORY_ROAD_1F_ROOM3_SINNOH",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 18,
+      "y": 62,
+      "elevation": 0,
+      "dest_map": "MAP_SEAWARD_CAVE_1F_SINNOH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_SEAWARD_CAVE_1F_SINNOH",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

@@ -1227,6 +1227,7 @@ gStdScripts_End::
 	.include "data/maps/IcebergRuins_sinnoh/scripts.inc"
 	.include "data/maps/RockPeakRuins_sinnoh/scripts.inc"
 	.include "data/maps/ManiacTunnel_sinnoh/scripts.inc"
+	.include "data/maps/Seaward_cave_1f_sinnoh/scripts.inc"
 	.include "data/maps/TurnbackCave_Entrance_sinnoh/scripts.inc"
 	.include "data/maps/TurnbackCave_Room1_sinnoh/scripts.inc"
 	.include "data/maps/TurnbackCave_Pillar1_sinnoh/scripts.inc"
