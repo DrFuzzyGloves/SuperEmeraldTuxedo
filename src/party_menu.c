@@ -5374,6 +5374,273 @@ void ItemUseCB_Mint(u8 taskId, TaskFunc task)
 #undef tNewNature
 #undef tOldFunc
 
+static const u8 *const sHyperTrainStatNames[NUM_STATS] =
+{
+    [STAT_HP]    = gText_HP4,
+    [STAT_ATK]   = gText_Attack3,
+    [STAT_DEF]   = gText_Defense3,
+    [STAT_SPEED] = gText_Speed2,
+    [STAT_SPATK] = gText_SpAtk4,
+    [STAT_SPDEF] = gText_SpDef4,
+};
+
+static bool32 MonCanHyperTrainStat(struct Pokemon *mon, u32 stat)
+{
+    return !GetMonData(mon, MON_DATA_HYPER_TRAINED_HP + stat)
+        && GetMonData(mon, MON_DATA_HP_IV + stat) < MAX_PER_STAT_IVS;
+}
+
+static bool32 MonCanHyperTrainAnyStat(struct Pokemon *mon)
+{
+    u32 i;
+
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        if (MonCanHyperTrainStat(mon, i))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void ApplyHyperTrainStat(struct Pokemon *mon, u32 stat)
+{
+    bool32 data = TRUE;
+
+    SetMonData(mon, MON_DATA_HYPER_TRAINED_HP + stat, &data);
+}
+
+static void ShowHyperTrainStatSelectWindow(void)
+{
+    struct WindowTemplate window;
+    u8 windowId;
+    u8 i;
+
+    SetWindowTemplateFields(&window, 2, 19, 19 - (NUM_STATS * 2), 10, NUM_STATS * 2, 14, 0x2E9);
+    sPartyMenuInternal->windowId[0] = AddWindow(&window);
+    windowId = sPartyMenuInternal->windowId[0];
+    DrawStdFrameWithCustomTileAndPalette(windowId, FALSE, 0x4F, 13);
+    for (i = 0; i < NUM_STATS; i++)
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, sHyperTrainStatNames[i], 8, (i * 16) + 1, TEXT_SKIP_DRAW, NULL);
+    InitMenuInUpperLeftCornerNormal(windowId, NUM_STATS, 0);
+    ScheduleBgCopyTilemapToVram(2);
+}
+
+#define tState   data[0]
+#define tMonId   data[1]
+#define tStat    data[2]
+#define tOldFunc 4
+
+static void Task_BottleCap(u8 taskId)
+{
+    static const u8 sText_askText[] = _("Raise {STR_VAR_1}'s {STR_VAR_2}?\nAre you sure?");
+    static const u8 sText_doneText[] = _("{STR_VAR_1}'s {STR_VAR_2}\nbecame perfect!{PAUSE_UNTIL_PRESS}");
+    s16 *data = gTasks[taskId].data;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][tMonId];
+
+    switch (tState)
+    {
+    case 0:
+        if (!MonCanHyperTrainAnyStat(mon))
+        {
+            gPartyMenuUseExitCallback = FALSE;
+            PlaySE(SE_SELECT);
+            DisplayPartyMenuMessage(gText_WontHaveEffect, 1);
+            ScheduleBgCopyTilemapToVram(2);
+            gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+            return;
+        }
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuStdMessage(PARTY_MSG_WHICH_STAT);
+        ShowHyperTrainStatSelectWindow();
+        tState++;
+        break;
+    case 1:
+    {
+        s8 input = Menu_ProcessInput();
+
+        if (input == MENU_NOTHING_CHOSEN)
+            break;
+        if (input == MENU_B_PRESSED)
+        {
+            PlaySE(SE_SELECT);
+            PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+            DisplayPartyMenuStdMessage(PARTY_MSG_USE_ON_WHICH_MON);
+            gTasks[taskId].func = Task_HandleChooseMonInput;
+            sPartyMenuInternal->exitCallback = NULL;
+            return;
+        }
+        tStat = input;
+        PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+        PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+        if (!MonCanHyperTrainStat(mon, tStat))
+        {
+            gPartyMenuUseExitCallback = FALSE;
+            PlaySE(SE_SELECT);
+            DisplayPartyMenuMessage(gText_WontHaveEffect, 1);
+            ScheduleBgCopyTilemapToVram(2);
+            gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+            return;
+        }
+        gPartyMenuUseExitCallback = TRUE;
+        GetMonNickname(mon, gStringVar1);
+        StringCopy(gStringVar2, sHyperTrainStatNames[tStat]);
+        StringExpandPlaceholders(gStringVar4, sText_askText);
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuMessage(gStringVar4, 1);
+        ScheduleBgCopyTilemapToVram(2);
+        tState++;
+        break;
+    }
+    case 2:
+        if (!IsPartyMenuTextPrinterActive())
+        {
+            PartyMenuDisplayYesNoMenu();
+            tState++;
+        }
+        break;
+    case 3:
+        switch (Menu_ProcessInputNoWrapClearOnChoose())
+        {
+        case 0:
+            tState++;
+            break;
+        case 1:
+        case MENU_B_PRESSED:
+            gPartyMenuUseExitCallback = FALSE;
+            PlaySE(SE_SELECT);
+            ScheduleBgCopyTilemapToVram(2);
+            ClearStdWindowAndFrameToTransparent(6, 0);
+            ClearWindowTilemap(6);
+            DisplayPartyMenuStdMessage(PARTY_MSG_USE_ON_WHICH_MON);
+            gTasks[taskId].func = (void *)GetWordTaskArg(taskId, tOldFunc);
+            return;
+        }
+        break;
+    case 4:
+        PlaySE(SE_USE_ITEM);
+        GetMonNickname(mon, gStringVar1);
+        StringCopy(gStringVar2, sHyperTrainStatNames[tStat]);
+        StringExpandPlaceholders(gStringVar4, sText_doneText);
+        DisplayPartyMenuMessage(gStringVar4, 1);
+        ScheduleBgCopyTilemapToVram(2);
+        tState++;
+        break;
+    case 5:
+        if (!IsPartyMenuTextPrinterActive())
+            tState++;
+        break;
+    case 6:
+        ApplyHyperTrainStat(mon, tStat);
+        CalculateMonStats(mon);
+        RemoveBagItem(gSpecialVar_ItemId, 1);
+        gTasks[taskId].func = Task_ClosePartyMenu;
+        break;
+    }
+}
+
+void ItemUseCB_BottleCap(u8 taskId, TaskFunc task)
+{
+    s16 *data = gTasks[taskId].data;
+
+    tState = 0;
+    tMonId = gPartyMenu.slotId;
+    SetWordTaskArg(taskId, tOldFunc, (uintptr_t)(gTasks[taskId].func));
+    gTasks[taskId].func = Task_BottleCap;
+}
+
+static void Task_GoldBottleCap(u8 taskId)
+{
+    static const u8 sText_askText[] = _("It will maximize all of\n{STR_VAR_1}'s IVs. OK?");
+    static const u8 sText_doneText[] = _("{STR_VAR_1}'s stats were\nhyper trained!{PAUSE_UNTIL_PRESS}");
+    s16 *data = gTasks[taskId].data;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][tMonId];
+    u32 i;
+
+    switch (tState)
+    {
+    case 0:
+        if (!MonCanHyperTrainAnyStat(mon))
+        {
+            gPartyMenuUseExitCallback = FALSE;
+            PlaySE(SE_SELECT);
+            DisplayPartyMenuMessage(gText_WontHaveEffect, 1);
+            ScheduleBgCopyTilemapToVram(2);
+            gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+            return;
+        }
+        gPartyMenuUseExitCallback = TRUE;
+        GetMonNickname(mon, gStringVar1);
+        StringExpandPlaceholders(gStringVar4, sText_askText);
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuMessage(gStringVar4, 1);
+        ScheduleBgCopyTilemapToVram(2);
+        tState++;
+        break;
+    case 1:
+        if (!IsPartyMenuTextPrinterActive())
+        {
+            PartyMenuDisplayYesNoMenu();
+            tState++;
+        }
+        break;
+    case 2:
+        switch (Menu_ProcessInputNoWrapClearOnChoose())
+        {
+        case 0:
+            tState++;
+            break;
+        case 1:
+        case MENU_B_PRESSED:
+            gPartyMenuUseExitCallback = FALSE;
+            PlaySE(SE_SELECT);
+            ScheduleBgCopyTilemapToVram(2);
+            ClearStdWindowAndFrameToTransparent(6, 0);
+            ClearWindowTilemap(6);
+            DisplayPartyMenuStdMessage(PARTY_MSG_USE_ON_WHICH_MON);
+            gTasks[taskId].func = (void *)GetWordTaskArg(taskId, tOldFunc);
+            return;
+        }
+        break;
+    case 3:
+        PlaySE(SE_USE_ITEM);
+        GetMonNickname(mon, gStringVar1);
+        StringExpandPlaceholders(gStringVar4, sText_doneText);
+        DisplayPartyMenuMessage(gStringVar4, 1);
+        ScheduleBgCopyTilemapToVram(2);
+        tState++;
+        break;
+    case 4:
+        if (!IsPartyMenuTextPrinterActive())
+            tState++;
+        break;
+    case 5:
+        for (i = 0; i < NUM_STATS; i++)
+        {
+            if (MonCanHyperTrainStat(mon, i))
+                ApplyHyperTrainStat(mon, i);
+        }
+        CalculateMonStats(mon);
+        RemoveBagItem(gSpecialVar_ItemId, 1);
+        gTasks[taskId].func = Task_ClosePartyMenu;
+        break;
+    }
+}
+
+void ItemUseCB_GoldBottleCap(u8 taskId, TaskFunc task)
+{
+    s16 *data = gTasks[taskId].data;
+
+    tState = 0;
+    tMonId = gPartyMenu.slotId;
+    SetWordTaskArg(taskId, tOldFunc, (uintptr_t)(gTasks[taskId].func));
+    gTasks[taskId].func = Task_GoldBottleCap;
+}
+
+#undef tState
+#undef tMonId
+#undef tStat
+#undef tOldFunc
+
 static void Task_DisplayHPRestoredMessage(u8 taskId)
 {
     struct Pokemon *party = NULL;

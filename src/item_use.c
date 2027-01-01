@@ -891,6 +891,18 @@ void ItemUseOutOfBattle_Mint(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+void ItemUseOutOfBattle_BottleCap(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_BottleCap;
+    SetUpItemUseCallback(taskId);
+}
+
+void ItemUseOutOfBattle_GoldBottleCap(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_GoldBottleCap;
+    SetUpItemUseCallback(taskId);
+}
+
 void ItemUseOutOfBattle_ResetEVs(u8 taskId)
 {
     gItemUseCB = ItemUseCB_ResetEVs;
