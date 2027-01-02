@@ -35,27 +35,27 @@ static void SpriteCB_TypeIcon(struct Sprite*);
 static void DestroyTypeIcon(struct Sprite*);
 static void FreeAllTypeIconResources(void);
 static s32 GetTypeIconSlideMovement(bool32, u32, s32);
-static s32 GetTypeIconBounceMovement(s32, u32);
+static void FollowHealthboxTypeIcon(struct Sprite *sprite, enum BattlerId battlerId);
 
 const struct Coords16 sTypeIconPositions[][2] =
 {
     [B_POSITION_PLAYER_LEFT] =
     {
-        [FALSE] = {221, 86},
-        [TRUE] = {144, 71},
+        [FALSE] = {222, 86},
+        [TRUE] = {143, 71},
     },
     [B_POSITION_OPPONENT_LEFT] =
     {
-        [FALSE] = {20, 26},
-        [TRUE] = {97, 14},
+        [FALSE] = {19, 26},
+        [TRUE] = {98, 14},
     },
     [B_POSITION_PLAYER_RIGHT] =
     {
-        [TRUE] = {156, 96},
+        [TRUE] = {155, 96},
     },
     [B_POSITION_OPPONENT_RIGHT] =
     {
-        [TRUE] = {85, 39},
+        [TRUE] = {86, 39},
     },
 };
 
@@ -527,7 +527,8 @@ static bool32 ShouldSkipSecondType(enum Type types[], u32 typeNum)
 static void SetTypeIconXY(s32* x, s32* y, u32 position, bool32 useDoubleBattleCoords, u32 typeNum)
 {
     *x = sTypeIconPositions[position][useDoubleBattleCoords].x;
-    *y = sTypeIconPositions[position][useDoubleBattleCoords].y + (11 * typeNum);
+    // Dual-type: keep the top icon, sit the bottom icon 1 pixel higher than the old 11px gap.
+    *y = sTypeIconPositions[position][useDoubleBattleCoords].y + (10 * typeNum);
 }
 
 static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 x, u32 y, u32 position, enum BattlerId battler, bool32 useDoubleBattleCoords)
@@ -544,7 +545,8 @@ static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 x, u32 y,
     sprite->tBattlerId = GetBattlerAtPosition(position);
     sprite->tVerticalPosition = y;
     sprite->tType = type;
-    (void)battler;
+
+    FollowHealthboxTypeIcon(sprite, battler);
 
     sprite->hFlip = ShouldFlipTypeIcon(useDoubleBattleCoords, position, type);
 
@@ -578,8 +580,12 @@ static void SpriteCB_TypeIcon(struct Sprite *sprite)
     }
 
     sprite->invisible = FALSE;
-    sprite->x += GetTypeIconSlideMovement(useDoubleBattleCoords, position, sprite->x);
-    sprite->y = GetTypeIconBounceMovement(sprite->tVerticalPosition, position);
+    FollowHealthboxTypeIcon(sprite, battlerId);
+
+    // Peek-slide only after the healthbox has finished its own slide/bounce.
+    if (gSprites[gHealthboxSpriteIds[battlerId]].x2 == 0
+     && gSprites[gHealthboxSpriteIds[battlerId]].y2 == 0)
+        sprite->x += GetTypeIconSlideMovement(useDoubleBattleCoords, position, sprite->x);
 }
 
 static const u32 typeIconTags[] =
@@ -650,13 +656,14 @@ static s32 GetTypeIconSlideMovement(bool32 useDoubleBattleCoords, u32 position, 
     return 0;
 }
 
-static s32 GetTypeIconBounceMovement(s32 originalY, u32 position)
+static void FollowHealthboxTypeIcon(struct Sprite *sprite, enum BattlerId battlerId)
 {
-    enum BattlerId battlerId = GetBattlerAtPosition(position);
     struct Sprite *healthbox = &gSprites[gHealthboxSpriteIds[battlerId]];
 
     if (!healthbox->inUse)
-        return originalY;
+        return;
 
-    return originalY + healthbox->y2;
+    // Share the healthbox's slide-in (x2) and hit bounce (y2) instead of a second animation.
+    sprite->x2 = healthbox->x2;
+    sprite->y = sprite->tVerticalPosition + healthbox->y2;
 }
