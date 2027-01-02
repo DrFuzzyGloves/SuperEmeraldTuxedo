@@ -41,12 +41,12 @@ const struct Coords16 sTypeIconPositions[][2] =
 {
     [B_POSITION_PLAYER_LEFT] =
     {
-        [FALSE] = {222, 86},
+        [FALSE] = {221, 86},
         [TRUE] = {143, 71},
     },
     [B_POSITION_OPPONENT_LEFT] =
     {
-        [FALSE] = {19, 26},
+        [FALSE] = {20, 26},
         [TRUE] = {98, 14},
     },
     [B_POSITION_PLAYER_RIGHT] =
