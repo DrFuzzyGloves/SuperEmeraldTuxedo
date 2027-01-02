@@ -14,6 +14,7 @@
 
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
+#include "pokemon.h"
 
 #if !TESTING
 const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT] =
@@ -136,6 +137,8 @@ void FillPartnerParty(u16 trainerId)
         errorf("trainerId %d is not a valid id for a partner", trainerId);
         break;
     }
+
+    CalculatePartnerPartyCount();
 }
 
 enum TrainerClassID GetPartnerClass(u16 trainerId)

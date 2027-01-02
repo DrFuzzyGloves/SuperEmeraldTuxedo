@@ -194,7 +194,6 @@ u8 GetLeaderIdFromTrainerId(u16 trainerId)
             return BOSS_ROSTER_SHELLY;
         case TRAINER_TABITHA_MT_CHIMNEY:
         case TRAINER_TABITHA_MAGMA_HIDEOUT:
-        case TRAINER_TABITHA_MOSSDEEP:
             return BOSS_ROSTER_TABITHA;
 
         case TRAINER_STEVEN:
@@ -1582,6 +1581,16 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
         return TRUE;
     }
 
+    // - KKKK12 / KKKK15 - Mossdeep Maxie half team: one random ace
+    if (trainerId == TRAINER_MAXIE_MOSSDEEP)
+    {
+        ShuffleIndices(aceIndices, aceCount, mode);
+        WriteAceSlot(pool, aceIndices[0], BOSS_ACE_SLOT_A, 1, outSpecies, outLevels, outAceRefs, outIsAce);
+        sDraftKind = BOSS_DRAFT_SINGLE_ACE;
+        sDraftCount = BOSS_ACE_SLOT_A + 1;
+        return TRUE;
+    }
+
     if (aceCount < 2)
     {
         ShuffleIndices(aceIndices, aceCount, mode);
@@ -1787,6 +1796,8 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
     if (!DraftBossWorkingPool(leaderId, trainerId, species, levels, aceRefs, isAce))
         return FALSE;
 
+    ZeroPartyMons(enemyParty);
+
     for (i = 0; i < sDraftCount; i++)
     {
         u8 nature = NatureBoostingHighestLoweringLowest(species[i]);
@@ -1819,6 +1830,13 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
         partySize = gSpecialVar_0x8005;
     if (bossType == BOSS_TYPE_CHAMPION)
         partySize = 6;
+    // Half-team two-opponent battles keep three mons on each trainer.
+    if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS)
+     && GetTrainerStructFromId(trainerId)->multiTeamSize == MULTI_TEAM_SIZE_HALF
+     && partySize > MULTI_PARTY_SIZE)
+        partySize = MULTI_PARTY_SIZE;
+    if (trainerId == TRAINER_MAXIE_MOSSDEEP)
+        partySize = MULTI_PARTY_SIZE;
     if (partySize < 1)
         partySize = 1;
     if (partySize > PARTY_SIZE)
