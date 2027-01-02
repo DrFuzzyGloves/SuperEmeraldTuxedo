@@ -372,18 +372,7 @@ EWRAM_DATA static u8 sDescExitIndex = 0;
 EWRAM_DATA static const u8 *const *sDescItemNames = NULL;
 
 static const u8 gText_Option[]             = _("Option");
-static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Slow");
-static const u8 gText_TextSpeedFast[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Fast");
-static const u8 gText_TextSpeedInstant[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Instant");
-static const u8 gText_BattleSceneOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}On");
-static const u8 gText_BattleSceneOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Off");
-static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Mono");
-static const u8 gText_SoundStereo[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Stereo");
-static const u8 gText_FrameType[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Type");
-static const u8 gText_FrameTypeNumber[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}");
-static const u8 gText_ButtonTypeNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Normal");
-static const u8 gText_ButtonTypeLR[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}LR");
-static const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L=A");
+static const u8 sText_FrameType[]          = _("Type");
 // - JJJJ11 - Locked Gameplay label
 static const u8 sText_Locked[]             = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}(Locked)");
 static const u8 sText_DescOn[]             = _("On");
@@ -472,8 +461,6 @@ static const u8 sText_HdrGimmicks[]   = _("Gimmicks");
 // - JJJJ15 - Header exit hint
 static const u8 sText_HdrExitL[]      = _("L Exit");
 static const u8 sText_HdrExitSelect[] = _("Select Exit");
-static const u8 gText_MuteOn[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}On");
-static const u8 gText_MuteOff[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Off");
 
 // - JJJJ10 - Root Options labels
 static const u8 *const sRootMenuNames[MENUITEM_ROOT_COUNT] =
@@ -863,7 +850,7 @@ static const u8 sDesc_GimmickMOn[] = _("Mega Evolution can be used in battle.");
 static const u8 sDesc_GimmickMPermanent[] = _("Mega forms stay after battle until this setting is changed.");
 static const u8 *const sGimmickMDescs[] = { sDesc_GimmickMOff, sDesc_GimmickMOn, sDesc_GimmickMPermanent };
 static const u8 sText_GimmickPermanent[] = _("Permanent");
-static const u8 *const sGimmickMLabels[] = { gText_MuteOff, gText_MuteOn, sText_GimmickPermanent };
+static const u8 *const sGimmickMLabels[] = { sText_DescOff, sText_DescOn, sText_GimmickPermanent };
 
 static const u8 sDesc_GimmickDOn[] = _("Dynamax and Gigantamax can be used in battle.");
 static const u8 sDesc_GimmickDOff[] = _("Dynamax and Gigantamax cannot be used.");
@@ -874,7 +861,7 @@ static const u8 sDesc_GimmickTOn[] = _("Terastallization can be used in battle."
 static const u8 sDesc_GimmickTRefresh[] = _("Recharges Terastallize after each battle.");
 static const u8 *const sGimmickTDescs[] = { sDesc_GimmickTOff, sDesc_GimmickTOn, sDesc_GimmickTRefresh };
 static const u8 sText_GimmickRefresh[] = _("Refresh");
-static const u8 *const sGimmickTLabels[] = { gText_MuteOff, gText_MuteOn, sText_GimmickRefresh };
+static const u8 *const sGimmickTLabels[] = { sText_DescOff, sText_DescOn, sText_GimmickRefresh };
 
 enum
 {
@@ -1072,6 +1059,38 @@ static const u8 *const sBattleSpeedStrings[] =
 {
     sText_Classic,
     sText_Fast,
+};
+
+static const u8 *const sBattleSceneStrings[] =
+{
+    sText_DescOn,
+    sText_DescOff,
+};
+
+static const u8 *const sTextSpeedStrings[] =
+{
+    sText_DescSlow,
+    sText_DescFast,
+    sText_DescInstant,
+};
+
+static const u8 *const sButtonModeStrings[] =
+{
+    sText_DescNormal,
+    sText_DescLR,
+    sText_DescLA,
+};
+
+static const u8 *const sSoundStrings[] =
+{
+    sText_DescMono,
+    sText_DescStereo,
+};
+
+static const u8 *const sOnOffStrings[] =
+{
+    sText_DescOff,
+    sText_DescOn,
 };
 
 static const u8 *const sPlayerLevelStrings[] =
@@ -3257,24 +3276,6 @@ static void HighlightOptionMenuItem(u8 index)
     SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * 16 + 40, index * 16 + 56));
 }
 
-static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
-{
-    u8 dst[16];
-    u16 i;
-
-    for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
-        dst[i] = *(text++);
-
-    if (style != 0)
-    {
-        dst[2] = TEXT_COLOR_RED;
-        dst[5] = TEXT_COLOR_LIGHT_RED;
-    }
-
-    dst[i] = EOS;
-    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, dst, x, y + 1, TEXT_SKIP_DRAW, NULL);
-}
-
 static void DiffShop_DrawChoices(u8 selection) { DrawDifficultyChoice(sShopPriceStrings[selection], (MENUITEM_DIFF_SHOP * 16) + 1); }
 static void DiffAI_DrawChoices(u8 selection) { DrawDifficultyChoice(sAiDifficultyStrings[selection], (MENUITEM_DIFF_AI * 16) + 1); }
 static void DiffLevel_DrawChoices(u8 selection) { DrawDifficultyChoice(sLevelStrings[selection], (MENUITEM_DIFF_LEVEL * 16) + 1); }
@@ -3286,6 +3287,11 @@ static void DiffBoss_DrawChoices(u8 selection) { DrawDifficultyChoice(sBossRoste
 static void DiffWild_DrawChoices(u8 selection) { DrawDifficultyChoice(sWildEncounterStrings[selection], (MENUITEM_ENC_WILD * 16) + 1); }
 static void EnemyRosters_DrawChoices(u8 selection) { DrawDifficultyChoice(sEnemyRosterStrings[selection], (MENUITEM_ENC_ENEMY * 16) + 1); }
 static void BattleSpeed_DrawChoices(u8 selection) { DrawDifficultyChoice(sBattleSpeedStrings[selection], (MENUITEM_GS_BATTLE * 16) + 1); }
+static void BattleScene_DrawChoices(u8 selection) { DrawDifficultyChoice(sBattleSceneStrings[selection], (MENUITEM_GS_SCENE * 16) + 1); }
+static void TextSpeed_DrawChoices(u8 selection) { DrawDifficultyChoice(sTextSpeedStrings[TextSpeedMenuIndex(selection)], (MENUITEM_GS_TEXT * 16) + 1); }
+static void ButtonMode_DrawChoices(u8 selection) { DrawDifficultyChoice(sButtonModeStrings[selection], (MENUITEM_CTRL_BUTTON * 16) + 1); }
+static void Sound_DrawChoices(u8 selection) { DrawDifficultyChoice(sSoundStrings[selection], (MENUITEM_SND_SOUND * 16) + 1); }
+static void Mute_DrawChoices(u8 selection) { DrawDifficultyChoice(sOnOffStrings[selection], (MENUITEM_SND_MUTE * 16) + 1); }
 static void RunShoes_DrawChoices(u8 selection) { DrawDifficultyChoice(sRunShoesStrings[selection], (MENUITEM_CTRL_RUN * 16) + 1); }
 static void PlayerLevel_DrawChoices(u8 selection) { DrawDifficultyChoice(sPlayerLevelStrings[selection], (MENUITEM_EXP_PLAYERLEVEL * 16) + 1); }
 static void Grind_DrawChoices(u8 selection) { DrawDifficultyChoice(sGrindStrings[selection], (MENUITEM_EXP_GRIND * 16) + 1); }
@@ -3327,25 +3333,6 @@ static u8 TextSpeed_ProcessInput(u8 selection)
     return sTextSpeedValues[index];
 }
 
-static void TextSpeed_DrawChoices(u8 selection)
-{
-    u8 styles[3];
-    s32 widthSlow, widthFast, xFast, xInstant;
-    u8 y = MENUITEM_GS_TEXT * 16;
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[2] = 0;
-    styles[TextSpeedMenuIndex(selection)] = 1;
-
-    DrawOptionMenuChoice(gText_TextSpeedSlow, 104, y, styles[0]);
-    xInstant = GetStringRightAlignXOffset(FONT_NORMAL, gText_TextSpeedInstant, 198);
-    widthSlow = GetStringWidth(FONT_NORMAL, gText_TextSpeedSlow, 0);
-    widthFast = GetStringWidth(FONT_NORMAL, gText_TextSpeedFast, 0);
-    xFast = 104 + widthSlow + (xInstant - (104 + widthSlow) - widthFast) / 2;
-    DrawOptionMenuChoice(gText_TextSpeedFast, xFast, y, styles[1]);
-    DrawOptionMenuChoice(gText_TextSpeedInstant, xInstant, y, styles[2]);
-}
 
 static u8 BattleScene_ProcessInput(u8 selection)
 {
@@ -3355,18 +3342,6 @@ static u8 BattleScene_ProcessInput(u8 selection)
         sArrowPressed = TRUE;
     }
     return selection;
-}
-
-static void BattleScene_DrawChoices(u8 selection)
-{
-    u8 styles[2];
-    u8 y = MENUITEM_GS_SCENE * 16;
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[selection] = 1;
-    DrawOptionMenuChoice(gText_BattleSceneOn, 104, y, styles[0]);
-    DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), y, styles[1]);
 }
 
 // - UUUU1 - Player Level mode input
@@ -3488,18 +3463,6 @@ static u8 Sound_ProcessInput(u8 selection)
     return selection;
 }
 
-static void Sound_DrawChoices(u8 selection)
-{
-    u8 styles[2];
-    u8 y = MENUITEM_SND_SOUND * 16;
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[selection] = 1;
-    DrawOptionMenuChoice(gText_SoundMono, 104, y, styles[0]);
-    DrawOptionMenuChoice(gText_SoundStereo, GetStringRightAlignXOffset(FONT_NORMAL, gText_SoundStereo, 198), y, styles[1]);
-}
-
 static u8 FrameType_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
@@ -3527,32 +3490,26 @@ static u8 FrameType_ProcessInput(u8 selection)
 
 static void FrameType_DrawChoices(u8 selection)
 {
-    u8 text[16] = {EOS};
+    u8 text[16];
     u8 n = selection + 1;
     u16 i;
-    u8 y = MENUITEM_APP_FRAME * 16;
 
-    for (i = 0; gText_FrameTypeNumber[i] != EOS && i <= 5; i++)
-        text[i] = gText_FrameTypeNumber[i];
+    for (i = 0; sText_FrameType[i] != EOS; i++)
+        text[i] = sText_FrameType[i];
 
+    text[i++] = CHAR_SPACE;
     if (n / 10 != 0)
     {
-        text[i] = n / 10 + CHAR_0;
-        i++;
-        text[i] = n % 10 + CHAR_0;
-        i++;
+        text[i++] = n / 10 + CHAR_0;
+        text[i++] = n % 10 + CHAR_0;
     }
     else
     {
-        text[i] = n % 10 + CHAR_0;
-        i++;
-        text[i] = CHAR_SPACER;
-        i++;
+        text[i++] = n % 10 + CHAR_0;
     }
     text[i] = EOS;
 
-    DrawOptionMenuChoice(gText_FrameType, 104, y, 0);
-    DrawOptionMenuChoice(text, 128, y, 1);
+    DrawDifficultyChoice(text, (MENUITEM_APP_FRAME * 16) + 1);
 }
 
 static u8 ButtonMode_ProcessInput(u8 selection)
@@ -3575,28 +3532,6 @@ static u8 ButtonMode_ProcessInput(u8 selection)
     }
     return selection;
 }
-
-static void ButtonMode_DrawChoices(u8 selection)
-{
-    s32 widthNormal, widthLR, widthLA, xLR;
-    u8 styles[3];
-    u8 y = MENUITEM_CTRL_BUTTON * 16;
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[2] = 0;
-    styles[selection] = 1;
-
-    DrawOptionMenuChoice(gText_ButtonTypeNormal, 104, y, styles[0]);
-    widthNormal = GetStringWidth(FONT_NORMAL, gText_ButtonTypeNormal, 0);
-    widthLR = GetStringWidth(FONT_NORMAL, gText_ButtonTypeLR, 0);
-    widthLA = GetStringWidth(FONT_NORMAL, gText_ButtonTypeLEqualsA, 0);
-    widthLR -= 94;
-    xLR = (widthNormal - widthLR - widthLA) / 2 + 104;
-    DrawOptionMenuChoice(gText_ButtonTypeLR, xLR, y, styles[1]);
-    DrawOptionMenuChoice(gText_ButtonTypeLEqualsA, GetStringRightAlignXOffset(FONT_NORMAL, gText_ButtonTypeLEqualsA, 198), y, styles[2]);
-}
-
 
 static u8 OnOff_ProcessInput(u8 selection)
 {
@@ -3707,28 +3642,9 @@ static void OwWild_DrawChoices(u8 selection)
     DrawDifficultyChoice(selection ? sText_DescOn : sText_DescOff, (MENUITEM_APP_OW_WILD * 16) + 1);
 }
 
-static void Mute_DrawChoices(u8 selection)
-{
-    u8 styles[2];
-    u8 y = MENUITEM_SND_MUTE * 16;
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[selection] = 1;
-    DrawOptionMenuChoice(gText_MuteOff, 104, y, styles[0]);
-    DrawOptionMenuChoice(gText_MuteOn, GetStringRightAlignXOffset(FONT_NORMAL, gText_MuteOn, 198), y, styles[1]);
-}
-
 static void GimmickToggle_DrawChoices(u8 selection, u8 yRow)
 {
-    u8 styles[2];
-    u8 y = yRow * 16;
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[selection] = 1;
-    DrawOptionMenuChoice(gText_MuteOff, 104, y, styles[0]);
-    DrawOptionMenuChoice(gText_MuteOn, GetStringRightAlignXOffset(FONT_NORMAL, gText_MuteOn, 198), y, styles[1]);
+    DrawDifficultyChoice(sOnOffStrings[selection], (yRow * 16) + 1);
 }
 
 static void GimmickTriple_DrawChoices(u8 selection, u8 yRow, const u8 *const *labels)
