@@ -194,6 +194,7 @@ u8 GetLeaderIdFromTrainerId(u16 trainerId)
             return BOSS_ROSTER_SHELLY;
         case TRAINER_TABITHA_MT_CHIMNEY:
         case TRAINER_TABITHA_MAGMA_HIDEOUT:
+        case TRAINER_TABITHA_MOSSDEEP:
             return BOSS_ROSTER_TABITHA;
 
         case TRAINER_STEVEN:
@@ -1581,8 +1582,8 @@ static bool8 DraftBossWorkingPool(u8 leaderId, u16 trainerId,
         return TRUE;
     }
 
-    // - KKKK12 / KKKK15 - Mossdeep Maxie half team: one random ace
-    if (trainerId == TRAINER_MAXIE_MOSSDEEP)
+    // - KKKK12 / KKKK15 - Mossdeep Maxie and Tabitha half teams: one random ace
+    if (trainerId == TRAINER_MAXIE_MOSSDEEP || trainerId == TRAINER_TABITHA_MOSSDEEP)
     {
         ShuffleIndices(aceIndices, aceCount, mode);
         WriteAceSlot(pool, aceIndices[0], BOSS_ACE_SLOT_A, 1, outSpecies, outLevels, outAceRefs, outIsAce);
@@ -1835,7 +1836,7 @@ bool8 BuildDynamicBossParty(u8 leaderId, u8 bossType, u16 trainerId, struct Poke
      && GetTrainerStructFromId(trainerId)->multiTeamSize == MULTI_TEAM_SIZE_HALF
      && partySize > MULTI_PARTY_SIZE)
         partySize = MULTI_PARTY_SIZE;
-    if (trainerId == TRAINER_MAXIE_MOSSDEEP)
+    if (trainerId == TRAINER_MAXIE_MOSSDEEP || trainerId == TRAINER_TABITHA_MOSSDEEP)
         partySize = MULTI_PARTY_SIZE;
     if (partySize < 1)
         partySize = 1;
